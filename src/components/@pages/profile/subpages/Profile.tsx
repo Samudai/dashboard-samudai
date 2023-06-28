@@ -1,5 +1,5 @@
 import { getMemberByIdResponse } from 'store/services/userProfile/model';
-import Reviews from 'components/@pages/dashboard/elements/Reviews/Reviews1';
+import { ReviewsNew } from 'components/@pages/dashboard';
 import ActiveProjects from 'components/@pages/profile/elements/ActiveProjects';
 import Bounty from 'components/@pages/profile/elements/Bounty';
 import EarnedBadges from 'components/@pages/profile/elements/EarnedBadges';
@@ -28,7 +28,7 @@ const Profile: React.FC<IProps> = ({ userData }) => {
       <div className={styles.tableRight}>
         <EarnedBadges />
         <ActiveProjects />
-        <Reviews />
+        <ReviewsNew />
       </div>
     </div>
   );

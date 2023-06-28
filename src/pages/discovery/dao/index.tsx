@@ -7,13 +7,11 @@ import {
     DaoCollaborations,
     DaoInformation,
     DaoJobs,
-    DaoProgressbar,
     DaoReviews,
 } from 'components/@pages/discovery-dao';
 import useFetchDao from 'components/@pages/new-discovery/lib/hooks/use-fetch-dao';
 import Sprite from 'components/sprite';
 import Button from 'ui/@buttons/Button/Button';
-import Settings from 'ui/SVG/Settings';
 import Head from 'ui/head';
 import css from './dao.module.scss';
 
@@ -27,8 +25,8 @@ const Dao = () => {
         <div className={css.dao} data-analytics-page="discovery_dao">
             <Head
                 breadcrumbs={[
-                    { name: "Discovery" },
-                    { name: "DAO", href: '/discovery/dao' },
+                    { name: 'Discovery' },
+                    { name: 'DAO', href: '/discovery/dao' },
                     { name: daoData?.name || '' },
                 ]}
                 dataParentId="header"
