@@ -71,7 +71,7 @@ const Jobs: React.FC<JobsProps> = () => {
         return <Loader />;
     }
 
-    const jobs = getFilteredList(search);
+    const jobs = getFilteredList(filter);
 
     return (
         <div className={css.jobs} data-analytics-page="jobs_tasks">

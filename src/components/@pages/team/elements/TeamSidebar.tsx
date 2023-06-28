@@ -8,7 +8,7 @@ import TeamMember from './TeamMember';
 import styles from '../styles/TeamSidebar.module.scss';
 import { TeamFilter } from './TeamFilter';
 import { useGetContributorSkillsQuery } from 'store/services/Discovery/Discovery';
-import { TeamMember as TeamMemberData } from 'pages/team';
+import { TeamMember as TeamMemberData } from '@samudai_xyz/gateway-consumer-types';
 
 interface TeamSidebarProps {
     active: TeamMemberData;

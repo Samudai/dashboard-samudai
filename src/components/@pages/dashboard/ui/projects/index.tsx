@@ -85,7 +85,7 @@ export const Projects: React.FC = () => {
                     onClick={setType.bind(null, ProjectStatuses.Progress)}
                     data-analytics-click="on_progress_button"
                 >
-                    On Progress
+                    In Progress
                 </button>
                 <button
                     className={clsx('projects__tabs-btn', {
