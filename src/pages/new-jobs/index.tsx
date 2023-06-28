@@ -71,8 +71,6 @@ const Jobs: React.FC<JobsProps> = () => {
         return <Loader />;
     }
 
-    const jobs = getFilteredList(filter);
-
     return (
         <div className={css.jobs} data-analytics-page="jobs_tasks">
             <JobsHeader
@@ -88,7 +86,7 @@ const Jobs: React.FC<JobsProps> = () => {
             />
             <div className="container">
                 <ul className={css.jobs_list}>
-                    {jobs.map((job) => (
+                    {getFilteredList(filter).map((job) => (
                         <li className={css.jobs_item} key={job.job_id}>
                             <JobsCard
                                 title={job.title}
