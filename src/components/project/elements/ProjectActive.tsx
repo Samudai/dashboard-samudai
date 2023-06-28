@@ -18,6 +18,11 @@ const ProjectActive: React.FC<ProjectActiveProps> = ({ className, project }) => 
   // const contributors = ProjectHelper.getContributorsAll(project);
   const contributors: any[] = [];
 
+  const progress =
+        project?.task_count === 0
+            ? 0
+            : ((project?.completed_task_count || 0) * 100) / (project?.task_count || 0);
+
   return (
     <div className={clsx(styles.root, className)}>
       <div className={styles.wrapper} data-role="pa-wrapper">
@@ -27,7 +32,7 @@ const ProjectActive: React.FC<ProjectActiveProps> = ({ className, project }) => 
             <h4 className={styles.suptitle}>Team Members</h4>
             <Members users={project?.contributor_list} className={styles.members} />
             <h4 className={styles.suptitle} data-progress-subtitle>Project Progress</h4>
-            <Progress percent={100} className={styles.progress} />
+            <Progress percent={+progress.toFixed(0)} className={styles.progress} />
           </div>
         </div>
       </div>

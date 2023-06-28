@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { TeamMember, TeamMemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { useLazyGetDaoMemberInfoQuery, useLazyGetDaoMembersQuery } from 'store/services/Dao/dao';
 import { useScrollbar } from 'hooks/useScrollbar';
@@ -9,6 +8,7 @@ import TeamSidebar from 'components/@pages/team/elements/TeamSidebar';
 import TeamUser from 'components/@pages/team/elements/TeamUser';
 import Loader from 'components/Loader/Loader';
 import styles from './team.module.scss';
+import { TeamMember, TeamMemberResponse } from '@samudai_xyz/gateway-consumer-types';
 
 const Team: React.FC = () => {
     const [candidatActive, setCandidatActive] = useState({} as TeamMember); // On change
