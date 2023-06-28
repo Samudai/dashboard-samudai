@@ -3,7 +3,6 @@ import { TeamMember as TeamMemberData } from '@samudai_xyz/gateway-consumer-type
 import clsx from 'clsx';
 import useInput from 'hooks/useInput';
 import Input from 'ui/@form/Input/Input';
-import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import Magnifier from 'ui/SVG/Magnifier';
 import TeamMember from './TeamMember';
 import styles from '../styles/TeamSidebar.module.scss';

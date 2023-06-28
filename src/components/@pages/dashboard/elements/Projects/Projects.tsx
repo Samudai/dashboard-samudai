@@ -7,10 +7,9 @@ import { useGetProjectByMemberIdMutation } from 'store/services/userProfile/user
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
-import Button from 'ui/@buttons/Button/Button';
+import '../../styles/Projects.scss';
 import ProjectsItem from './ProjectsItem';
 import ProjectsSkeleton from './ProjectsSkeleton';
-import '../../styles/Projects.scss';
 
 enum ProjectStatuses {
     Progress = 'progress',
@@ -87,7 +86,7 @@ const Projects: React.FC = () => {
                               onClick={setType.bind(null, ProjectStatuses.Progress)}
                     data-analytics-click="on_progress_button"
                         >
-                              On Progress
+                              In Progress
                         </button>
                         <button
                               className={clsx('projects__tabs-btn', {
