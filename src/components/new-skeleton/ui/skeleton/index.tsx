@@ -8,9 +8,10 @@ interface SkeletonProps {
     className?: string;
     styles?: CSSProperties;
     breakpoints?: SkeletonBreakpoints;
+    fixed?: boolean;
 }
 
-export const Skeleton: React.FC<SkeletonProps> = ({ className, styles, breakpoints }) => {
+export const Skeleton: React.FC<SkeletonProps> = ({ className, styles, breakpoints, fixed }) => {
     const [breakpoint, setBreakpoint] = useState(
         getBreakpoint(breakpoints || {}, styles)
     );
@@ -32,6 +33,6 @@ export const Skeleton: React.FC<SkeletonProps> = ({ className, styles, breakpoin
     }, []);
 
     return (
-        <div className={clsx(css.skeleton, className)} style={breakpoint.styles} />
+        <div className={clsx(css.skeleton, fixed && css.skeleton_static, className)} style={breakpoint.styles} />
     );
 }

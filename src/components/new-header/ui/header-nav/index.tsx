@@ -12,19 +12,22 @@ import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import { HeaderNavSubLink } from 'components/new-header/lib/getHeaderNav';
 import css from './header-nav.module.scss';
+import { JoinDaoModal } from 'components/@pages/new-onboarding/ui/join-dao-modal';
 
 interface HeaderNavProps {
     daoId: string;
     accountId: string;
     links: HeaderNavSubLink[];
+    name?: string;
 }
 
-export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links }) => {
+export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links, name }) => {
     // const { daoid: currentDaoId } = useParams();
     const currentDaoId = useTypedSelector(selectActiveDao);
     const currentAccess = useTypedSelector(selectAccess);
     const daoType = useDaoType();
     const trialDashboard = useTypedSelector(selectTrialDashboard);
+    const joinDaoModal = usePopup();
     const discordModal = usePopup();
 
     if (!links.length) return null;
@@ -37,6 +40,24 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links })
                         const path = link.getHref({ daoId, accountId, currentDaoId }).split('/');
                         const checkDaoSettings = path[2] === 'settings' && path[3] === 'dao';
                         if (link.daoType && link.daoType !== daoType) return null;
+                        if (name === 'Workspace' && !daoId) {
+                            return (
+                                <React.Fragment key={link.name}>
+                                    <NavLink
+                                        onClick={(e) => {
+                                            joinDaoModal.open();
+                                            e.preventDefault();
+                                        }}
+                                        to={link.getHref({ daoId, accountId, currentDaoId })}
+                                        className={css.nav_item}
+                                        end={link.exact}
+                                        data-analytics-click={`header_nav_${link.name}`}
+                                    >
+                                        <span>{link.name}</span>
+                                    </NavLink>
+                                </React.Fragment>
+                            )
+                        }
                         return (
                             <React.Fragment key={link.name}>
                                 {link.type === 'dashboard-dash' && (
@@ -84,6 +105,9 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links })
                 )}
                 <PopupBox active={discordModal.active} onClose={discordModal.toggle}>
                     <ConnectDiscordModal onClose={discordModal.close} />
+                </PopupBox>
+                <PopupBox active={joinDaoModal.active} onClose={joinDaoModal.toggle}>
+                    <JoinDaoModal onClose={joinDaoModal.close} />
                 </PopupBox>
             </div>
         </div>
