@@ -531,7 +531,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                 <JobsSkills
                     values={state.skills}
                     onChange={(skills) => setState({ skills })}
-                    hints={skillList?.data.skills}
+                    hints={skillList?.data.skills || []}
                 />
             </div>
 
