@@ -18,20 +18,11 @@ const Attachment: React.FC<AttachmentProps> = ({ name, url, className }) => {
   const isImage = fileExt && FileHelper.extensions.image.includes(fileExt);
   const ipfs = `https://${url}.ipfs.w3s.link/`;
 
-  const [imageUrl, setImageUrl] = useState('');
-
-  useEffect(() => {
-    (async ()=> {
-      const imageurl = await previewFile(url, name); 
-      setImageUrl(imageurl);
-    })();
-  },[]);
-  
 
   return (
     <div className={clsx(styles.root, className)}>
       <div className={styles.imageContainer} id="xyz" data-role="container">
-        {isImage && <img src={imageUrl} alt="img" className="img-cover" />}
+        {isImage && <img src={url} alt="img" className="img-cover" />}
         {(!isImage) && (
           <p className={styles.imageText} data-role="text">
             <span>.{fileExt}</span>

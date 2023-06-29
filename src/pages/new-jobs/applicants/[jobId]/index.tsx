@@ -79,9 +79,7 @@ const ApplicantsJob: React.FC<ApplicantsJobProps> = (props) => {
                 ]}
                 title={jobTitle}
                 currentLink={["Applicants", jobTitle]}
-                controls={{
-                    filter: true,
-                }}
+                controls={{}}
             />
 
             <div className="container">

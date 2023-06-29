@@ -49,7 +49,7 @@ export const ProjectsFiles: React.FC<ProjectsFilesProps> = ({
         await uploadFile(
             file, 
             FileUploadType.TASK, 
-            StorageType.IPFS, 
+            StorageType.SPACES, 
             taskId
         )
             .then(() => {

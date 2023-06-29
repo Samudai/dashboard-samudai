@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { selectActiveDao } from 'store/features/common/slice';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
-import AddReviewPopup from 'components/@pages/dashboard/elements/Reviews/popups/AddReviewPopup';
+import { ReviewsAddPopup } from 'components/@pages/dashboard';
 import { useFetchReviews } from 'components/@pages/new-profile/lib/hooks';
 import { useProfile } from 'components/@pages/new-profile/providers';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
@@ -89,7 +89,7 @@ export const ProfileRating = () => {
                     </div>
                 </div>
                 <PopupBox active={reviewAdd.active} onClose={reviewAdd.toggle}>
-                    <AddReviewPopup onClose={reviewAdd.close} user />
+                    <ReviewsAddPopup onClose={reviewAdd.close} user />
                 </PopupBox>
             </div>
         );
@@ -140,7 +140,7 @@ export const ProfileRating = () => {
                 ))}
             </div>
             <PopupBox active={reviewAdd.active} onClose={reviewAdd.toggle}>
-                <AddReviewPopup onClose={reviewAdd.close} user />
+                <ReviewsAddPopup onClose={reviewAdd.close} user />
             </PopupBox>
         </div>
     );
