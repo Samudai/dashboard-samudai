@@ -34,7 +34,7 @@ const Dao = () => {
                 <div className={css.head_row}>
                     <Head.Title title={daoData?.name || ''} />
                     <div className={css.head_controls}>
-                        <Button className={css.collaborateBtn} color="green-outlined">
+                        <Button className={css.collaborateBtn} color="green-outlined" disabled>
                             <Sprite url="/img/sprite.svg#collaborate" />
                             <span>Collaborate</span>
                         </Button>
@@ -48,7 +48,12 @@ const Dao = () => {
                                 <span>Joined</span>
                             </Button>
                         ) : (
-                            <Button className={css.joinBtn} color="green">
+                            <Button
+                                className={css.joinBtn}
+                                color="green"
+                                onClick={() => daoData?.join_dao_link ? navigate(daoData?.join_dao_link) : {}}
+                                disabled={!daoData?.join_dao_link}
+                            >
                                 <span>Join DAO</span>
                             </Button>
                         )}

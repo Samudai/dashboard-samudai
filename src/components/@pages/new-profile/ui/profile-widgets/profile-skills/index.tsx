@@ -45,16 +45,16 @@ export const ProfileSkills = () => {
                     <div className={css.skel}>
                         <ul className={css.skel_list}>
                             <li className={css.skel_item}>
-                                <Skeleton styles={{ borderRadius: 20, height: 30, width: 143 }} />
+                                <Skeleton fixed styles={{ borderRadius: 20, height: 30, width: 143 }} />
                             </li>
                             <li className={css.skel_item}>
-                                <Skeleton styles={{ borderRadius: 20, height: 30, width: 143 }} />
+                                <Skeleton fixed styles={{ borderRadius: 20, height: 30, width: 143 }} />
                             </li>
                             <li className={css.skel_item}>
-                                <Skeleton styles={{ borderRadius: 20, height: 30, width: 89 }} />
+                                <Skeleton fixed styles={{ borderRadius: 20, height: 30, width: 89 }} />
                             </li>
                             <li className={css.skel_item}>
-                                <Skeleton styles={{ borderRadius: 20, height: 30, width: 140 }} />
+                                <Skeleton fixed styles={{ borderRadius: 20, height: 30, width: 140 }} />
                             </li>
                         </ul>
                         {!isMyProfile && (

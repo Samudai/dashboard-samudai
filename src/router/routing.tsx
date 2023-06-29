@@ -51,6 +51,7 @@ const Routing = () => {
             '/bot',
         ];
         const check = async () => {
+            console.log(web3Modal);
             if (!!web3Modal.cachedProvider) {
                 locationCheck.forEach(
                     (val) => window.location.pathname.includes(val) && navigate(url)
@@ -76,7 +77,7 @@ const Routing = () => {
     }, []);
 
     useEffect(() => {
-        process.env.REACT_APP_ENV !== 'production' && checkAuth();
+        checkAuth();
     }, []);
 
     const filteredRoutes = router.filter((route) => {
