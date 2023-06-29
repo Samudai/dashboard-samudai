@@ -30,6 +30,7 @@ import { getMemberId } from 'utils/utils';
 import { getActiveNav, getHeaderNav } from './lib';
 import css from './header.module.scss';
 import { selectNewMessage } from 'store/features/notifications/slice';
+import { JoinDaoModal } from 'components/@pages/new-onboarding/ui/join-dao-modal';
 
 const nav = getHeaderNav();
 const profileNav = getProfileNav();
@@ -69,6 +70,7 @@ const Header: React.FC = () => {
     const trialDashboard = useTypedSelector(selectTrialDashboard);
     const newMessageStatus = useTypedSelector(selectNewMessage);
 
+    const joinDaoModal = usePopup();
     const feedModal = usePopup();
     const subdomainModal = usePopup<{
         type: 'dao' | 'contributor';
@@ -164,6 +166,9 @@ const Header: React.FC = () => {
                             .map((item) => (
                                 <button
                                     onClick={() => {
+                                        if (item.name === 'Workspace' && !activeDao) {
+                                            return joinDaoModal.open()
+                                        }
                                         setActiveLink({
                                             groupName: item.name,
                                             links: item.sublinks.slice(),
@@ -253,6 +258,7 @@ const Header: React.FC = () => {
                 daoId={activeDao}
                 accountId={accountData?.data?.member_id || ''}
                 links={currLink.links}
+                name={currLink.groupName}
             />
             {memberType === 'contributor' && !trialDashboard && (
                 <div className={daoCss.dao_progress}>
@@ -623,6 +629,11 @@ const Header: React.FC = () => {
                         onClose={subdomainModal.close}
                     />
                 }
+            />
+            <PopupBox
+                active={joinDaoModal.active}
+                onClose={joinDaoModal.close}
+                children={<JoinDaoModal onClose={joinDaoModal.close} />}
             />
         </header>
     );

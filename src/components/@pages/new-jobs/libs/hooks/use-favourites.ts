@@ -11,6 +11,7 @@ import {
 } from "store/services/jobs/totalJobs";
 import { toast } from "utils/toast";
 import { getMemberId } from "utils/utils";
+import { JobsFilterInputs } from "../../ui/types";
 
 export const useFavourites = (noFetch?: boolean) => {
   const [favOpportunityList, setFavOpportunityList] = useState<OpportunityResponse[]>([]);
@@ -27,14 +28,28 @@ export const useFavourites = (noFetch?: boolean) => {
   const [deleteFavOpportunity] = useDeleteFavouriteOpportunityMutation();
   const [deleteFavBounty] = useDeleteFavouriteBountyMutation();
 
-  const getFilteredList = useCallback((search: string) => {
-      if (!favourites?.length) {
-        return [];
-      }
-      if (search === '') {
-        return favourites;
-      }
-      return favourites.filter(item => item.title.toLowerCase().includes(search.toLowerCase()));
+  const getFilteredList = useCallback((filter: JobsFilterInputs) => {
+    let list = [...favourites]
+    if (!list?.length) {
+      return [];
+    }
+    if (filter.search) {
+      list = list.filter(item => item.title.toLowerCase().includes(filter.search.toLowerCase()));
+    }
+    if (filter.dao_names.length) {
+      list = list.filter(item => filter.dao_names.includes(item.dao_name));
+    }
+    if (filter.tags.length) {
+      let check = false;
+      list = list.filter(item => {
+        if (!item.skills?.length) return false
+        item.skills.forEach((skill: string) => {
+          if (filter.tags.includes(skill)) check = true;
+        })
+        return check;
+      });
+    }
+    return list;
   }, [favourites])
 
   useEffect(() => {

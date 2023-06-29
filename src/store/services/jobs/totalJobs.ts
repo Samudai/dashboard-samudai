@@ -25,10 +25,11 @@ import {
   updateBountyStatusRequest,
   updateOpportunityStatusRequest
 } from './model';
+import { getAllTagsResponse } from '../Discovery/model';
 
 require('dotenv').config();
-
 const jwt = localStorage.getItem('jwt');
+
 export const jobsApi = createApi({
   reducerPath: 'jobsApi',
   tagTypes: ['Jobs', 'Bounty', 'Applicants', 'Submissions', 'Project', 'JobsSkills', 'FavouriteJob', 'FavouriteBounty'],
@@ -243,6 +244,9 @@ export const jobsApi = createApi({
       }),
       invalidatesTags: ['Bounty'],
     }),
+    getJobTags: builder.query<getAllTagsResponse, void>({
+      query: () => `/api/tag/list/job`,
+    }),
   }),
 });
 
@@ -282,5 +286,6 @@ export const {
   useDeleteFavouriteOpportunityMutation,
   useDeleteFavouriteBountyMutation,
   useDeleteOpportunityMutation,
-  useDeleteBountyMutation
+  useDeleteBountyMutation,
+  useGetJobTagsQuery,
 } = jobsApi;

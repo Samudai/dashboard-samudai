@@ -294,17 +294,18 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                                     : { cursor: 'default' }
                             }
                             onClick={(e) => {
-                                if (isMember === ContributorStatus.NOT_CONNECTED) {
+                                if (trialDashboard) {
                                     discordModal.open()
                                 }
-                                else if (type === 'contributor') {
+                                else if (type === 'contributor' && isMember === ContributorStatus.NOT_CONNECTED) {
                                     connectionModal.open()
                                 }
-                                else if (type === 'dao') {
+                                else if (type === 'dao' && isMember === DaoStatus.NOT_JOINED) {
                                     joinDaoLink && navigate(joinDaoLink);
                                 }
                                 e.stopPropagation()
                             }}
+                            disabled={type === 'dao' && !joinDaoLink && isMember === DaoStatus.NOT_JOINED}
                             data-analytics-click={buttonName + '_button'}
                         >
                             <span>{buttonName}</span>

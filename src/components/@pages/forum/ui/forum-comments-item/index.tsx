@@ -13,14 +13,9 @@ interface ForumCommentsItemProps {
 export const ForumCommentsItem: React.FC<ForumCommentsItemProps> = ({ data }) => {
     const [imageUrl, setImageUrl] = useState('');
 
-    const fetchImage = async () => {
-        const imageurl = await previewFile(data.attachment_link!, data.content!);
-        setImageUrl(imageurl);
-    };
-
     useEffect(() => {
         if (!!data.attachment_link) {
-            fetchImage();
+            setImageUrl(data.attachment_link);
         }
     }, []);
 

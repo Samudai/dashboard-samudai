@@ -17,11 +17,12 @@ import { getMemberId } from 'utils/utils';
 import { selectTrialDashboard } from 'store/features/Onboarding/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
+import { useJobsFilter } from 'components/@pages/new-jobs/libs/hooks/use-jobs-filter';
 
 const Bounty: React.FC = () => {
-    const [search, setSearch] = useState('');
     const [submissions, setSubmissions] = useState<Submission[]>([]);
 
+    const { filter, setFilter } = useJobsFilter();
     const { archiveBounty, getFilteredList, removeBounty } = useBounty();
     const { FavouriteBounty } = useFavourites(true);
     const {
@@ -81,13 +82,13 @@ const Bounty: React.FC = () => {
                     if (trialDashboard) discordModal.open()
                     else addModal.open()
                 }}
-                search={search}
-                setSearch={(data) => setSearch(data)}
+                filter={filter}
+                setFilter={setFilter}
             />
 
             <div className="container">
                 <ul className={css.jobs_list}>
-                    {getFilteredList(search).map((bounty) => (
+                    {getFilteredList(filter).map((bounty) => (
                         <li className={css.jobs_item} key={bounty.bounty_id}>
                             <JobsCard
                                 title={bounty.title}

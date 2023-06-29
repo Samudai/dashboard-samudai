@@ -168,7 +168,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
               await uploadFile(
                 file,
                 FileUploadType.JOB,
-                StorageType.IPFS,
+                StorageType.SPACES,
                 res.data.job_id
               );
             });
@@ -216,7 +216,7 @@ const JobCreate: React.FC<JobCreateProps> = ({ onClose }) => {
               await uploadFile(
                 file,
                 FileUploadType.BOUNTY,
-                StorageType.IPFS,
+                StorageType.SPACES,
                 res.data.bounty_id
               );
             });

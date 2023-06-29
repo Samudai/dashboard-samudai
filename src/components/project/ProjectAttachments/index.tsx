@@ -147,7 +147,7 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose, projec
             const res = await uploadFile(
                 file,
                 FileUploadType.PROJECT,
-                StorageType.IPFS,
+                StorageType.SPACES,
                 selectedFolder
             );
             setFolders([

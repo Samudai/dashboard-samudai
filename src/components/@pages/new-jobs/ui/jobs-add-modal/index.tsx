@@ -420,11 +420,11 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                     ''
                 )();
             }
-            if (state.deadline.diff(dayjs(), 'day') < 0) {
+            if (!state.deadline || state.deadline.diff(dayjs(), 'day') < 0) {
                 return toast(
                     'Attention',
                     5000,
-                    'Deadline should be greater than or equal to today',
+                    `Invalid Date! Deadline can't be past date`,
                     ''
                 )();
             }
@@ -499,7 +499,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                     className={css.head_input}
                     value={state.title}
                     onChange={(ev) => setState({ title: ev.target.value })}
-                    placeholder="Add Job Title"
+                    placeholder="Add Job Title*"
                     autoFocus
                     data-analytics-click="job_title_input"
                 />
@@ -510,13 +510,13 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                 className={css.reviewer}
                 values={state.reviewer ? [state.reviewer] : []}
                 onChange={([reviewer]) => setState({ reviewer: reviewer || null })}
-                title="Reviewer"
+                title="Reviewer*"
                 single
                 closeOnClick
             />
 
             <div className={css.creator_item}>
-                <h3 className={css.creator_title}>Description</h3>
+                <h3 className={css.creator_title}>Description*</h3>
                 <Editor
                     placeholder="Enter your text"
                     className={css.editor}
@@ -527,11 +527,11 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
             </div>
 
             <div className={css.creator_item}>
-                <h3 className={css.creator_title}>Skills</h3>
+                <h3 className={css.creator_title}>Skills*</h3>
                 <JobsSkills
                     values={state.skills}
                     onChange={(skills) => setState({ skills })}
-                    hints={skillList?.data.skills}
+                    hints={skillList?.data?.skills || []}
                 />
             </div>
 
@@ -569,7 +569,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                         </div>
                         {state.multipleApplicants && (
                             <div className={css.creator_col} data-margin>
-                                <h3 className={css.creator_title}>Number of Applicants</h3>
+                                <h3 className={css.creator_title}>Number of Applicants*</h3>
                                 <Input
                                     value={state.countApplicants}
                                     onChange={(ev) => {
@@ -594,7 +594,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                 <div className={css.creator_item}>
                     <div className={css.creator_row} data-spacer>
                         <div className={css.creator_col}>
-                            <h3 className={css.creator_title}>Number of Winners</h3>
+                            <h3 className={css.creator_title}>Number of Winners*</h3>
                             <Input
                                 className={css.count_winners}
                                 value={state.countWinners}
@@ -610,7 +610,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                             />
                         </div>
                         <div className={css.creator_col}>
-                            <h3 className={css.creator_title}>Deadline</h3>
+                            <h3 className={css.creator_title}>Deadline*</h3>
                             <DatePicker
                                 position="right"
                                 className={css.deadline}
@@ -623,7 +623,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
             )}
 
             <div className={css.creator_item}>
-                <h3 className={css.creator_title}>Associated DAO</h3>
+                <h3 className={css.creator_title}>Associated DAO*</h3>
 
                 <Select className={css.select} closeClickItem closeClickOuside>
                     <Select.Button className={css.select_button} arrow>
@@ -653,7 +653,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
 
             {Boolean(state.associated_dao) && (
                 <div className={css.creator_item}>
-                    <h3 className={css.creator_title}>Associated Project</h3>
+                    <h3 className={css.creator_title}>Associated Project*</h3>
 
                     <Select className={css.select} closeClickItem closeClickOuside>
                         <Select.Button className={css.select_button} arrow>

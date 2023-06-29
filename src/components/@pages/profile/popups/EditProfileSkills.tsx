@@ -75,16 +75,17 @@ const EditProfileSkills: React.FC<EditProfileSkillsProps> = ({
                     if (event.key === 'Enter') {
                         event.preventDefault();
                         if (inputValue.trim() === '') return;
-                        if (validate(inputValue.trim())) {
-                            onAddSkill(inputValue);
-                        } else {
-                            toast(
-                                'Failure',
-                                5000,
-                                'Skill name cannot contain special characters',
-                                ''
-                            )();
-                        }
+                        onAddSkill(inputValue);
+                        // if (validate(inputValue.trim())) {
+                        //     onAddSkill(inputValue);
+                        // } else {
+                        //     toast(
+                        //         'Failure',
+                        //         5000,
+                        //         'Skill name cannot contain special characters',
+                        //         ''
+                        //     )();
+                        // }
                         setInputvalue('');
                     }
                 }}

@@ -12,6 +12,13 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import SettingsIcon from 'ui/SVG/SettingsIcon';
 import Head from 'ui/head';
 import css from './jobs-header.module.scss';
+import { JobsFilterInputs } from '../types';
+import { SetFieldsType } from 'hooks/use-object-state';
+import Filter from 'components/@popups/components/elements/Filter';
+import { JobsFilterModal } from '../jobs-filter-modal';
+import usePopup from 'hooks/usePopup';
+import { getMemberId } from 'utils/utils';
+import { useLazyDiscoveryDaoQuery } from 'store/services/Discovery/Discovery';
 
 interface JobsHeaderProps {
     currentLink: string | string[];
@@ -23,8 +30,8 @@ interface JobsHeaderProps {
         addNew?: boolean;
         filterRow?: boolean;
     };
-    search?: string;
-    setSearch?: (search: string) => void;
+    filter?: JobsFilterInputs;
+    setFilter?: SetFieldsType<JobsFilterInputs>;
     onCreator?: () => void;
     breadcrumbs: BreadcrumbsItem[];
 }
@@ -33,8 +40,8 @@ export const JobsHeader: React.FC<JobsHeaderProps> = ({
     currentLink,
     title,
     jobType,
-    search,
-    setSearch,
+    filter,
+    setFilter,
     onCreator,
     breadcrumbs,
     controls = {
@@ -44,9 +51,14 @@ export const JobsHeader: React.FC<JobsHeaderProps> = ({
         filterRow: true,
     },
 }) => {
+    const [daoList, setDaoList] = useState<string[]>([]);
+
     const location = useLocation();
     const links = Array.isArray(currentLink) ? currentLink : [currentLink];
     const daoAccessList = useTypedSelector(selectAccessList);
+
+    const filterModal = usePopup();
+    const [getDiscoveryDao] = useLazyDiscoveryDaoQuery();
 
     const createAccess = useMemo(() => {
         const manageAccessList = Object.values(daoAccessList).filter(
@@ -55,28 +67,44 @@ export const JobsHeader: React.FC<JobsHeaderProps> = ({
         return Boolean(manageAccessList.length);
     }, [daoAccessList]);
 
+    const fetchDao = async () => {
+        await getDiscoveryDao({
+            memberId: getMemberId(),
+            filter: ''
+        })
+            .unwrap()
+            .then(res => {
+                setDaoList(res?.data?.daos.map(dao => dao.name) || []);
+            })
+    };
+
+    useEffect(() => {
+        fetchDao()
+    }, [])
+
     return (
         <Head breadcrumbs={[{ name: 'Jobs' }, ...breadcrumbs]}>
             <div className={css.header_row} data-analytics-parent="jobs_header">
                 <Head.Title title={title} />
                 <Input
-                    value={search}
-                    onChange={(e) => setSearch?.(e.target.value)}
+                    value={filter?.search}
+                    onChange={(e) => setFilter?.({search: e.target.value})}
                     className={css.header_input}
                     icon={<Magnifier className={css.header_input_magnifier} />}
                     placeholder="Search Job"
                     data-analytics-click="job_search_bar"
                 />
-                {/* {controls.filter && (
+                {controls.filter && (
                     <Button
                         className={css.filter_btn}
                         color="transparent"
+                        onClick={filterModal.open}
                         data-analytics-click="filter_button"
                     >
                         <SettingsIcon />
                         <span>Filter</span>
                     </Button>
-                )} */}
+                )}
                 {controls.archive && (
                     <NavLink
                         className={css.archive_btn}
@@ -100,6 +128,20 @@ export const JobsHeader: React.FC<JobsHeaderProps> = ({
                 )}
             </div>
             {/* <div className={css.header_row}></div> */}
+            {filter && (
+                <Filter
+                    active={filterModal.active}
+                    onClose={filterModal.close}
+                    children={
+                        <JobsFilterModal
+                            filter={filter}
+                            daoList={daoList}
+                            setFilter={setFilter!}
+                            onClose={filterModal.close}
+                        />
+                    }
+                />
+            )}
         </Head>
     );
 };

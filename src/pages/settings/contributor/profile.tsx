@@ -447,7 +447,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
                             <span data-gray>(120 characters)</span>
                         </h3>
                         <TextArea
-                            placeholder="BIO"
+                            placeholder="Tell something about you to community"
                             value={formData.bio}
                             onChange={(ev) => setFormData({ ...formData, bio: ev.target.value })}
                             className={css.textarea}
@@ -487,6 +487,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
                         hints={[]}
                         onAddSkill={handleAddSkill}
                         onRemoveSkill={handleRemoveSkill}
+                        placeholder='Development, Designing etc'
                     />
                 </div>
 
@@ -514,6 +515,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
                         hints={[]}
                         onAddSkill={handleAddJobTags}
                         onRemoveSkill={handleRemoveJobTags}
+                        placeholder='Development, Designing etc'
                     />
                 </div>
 

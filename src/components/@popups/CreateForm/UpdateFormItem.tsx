@@ -76,7 +76,7 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
       const res = await uploadFile(
         file,
         FileUploadType.RESPONSE,
-        type !== FormEnums.FormType.SUPPORT ? StorageType.IPFS : StorageType.SPACES,
+        StorageType.SPACES,
         data?.id.toString()
       );
       onDataChange({ ...data, attachment: res, text: file?.name });

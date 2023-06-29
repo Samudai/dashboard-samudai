@@ -72,11 +72,12 @@
 .participants {
   margin-top: 4.5px;
 }
-.payments-select__content {
+.payments_select__content {
   display: flex;
   align-items: center;
+  text-transform: capitalize;
 }
-.payments-select__img {
+.payments_select__img {
   flex-shrink: 0;
 
   &:is(div) {
@@ -104,11 +105,11 @@
     object-position: center;
   }
 
-  + .payments-select__text {
+  + .payments_select__text {
     margin-left: 12px;
   }
 }
-.payments-select__text {
+.payments_select__text {
   text-transform: capitalize;
   font: $fontMedium;
   color: $clr-white;

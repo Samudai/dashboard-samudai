@@ -94,7 +94,7 @@ const MessageCreate: React.FC<MessageCreateProps> = ({ sendRequest, onClose }) =
                     className={styles.mainTitle}
                     title={<>Edit Group Info</>}
                 />
-                <GroupCreateForm />
+                <GroupCreateForm onClose={onClose} />
             </Popup>
         );
     }
@@ -124,7 +124,7 @@ const MessageCreate: React.FC<MessageCreateProps> = ({ sendRequest, onClose }) =
                     ))}
                 </TabNavigation>
             </div>
-            {currTab === TabsEnum.PERSONAL ? createForm : <GroupCreateForm />}
+            {currTab === TabsEnum.PERSONAL ? createForm : <GroupCreateForm onClose={onClose} />}
         </Popup>
     );
 };
