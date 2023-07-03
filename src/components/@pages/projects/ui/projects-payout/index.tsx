@@ -36,7 +36,7 @@ export const ProjectsPayout: React.FC<ProjectsPayoutProps> = ({ link, taskData, 
 
         for(let {payout_currency, payout_amount} of payoutList) {
             if(!+payout_amount) continue;
-            total[payout_currency] = total[payout_currency] ? total[payout_currency] + +payout_amount : +payout_amount;
+            total[payout_currency.name] = total[payout_currency.name] ? total[payout_currency.name] + +payout_amount : +payout_amount;
         }
 
         return Object.entries(total);

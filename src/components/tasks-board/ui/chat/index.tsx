@@ -152,7 +152,7 @@ export const Chat: React.FC<ChatProps> = ({
                                     me={message.sender_id === `eip155:${account}`}
                                     data={message}
                                     members={[{
-                                        wallet: memberData?.default_wallet_address!,
+                                        wallet: `eip155:${memberData?.default_wallet_address}`,
                                         publicKey: '',
                                         isAdmin: true,
                                         image: memberData?.profile_picture || '/img/icons/user-4.png',

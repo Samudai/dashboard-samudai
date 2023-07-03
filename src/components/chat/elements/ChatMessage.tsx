@@ -60,6 +60,8 @@ const MessageComp: React.FC<MessageProps> = ({
     })();
   }, []);
 
+  console.log(getInfo, members, data);
+
   return (
     <li className={clsx(styles.root, me && styles.rootMe, className)}>
       {showAvatar && !me && (

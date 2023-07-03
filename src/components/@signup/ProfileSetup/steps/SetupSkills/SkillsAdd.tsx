@@ -119,16 +119,17 @@ const AddReview: React.FC<AddReviewProps> = ({ onClose, data, changeSkills }) =>
                     if (event.key === 'Enter') {
                         event.preventDefault();
                         if (link.trim() === '') return;
-                        if (validate(link.trim())) {
-                            setSkills([...skills, link]);
-                        } else {
-                            toast(
-                                'Failure',
-                                5000,
-                                'Skill name cannot contain special characters',
-                                ''
-                            )();
-                        }
+                        setSkills([...skills, link]);
+                        // if (validate(link.trim())) {
+                        //     setSkills([...skills, link]);
+                        // } else {
+                        //     toast(
+                        //         'Failure',
+                        //         5000,
+                        //         'Skill name cannot contain special characters',
+                        //         ''
+                        //     )();
+                        // }
                         clearlink();
                     }
                 }}
