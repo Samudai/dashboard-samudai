@@ -18,9 +18,9 @@ import Radio from 'ui/@form/Radio/Radio';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import Switch from 'ui/Switch/Switch';
+import { toast } from 'utils/toast';
 import SearchMember from './SearchMember';
 import styles from './MessageCreate.module.scss';
-import { toast } from 'utils/toast';
 
 enum GroupTypeEnum {
     PUBLIC = 'Public',
@@ -49,7 +49,8 @@ const initialValues: ChatCreateGroupType = {
     isPublic: true,
 };
 
-const defaultImage = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAvklEQVR4AcXBsW2FMBiF0Y8r3GQb6jeBxRauYRpo4yGQkMd4A7kg7Z/GUfSKe8703fKDkTATZsJsrr0RlZSJ9r4RLayMvLmJjnQS1d6IhJkwE2bT13U/DBzp5BN73xgRZsJMmM1HOolqb/yWiWpvjJSUiRZWopIykTATZsJs5g+1N6KSMiO1N/5DmAkzYTa9Lh6MhJkwE2ZzSZlo7xvRwson3txERzqJhJkwE2bT6+JhoKTMJ2pvjAgzYSbMfgDlXixqjH6gRgAAAABJRU5ErkJggg=="
+const defaultImage =
+    'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAvklEQVR4AcXBsW2FMBiF0Y8r3GQb6jeBxRauYRpo4yGQkMd4A7kg7Z/GUfSKe8703fKDkTATZsJsrr0RlZSJ9r4RLayMvLmJjnQS1d6IhJkwE2bT13U/DBzp5BN73xgRZsJMmM1HOolqb/yWiWpvjJSUiRZWopIykTATZsJs5g+1N6KSMiO1N/5DmAkzYTa9Lh6MhJkwE2ZzSZlo7xvRwson3txERzqJhJkwE2bT6+JhoKTMJ2pvjAgzYSbMfgDlXixqjH6gRgAAAABJRU5ErkJggg==';
 
 const GroupCreateForm: React.FC<GroupCreateFormProps> = ({ onClose }) => {
     const [groupType, setGroupType] = useState<GroupTypeEnum>(GroupTypeEnum.PUBLIC);
@@ -89,22 +90,25 @@ const GroupCreateForm: React.FC<GroupCreateFormProps> = ({ onClose }) => {
     } = useForm<ChatCreateGroupType>({
         mode: 'all',
         defaultValues: initialValues,
+        //@ts-ignore
         resolver: yupResolver(validationSchema),
     });
 
     const onSubmit = (data: ChatCreateGroupType) => {
         createGroup({
-                ...data,
-                account: account || undefined,
-                pgpPrivateKey: chatKey,
-                groupImage: defaultImage,
-
-            }).then(() => {
-                const message = currMode === Mode.EDIT ? 'Group updated successfully' : 'Group created successfully'
-                toast('Success', 5000, message, '')();
-                dispatch(setReloadChats(true));
-                onClose?.();
-            });
+            ...data,
+            account: account || undefined,
+            pgpPrivateKey: chatKey,
+            groupImage: defaultImage,
+        }).then(() => {
+            const message =
+                currMode === Mode.EDIT
+                    ? 'Group updated successfully'
+                    : 'Group created successfully';
+            toast('Success', 5000, message, '')();
+            dispatch(setReloadChats(true));
+            onClose?.();
+        });
     };
 
     const description = watch('groupDescription');

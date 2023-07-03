@@ -1,16 +1,28 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import Select from 'react-select';
+import { Gnosis, GnosisTypes, Subdomain } from '@samudai_xyz/web3-sdk';
+import clsx from 'clsx';
+import { selectProvider } from 'store/features/common/slice';
+import {
+    useClaimSubdomainDaoMutation,
+    useLazyCheckSubdomainExistsQuery,
+    useLazyFetchSubdomainInfoQuery,
+} from 'store/services/Dao/dao';
+import { useGetProviderQuery } from 'store/services/payments/payments';
+import { useUpdateSubDomainMutation } from 'store/services/userProfile/userProfile';
+import { useTypedSelector } from 'hooks/useStore';
+import PaymentsCustomControl from 'components/@pages/payments/PaymentsCustomControl';
+import { IProviderList } from 'components/@pages/payments/utils/constants';
+import { GnosisChainValues, IChainList } from 'components/@pages/payments/utils/providerConstants';
+import { paymentsSelectStyles } from 'components/@pages/payments/utils/selectStyles';
 import Popup from 'components/@popups/components/Popup/Popup';
-import css from './claim-subdomain-modal.module.scss';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import Input from 'ui/@form/Input/Input';
-import { Subdomain } from '@samudai_xyz/web3-sdk';
-import { useUpdateSubDomainMutation } from 'store/services/userProfile/userProfile';
-import { getMemberId } from 'utils/utils';
-import { useTypedSelector } from 'hooks/useStore';
-import { toast } from 'utils/toast';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
-import { selectProvider } from 'store/features/common/slice';
-import clsx from 'clsx';
+import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
+import css from './claim-subdomain-modal.module.scss';
 
 interface ClaimSubdomainModalProps {
     type?: 'dao' | 'contributor';
@@ -18,22 +30,54 @@ interface ClaimSubdomainModalProps {
 }
 
 export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, onClose }) => {
+    const { daoid } = useParams();
+    const { data: ProviderData } = useGetProviderQuery(daoid!);
     const [subdomain, setSubdomain] = useState('');
+    const [safes, setSafes] = useState<{ label: string; value: string }[]>([]);
+    const providerEth = useTypedSelector(selectProvider);
     const provider = useTypedSelector(selectProvider);
     const [updateSubDomain] = useUpdateSubDomainMutation();
+    const [claimSubdomainDao] = useClaimSubdomainDaoMutation();
+    const [checkSubdomainExists] = useLazyCheckSubdomainExistsQuery();
+    const [fetchSubdomain] = useLazyFetchSubdomainInfoQuery();
+    const [addressValue, setAddressValue] = useState<{ label: string; value: string } | undefined>(
+        undefined
+    );
+    const [daoClaimed, setDaoClaimed] = useState(true);
+    const [chain, setChain] = useState<IChainList>(GnosisChainValues[0]);
+    const [chainId, setChainId] = useState<number | null>(null);
+
+    useEffect(() => {
+        // getSafes();
+        setAddressValue(undefined);
+        setSafes([]);
+        const funGnosis = async () => {
+            let chainId: number = await providerEth!
+                .getNetwork()
+                .then((network) => network.chainId);
+            setChainId(chainId);
+            const sdk = new Gnosis(providerEth!, chainId);
+            const signer = providerEth?.getSigner();
+            const address = await signer?.getAddress();
+            const res = (await sdk?.connectGnosis(address!)) as GnosisTypes.UserSafe[];
+            setSafes(
+                res.map((safe) => ({
+                    label: safe.safeAddress,
+                    value: safe.safeAddress,
+                }))
+            );
+            console.log(res);
+        };
+        funGnosis();
+    }, [providerEth]);
 
     const handleMemberClaim = async () => {
         if (!subdomain) {
-            toast('Attention', 5000, 'Enter subdomain name', '')()
+            toast('Attention', 5000, 'Enter subdomain name', '')();
         }
         try {
             const sdk = new Subdomain(process.env.REACT_APP_ENV!);
-            const res = await sdk.claimSubdomain(
-                subdomain,
-                provider!,
-                getMemberId(),
-                localStorage.getItem('jwt')!
-            );
+            const res = await sdk.claimSubdomain(subdomain, provider!);
             if (res === true) {
                 await updateSubDomain({
                     memberId: getMemberId(),
@@ -47,13 +91,68 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
                 toast('Success', 50000, 'Successfully Claimed', '')();
                 onClose?.();
             } else {
-                toast('Failure', 5000, 'Something went wrong', '')();
+                toast('Failure', 5000, 'Something went wrong', 'False')();
             }
         } catch (err: any) {
-            console.log(err);
-            toast('Failure', 5000, 'Something went wrong', err?.message)();
+            //Address already claimed subdomain
+            toast('Failure', 5000, 'Something went wrong', err?.reason || err?.message)();
         }
     };
+
+    const handleDaoClaim = async () => {
+        if (!subdomain) {
+            toast('Attention', 5000, 'Enter subdomain name', '')();
+            return;
+        }
+        if (!addressValue || !addressValue?.value) {
+            toast('Attention', 5000, 'Select a SAFE Address', '')();
+            return;
+        }
+        if (daoClaimed) {
+            toast('Attention', 5000, 'You have already claimed a subd', '')();
+            return;
+        }
+        try {
+            const res = await checkSubdomainExists(subdomain).unwrap();
+            if (res?.data?.exists === false) {
+                const r = await claimSubdomainDao({
+                    daoId: daoid!,
+                    subdomain: `${subdomain}`,
+                    providerAddress: addressValue?.value!,
+                }).unwrap();
+                if (r.data?.message === 'success') {
+                    toast('Success', 50000, 'Subdomain successfully requested', '')();
+                    onClose?.();
+                } else {
+                    toast('Failure', 5000, 'Something went wrong', 'False')();
+                }
+            } else {
+                toast(
+                    'Failure',
+                    7000,
+                    'Something went wrong',
+                    'This subdomain has already been claimed. If you want to raise a query, please raise a ticket on our discord channel.'
+                )();
+            }
+        } catch (err: any) {
+            //Address already claimed subdomain
+            toast('Failure', 5000, 'Something went wrong', err?.reason || err?.message)();
+        }
+    };
+
+    useEffect(() => {
+        if (type === 'dao') {
+            const fn = async () => {
+                const res = await fetchSubdomain(daoid!).unwrap();
+                if (res.data?.data?.approved) {
+                    setDaoClaimed(true);
+                } else if (res.data) {
+                    setDaoClaimed(false);
+                }
+            };
+            fn();
+        }
+    }, []);
 
     return (
         <Popup className={css.root} onClose={onClose}>
@@ -63,30 +162,62 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
             </h2>
 
             <p className={css.text}>
-                {type === 'dao' 
+                {type === 'dao'
                     ? 'Your DAO now has an identity, send it to anyone over the internet.'
-                    : 'You now have a unique identity, send it to anyone over the internet.'
-                }
+                    : 'You now have a unique identity, send it to anyone over the internet.'}
             </p>
 
-            <PopupSubtitle 
-                className={css.subtitle}
-                text="Claim Subdomain" 
-            />
+            <PopupSubtitle className={css.subtitle} text="Claim Subdomain" />
 
             <div className={css.input_container}>
-                <Input 
+                <Input
                     className={css.input}
                     value={subdomain}
-                    onChange={ev => setSubdomain(ev.target.value)}
-                    placeholder={type === 'dao' ? 'yourdaoname' : 'yourname'}
+                    onChange={(ev) => setSubdomain(ev.target.value)}
+                    placeholder={type === 'dao' ? 'Your DAO Name' : 'Your Name'}
                 />
                 <div className={clsx(css.text, css.input_text)}>.samudai.eth</div>
             </div>
-        
-            <button 
-                className={css.button} 
-                onClick={() => handleMemberClaim()}
+
+            {type === 'dao' && (
+                <div className={css.input_container}>
+                    {/* <Input
+                        className={css.input}
+                        value={subdomain}
+                        onChange={(ev) => setSubdomain(ev.target.value)}
+                        placeholder={type === 'dao' ? 'Your DAO Name' : 'Your Name'}
+                    /> */}
+                    <Select
+                        className="add-payments__provider-select"
+                        classNamePrefix="rs"
+                        // defaultValue={
+                        //   safes.map((safe) => ({
+                        //     label: safe,
+                        //     value: safe,
+                        //   }))[0]
+                        // }
+                        formatOptionLabel={(data: { value: string }) => (
+                            <div style={{ color: 'white' }}>{data.value}</div>
+                        )}
+                        placeholder="Choose Wallet"
+                        isMulti={false}
+                        isSearchable={false}
+                        styles={paymentsSelectStyles}
+                        options={safes.filter((safe) => safe.value !== addressValue?.value)}
+                        value={addressValue}
+                        isClearable={false}
+                        onChange={(value) => {
+                            console.log(value);
+                            setAddressValue(value as { label: string; value: string });
+                        }}
+                        data-analytics-click="safe_select"
+                    />
+                </div>
+            )}
+
+            <button
+                className={css.button}
+                onClick={() => (type === 'dao' ? handleDaoClaim() : handleMemberClaim())}
             >
                 Claim Subdomain
             </button>

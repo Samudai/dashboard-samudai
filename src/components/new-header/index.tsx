@@ -222,7 +222,10 @@ const Header: React.FC = () => {
                         </NavLink> */}
                         <HeaderNotifications activeDao={activeDao} />
                         <button
-                            className={clsx(css.header_controls_btn, newMessageStatus && css.header_controls_btn_active)}
+                            className={clsx(
+                                css.header_controls_btn,
+                                newMessageStatus && css.header_controls_btn_active
+                            )}
                             onClick={() => navigate('/messages')}
                         >
                             <SidebarIcons.Sms />
@@ -533,9 +536,9 @@ const Header: React.FC = () => {
                                                 type: 'dao',
                                             })
                                         }
-                                        disabled={(daoProgress as any) < 4}
+                                        disabled={(daoProgress as any) < 3}
                                         style={
-                                            (daoProgress as any) < 4 ? { cursor: 'default' } : {}
+                                            (daoProgress as any) < 3 ? { cursor: 'pointer' } : {}
                                         }
                                     >
                                         Get your Subdomain
