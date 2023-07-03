@@ -24,7 +24,7 @@ const Bounty: React.FC = () => {
 
     const { filter, setFilter } = useJobsFilter();
     const { archiveBounty, getFilteredList, removeBounty } = useBounty();
-    const { FavouriteBounty } = useFavourites(true);
+    const { FavouriteBounty, favBountyList, DeleteBounty } = useFavourites();
     const {
         submissions: newSubmissions,
         isLoading,
@@ -120,9 +120,11 @@ const Bounty: React.FC = () => {
                                         status: getSubmissionDetails(bounty.bounty_id)?.status,
                                     })
                                 }
+                                isSaved={favBountyList.some(item => item.bounty_id === bounty.bounty_id)}
                                 settings={{
                                     onArchive: () => archiveBounty(bounty.bounty_id),
                                     onSave: () => FavouriteBounty(bounty.bounty_id),
+                                    onUnsave: () => DeleteBounty(bounty.bounty_id),
                                     onEdit: () => editModal.open({ data: bounty }),
                                     onRemove: () => removeBounty(bounty.bounty_id),
                                 }}

@@ -3,6 +3,7 @@ import { departmentRequest, departmentRequestBulk } from '../Login/model';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import {
   createAccessRequest,
+  createAccessRequestAll,
   getAccessResponse,
   getConnectionResponse,
   getDepartmentsRes,
@@ -115,6 +116,14 @@ export const settingsApi = createApi({
       }),
       invalidatesTags: ['access'],
     }),
+    updateAllAccess: builder.mutation<any, createAccessRequestAll>({
+      query: (body) => ({
+        url: `/api/access/update/allaccess`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['access'],
+    }),
     verifyTwitter: builder.mutation<
       any,
       { username: string; linkId: string; address: string }
@@ -154,6 +163,7 @@ export const {
   useCreateAccessMutation,
   useLazyGetRolesQuery,
   useUpdateAccessMutation,
+  useUpdateAllAccessMutation,
   useLazyGetAccessQuery,
   useLazyGetConnectedQuery,
   useLazyGetConnectedContributorQuery,

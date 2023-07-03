@@ -443,13 +443,14 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                         created_by: bountyData.created_by.member_id,
                         updated_by: memberId,
                         end_date: state.deadline.toISOString(),
-                        payout: state.bountyPayout.map((payout) => {
+                        payout: state.bountyPayout.map((payout, index) => {
                             return {
                                 payout_amount: +payout.transactions[0].amount,
                                 payout_currency: payout.transactions[0].currency,
                                 provider_id: payout.transactions[0].provider,
                                 completed: false,
                                 status: JobsEnums.JobPayoutStatus.UNASSIGNED,
+                                rank: index + 1,
                             };
                         }),
                         poc_member_id: state.reviewer?.member_id,
@@ -472,13 +473,14 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                         visibility: JobsEnums.Visibility.PUBLIC,
                         status: JobsEnums.JobStatus.OPEN,
                         end_date: state.deadline.toISOString(),
-                        payout: state.bountyPayout.map((payout) => {
+                        payout: state.bountyPayout.map((payout, index) => {
                             return {
                                 payout_amount: +payout.transactions[0].amount,
                                 payout_currency: payout.transactions[0].currency,
                                 provider_id: payout.transactions[0].provider,
                                 completed: false,
                                 status: JobsEnums.JobPayoutStatus.UNASSIGNED,
+                                rank: index + 1,
                             };
                         }),
                         poc_member_id: state.reviewer?.member_id,

@@ -31,6 +31,8 @@ import { getActiveNav, getHeaderNav } from './lib';
 import css from './header.module.scss';
 import { selectNewMessage } from 'store/features/notifications/slice';
 import { JoinDaoModal } from 'components/@pages/new-onboarding/ui/join-dao-modal';
+import { CollaborationPassModal } from 'components/@pages/new-onboarding/ui/collaboration-pass-modal';
+import { ClaimNFTModal } from 'components/@pages/new-onboarding/ui/claim-nft-modal';
 
 const nav = getHeaderNav();
 const profileNav = getProfileNav();
@@ -75,12 +77,17 @@ const Header: React.FC = () => {
     const subdomainModal = usePopup<{
         type: 'dao' | 'contributor';
     }>();
+    const collaborationModal = usePopup();
+    const nftModal = usePopup();
 
     const daoProgress = useMemo(() => {
         let level = 0;
         const daoProgressData = daoProgressResponse?.data?.items;
+        console.log(daoProgressResponse)
         if (daoProgressData) {
-            if (
+            if (daoProgressData.post_a_job) {
+                collaborationModal.open();
+            } else if (
                 daoProgressData.invite_members &&
                 memberType === 'admin' &&
                 !!activeDao &&
@@ -106,7 +113,9 @@ const Header: React.FC = () => {
         let level = 0;
         const contributorProgressData = contributorProgressResponse?.data?.items;
         if (contributorProgressData) {
-            if (
+            if (contributorProgressData.apply_for_job) {
+                nftModal.open();
+            } else if (
                 contributorProgressData.invite_members &&
                 memberType === 'contributor' &&
                 accountData &&
@@ -410,15 +419,22 @@ const Header: React.FC = () => {
                             >
                                 <div className={daoCss.progress_icon}>
                                     {contributorProgress < 6 && (
-                                        <div className={daoCss.progress_square}>
+                                        <button
+                                            className={daoCss.progress_square}
+                                            onClick={collaborationModal.open}
+                                            disabled={(daoProgress as any) < 5}
+                                            style={
+                                                (daoProgress as any) < 5 ? { cursor: 'default' } : {}
+                                            }
+                                        >
                                             <img src="/img/icons/exclusive-nft.png" alt="mark" />
-                                        </div>
+                                        </button>
                                     )}
-                                    {contributorProgress >= 7 && (
+                                    {/* {contributorProgress >= 7 && (
                                         <div className={daoCss.progress_circle}>
                                             <img src="/img/icons/mark.png" alt="mark" />
                                         </div>
-                                    )}
+                                    )} */}
                                 </div>
 
                                 <p className={daoCss.progress_collab} style={{ maxWidth: 55 }}>
@@ -599,15 +615,22 @@ const Header: React.FC = () => {
                                 >
                                     <div className={daoCss.progress_icon}>
                                         {daoProgress < 7 && (
-                                            <div className={daoCss.progress_square}>
+                                            <button
+                                                className={daoCss.progress_square}
+                                                onClick={collaborationModal.open}
+                                                disabled={(daoProgress as any) < 6}
+                                                style={
+                                                    (daoProgress as any) < 6 ? { cursor: 'default' } : {}
+                                                }
+                                            >
                                                 <img src="/img/icons/handshake.png" alt="mark" />
-                                            </div>
+                                            </button>
                                         )}
-                                        {daoProgress >= 8 && (
+                                        {/* {daoProgress >= 8 && (
                                             <div className={daoCss.progress_circle}>
                                                 <img src="/img/icons/mark.png" alt="mark" />
                                             </div>
-                                        )}
+                                        )} */}
                                     </div>
 
                                     <p className={daoCss.progress_collab} style={{ maxWidth: 55 }}>
@@ -637,6 +660,16 @@ const Header: React.FC = () => {
                 active={joinDaoModal.active}
                 onClose={joinDaoModal.close}
                 children={<JoinDaoModal onClose={joinDaoModal.close} />}
+            />
+            <PopupBox
+                active={collaborationModal.active}
+                onClose={collaborationModal.close}
+                children={<CollaborationPassModal onClose={collaborationModal.close} />}
+            />
+            <PopupBox
+                active={nftModal.active}
+                onClose={nftModal.close}
+                children={<ClaimNFTModal onClose={nftModal.close} />}
             />
         </header>
     );

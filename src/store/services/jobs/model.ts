@@ -31,6 +31,7 @@ export interface JobPayoutRequest
   name?: string;
   link_type?: string;
   link_id?: string;
+  rank?: number;
 }
 
 export interface OpportunityRequest extends Omit<Opportunity, 'job_id' | 'payout'> {

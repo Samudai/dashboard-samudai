@@ -78,7 +78,7 @@ const Projects = () => {
                                             url="/img/sprite.svg#format-circle"
                                         />
                                     }
-                                    value={'0'}
+                                    value={String(workProgress?.dao_worked_with?.length || 0)}
                                     title="DAOs\nworked with"
                                 />
                             </div>
