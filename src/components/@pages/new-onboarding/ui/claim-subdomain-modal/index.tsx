@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import Select from 'react-select';
 import { Gnosis, GnosisTypes, Subdomain } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
-import { selectProvider } from 'store/features/common/slice';
+import { selectActiveDao, selectProvider } from 'store/features/common/slice';
 import {
     useClaimSubdomainDaoMutation,
     useLazyCheckSubdomainExistsQuery,
@@ -30,7 +30,7 @@ interface ClaimSubdomainModalProps {
 }
 
 export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, onClose }) => {
-    const { daoid } = useParams();
+    const daoid = useTypedSelector(selectActiveDao);
     const { data: ProviderData } = useGetProviderQuery(daoid!);
     const [subdomain, setSubdomain] = useState('');
     const [safes, setSafes] = useState<{ label: string; value: string }[]>([]);
@@ -188,7 +188,7 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
                         placeholder={type === 'dao' ? 'Your DAO Name' : 'Your Name'}
                     /> */}
                     <Select
-                        className="add-payments__provider-select"
+                        className={clsx(css.select)}
                         classNamePrefix="rs"
                         // defaultValue={
                         //   safes.map((safe) => ({
