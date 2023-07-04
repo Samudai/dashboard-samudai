@@ -15,6 +15,7 @@ import {
     useLazyGetAccessQuery,
     useLazyGetRolesQuery,
     useUpdateAccessMutation,
+    useUpdateAllAccessMutation,
 } from 'store/services/Settings/settings';
 // import { IMember } from 'store/services/projects/model';
 import store from 'store/store';
@@ -56,6 +57,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
     const [getAccess, { isSuccess: accessSuccess }] = useLazyGetAccessQuery();
     const [createAccess] = useCreateAccessMutation();
     const [updateAccess] = useUpdateAccessMutation();
+    const [updateAllAccess] = useUpdateAllAccessMutation();
     const activeDao = useTypedSelector(selectActiveDao);
     const [roles, setRoles] = useState<roles[]>([]);
     const [load, setLoad] = useState(false);
@@ -142,258 +144,334 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
 
     console.log(formData);
 
-    const handleSaveDao = () => {
-        updateAccess({
-            access: {
-                dao_id: activeDao!,
-                roles: formData.dao.roles,
-                members: formData.dao.members.map((member) => member.member_id),
-                access: AccessEnums.AccessType.MANAGE_DAO,
-            },
-        })
-            .unwrap()
-            .then((res) => {
-                toast('Success', 5000, 'Updated Access', 'Successfully updated Dao Access')();
-                // sendNotification({
-                //   to: [activeDao!],
-                //   for: NotificationsEnums.NotificationFor.ADMIN,
-                //   from: getMemberId(),
-                //   origin: '/access/updateDao',
-                //   by: NotificationsEnums.NotificationCreatedby.MEMBER,
-                //   metadata: {
-                //     id: activeDao!,
-                //     extra: {
-                //       header: 'Dao Access Updated',
-                //       body: `${
-                //         store.getState().commonReducer.userName
-                //       } updated dao access`,
-                //     },
-                //     // id: paymentMock.payment_id,
-                //   },
-                //   type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
-                // });
-                updateActivity({
-                    dao_id: activeDao!,
-                    member_id: getMemberId(),
-                    project_id: '',
-                    task_id: '',
-                    discussion_id: '',
-                    job_id: '',
-                    payment_id: '',
-                    bounty_id: '',
-                    action_type: ActivityEnums.ActionType.DAO_ACCESS_UPDATED,
-                    visibility: ActivityEnums.Visibility.PUBLIC,
-                    member: {
-                        username: store.getState().commonReducer?.member?.data.username || '',
-                        profile_picture:
-                            store.getState().commonReducer?.member?.data.profile_picture || '',
-                    },
-                    dao: {
-                        dao_name: store.getState().commonReducer?.activeDaoName || '',
-                        profile_picture: store.getState().commonReducer?.profilePicture || '',
-                    },
-                    project: {
-                        project_name: '',
-                    },
-                    task: {
-                        task_name: '',
-                    },
-                    action: {
-                        message: '',
-                    },
-                    metadata: {},
-                });
-                console.log(res);
-            })
-            .catch((err) => {
-                toast(
-                    'Failure',
-                    5000,
-                    'Unable to update access',
-                    'There was an error while updating access. Please refresh the page and try again'
-                )();
-                console.log(err);
-            });
-    };
+    // const handleSaveDao = () => {
+    //     updateAccess({
+    //         access: {
+    //             dao_id: activeDao!,
+    //             roles: formData.dao.roles,
+    //             members: formData.dao.members.map((member) => member.member_id),
+    //             access: AccessEnums.AccessType.MANAGE_DAO,
+    //         },
+    //     })
+    //         .unwrap()
+    //         .then((res) => {
+    //             toast('Success', 5000, 'Updated Access', 'Successfully updated Dao Access')();
+    //             // sendNotification({
+    //             //   to: [activeDao!],
+    //             //   for: NotificationsEnums.NotificationFor.ADMIN,
+    //             //   from: getMemberId(),
+    //             //   origin: '/access/updateDao',
+    //             //   by: NotificationsEnums.NotificationCreatedby.MEMBER,
+    //             //   metadata: {
+    //             //     id: activeDao!,
+    //             //     extra: {
+    //             //       header: 'Dao Access Updated',
+    //             //       body: `${
+    //             //         store.getState().commonReducer.userName
+    //             //       } updated dao access`,
+    //             //     },
+    //             //     // id: paymentMock.payment_id,
+    //             //   },
+    //             //   type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
+    //             // });
+    //             updateActivity({
+    //                 dao_id: activeDao!,
+    //                 member_id: getMemberId(),
+    //                 project_id: '',
+    //                 task_id: '',
+    //                 discussion_id: '',
+    //                 job_id: '',
+    //                 payment_id: '',
+    //                 bounty_id: '',
+    //                 action_type: ActivityEnums.ActionType.DAO_ACCESS_UPDATED,
+    //                 visibility: ActivityEnums.Visibility.PUBLIC,
+    //                 member: {
+    //                     username: store.getState().commonReducer?.member?.data.username || '',
+    //                     profile_picture:
+    //                         store.getState().commonReducer?.member?.data.profile_picture || '',
+    //                 },
+    //                 dao: {
+    //                     dao_name: store.getState().commonReducer?.activeDaoName || '',
+    //                     profile_picture: store.getState().commonReducer?.profilePicture || '',
+    //                 },
+    //                 project: {
+    //                     project_name: '',
+    //                 },
+    //                 task: {
+    //                     task_name: '',
+    //                 },
+    //                 action: {
+    //                     message: '',
+    //                 },
+    //                 metadata: {},
+    //             });
+    //             console.log(res);
+    //         })
+    //         .catch((err) => {
+    //             toast(
+    //                 'Failure',
+    //                 5000,
+    //                 'Unable to update access',
+    //                 'There was an error while updating access. Please refresh the page and try again'
+    //             )();
+    //             console.log(err);
+    //         });
+    // };
 
-    const handleSaveProject = () => {
-        updateAccess({
-            access: {
-                dao_id: activeDao!,
-                roles: formData.project.roles,
-                members: formData.project.members.map((member) => member.member_id),
-                access: AccessEnums.AccessType.MANAGE_PROJECT,
-            },
-        })
-            .unwrap()
-            .then((res) => {
-                toast('Success', 5000, 'Updated Access', 'Successfully updated Project Access')();
-                // sendNotification({
-                //   to: [activeDao!],
-                //   for: NotificationsEnums.NotificationFor.ADMIN,
-                //   from: getMemberId(),
-                //   origin: '/access/updateProject',
-                //   by: NotificationsEnums.NotificationCreatedby.MEMBER,
-                //   metadata: {
-                //     id: activeDao!,
-                //     extra: {
-                //       header: 'Project Access Updated',
-                //       body: `${
-                //         store.getState().commonReducer.userName
-                //       } updated project access for DAO`,
-                //     },
-                //     // id: paymentMock.payment_id,
-                //   },
-                //   type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
-                // });
-                updateActivity({
-                    dao_id: activeDao!,
-                    member_id: getMemberId(),
-                    project_id: '',
-                    task_id: '',
-                    discussion_id: '',
-                    job_id: '',
-                    payment_id: '',
-                    bounty_id: '',
-                    action_type: ActivityEnums.ActionType.PROJECT_COMMON_ACCESS_UPDATED,
-                    visibility: ActivityEnums.Visibility.PUBLIC,
-                    member: {
-                        username: store.getState().commonReducer?.member?.data.username || '',
-                        profile_picture:
-                            store.getState().commonReducer?.member?.data.profile_picture || '',
-                    },
-                    dao: {
-                        dao_name: store.getState().commonReducer?.activeDaoName || '',
-                        profile_picture: store.getState().commonReducer?.profilePicture || '',
-                    },
-                    project: {
-                        project_name: '',
-                    },
-                    task: {
-                        task_name: '',
-                    },
-                    action: {
-                        message: '',
-                    },
-                    metadata: {},
-                });
-                console.log(res);
-            })
-            .catch((err) => {
-                toast(
-                    'Failure',
-                    5000,
-                    'Unable to update access',
-                    'There was an error while updating access. Please refresh the page and try again'
-                )();
-                console.log(err);
-            });
-    };
+    // const handleSaveProject = () => {
+    //     updateAccess({
+    //         access: {
+    //             dao_id: activeDao!,
+    //             roles: formData.project.roles,
+    //             members: formData.project.members.map((member) => member.member_id),
+    //             access: AccessEnums.AccessType.MANAGE_PROJECT,
+    //         },
+    //     })
+    //         .unwrap()
+    //         .then((res) => {
+    //             toast('Success', 5000, 'Updated Access', 'Successfully updated Project Access')();
+    //             // sendNotification({
+    //             //   to: [activeDao!],
+    //             //   for: NotificationsEnums.NotificationFor.ADMIN,
+    //             //   from: getMemberId(),
+    //             //   origin: '/access/updateProject',
+    //             //   by: NotificationsEnums.NotificationCreatedby.MEMBER,
+    //             //   metadata: {
+    //             //     id: activeDao!,
+    //             //     extra: {
+    //             //       header: 'Project Access Updated',
+    //             //       body: `${
+    //             //         store.getState().commonReducer.userName
+    //             //       } updated project access for DAO`,
+    //             //     },
+    //             //     // id: paymentMock.payment_id,
+    //             //   },
+    //             //   type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
+    //             // });
+    //             updateActivity({
+    //                 dao_id: activeDao!,
+    //                 member_id: getMemberId(),
+    //                 project_id: '',
+    //                 task_id: '',
+    //                 discussion_id: '',
+    //                 job_id: '',
+    //                 payment_id: '',
+    //                 bounty_id: '',
+    //                 action_type: ActivityEnums.ActionType.PROJECT_COMMON_ACCESS_UPDATED,
+    //                 visibility: ActivityEnums.Visibility.PUBLIC,
+    //                 member: {
+    //                     username: store.getState().commonReducer?.member?.data.username || '',
+    //                     profile_picture:
+    //                         store.getState().commonReducer?.member?.data.profile_picture || '',
+    //                 },
+    //                 dao: {
+    //                     dao_name: store.getState().commonReducer?.activeDaoName || '',
+    //                     profile_picture: store.getState().commonReducer?.profilePicture || '',
+    //                 },
+    //                 project: {
+    //                     project_name: '',
+    //                 },
+    //                 task: {
+    //                     task_name: '',
+    //                 },
+    //                 action: {
+    //                     message: '',
+    //                 },
+    //                 metadata: {},
+    //             });
+    //             console.log(res);
+    //         })
+    //         .catch((err) => {
+    //             toast(
+    //                 'Failure',
+    //                 5000,
+    //                 'Unable to update access',
+    //                 'There was an error while updating access. Please refresh the page and try again'
+    //             )();
+    //             console.log(err);
+    //         });
+    // };
 
-    const handleSaveTask = () => {
-        updateAccess({
-            access: {
-                dao_id: activeDao!,
-                roles: formData.task.roles,
-                members: formData.task.members.map((res) => res.member_id),
-                access: AccessEnums.AccessType.CREATE_TASK,
-            },
-        })
-            .unwrap()
-            .then((res) => {
-                toast('Success', 5000, 'Updated Access', 'Successfully updated Task Access')();
-                // sendNotification({
-                //   to: [activeDao!],
-                //   for: NotificationsEnums.NotificationFor.ADMIN,
-                //   from: getMemberId(),
-                //   origin: '/access/updateTask',
-                //   by: NotificationsEnums.NotificationCreatedby.MEMBER,
-                //   metadata: {
-                //     id: activeDao!,
-                //     extra: {
-                //       header: 'Task Access Updated',
-                //       body: `${
-                //         store.getState().commonReducer.userName
-                //       } updated task access for DAO`,
-                //     },
-                //     // id: paymentMock.payment_id,
-                //   },
-                //   type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
-                // });
-                updateActivity({
-                    dao_id: activeDao!,
-                    member_id: getMemberId(),
-                    project_id: '',
-                    task_id: '',
-                    discussion_id: '',
-                    job_id: '',
-                    payment_id: '',
-                    bounty_id: '',
-                    action_type: ActivityEnums.ActionType.TASK_COMMON_ACCESS_UPDATED,
-                    visibility: ActivityEnums.Visibility.PUBLIC,
-                    member: {
-                        username: store.getState().commonReducer?.member?.data.username || '',
-                        profile_picture:
-                            store.getState().commonReducer?.member?.data.profile_picture || '',
-                    },
-                    dao: {
-                        dao_name: store.getState().commonReducer?.activeDaoName || '',
-                        profile_picture: store.getState().commonReducer?.profilePicture || '',
-                    },
-                    project: {
-                        project_name: '',
-                    },
-                    task: {
-                        task_name: '',
-                    },
-                    action: {
-                        message: '',
-                    },
-                    metadata: {},
-                });
-                console.log(res);
-            })
-            .catch((err) => {
-                toast(
-                    'Failure',
-                    5000,
-                    'Unable to update access',
-                    'There was an error while updating access. Please refresh the page and try again'
-                )();
-                console.log(err);
-            });
-    };
+    // const handleSaveTask = () => {
+    //     updateAccess({
+    //         access: {
+    //             dao_id: activeDao!,
+    //             roles: formData.task.roles,
+    //             members: formData.task.members.map((res) => res.member_id),
+    //             access: AccessEnums.AccessType.CREATE_TASK,
+    //         },
+    //     })
+    //         .unwrap()
+    //         .then((res) => {
+    //             toast('Success', 5000, 'Updated Access', 'Successfully updated Task Access')();
+    //             // sendNotification({
+    //             //   to: [activeDao!],
+    //             //   for: NotificationsEnums.NotificationFor.ADMIN,
+    //             //   from: getMemberId(),
+    //             //   origin: '/access/updateTask',
+    //             //   by: NotificationsEnums.NotificationCreatedby.MEMBER,
+    //             //   metadata: {
+    //             //     id: activeDao!,
+    //             //     extra: {
+    //             //       header: 'Task Access Updated',
+    //             //       body: `${
+    //             //         store.getState().commonReducer.userName
+    //             //       } updated task access for DAO`,
+    //             //     },
+    //             //     // id: paymentMock.payment_id,
+    //             //   },
+    //             //   type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
+    //             // });
+    //             updateActivity({
+    //                 dao_id: activeDao!,
+    //                 member_id: getMemberId(),
+    //                 project_id: '',
+    //                 task_id: '',
+    //                 discussion_id: '',
+    //                 job_id: '',
+    //                 payment_id: '',
+    //                 bounty_id: '',
+    //                 action_type: ActivityEnums.ActionType.TASK_COMMON_ACCESS_UPDATED,
+    //                 visibility: ActivityEnums.Visibility.PUBLIC,
+    //                 member: {
+    //                     username: store.getState().commonReducer?.member?.data.username || '',
+    //                     profile_picture:
+    //                         store.getState().commonReducer?.member?.data.profile_picture || '',
+    //                 },
+    //                 dao: {
+    //                     dao_name: store.getState().commonReducer?.activeDaoName || '',
+    //                     profile_picture: store.getState().commonReducer?.profilePicture || '',
+    //                 },
+    //                 project: {
+    //                     project_name: '',
+    //                 },
+    //                 task: {
+    //                     task_name: '',
+    //                 },
+    //                 action: {
+    //                     message: '',
+    //                 },
+    //                 metadata: {},
+    //             });
+    //             console.log(res);
+    //         })
+    //         .catch((err) => {
+    //             toast(
+    //                 'Failure',
+    //                 5000,
+    //                 'Unable to update access',
+    //                 'There was an error while updating access. Please refresh the page and try again'
+    //             )();
+    //             console.log(err);
+    //         });
+    // };
 
-    const handleSaveView = () => {
-        updateAccess({
-            access: {
-                dao_id: activeDao!,
-                roles: formData.view.roles,
-                members: formData.view.members.map((member) => member.member_id),
-                access: AccessEnums.AccessType.VIEW,
-            },
+    // const handleSaveView = () => {
+    //     updateAccess({
+    //         access: {
+    //             dao_id: activeDao!,
+    //             roles: formData.view.roles,
+    //             members: formData.view.members.map((member) => member.member_id),
+    //             access: AccessEnums.AccessType.VIEW,
+    //         },
+    //     })
+    //         .unwrap()
+    //         .then((res) => {
+    //             toast('Success', 5000, 'Updated Access', 'Successfully updated View Access')();
+    //             // sendNotification({
+    //             //   to: [activeDao!],
+    //             //   for: NotificationsEnums.NotificationFor.ADMIN,
+    //             //   from: getMemberId(),
+    //             //   origin: '/access/updateView',
+    //             //   by: NotificationsEnums.NotificationCreatedby.MEMBER,
+    //             //   metadata: {
+    //             //     id: activeDao!,
+    //             //     extra: {
+    //             //       header: 'View Access Updated',
+    //             //       body: `${
+    //             //         store.getState().commonReducer.userName
+    //             //       } updated view access for DAO`,
+    //             //     },
+    //             //     // id: paymentMock.payment_id,
+    //             //   },
+    //             //   type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
+    //             // });
+    //             updateActivity({
+    //                 dao_id: activeDao!,
+    //                 member_id: getMemberId(),
+    //                 project_id: '',
+    //                 task_id: '',
+    //                 discussion_id: '',
+    //                 job_id: '',
+    //                 payment_id: '',
+    //                 bounty_id: '',
+    //                 action_type: ActivityEnums.ActionType.VIEW_COMMON_ACCESS_UPDATED,
+    //                 visibility: ActivityEnums.Visibility.PUBLIC,
+    //                 member: {
+    //                     username: store.getState().commonReducer?.member?.data.username || '',
+    //                     profile_picture:
+    //                         store.getState().commonReducer?.member?.data.profile_picture || '',
+    //                 },
+    //                 dao: {
+    //                     dao_name: store.getState().commonReducer?.activeDaoName || '',
+    //                     profile_picture: store.getState().commonReducer?.profilePicture || '',
+    //                 },
+    //                 project: {
+    //                     project_name: '',
+    //                 },
+    //                 task: {
+    //                     task_name: '',
+    //                 },
+    //                 action: {
+    //                     message: '',
+    //                 },
+    //                 metadata: {},
+    //             });
+    //             console.log(res);
+    //         })
+    //         .catch((err) => {
+    //             toast(
+    //                 'Failure',
+    //                 5000,
+    //                 'Unable to update access',
+    //                 'There was an error while updating access. Please refresh the page and try again'
+    //             )();
+    //             console.log(err);
+    //         });
+    // };
+
+    const handleSave = () => {
+        updateAllAccess({
+            accesses: [
+                {
+                    dao_id: activeDao!,
+                    roles: formData.view.roles,
+                    members: formData.view.members.map((member) => member.member_id),
+                    access: AccessEnums.AccessType.VIEW,
+                },
+                {
+                    dao_id: activeDao!,
+                    roles: formData.task.roles,
+                    members: formData.task.members.map((res) => res.member_id),
+                    access: AccessEnums.AccessType.CREATE_TASK,
+                },
+                {
+                    dao_id: activeDao!,
+                    roles: formData.project.roles,
+                    members: formData.project.members.map((member) => member.member_id),
+                    access: AccessEnums.AccessType.MANAGE_PROJECT,
+                },
+                {
+                    dao_id: activeDao!,
+                    roles: formData.dao.roles,
+                    members: formData.dao.members.map((member) => member.member_id),
+                    access: AccessEnums.AccessType.MANAGE_DAO,
+                }
+            ]
         })
             .unwrap()
             .then((res) => {
-                toast('Success', 5000, 'Updated Access', 'Successfully updated View Access')();
-                // sendNotification({
-                //   to: [activeDao!],
-                //   for: NotificationsEnums.NotificationFor.ADMIN,
-                //   from: getMemberId(),
-                //   origin: '/access/updateView',
-                //   by: NotificationsEnums.NotificationCreatedby.MEMBER,
-                //   metadata: {
-                //     id: activeDao!,
-                //     extra: {
-                //       header: 'View Access Updated',
-                //       body: `${
-                //         store.getState().commonReducer.userName
-                //       } updated view access for DAO`,
-                //     },
-                //     // id: paymentMock.payment_id,
-                //   },
-                //   type: NotificationsEnums.SocketEventsToService.GENERAL_NOTIFICATION,
-                // });
+                toast('Success', 5000, 'Access updated successfully', '')();
                 updateActivity({
                     dao_id: activeDao!,
                     member_id: getMemberId(),
@@ -403,7 +481,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
                     job_id: '',
                     payment_id: '',
                     bounty_id: '',
-                    action_type: ActivityEnums.ActionType.VIEW_COMMON_ACCESS_UPDATED,
+                    action_type: ActivityEnums.ActionType.ACCESS_UPDATED,
                     visibility: ActivityEnums.Visibility.PUBLIC,
                     member: {
                         username: store.getState().commonReducer?.member?.data.username || '',
@@ -425,18 +503,11 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
                     },
                     metadata: {},
                 });
-                console.log(res);
             })
             .catch((err) => {
-                toast(
-                    'Failure',
-                    5000,
-                    'Unable to update access',
-                    'There was an error while updating access. Please refresh the page and try again'
-                )();
-                console.log(err);
+                toast('Failure', 5000, 'Failed to update access', '')();
             });
-    };
+    }
 
     return (
         <React.Fragment>
@@ -532,7 +603,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
                         <Button
                             color="green"
                             className={styles.saveBtn}
-                            onClick={handleSaveView}
+                            onClick={handleSave}
                             disabled={formData.view.roles.length === 0 || !access}
                             data-analytics-click="save_view_button"
                         >

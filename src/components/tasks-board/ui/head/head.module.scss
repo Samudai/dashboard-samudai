@@ -65,4 +65,8 @@
     [data-role='button'] {
         transform: rotate(-90deg);
     }
+
+    &_item {
+        padding-block: 7px;
+    }
 }

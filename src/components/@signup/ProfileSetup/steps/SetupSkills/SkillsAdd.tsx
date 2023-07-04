@@ -85,11 +85,7 @@ const AddReview: React.FC<AddReviewProps> = ({ onClose, data, changeSkills }) =>
         >
             <PopupTitle
                 icon="/img/icons/setup.png"
-                title={
-                    <>
-                        <strong>Add</strong> Skills
-                    </>
-                }
+                title="Your skills"
             />
 
             {/* <TextArea
@@ -98,7 +94,8 @@ const AddReview: React.FC<AddReviewProps> = ({ onClose, data, changeSkills }) =>
         onChange={setLink}
         className={styles.textArea}
       /> */}
-            <PopupSubtitle text="Your Skills" className={styles.rateSubtitle} />
+            {/* <PopupSubtitle text="Your Skills" className={styles.rateSubtitle} /> */}
+            <PopupSubtitle text="Select relevant skills" className={styles.rateSubtitle} />
 
             {skills.length === 0 ? (
                 <p className={styles.empty}>Simply Search and add your skills</p>
@@ -108,10 +105,10 @@ const AddReview: React.FC<AddReviewProps> = ({ onClose, data, changeSkills }) =>
 
             {/* <SetupSkillsSelected skills={skills} onRemoveSkill={onRemoveSkills} /> */}
 
-            <PopupSubtitle text="Add more Skills" className={styles.reviewSubtitle} />
+            <PopupSubtitle text="Add more Skill" className={styles.reviewSubtitle} />
 
             <TextArea
-                placeholder="Type text..."
+                placeholder="press enter to add new skill"
                 className={styles.textarea}
                 value={link}
                 onChange={setLink}

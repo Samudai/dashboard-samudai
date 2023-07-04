@@ -24,6 +24,7 @@ export const ProfileMembers = () => {
                     values={connections}
                     onClick={() => trialDashboard ? discordModal.open() : navigate('/discovery/contributor')}
                     maxShow={4}
+                    disabled
                 />
             </div>
             <div className={css.rate_button} data-analytics-parent="connection_requests">

@@ -62,6 +62,7 @@ export interface CommonSliceState {
   tokenCurrency: number | null;
   daoProgress: {[key in DAOItems]: boolean};
   contributorProgress: {[key in ContributorItems]: boolean};
+  daoSubdomainClaimed: boolean;
 }
 
 export const initialState: CommonSliceState = {
@@ -130,5 +131,6 @@ export const initialState: CommonSliceState = {
     invite_members: false,
     connect_with_contributors: false,
     apply_for_job: false,
-  }
+  },
+  daoSubdomainClaimed: true,
 };

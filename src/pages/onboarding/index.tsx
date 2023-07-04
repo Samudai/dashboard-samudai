@@ -189,7 +189,7 @@ const Onboarding = () => {
 
                 <div className={css.content} data-analytics-parent="introduction">
                     {tab === 'introduce' && (
-                        <>
+                        <div className={css.content_first}>
                             <h1 className={css.title}>INTRODUCE YOURSELF</h1>
                             <div className={css.form}>
                                 My name is{' '}
@@ -216,11 +216,11 @@ const Onboarding = () => {
                                     <span>I am all set!</span>
                                 </button>
                             </div>
-                        </>
+                        </div>
                     )}
 
                     {tab === 'discord' && (
-                        <>
+                        <div className={css.content_second}>
                             <h1 className={css.title}>CONNECT DISCORD</h1>
                             <p className={css.text}>Get your DAO onboarded to Samudai.</p>
 
@@ -238,11 +238,11 @@ const Onboarding = () => {
                                     </button>
                                 )}
                             </div>
-                        </>
+                        </div>
                     )}
 
                     {tab === 'bot' && (
-                        <>
+                        <div className={css.content_third}>
                             <div className={css.subTitle}>DISCORD CONNECTED SUCCESSFULLY</div>
                             <h1 className={css.title}>CONNECT DISCORD</h1>
 
@@ -312,7 +312,7 @@ const Onboarding = () => {
                                     <span>Add Samudai Bot</span>
                                 </button>
                             </div>
-                        </>
+                        </div>
                     )}
                 </div>
             </div>

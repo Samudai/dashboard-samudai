@@ -2,9 +2,10 @@
     position: fixed;
     left: 0;
     top: 0;
+    bottom: 0;
     z-index: 200;
     width: 100%;
-    height: 100%;
+    // height: 100%;
     background: rgba(#000, 0.5);
     display: flex;
     flex-direction: column;
@@ -16,7 +17,8 @@
     flex-grow: 1;
     display: flex;
     justify-content: center;
-    align-items: flex-start;
+    flex-direction: column;
+    justify-content: flex-start;
 }
 .popup-box__head {
     display: flex;
@@ -101,11 +103,14 @@
     transform: translateX(100%);
 }
 .popup-box-side {
+    .popup {
+        flex-grow: 1;
+    }
     .popup-box__scrollable {
         padding: 0;
     }
     [data-role='popup'] {
-        min-height: 100vh;
+        // min-height: 100vh;
         max-width: 533px;
         margin: 0;
         margin-left: auto;

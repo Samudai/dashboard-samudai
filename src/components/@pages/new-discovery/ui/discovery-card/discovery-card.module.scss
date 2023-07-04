@@ -49,7 +49,9 @@
         }
     }
 
-    &_contributor {}
+    &_contributor {
+
+    }
 }
 
 .head {
@@ -185,6 +187,16 @@
     // padding: 12px 24px;
     padding: 8px 24px;
     border-radius: 8px;
+
+    &:disabled {
+        opacity: 1 !important;
+        background: #35383c !important;
+        cursor: default !important;
+
+        span {
+            color: $clr-gray-dark !important;
+        }
+    }
 }
 
 .tags {

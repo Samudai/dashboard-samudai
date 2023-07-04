@@ -64,6 +64,7 @@ export const selectProjectDao = (state: RootState) => state.commonReducer.projec
 export const selectTokenCurrency = (state: RootState) => state.commonReducer.tokenCurrency;
 export const selectDaoProgress = (state: RootState) => state.commonReducer.daoProgress;
 export const selectContributorProgress = (state: RootState) => state.commonReducer.contributorProgress;
+export const selectDaoSubdomainClaimed = (state: RootState) => state.commonReducer.daoSubdomainClaimed;
 export const {
   changeActiveDao,
   changeActiveDaoName,
@@ -108,7 +109,8 @@ export const {
   addPinnedProjectBulk,
   changeTokenCurrency,
   changeDaoProgress,
-  changeContributorProgress
+  changeContributorProgress,
+  changeDaoSubdomainClaimed
 } = commonSlice.actions;
 
 export default commonSlice.reducer;

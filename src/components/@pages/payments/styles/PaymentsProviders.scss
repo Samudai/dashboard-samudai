@@ -6,18 +6,22 @@
   padding: 20px;
   padding-bottom: 60px;
 }
+
 .payments-desk__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
+
 .payments-desk__header-title {
   font: $fontBold;
   color: $clr-gray;
 }
+
 .payments-desk__header-btn {
   margin-left: 15px;
 }
+
 .payments-desk__list {
   margin-top: 25px;
   display: flex;
@@ -25,6 +29,7 @@
   margin-inline: -7.5px;
   // justify-content: space-between;
 }
+
 .payments-desk__item {
   margin-inline: 7.5px;
   padding: 31.5px 18px;
@@ -42,10 +47,12 @@
     margin-right: auto;
   }
 }
+
 .payments-desk__label {
   display: flex;
   align-items: center;
 }
+
 .payments-desk__icon {
   width: 34px;
   height: 34px;
@@ -61,6 +68,7 @@
     max-height: 100%;
   }
 }
+
 .payments-desk__hint {
   // width: 100%;
   max-width: 100px;
@@ -68,6 +76,7 @@
   margin-left: 12px;
   margin-top: 16px;
 }
+
 .payments-desk__address {
   background: $clr-gray-dark;
   padding: 7px;
@@ -95,27 +104,61 @@
     color: $clr-green;
   }
 }
+
 .payments-desk__name {
   margin-left: 16px;
   transform: translateY(2px);
   font: 600 18px/1.12 $lato;
   color: $clr-gray;
 }
+
 .payments-desk__settings {
   position: relative;
 }
 
 .payments-desk__settings-switch {
   margin-left: 54px;
+
   &.switch {
     font-size: 11px;
   }
+
   .switch__track {
     background: $clr-gray-dark;
   }
 }
+
 .payments-desk__settings-item {
   justify-content: space-between;
+}
+
+.payments-desk__empty {
+  max-width: 50% !important;
+
+  &-state {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    svg {
+      width: 100px;
+      height: 100px;
+      flex-shrink: 0;
+    }
+
+    p {
+      margin-top: 10px;
+      font: 400 12px/1.25 $lato;
+      color: $clr-gray-dark;
+
+      text-align: center;
+
+      span {
+        display: block;
+      }
+    }
+  }
 }
 
 @media (max-width: $laptop) {
@@ -124,23 +167,28 @@
     box-shadow: none;
     padding: 0;
   }
+
   .payments-desk__list {
     margin-top: 16px;
     flex-direction: column;
   }
+
   .payments-desk__item {
     padding: 19px 20px;
   }
 }
+
 @media (max-width: $tablet) {
   .payments-desk__header-btn {
     padding: 0;
     width: 30px;
     height: 30px;
     border-radius: 50%;
+
     span {
       display: none;
     }
+
     svg {
       margin-right: 0;
     }

@@ -120,12 +120,14 @@ const Forum = () => {
                                         All your forums come here.
                                     </p>
 
-                                    <Button 
-                                        className={css.empty_createBtn}
-                                        color="orange-outlined"
-                                    >
-                                        <span>Create a New Forum</span>
-                                    </Button>
+                                    {access && (
+                                        <Button 
+                                            className={css.empty_createBtn}
+                                            color="orange-outlined"
+                                        >
+                                            <span>Create a New Forum</span>
+                                        </Button>
+                                    )}
                                 </div>
                             )}
                         </ul>

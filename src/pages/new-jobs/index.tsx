@@ -26,7 +26,7 @@ const Jobs: React.FC<JobsProps> = () => {
 
     const { filter, setFilter } = useJobsFilter();
     const { getFilteredList, archiveOpportunity, removeOpportunity } = useJobs();
-    const { FavouriteOpportunity } = useFavourites(true);
+    const { FavouriteOpportunity, favOpportunityList, DeleteOpportunity } = useFavourites();
     const { applicants: newApplicants, isLoading, getApplicantsForMember } = useApplicants(true);
     const memberId = getMemberId();
 
@@ -73,6 +73,8 @@ const Jobs: React.FC<JobsProps> = () => {
 
     const jobs = getFilteredList(filter);
 
+    console.log(favOpportunityList);
+
     return (
         <div className={css.jobs} data-analytics-page="jobs_tasks">
             <JobsHeader
@@ -88,7 +90,7 @@ const Jobs: React.FC<JobsProps> = () => {
             />
             <div className="container">
                 <ul className={css.jobs_list}>
-                    {getFilteredList(filter).map((job) => (
+                    {jobs.map((job) => (
                         <li className={css.jobs_item} key={job.job_id}>
                             <JobsCard
                                 title={job.title}
@@ -116,9 +118,11 @@ const Jobs: React.FC<JobsProps> = () => {
                                         closed: job.status === 'closed',
                                     })
                                 }
+                                isSaved={favOpportunityList.some(opportunity => opportunity.job_id === job.job_id)}
                                 settings={{
                                     onArchive: () => archiveOpportunity(job.job_id),
                                     onSave: () => FavouriteOpportunity(job.job_id),
+                                    onUnsave: () => DeleteOpportunity(job.job_id),
                                     onEdit: () => editModal.open({ data: job }),
                                     onRemove: () => removeOpportunity(job.job_id),
                                 }}

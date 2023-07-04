@@ -29,10 +29,12 @@
 .customizeBtn {
     margin-left: 32px;
     svg {
-        width: 24px;
-        height: 24px;
+        width: 17px;
+        height: 17px;
         flex-shrink: 0;
-        stroke: #FFFFFF;
+        stroke: #f9f9f9;
+    
+        margin-right: 4px;
     }
 }
 

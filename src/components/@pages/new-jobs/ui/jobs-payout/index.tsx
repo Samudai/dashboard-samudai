@@ -26,11 +26,11 @@ export const JobsPayout: React.FC<JobsPayoutProps> = ({
                 <CloseButton onClick={onClose} />
             </header>
             <div className={css.content}>
-                <h3 className={css.content_title}>Task</h3>
+                {/* <h3 className={css.content_title}>Task</h3> */}
                 <div className={css.content_container}>{renderPayout}</div>
             </div>
             <footer className={css.foot}>
-                <PayoutTotal data={totalPayout} />
+                <PayoutTotal title="Payout Summary" data={totalPayout} />
                 <div className={css.controls}>
                     <Button
                         className={css.controls_confirmBtn}

@@ -25,6 +25,15 @@ export interface createAccessRequest {
   };
 }
 
+export interface createAccessRequestAll {
+  accesses: {
+    dao_id: string;
+    access: AccessEnums.AccessType;
+    members: string[];
+    roles: string[];
+  }[];
+}
+
 export interface getAccessResponse {
   message: string;
   data?: {
