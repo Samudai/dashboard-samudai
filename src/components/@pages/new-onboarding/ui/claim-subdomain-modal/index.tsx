@@ -152,7 +152,7 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
             };
             fn();
         }
-    }, []);
+    }, [daoid]);
 
     return (
         <Popup className={css.root} onClose={onClose}>
