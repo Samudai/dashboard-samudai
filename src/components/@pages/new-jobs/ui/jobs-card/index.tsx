@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { JobsCardPayout } from '../jobs-card-payout';
 import { JobsTags } from '../jobs-tags';
@@ -40,13 +40,15 @@ interface JobsCardProps {
     };
     applyStatus?: string;
     type?: 'archive' | 'bounty' | 'task' | string;
+    isSaved?: boolean;
     onApply?: () => void;
     onView?: () => void;
     settings?: {
         onEdit?: () => void;
         onArchive?: () => void;
         onUnarchive?: () => void;
-        onSave?: () => void;
+        onSave?: () => Promise<void>;
+        onUnsave?: () => Promise<void>;
         onRemove?: () => void;
     };
 }
@@ -68,7 +70,10 @@ export const JobsCard: React.FC<JobsCardProps> = ({
     projectName,
     settings,
     winners,
+    isSaved = false,
 }) => {
+    const [saved, setSaved] = useState(isSaved);
+
     const daoAccessList = useTypedSelector(selectAccessList);
     const memberId = getMemberId();
     const discordModal = usePopup();
@@ -87,6 +92,10 @@ export const JobsCard: React.FC<JobsCardProps> = ({
             onView?.();
         }
     };
+
+    useEffect(() => {
+        setSaved(isSaved)
+    }, [isSaved])
 
     return (
         <div
@@ -259,12 +268,29 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                             <span>Unarchive</span>
                         </SettingsDropdown.Item>
                     )}
-                    {settings.onSave && (
+                    {settings.onSave && saved && (
                         <SettingsDropdown.Item
                             className={css.settings_option}
                             onClick={(e) => {
                                 if (trialDashboard) discordModal.open();
-                                else settings.onSave?.();
+                                else {
+                                    settings.onUnsave?.().then(() => setSaved(false));
+                                };
+                                e.stopPropagation();
+                            }}
+                        >
+                            <SaveIcon />
+                            <span>Unsave</span>
+                        </SettingsDropdown.Item>
+                    )}
+                    {settings.onSave && !saved && (
+                        <SettingsDropdown.Item
+                            className={css.settings_option}
+                            onClick={(e) => {
+                                if (trialDashboard) discordModal.open();
+                                else {
+                                    settings.onSave?.().then(() => setSaved(true));
+                                };
                                 e.stopPropagation();
                             }}
                         >

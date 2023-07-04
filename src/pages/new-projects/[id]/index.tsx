@@ -30,6 +30,7 @@ import { toast } from 'utils/toast';
 import { IMember } from 'utils/types/User';
 import { getMemberId } from 'utils/utils';
 import css from './projects-board.module.scss';
+import dayjs from 'dayjs';
 
 const ProjectsBoard: React.FC = () => {
     const [groupBy, setGroupBy] = useState(BoardGroupByEnum.STATUS);
@@ -110,7 +111,7 @@ const ProjectsBoard: React.FC = () => {
                     },
                 ]}
                 breadcrumbsComp={
-                    <p className={css.lastUpdated}>Last Updated <span>6 min ago</span></p>
+                    <p className={css.lastUpdated}>Last Updated <span>{dayjs(projectData?.project?.updated_at).fromNow()}</span></p>
                 }
             >
                 <div className={css.board_head} data-analytics-parent="project_board_header">

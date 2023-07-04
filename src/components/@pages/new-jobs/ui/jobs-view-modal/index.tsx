@@ -31,6 +31,7 @@ import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
 import usePopup from 'hooks/usePopup';
 import { selectContributorProgress } from 'store/features/common/slice';
 import sendNotification from 'utils/notification/sendNotification';
+import isURL from 'validator/lib/isURL';
 
 interface JobsViewModalProps {
     data: OpportunityResponse & BountyResponse;
@@ -106,6 +107,11 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                 return;
             }
 
+            if (!!state.projectLink && !isURL(state.projectLink)) {
+                toast('Attention', 5000, 'Please enter valid project link', '')();
+                return;
+            }
+
             if (!getRawText(state.description)) {
                 toast('Attention', 5000, 'Please add description', '')();
                 return;
@@ -153,15 +159,15 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                 <div className={css.view_row} data-size="205">
                     <div className={css.view_col}>
                         <h4 className={css.view_subtitle}>Associated Project</h4>
-                        <p className={css.project}>{data.project_name}</p>
+                        <p className={css.project}>{data?.project_name}</p>
                     </div>
                     <div className={css.view_col}>
                         <h4 className={css.view_subtitle}>DAO</h4>
                         <div className={css.dao}>
                             <span className={clsx(sideBarCss.daos_logo)}>
-                                <span>{getInitial(data.dao_name || '')}</span>
+                                <span>{getInitial(data?.dao_name || '')}</span>
                             </span>
-                            <p className={css.dao_name}>{data.dao_name}</p>
+                            <p className={css.dao_name}>{data?.dao_name}</p>
                         </div>
                     </div>
                 </div>
@@ -227,7 +233,7 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                 <>
                     {type === 'bounty' && (
                         <div className={css.view_item}>
-                            <h4 className={css.view_subtitle}>Link to the Project</h4>
+                            <h4 className={css.view_subtitle}>Link to the Project*</h4>
                             <Input
                                 value={state.projectLink}
                                 className={css.project_link}

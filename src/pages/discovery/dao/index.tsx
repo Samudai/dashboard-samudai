@@ -63,7 +63,7 @@ const Dao = () => {
                                 className={css.editBtn}
                                 onClick={() => navigate(`/${daoData?.dao_id}/settings/dao/profile`)}
                             >
-                                <Sprite url="/img/sprite.svg#edit" />
+                                <Sprite url="/img/sprite.svg#edit-pen" />
                             </button>
                         )}
                     </div>

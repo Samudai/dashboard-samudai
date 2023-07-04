@@ -35,7 +35,7 @@ const Tabs: React.FC<TabsProps> = ({
                         key={item.name}
                     >
                         <span className={css.tabs_name}>{item.name}</span>
-                        {item.count && (
+                        {(item.count || 0) > 0 && (
                             <span 
                                 className={css.tabs_count}
                                 data-class="count"

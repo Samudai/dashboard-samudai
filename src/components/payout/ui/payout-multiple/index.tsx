@@ -53,7 +53,7 @@ export const PayoutMultiple: React.FC<PayoutMultipleProps> = ({
                         
                         <li className={css.stats_item}>
                             <span>Per Contributor</span>
-                            <span>{(+payout.amount || 0) / countApplicants}</span>
+                            <span>{((+payout.amount || 0) / countApplicants).toFixed(2)}</span>
                         </li>
                     </ul>
                 </div>

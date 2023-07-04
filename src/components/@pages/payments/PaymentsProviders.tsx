@@ -4,6 +4,7 @@ import { useParams } from 'react-router-dom';
 import { ProviderDetails } from './model/model';
 import AddProvider from './popups/AddProvider';
 import { NotificationsEnums, Provider } from '@samudai_xyz/gateway-consumer-types';
+import clsx from 'clsx';
 import { selectActiveDao } from 'store/features/common/slice';
 import { providerList } from 'store/features/payments/paymentsSlice';
 import { useAddProviderMutation } from 'store/services/payments/payments';
@@ -142,193 +143,167 @@ const PaymentsProviders: React.FC = () => {
 
     return (
         <React.Fragment>
-            <div className="payments-desk payments-desk_providers">
+            <div
+                className={clsx(
+                    'payments-desk payments-desk_providers',
+                    data.length === 0 && 'payments-desk__empty'
+                )}
+            >
                 <div className="payments-desk__header">
-                    <h3 className="payments-desk__header-title">Added Providers</h3>
+                    <h3 className="payments-desk__header-title">Added {data.length === 0 ? "Wallets" : "Providers"}</h3>
                     <Button className="payments-desk__header-btn" onClick={addProvider.open}>
                         <PlusIcon />
-                        <span>Add Provider</span>
+                        <span>{data.length === 0 ? "Add Wallet" : "Add Provider"}</span>
                     </Button>
                 </div>
                 <ul className="payments-desk__list">
-                    {providerLoader1 || providerLoader2 || providerLoader3 || !isDataLoaded ? (
+                    {(providerLoader1 || providerLoader2 || providerLoader3 || !isDataLoaded) && (
                         <Loader />
-                    ) : (
-                        data
-                            .slice(
-                                page * MAX_ELEMENTS_PER_PAGE,
-                                page * MAX_ELEMENTS_PER_PAGE + MAX_ELEMENTS_PER_PAGE
-                            )
-                            .map((item) => (
-                                <li className="payments-desk__item" key={item.provider_id}>
-                                    <div
-                                        style={{
-                                            display: 'flex',
-                                            alignItems: 'center',
-                                            justifyContent: 'space-between',
-                                            width: '100%',
-                                        }}
-                                    >
-                                        <div className="payments-desk__label">
-                                            {/* <div className="payments-desk__icon">
-                      <img src={'/img/providers/gnosis.svg'} alt="provider" />
-                    </div> */}
-                                            <p className="payments-desk__name">
-                                                {cutText(item.name, 15)}
-                                            </p>
-                                        </div>
-                                        <div className="payments-desk__settings">
-                                            <SettingsDropdown className="payments-desk__settings-dropdown">
-                                                <SettingsDropdown.Item className="payments-desk__settings-item">
-                                                    <span>Default</span>
-                                                    <div
-                                                        onClick={() => {
-                                                            changeDefaultProvider(
-                                                                item.provider_id!
-                                                            );
-                                                        }}
-                                                    >
-                                                        <Switch
-                                                            className="payments-desk__settings-switch"
-                                                            active={
-                                                                main?.provider_id ===
-                                                                item.provider_id
-                                                            }
-                                                        />
-                                                    </div>
-                                                </SettingsDropdown.Item>
-                                                <SettingsDropdown.Item className="payments-desk__settings-item">
-                                                    <span
-                                                        onClick={() =>
-                                                            deleteProvider(
-                                                                item.provider_id!.toString()
-                                                            )
-                                                                .unwrap()
-                                                                .then((res) => console.log(res))
-                                                                .catch((err) => console.error(err))
-                                                        }
-                                                        style={{ cursor: 'pointer' }}
-                                                    >
-                                                        Delete Provider
-                                                    </span>
-                                                </SettingsDropdown.Item>
-                                                <SettingsDropdown.Item className="payments-desk__settings-item">
-                                                    <span
-                                                        style={{ cursor: 'pointer' }}
-                                                        onClick={() => {
-                                                            setIs_default(
-                                                                main?.provider_id ===
-                                                                    item.provider_id
-                                                            );
-                                                            setSelectedProvider({
-                                                                name: item.name,
-                                                                address: item.address,
-                                                                id: item.id!,
-                                                                chain_id: item.chain_id,
-                                                                provider_type: item.provider_type,
-                                                            });
-                                                            changeAddress.open();
-                                                        }}
-                                                    >
-                                                        Change address
-                                                    </span>
-                                                </SettingsDropdown.Item>
-                                            </SettingsDropdown>
-                                        </div>
-                                    </div>
-                                    <Hint
-                                        text={item.address}
-                                        className="payments-desk__hint"
-                                        maxWidth={600}
-                                        margin={2}
-                                    >
-                                        <button
-                                            className="payments-desk__address"
-                                            onClick={() => handleCopyToClipboard(item.address)}
-                                        >
-                                            <CopyIcon />
-                                            <span>
-                                                {item.address.slice(0, 5) +
-                                                    '...' +
-                                                    item.address.slice(63)}
-                                            </span>
-                                        </button>
-                                    </Hint>
-
-                                    {/* <div className="payments-desk__settings">
-                    <SettingsDropdown className="payments-desk__settings-dropdown">
-                      <SettingsDropdown.Item className="payments-desk__settings-item">
-                        <span>Default</span>
-                        <div
-                          onClick={() => {
-                            changeDefault({
-                              providerId: item.id!,
-                              daoId: activeDao!,
-                            });
-                          }}
-                        >
-                          <Switch
-                            className="payments-desk__settings-switch"
-                            active={main?.id === item.id}
-                          />
+                    )}
+                    {!(providerLoader1 || providerLoader2 || providerLoader3 || !isDataLoaded) &&
+                    data.length === 0 ? (
+                        <div className="payments-desk__empty-state">
+                            <img src="/img/wallet.svg" alt="" />
+                            <p>
+                                <span>Your Wallet Details</span>
+                                <span>Come in Here.</span>
+                            </p>
                         </div>
-                      </SettingsDropdown.Item>
-                      <SettingsDropdown.Item className="payments-desk__settings-item">
-                        <span
-                          onClick={() =>
-                            deleteProvider(item.id!.toString())
-                              .unwrap()
-                              .then((res) => console.log(res))
-                              .catch((err) => console.error(err))
-                          }
-                          style={{ cursor: 'pointer' }}
-                        >
-                          Delete Provider
-                        </span>
-                      </SettingsDropdown.Item>
-                      <SettingsDropdown.Item className="payments-desk__settings-item">
-                        <span
-                          style={{ cursor: 'pointer' }}
-                          onClick={() => {
-                            setIs_default(main?.id === item.id);
-                            setSelectedProvider({
-                              name: item.name,
-                              address: item.address,
-                              id: item.id!,
-                              chain_id: item.chain_id,
-                              provider_type: item.provider_type,
-                            });
-                            changeAddress.open();
-                          }}
-                        >
-                          Change address
-                        </span>
-                      </SettingsDropdown.Item>
-                    </SettingsDropdown>
-                  </div> */}
-                                </li>
-                            ))
+                    ) : (
+                        <>
+                            {data
+                                .slice(
+                                    page * MAX_ELEMENTS_PER_PAGE,
+                                    page * MAX_ELEMENTS_PER_PAGE + MAX_ELEMENTS_PER_PAGE
+                                )
+                                .map((item) => (
+                                    <li className="payments-desk__item" key={item.provider_id}>
+                                        <div
+                                            style={{
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                justifyContent: 'space-between',
+                                                width: '100%',
+                                            }}
+                                        >
+                                            <div className="payments-desk__label">
+                                                <p className="payments-desk__name">
+                                                    {cutText(item.name, 15)}
+                                                </p>
+                                            </div>
+                                            <div className="payments-desk__settings">
+                                                <SettingsDropdown className="payments-desk__settings-dropdown">
+                                                    <SettingsDropdown.Item className="payments-desk__settings-item">
+                                                        <span>Default</span>
+                                                        <div
+                                                            onClick={() => {
+                                                                changeDefaultProvider(
+                                                                    item.provider_id!
+                                                                );
+                                                            }}
+                                                        >
+                                                            <Switch
+                                                                className="payments-desk__settings-switch"
+                                                                active={
+                                                                    main?.provider_id ===
+                                                                    item.provider_id
+                                                                }
+                                                            />
+                                                        </div>
+                                                    </SettingsDropdown.Item>
+                                                    <SettingsDropdown.Item className="payments-desk__settings-item">
+                                                        <span
+                                                            onClick={() =>
+                                                                deleteProvider(
+                                                                    item.provider_id!.toString()
+                                                                )
+                                                                    .unwrap()
+                                                                    .then((res) => console.log(res))
+                                                                    .catch((err) =>
+                                                                        console.error(err)
+                                                                    )
+                                                            }
+                                                            style={{ cursor: 'pointer' }}
+                                                        >
+                                                            Delete Provider
+                                                        </span>
+                                                    </SettingsDropdown.Item>
+                                                    <SettingsDropdown.Item className="payments-desk__settings-item">
+                                                        <span
+                                                            style={{ cursor: 'pointer' }}
+                                                            onClick={() => {
+                                                                setIs_default(
+                                                                    main?.provider_id ===
+                                                                        item.provider_id
+                                                                );
+                                                                setSelectedProvider({
+                                                                    name: item.name,
+                                                                    address: item.address,
+                                                                    id: item.id!,
+                                                                    chain_id: item.chain_id,
+                                                                    provider_type:
+                                                                        item.provider_type,
+                                                                });
+                                                                changeAddress.open();
+                                                            }}
+                                                        >
+                                                            Change address
+                                                        </span>
+                                                    </SettingsDropdown.Item>
+                                                </SettingsDropdown>
+                                            </div>
+                                        </div>
+                                        <Hint
+                                            text={item.address}
+                                            className="payments-desk__hint"
+                                            maxWidth={600}
+                                            margin={2}
+                                        >
+                                            <button
+                                                className="payments-desk__address"
+                                                onClick={() => handleCopyToClipboard(item.address)}
+                                            >
+                                                <CopyIcon />
+                                                <span>
+                                                    {item.address.slice(0, 5) +
+                                                        '...' +
+                                                        item.address.slice(63)}
+                                                </span>
+                                            </button>
+                                        </Hint>
+                                    </li>
+                                ))}
+                            {data.length > MAX_ELEMENTS_PER_PAGE && (
+                                <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                                    <ReactPaginate
+                                        className={styles1.paginate}
+                                        pageClassName={styles1.paginatePage}
+                                        activeClassName={styles1.paginatePageActive}
+                                        pageCount={Math.ceil(data?.length / MAX_ELEMENTS_PER_PAGE)}
+                                        forcePage={page}
+                                        marginPagesDisplayed={0}
+                                        pageRangeDisplayed={Math.ceil(
+                                            data?.length / MAX_ELEMENTS_PER_PAGE
+                                        )}
+                                        breakLabel={false}
+                                        onClick={({ nextSelectedPage }) =>
+                                            handleChangePage(nextSelectedPage)
+                                        }
+                                        previousLabel={
+                                            <NavButton onClick={() => handleNavPage(-1)} />
+                                        }
+                                        nextLabel={
+                                            <NavButton
+                                                variant="next"
+                                                onClick={() => handleNavPage(1)}
+                                            />
+                                        }
+                                    />
+                                </div>
+                            )}
+                        </>
                     )}
                 </ul>
-                {data.length > MAX_ELEMENTS_PER_PAGE && (
-                    <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-                        <ReactPaginate
-                            className={styles1.paginate}
-                            pageClassName={styles1.paginatePage}
-                            activeClassName={styles1.paginatePageActive}
-                            pageCount={Math.ceil(data?.length / MAX_ELEMENTS_PER_PAGE)}
-                            forcePage={page}
-                            marginPagesDisplayed={0}
-                            pageRangeDisplayed={Math.ceil(data?.length / MAX_ELEMENTS_PER_PAGE)}
-                            breakLabel={false}
-                            onClick={({ nextSelectedPage }) => handleChangePage(nextSelectedPage)}
-                            previousLabel={<NavButton onClick={() => handleNavPage(-1)} />}
-                            nextLabel={
-                                <NavButton variant="next" onClick={() => handleNavPage(1)} />
-                            }
-                        />
-                    </div>
-                )}
             </div>
             <PopupBox active={addProvider.active} onClose={addProvider.close}>
                 <AddProvider onSubmit={handleAddProvider} onClose={addProvider.close} />

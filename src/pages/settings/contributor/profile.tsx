@@ -488,6 +488,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
                         onAddSkill={handleAddSkill}
                         onRemoveSkill={handleRemoveSkill}
                         placeholder='Development, Designing etc'
+                        disableSubtitle
                     />
                 </div>
 
@@ -507,17 +508,18 @@ const Profile: React.FC<ProfileProps> = (props) => {
                     </div>
                 </div>
 
-                <div className={css.item}>
-                    <EditProfileSkills
-                        title="Open to work*"
-                        subtitle="Domains you’re open to work"
-                        skills={formData.domain_tags_for_work}
-                        hints={[]}
-                        onAddSkill={handleAddJobTags}
-                        onRemoveSkill={handleRemoveJobTags}
-                        placeholder='Development, Designing etc'
-                    />
-                </div>
+                {formData.open_for_opportunity && (
+                    <div className={css.item}>
+                        <EditProfileSkills
+                            title="Open to work*"
+                            subtitle="Domains you’re open to work"
+                            skills={formData.domain_tags_for_work}
+                            hints={[]}
+                            onAddSkill={handleAddJobTags}
+                            onRemoveSkill={handleRemoveJobTags}
+                        />
+                    </div>
+                )}
 
                 <div className={css.item} id="rate">
                     <h3 className={css.itemTitle}>Hourly Rate</h3>

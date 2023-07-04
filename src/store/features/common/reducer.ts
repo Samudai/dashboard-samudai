@@ -283,6 +283,12 @@ const reducers = {
   ) => {
     state.contributorProgress = payload.contributorProgress;
   },
+  changeDaoSubdomainClaimed: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ daoSubdomainClaimed: boolean }>
+  ) => {
+    state.daoSubdomainClaimed = payload.daoSubdomainClaimed;
+  },
 };
 
 export default reducers;

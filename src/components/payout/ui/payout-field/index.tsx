@@ -17,6 +17,7 @@ import { useGetProviderQuery } from 'store/services/payments/payments';
 import { useParams } from 'react-router-dom';
 import { useTypedSelector } from 'hooks/useStore';
 import { selectDao } from 'store/features/jobs/slice';
+import { toast } from 'utils/toast';
 
 interface PayoutFieldProps {
     controllers?: {
@@ -64,6 +65,15 @@ export const PayoutField: React.FC<PayoutFieldProps> = ({
     const currDao = useTypedSelector(selectDao);
 
     const onSubmit = () => {
+        if (!localData.provider) {
+            return toast('Attention', 5000, 'Please select a provider', '')();
+        }
+        if (!localData.currency.name) {
+            return toast('Attention', 5000, 'Please select a currency', '')();
+        }
+        if (!localData.amount) {
+            return toast('Attention', 5000, 'Please enter a valid payout amount', '')();
+        }
         onChange(localData);
         setEditMode(false);
     }
