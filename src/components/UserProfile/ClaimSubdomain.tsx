@@ -39,14 +39,12 @@ const ClaimSubdomain: React.FC<IProps> = ({ onClose, setNewDomain, count }) => {
       const res = await sdk.claimSubdomain(
         link,
         provider!,
-        getMemberId(),
-        localStorage.getItem('jwt')!
       );
       if (res === true) {
-        const update = await updateSubDomain({
-          memberId: getMemberId(),
-          subdomain: `${link}.samudai.eth`,
-        }).unwrap();
+        // const update = await updateSubDomain({
+        //   memberId: getMemberId(),
+        //   subdomain: `${link}.samudai.eth`,
+        // }).unwrap();
         setLoad(false);
         mixpanel.track('subdomain_claimed', {
           member_id: getMemberId(),

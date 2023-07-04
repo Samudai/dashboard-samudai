@@ -7,6 +7,8 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import { MemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import usePopup from 'hooks/usePopup';
 import { SetupConnection } from 'components/@signup/ProfileSetup/steps';
+import { JobsChat } from 'components/@pages/new-jobs';
+import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
 
 interface ProfileConnectProps {
     subdomain: string | null;
@@ -23,12 +25,34 @@ export const ProfileConnect: React.FC<ProfileConnectProps> = ({data}) => {
         handleConnect, 
     } = useConnect();
     const connectionModal = usePopup();
+    const assigneesState = usePopup<{
+        member: IMember;
+    }>();
 
     const connectInProccess = status === 'pending' || status === 'accepted';
 
     return (
         <>
-            {showConnect && !connect && (
+            {showConnect && !connect && status === 'accepted' && (
+                <Button
+                    onClick={() => {
+                        assigneesState.open({
+                            member: {
+                                member_id: data?.member_id!,
+                                username: data?.username!,
+                                profile_picture: data?.profile_picture,
+                                name: data?.name,
+                            },
+                        })
+                    }}
+                    className={css.connect_btn}
+                    color="green"
+                >
+                    <Sprite url="/img/sprite.svg#message" />
+                    <span>Message</span>
+                </Button>
+            )}
+            {showConnect && !connect && status !== 'accepted' && (
                 <Button
                     onClick={() => status === 'Connect' && connectionModal.open()}
                     className={css.connect_btn}
@@ -84,6 +108,17 @@ export const ProfileConnect: React.FC<ProfileConnectProps> = ({data}) => {
                         data={data}
                         onClose={connectionModal.close}
                         callback={handleConnect}
+                    />
+                }
+            />
+            <PopupBox
+                active={assigneesState.active}
+                onClose={assigneesState.close}
+                effect="side"
+                children={
+                    <JobsChat
+                        member={assigneesState.payload?.member!}
+                        onClose={assigneesState.close}
                     />
                 }
             />

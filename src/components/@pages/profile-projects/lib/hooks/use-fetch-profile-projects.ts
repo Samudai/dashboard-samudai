@@ -10,7 +10,8 @@ import {
     useGetProjectByLinkIdQuery,
     useUpdateColumnsMutation,
     useUpdateRowMutation,
-    useGetPersonalTasksQuery
+    useGetPersonalTasksQuery,
+    useGetAssignedTaskQuery,
 } from "store/services/projects/totalProjects";
 import { MemberWorkProgress } from "store/services/userProfile/model";
 import { useLazyGetMemberWorkProgressQuery } from "store/services/userProfile/userProfile";
@@ -26,17 +27,17 @@ export const useFetchProfileProjects = () => {
     
     const { data: projectData } = useGetProjectByLinkIdQuery(memberId, {skip: !memberId});
     const { data: personalTasksData, isLoading: secondLoading } = useGetPersonalTasksQuery(memberId, {skip: !memberId});
-    const [ getAssignedTasks, {isLoading: firstLoading} ] = useLazyGetAssignedTaskQuery();
+    const { data: assignedTasksData, isLoading: firstLoading } = useGetAssignedTaskQuery(memberId, {skip: !memberId});
     const [ getMemberWorkProgress, {isLoading: thirdLoading} ] = useLazyGetMemberWorkProgressQuery();
     const [updateColumn] = useUpdateColumnsMutation();
     const [updateRow] = useUpdateRowMutation();
     
     useEffect(() => {
         if (memberId) {
-            getAssignedTasks(memberId)
-                .unwrap()
-                .then((res) => setAssignedTasks(res.data?.tasks || []))
-                .catch((err) => console.log(err))
+            // getAssignedTasks(memberId)
+            //     .unwrap()
+            //     .then((res) => setAssignedTasks(res.data?.tasks || []))
+            //     .catch((err) => console.log(err))
             // getPersonalTasks(memberId)
             //     .unwrap()
             //     .then((res) => setPersonalTasks(res.data?.tasks || []))
@@ -134,6 +135,12 @@ export const useFetchProfileProjects = () => {
             setPersonalTasks(personalTasksData.data.tasks || [])
         }
     }, [personalTasksData])
+
+    useEffect(() => {
+        if (assignedTasksData?.data?.tasks) {
+            setPersonalTasks(assignedTasksData.data.tasks || [])
+        }
+    }, [assignedTasksData])
 
     return {
         loading: firstLoading || secondLoading || thirdLoading,

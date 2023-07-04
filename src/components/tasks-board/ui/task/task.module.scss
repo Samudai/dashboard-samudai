@@ -12,6 +12,23 @@
         cursor: grabbing;
     }
 }
+.crossBtn {
+    margin-left: 10px;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+
+    stroke: $clr-gray-dark;
+
+    svg {
+        width: 100%;
+        height: 100%;
+    }
+}
+.card_head {
+    display: flex;
+    justify-content: space-between;
+}
 .card_main {
     display: flex;
 }

@@ -193,6 +193,7 @@ export interface MemberWorkProgress {
   ongoing_tasks_count: number;
   total_tasks_taken: number;
   pending_admin_reviews: number;
+  dao_worked_with: any[];
 }
 
 export interface getMemberWorkProgress {

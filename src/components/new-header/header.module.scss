@@ -25,6 +25,10 @@
     align-items: center;
     // transition: background .2s ease-in-out;;
 
+    &Active a span {
+        color: $clr-green;
+    }
+
     svg {
         width: 20px;
         flex-shrink: 0;

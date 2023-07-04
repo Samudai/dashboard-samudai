@@ -2,25 +2,32 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { PaymentsItemSkeleton } from './payments-item-skeleton';
 import { alchemy } from './utils/Alchemy';
+import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { Gnosis, GnosisFetch } from '@samudai_xyz/web3-sdk';
 import { BigNumber, ethers } from 'ethers';
 import { selectActiveDao, selectProvider } from 'store/features/common/slice';
 import { providerList } from 'store/features/payments/paymentsSlice';
 import { daoPaymentObject } from 'store/services/payments/model';
-import { useAddPaymentsMutation, useLazyGetDefaultProviderQuery } from 'store/services/payments/payments';
-import { useGetPaymentByDaoQuery } from 'store/services/payments/payments';
+import {
+    useAddPaymentsMutation,
+    useLazyGetDefaultProviderQuery,
+} from 'store/services/payments/payments';
+import {
+    useGetAwaitingPaymentByDaoQuery,
+    useGetPaymentByDaoQuery,
+} from 'store/services/payments/payments';
 import { useTypedSelector } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
-import PaymentsTable from './PaymentsTable';
-import './styles/PaymentsHistory.scss';
-import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import sendNotification from 'utils/notification/sendNotification';
 import { getMemberId } from 'utils/utils';
+import PaymentsTable from './PaymentsTable';
+import './styles/PaymentsHistory.scss';
 
 const Tabs = {
-    'Past Transactions': 'paid',
+    'Initiate Payments': 'initiate',
     'Pending Payments': 'pending',
+    'Past Transactions': 'paid',
 };
 
 const PaymentsHistory: React.FC = () => {
@@ -32,66 +39,73 @@ const PaymentsHistory: React.FC = () => {
         isSuccess,
         isLoading: isLoadingData,
     } = useGetPaymentByDaoQuery(daoid!, { skip: !daoid });
+    const {
+        data: awaitingPaymentsData,
+        isSuccess: isAwaitingSuccess,
+        isLoading: isPaymentLoadingData,
+        refetch: refetchAwaitingPayments,
+    } = useGetAwaitingPaymentByDaoQuery(daoid!, { skip: !daoid });
     const [paymentsRes, setPaymentsRes] = useState<daoPaymentObject[]>([]);
-    const [paymentTab, setPaymentTab] = useState<string>(Tabs['Past Transactions']);
+    const [paymentTab, setPaymentTab] = useState<string>('paid');
     const [temp, setTemp] = useState<boolean>(false);
     const providers: any = useTypedSelector(providerList);
     const [getDefaultProvider] = useLazyGetDefaultProviderQuery();
     const [payments, setPayments] = useState<any>([]);
+    const [awaitingPayments, setAwaitingPayments] = useState<any>([]);
     const [addPaymentTrigger] = useAddPaymentsMutation();
     const member_id = getMemberId();
 
-  // console.log('payment history', providers);
+    // console.log('payment history', providers);
 
-  const handleAddPayment = (payment: any) => {
-    addPaymentTrigger(payment)
-      .unwrap()
-      .then(async (res) => {
-        console.log(res);
-        // const receiver = await getMemberIdfromAddress(res.data!.receiver);
-        sendNotification({
-          to: [activeDao],
-          for: NotificationsEnums.NotificationFor.ADMIN,
-          from: member_id,
-          origin: '/payments',
-          by: NotificationsEnums.NotificationCreatedby.MEMBER,
-          metadata: {
-            id: res.data!.data.payment_id!,
-            redirect_link: `/${daoid!}/payments`
-            // id: paymentMock.payment_id,
-          },
-          type: NotificationsEnums.SocketEventsToServicePayment.PAYMENT_CREATED_NOTIFICATION,
-        });
-        
+    const handleAddPayment = (payment: any) => {
+        addPaymentTrigger(payment)
+            .unwrap()
+            .then(async (res) => {
+                console.log(res);
+                // const receiver = await getMemberIdfromAddress(res.data!.receiver);
+                sendNotification({
+                    to: [activeDao],
+                    for: NotificationsEnums.NotificationFor.ADMIN,
+                    from: member_id,
+                    origin: '/payments',
+                    by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                    metadata: {
+                        id: res.data!.data.payment_id!,
+                        redirect_link: `/${daoid!}/payments`,
+                        // id: paymentMock.payment_id,
+                    },
+                    type: NotificationsEnums.SocketEventsToServicePayment
+                        .PAYMENT_CREATED_NOTIFICATION,
+                });
 
-        sendNotification({
-          to: payment.payment.sender_safe_owner,
-          for: NotificationsEnums.NotificationFor.ADMIN,
-          from: member_id,
-          origin: '/payments',
-          by: NotificationsEnums.NotificationCreatedby.MEMBER,
-          metadata: {
-            id: res.data!.data.payment_id!,
-            redirect_link: `/${daoid!}/payments`
-            // id: paymentMock.payment_id,
-          },
-          type: NotificationsEnums.SocketEventsToServicePayment.FIRST_SIGNING_PAYMENT,
-        })
-      });
-  };
+                sendNotification({
+                    to: payment.payment.sender_safe_owner,
+                    for: NotificationsEnums.NotificationFor.ADMIN,
+                    from: member_id,
+                    origin: '/payments',
+                    by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                    metadata: {
+                        id: res.data!.data.payment_id!,
+                        redirect_link: `/${daoid!}/payments`,
+                        // id: paymentMock.payment_id,
+                    },
+                    type: NotificationsEnums.SocketEventsToServicePayment.FIRST_SIGNING_PAYMENT,
+                });
+            });
+    };
 
-  const transactionData = (
-    gnosisTransactions: any,
-    pendingTransactions: any,
-    paymentType: any,
-    chainId: any,
-    safeAddress: any
-  ) => {
-    const a: any = {};
-    // const b: any = {};
-    console.log('payment trns', gnosisTransactions);
-    const paymentData: any = [];
-    const alchemyObj = alchemy(chainId);
+    const transactionData = (
+        gnosisTransactions: any,
+        pendingTransactions: any,
+        paymentType: any,
+        chainId: any,
+        safeAddress: any
+    ) => {
+        const a: any = {};
+        // const b: any = {};
+        console.log('payment trns', gnosisTransactions);
+        const paymentData: any = [];
+        const alchemyObj = alchemy(chainId);
 
         const sdk = new Gnosis(providerEth!, chainId);
 
@@ -490,6 +504,15 @@ const PaymentsHistory: React.FC = () => {
         setPayments(payments || []);
     }, [paymentsData, isSuccess, daoid, activeDao, temp, paymentsRes, paymentTab]);
 
+    useEffect(() => {
+        const fn = async () => {
+            await refetchAwaitingPayments();
+            setAwaitingPayments(awaitingPaymentsData?.data || []);
+            console.log(isAwaitingSuccess, awaitingPayments, !!Tabs['Initiate Payments']);
+        };
+        fn();
+    }, [isAwaitingSuccess]);
+
     return (
         <>
             <div className="payments-history">
@@ -506,7 +529,7 @@ const PaymentsHistory: React.FC = () => {
                         ))}
                     </TabNavigation>
                 </header>
-                {isLoadingData && (
+                {(isLoadingData || isPaymentLoadingData) && (
                     <ul className="payments-loading">
                         {[1, 2, 3, 4, 5].map((index) => (
                             <li className="payments-loading__item" key={index}>
@@ -516,16 +539,33 @@ const PaymentsHistory: React.FC = () => {
                     </ul>
                 )}
 
-                {isSuccess && payments.length > 0 && (
-                    <PaymentsTable
-                        className="payments-history__table"
-                        data={payments}
-                        updateStatus={updateStatus}
-                        upcoming={Tabs['Pending Payments'] === paymentTab}
-                        setTemp={setTemp}
-                        temp={temp}
-                    />
-                )}
+                {isSuccess &&
+                    (!!Tabs['Pending Payments'] || !!Tabs['Past Transactions']) &&
+                    payments.length > 0 && (
+                        <PaymentsTable
+                            className="payments-history__table"
+                            data={payments}
+                            updateStatus={updateStatus}
+                            upcoming={Tabs['Pending Payments'] === paymentTab}
+                            awaiting={Tabs['Initiate Payments'] === paymentTab}
+                            setTemp={setTemp}
+                            temp={temp}
+                        />
+                    )}
+
+                {isAwaitingSuccess &&
+                    !!Tabs['Initiate Payments'] &&
+                    awaitingPayments.length > 0 && (
+                        <PaymentsTable
+                            className="payments-history__table"
+                            awaitingData={awaitingPayments}
+                            updateStatus={updateStatus}
+                            awaiting={Tabs['Initiate Payments'] === paymentTab}
+                            upcoming={Tabs['Pending Payments'] === paymentTab}
+                            setTemp={setTemp}
+                            temp={temp}
+                        />
+                    )}
 
                 {payments.length === 0 && (
                     <div className="payments-empty">

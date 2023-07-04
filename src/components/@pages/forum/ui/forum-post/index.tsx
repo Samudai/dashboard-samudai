@@ -60,6 +60,19 @@ export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = f
         return timeDiff < 6 ? true : false;
     }, [data]);
 
+    const dateFrom = useMemo(() => {
+        return dayjs(data.created_at)
+            .fromNow()
+            .replace(/(a minute ago)/g, '1m ago')
+            .replace(/(an hour ago)/g, '1h ago')
+            .replace(/(a year ago)/g, '1y ago')
+            .replace(/(a day ago)/g, '1d ago')
+            .replace(/\s?(day)[s]?/g, 'd')
+            .replace(/\s?(second)[s]?/g, 's')
+            .replace(/\s?(minute)[s]?/g, 'm')
+            .replace(/\s?(hour)[s]?/g, 'h')
+    }, [data]);
+
     return (
         <a
             href={linkHref}
@@ -90,7 +103,7 @@ export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = f
                 <span>{data.created_by.name || '???'}</span>
             </p>
 
-            <p className={css.post_date}>{dayjs(data.created_at).fromNow()}</p>
+            <p className={css.post_date}>{dateFrom}</p>
 
             <div className={css.post_members}>
                 {data.participants.map((item) => (

@@ -9,12 +9,13 @@
 
 .sidebar_label {
     padding: 4px 8px;
-    border: 1px solid #48ad5e;
-    border-radius: 4px;
+    border: 1px solid #e06a03;
+    border-radius: 28px;
     background: $clr-orange;
 
-    font: 400 10px/1.2 $lato;
-    color: $clr-black-main;
+    font: 700 10px/1.2 $lato;
+    // color: $clr-black-main;
+    color: #e06a03;
 }
 
 .avatar {
@@ -153,6 +154,6 @@
         margin-left: 8px;
         font: 600 14px/1 $lato;
         color: $clr-orange;
-        transform: translateY(.1em);
+        transform: translateY(0.1em);
     }
 }

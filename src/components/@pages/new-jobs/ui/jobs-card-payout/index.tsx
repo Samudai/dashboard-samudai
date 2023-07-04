@@ -48,7 +48,7 @@ export const JobsCardPayout: React.FC<JobsCardPayoutProps> = ({
             >
                 <div className={css.payout_dropdown}>
                     <h3 className={css.payout_title}>Multiple Payouts:</h3>
-                    <ul className={css.payout_list}>
+                    <ul className={clsx(css.payout_list, 'orange-scrollbar')}>
                         {data.map(payout => (
                             <li className={css.payout_item} key={payout.currency?.name}>
                                 <img src={payout.icon} alt="payout" />

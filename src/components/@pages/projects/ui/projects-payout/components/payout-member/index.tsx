@@ -41,7 +41,15 @@ export const PayoutMember: React.FC<PayoutMemberProps> = ({ memberData, link, ac
                 provider_id: '',
                 receiver_address: address,
                 payout_amount: 0,
-                payout_currency: '',
+                payout_currency: {
+                    currency: '',
+                    symbol: '',
+                    balance: '',
+                    token_address: '',
+                    name: '',
+                    decimal: 0,
+                    logo_uri: ''
+                },
                 completed: false,
             }
         ]));
