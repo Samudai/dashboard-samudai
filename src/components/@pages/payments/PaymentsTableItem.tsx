@@ -187,7 +187,6 @@ const PaymentsTableItem: React.FC<ownProps> = ({
     };
 
     const handleInitiate = async () => {
-        console.log("hey there!", awaitSafeOwners);
         
         if (awaitingData?.provider?.provider_type === 'gnosis') {
             if (!!providerEth) {
@@ -295,7 +294,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                         contract_address: awaitingData?.token_address || '',
                     },
                     dao_id: daoid!,
-                    transaction_hash:
+                    safe_transaction_hash:
                     awaitingData?.provider?.provider_type === 'gnosis'
                         ? transaction_hash.safeTxHash
                         : awaitingData?.provider?.provider_type === 'parcel'
@@ -305,9 +304,13 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                     initiated_at: date,
                     created_by: member_id,
                     status: awaitingData?.provider?.provider_type === 'wallet' ? 'paid' : 'pending',
-                    chain_id: awaitingData?.provider?.chain_id!
+                    chain_id: awaitingData?.provider?.chain_id!,
+                    payout_id: awaitingData?.payout_id,
+                    link_type: awaitingData?.link_type,
+                    job_id: awaitingData?.link_type === 'task' ? awaitingData?.job_id : '',
+                    bounty_id: awaitingData?.link_type === 'bounty' ? awaitingData?.bounty_id : '',
+                    type: awaitingData?.type
                 },
-                payout_id: awaitingData?.payout_id,
             }
 
             addPaymentTrigger(payload)
@@ -393,7 +396,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({
 
     useEffect(() => {  
         setAwaitAmount(awaitingData?.payout_amount);
-        if(awaiting && awaitingData){
+        if(awaiting && awaitingData?.provider?.provider_type === 'gnosis'){
             const sdk = new Gnosis(providerEth!, awaitingData?.provider?.chain_id);
             setSdkVal(sdk);
             sdk?.getSafeOwners(awaitingData.provider.address).then((res) => {
@@ -429,7 +432,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                 </div>
                 <div className="payments-table__col payments-table__col_currency">
                     {/* <span>{`${data?.t} ` || 'ETH '}</span> */}
-                    <span>{`${awaiting ? awaitingData?.payout_currency : data?.amountDetails?.tokenInfo?.symbol} ` || 'ETH '}</span>
+                    <span>{`${awaiting ? awaitingData?.payout_currency.name : data?.amountDetails?.tokenInfo?.symbol} ` || 'ETH '}</span>
                     {/* {value.length > 1 && <span>+{value.length - 1}</span>} */}
                 </div>
                 <div className="payments-table__col payments-table__col_request">
@@ -444,12 +447,19 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                 </div>
                 <div className="payments-table__col payments-table__col_approved">
                     <p className="payments-table__approve">
-                        <strong>
+
+                        {awaiting && awaitingData ? (
+                            <strong>
+                                {awaitingData?.type}
+                            </strong>
+                        ) : <strong>
                             {data.received ? '' : approvers || data?.confirmations?.length}{' '}
-                        </strong>
-                        {data.received ? '' : 'of '}
-                        {data.received ? '' : confirmationReq || data?.confirmationsRequired}
-                        {data.received ? '' : <VerifyIcon />}
+                            </strong>
+                        }
+                        {awaiting || data.received ? '' : 'of '}
+                        {awaiting || data.received ? '' : confirmationReq || data?.confirmationsRequired}
+                        {awaiting || data.received ? '' : <VerifyIcon />}
+                        
                     </p>
                 </div>
                 <div className="payments-table__col payments-table__col_status">

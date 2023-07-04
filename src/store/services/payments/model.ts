@@ -1,4 +1,4 @@
-import { Auth, PaymentEnums, TxData } from '@samudai_xyz/gateway-consumer-types';
+import { Auth, PaymentEnums, PayoutCurrency, TxData } from '@samudai_xyz/gateway-consumer-types';
 import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
 import { GnosisTypes } from '@samudai_xyz/web3-sdk';
 
@@ -138,19 +138,23 @@ export interface addPaymentsRequest {
         dao_id: string;
         value: {
             amount: string;
-            currency: string;
+            currency: PayoutCurrency;
             contract_address: string;
         };
         task_id?: string;
-        transaction_hash: string;
+        job_id?: string;
+        bounty_id?: string;
+        safe_transaction_hash: string;
         payment_type: string;
         initiated_at: string;
         created_by: string;
         status: string;
         chain_id: number;
+        payout_id?: string;
+        link_type? : string;
+        type?: string;
     };
     reward?: any;
-    payout_id?: string;
 }
 
 export interface addPaymentsResponse {
