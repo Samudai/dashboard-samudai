@@ -146,7 +146,7 @@ export const useSubTasks = (taskId: string, project_id?: string) => {
 					callback?.();
 			})
 			.catch((err) => {
-					toast('Success', 5000, 'Failed to delete task', '')();
+					toast('Success', 5000, 'Failed to delete subtask', '')();
 					setSubTasks(oldSubTasks);
 					console.log(err);
 			})

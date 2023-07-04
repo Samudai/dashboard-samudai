@@ -13,31 +13,31 @@ const listenNotification = () => {
   if (socket) {
     socket.on(NotificationsEnums.SocketEventsFromService.HEADS_UP, (notification: WebNotification) => {
       store.dispatch(updateNewNotification(true))
-      if (notification.notificationContent.popup) {
+      if (notification?.notificationContent.popup) {
         toast('Attention', 5000, notification.notificationContent.notificationBody, '')();
       }
     });
 
     socket.on(NotificationsEnums.SocketEventsFromService.ACT_FAST, (notification: WebNotification) => {
       store.dispatch(updateNewNotification(true))
-      if (notification.notificationContent.tags.includes('Chat')) {
+      if (notification?.notificationContent.tags.includes('Chat')) {
         store.dispatch(updateNewMessage(true))
       }
-      if (notification.notificationContent.popup) {
+      if (notification?.notificationContent.popup) {
         toast('Attention', 5000, notification.notificationContent.notificationBody, '')();
       }
     });
     
     socket.on(NotificationsEnums.SocketEventsFromService.KUDOS, (notification: WebNotification) => {
       store.dispatch(updateNewNotification(true))
-      if (notification.notificationContent.popup) {
+      if (notification?.notificationContent.popup) {
         toast('Attention', 5000, notification.notificationContent.notificationBody, '')();
       }
     });
 
     socket.on(NotificationsEnums.SocketEventsFromService.TRACTION, (notification: WebNotification) => {
       store.dispatch(updateNewNotification(true))
-      if (notification.notificationContent.popup) {
+      if (notification?.notificationContent.popup) {
         toast('Attention', 5000, notification.notificationContent.notificationBody, '')();
       }
     });

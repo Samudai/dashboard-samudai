@@ -43,6 +43,10 @@ const styles: StylesConfig<any> = {
         ...selectStyles.option?.(base, props),
         padding: '2px 14px',
     }),
+    valueContainer: (base, props) => ({
+        ...selectStyles.valueContainer?.(base, props),
+        display: 'flex',
+    }),
 };
 
 export const PayoutData: React.FC<PayoutDataProps> = ({

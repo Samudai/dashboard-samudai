@@ -167,7 +167,7 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                             <span className={clsx(sideBarCss.daos_logo)}>
                                 <span>{getInitial(data?.dao_name || '')}</span>
                             </span>
-                            <p className={css.dao_name}>{data.dao_name}</p>
+                            <p className={css.dao_name}>{data?.dao_name}</p>
                         </div>
                     </div>
                 </div>
@@ -233,7 +233,7 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                 <>
                     {type === 'bounty' && (
                         <div className={css.view_item}>
-                            <h4 className={css.view_subtitle}>Link to the Project</h4>
+                            <h4 className={css.view_subtitle}>Link to the Project*</h4>
                             <Input
                                 value={state.projectLink}
                                 className={css.project_link}

@@ -135,8 +135,7 @@ export const JobsSubmissionModal: React.FC<JobsSubmissionModalProps> = ({
                     <h4 className={css.submission_subtitle}>Award Position</h4>
                     <ul className={css.position}>
                         {bounty?.payout
-                            ?.sort((payout1,payout2) => payout2.payout_amount - payout1.payout_amount)
-                            .map((payout, index) => (
+                            ?.map((payout, index) => (
                                 <li
                                     className={css.position_item}
                                     onClick={() => setRank(index+1)}
@@ -145,7 +144,7 @@ export const JobsSubmissionModal: React.FC<JobsSubmissionModalProps> = ({
                                     <span>{payout.payout_currency.name} {payout.payout_amount}</span>
                                     <Checkbox
                                         className={css.position_checkbox}
-                                        active={rank === index+1}
+                                        active={rank === index + 1}
                                     />
                                 </li>
                             ))}
