@@ -8,6 +8,7 @@ import css from './notifications-modal.module.scss';
 import { useLazyFetchNotificationsQuery } from 'store/services/Notifications/Notifications';
 import { WebNotification } from '@samudai_xyz/gateway-consumer-types';
 import { getMemberId } from 'utils/utils';
+import { NotificationScope } from '@samudai_xyz/gateway-consumer-types/dist/types/notifications/enums';
 
 const tabs = getNotificationsTabs();
 
@@ -24,7 +25,6 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
     const [notifications, setNotifications] = useState<WebNotification[]>([]);
 
     const [getNotifications] = useLazyFetchNotificationsQuery();
-    const navigate = useNavigate();
 
     const currNotifications = useMemo(() => {
         const currIndex = tabs.find(item => item.name === tab)?.value;
@@ -38,6 +38,22 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
                 setNotifications(res.data || [])
             })
     }, [])
+
+    const tabsList = useMemo(() => {
+
+        const items: { 
+            name: string;
+            value: NotificationScope;
+            count?: number; 
+        }[] = [...tabs];
+
+        return items.map(item => {
+            for(let not of notifications) {
+                item.count = (item.count || 0) + (not.scope === item.value ? 1 : 0)
+            }
+            return item;
+        })
+    }, [notifications, tabs]);
 
     return (
         <div className={css.root}>
@@ -66,7 +82,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
                 <Tabs 
                     className={css.tabs}
                     activeTab={tab}
-                    tabs={tabs}
+                    tabs={tabsList}
                     onChange={tab => setTab(tab.name)}
                 />
 

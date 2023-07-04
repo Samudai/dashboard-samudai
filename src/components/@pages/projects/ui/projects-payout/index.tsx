@@ -58,7 +58,7 @@ export const ProjectsPayout: React.FC<ProjectsPayoutProps> = ({ link, taskData, 
                 <CloseButton className={css.payout_closeBtn} onClick={onClose} />
             </div>
             <div className={css.payout_content}>
-                <h3 className={css.payout_content_title}>Task</h3>
+                {/* <h3 className={css.payout_content_title}>Task</h3> */}
                 <ul className={css.payout_content_list}>
                     <li className={css.payout_content_item}>
                         <PayoutItem

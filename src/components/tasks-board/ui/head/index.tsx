@@ -178,6 +178,7 @@ export const Head: React.FC<HeadProps> = ({ data, menu, project_id }) => {
                         {menu && (
                             <SettingsDropdown className={css.header_settings}>
                                 <SettingsDropdown.Item
+                                    className={css.header_settings_item}
                                     onClick={() =>
                                         setIsEdit({
                                             state: true,
@@ -190,6 +191,7 @@ export const Head: React.FC<HeadProps> = ({ data, menu, project_id }) => {
                                     Rename Column
                                 </SettingsDropdown.Item>
                                 <SettingsDropdown.Item
+                                    className={css.header_settings_item}
                                     onClick={() => deleteColumn(column)}
                                     data-analytics-click="delete_column"
                                 >

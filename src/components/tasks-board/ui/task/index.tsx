@@ -49,17 +49,21 @@ export const Task: React.FC<TaskProps> = ({ data, fields, shaking, deleteTask, c
         >
             <div className={css.card_main}>
                 <div className={css.card_left}>
-                    {!!fields.includes('department') && (
-                        <MultiSelect
-                            className={css.card_departments}
-                            classNameItem={css.card_departments_item}
-                            data={data.tags?.map(i => ({value: i, label: i})) || []}
-                            onChange={() => {}}
-                            maxShow={1}
-                            disabled
-                        />
-                    )}
-                    <h3 className={css.card_title}>{data.title}</h3>
+                    <div className={css.card_head}>
+                        <div className={css.card_grow}>
+                            {!!fields.includes('department') && !!data.tags && (
+                                <MultiSelect
+                                    className={css.card_departments}
+                                    classNameItem={css.card_departments_item}
+                                    data={data.tags?.map(i => ({value: i, label: i})) || []}
+                                    onChange={() => {}}
+                                    maxShow={1}
+                                    disabled
+                                />
+                            )}
+                            <h3 className={css.card_title}>{data.title}</h3>
+                        </div>
+                    </div>
                     {fields.includes('person') && (
                         <div className={css.card_person}>
                             {(data.assignees || []).length > 0 && (

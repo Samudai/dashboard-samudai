@@ -120,12 +120,17 @@
 }
 
 .payout {
-    position: absolute;
-    z-index: 2;
-    inset: 0;
-    background: #17191a;
-    display: flex;
-    flex-direction: column;
+    padding: 35px 40px 40px;
+    // position: fixed;
+    // max-width: 533px;
+    // width: 100%;
+    // z-index: 2;
+    // top: 0;
+    // right: 0;
+    // bottom: 0;
+    // background: #17191a;
+    // display: flex;
+    // flex-direction: column;
 }
 
 .payout_multipleItem + .payout_multipleItem {

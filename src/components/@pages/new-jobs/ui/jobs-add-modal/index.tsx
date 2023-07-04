@@ -52,6 +52,7 @@ import { getMemberId, getRawText } from 'utils/utils';
 import viewModalCss from '../jobs-view-modal/jobs-view-modal.module.scss';
 import css from './jobs-add-modal.module.scss';
 import SetupWallet from 'components/@pages/payments/SetupWallet';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 
 interface JobsAddModalProps {
     type: 'task' | 'bounty';
@@ -835,87 +836,94 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                 )} */}
             </div>
 
-            <CSSTransition classNames={css} in={isPayout} timeout={350} mountOnEnter unmountOnExit>
-                <div className={css.payout}>
-                    {type === 'task' && state.multipleApplicants && (
-                        <JobsPayout
-                            type='task'
-                            onClose={setIsPayout.bind(null, false)}
-                            onConfirm={confirmPayout}
-                            totalPayout={totalPayout(state.payout)}
-                            renderPayout={
-                                <>
-                                    {state.payout.map((p) => (
-                                        <div className={css.payout_multipleItem} key={p.id}>
-                                            <PayoutMultiple
-                                                countApplicants={!!state.countApplicants ? state.countApplicants : 0}
-                                                payout={p}
-                                                onChange={changePayout}
-                                                onRemove={removePayout}
-                                            />
+            <PopupBox 
+                effect="side" 
+                active={isPayout} 
+                onClose={setIsPayout.bind(null, false)}
+                enableScrollOnActive
+            >
+                <>
+                    <Popup className={css.payout}>
+                        {type === 'task' && state.multipleApplicants && (
+                            <JobsPayout
+                                type='task'
+                                onClose={setIsPayout.bind(null, false)}
+                                onConfirm={confirmPayout}
+                                totalPayout={totalPayout(state.payout)}
+                                renderPayout={
+                                    <>
+                                        {state.payout.map((p) => (
+                                            <div className={css.payout_multipleItem} key={p.id}>
+                                                <PayoutMultiple
+                                                    countApplicants={!!state.countApplicants ? state.countApplicants : 0}
+                                                    payout={p}
+                                                    onChange={changePayout}
+                                                    onRemove={removePayout}
+                                                />
+                                            </div>
+                                        ))}
+                                        <div className={css.payout_addItem}>
+                                            <PayoutAdd onAdd={addPayout} />
                                         </div>
-                                    ))}
-                                    <div className={css.payout_addItem}>
-                                        <PayoutAdd onAdd={addPayout} />
-                                    </div>
-                                    {daoAccess && (
-                                        <div style={{ marginTop: '16px'}}>
-                                            <SetupWallet />
-                                        </div>
-                                    )}
-                                </>
-                            }
-                        />
-                    )}
+                                        {daoAccess && (
+                                            <div style={{ marginTop: '16px'}}>
+                                                <SetupWallet />
+                                            </div>
+                                        )}
+                                    </>
+                                }
+                            />
+                        )}
 
-                    {type === 'task' && !state.multipleApplicants && (
-                        <JobsPayout
-                            type='task'
-                            onClose={setIsPayout.bind(null, false)}
-                            onConfirm={confirmPayout}
-                            totalPayout={totalPayout(state.payout)}
-                            renderPayout={
-                                <>
-                                    <PayoutSingle
-                                        payout={state.payout}
-                                        onChange={(payout) => setState({ payout })}
-                                    />
-                                    {daoAccess && (
-                                        <div style={{ marginTop: '16px'}}>
-                                            <SetupWallet />
-                                        </div>
-                                    )}
-                                </>
-                            }
-                        />
-                    )}
+                        {type === 'task' && !state.multipleApplicants && (
+                            <JobsPayout
+                                type='task'
+                                onClose={setIsPayout.bind(null, false)}
+                                onConfirm={confirmPayout}
+                                totalPayout={totalPayout(state.payout)}
+                                renderPayout={
+                                    <>
+                                        <PayoutSingle
+                                            payout={state.payout}
+                                            onChange={(payout) => setState({ payout })}
+                                        />
+                                        {daoAccess && (
+                                            <div style={{ marginTop: '16px'}}>
+                                                <SetupWallet />
+                                            </div>
+                                        )}
+                                    </>
+                                }
+                            />
+                        )}
 
-                    {type === 'bounty' && (
-                        <JobsPayout
-                            type='bounty'
-                            onClose={setIsPayout.bind(null, false)}
-                            onConfirm={confirmPayout}
-                            totalPayout={totalPayout(
-                                state.bountyPayout.map((item) => item.transactions).flat()
-                            )}
-                            renderPayout={
-                                <>
-                                    <PayoutBounty
-                                        payout={state.bountyPayout}
-                                        winners={!!state.countWinners ? state.countWinners : 0}
-                                        onChange={(bountyPayout) => setState({ bountyPayout })}
-                                    />
-                                    {daoAccess && (
-                                        <div style={{ marginTop: '16px'}}>
-                                            <SetupWallet />
-                                        </div>
-                                    )}
-                                </>
-                            }
-                        />
-                    )}
-                </div>
-            </CSSTransition>
+                        {type === 'bounty' && (
+                            <JobsPayout
+                                type='bounty'
+                                onClose={setIsPayout.bind(null, false)}
+                                onConfirm={confirmPayout}
+                                totalPayout={totalPayout(
+                                    state.bountyPayout.map((item) => item.transactions).flat()
+                                )}
+                                renderPayout={
+                                    <>
+                                        <PayoutBounty
+                                            payout={state.bountyPayout}
+                                            winners={!!state.countWinners ? state.countWinners : 0}
+                                            onChange={(bountyPayout) => setState({ bountyPayout })}
+                                        />
+                                        {daoAccess && (
+                                            <div style={{ marginTop: '16px'}}>
+                                                <SetupWallet />
+                                            </div>
+                                        )}
+                                    </>
+                                }
+                            />
+                        )}
+                    </Popup>
+                </>
+            </PopupBox>
         </Popup>
     );
 };

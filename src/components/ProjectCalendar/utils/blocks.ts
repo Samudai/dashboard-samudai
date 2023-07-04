@@ -14,6 +14,7 @@ export interface BlockOutput {
   monthsDuration: number;
   realCols: number;
   cols: number;
+  isEmpty: boolean
 }
 
 interface BlockParams {
@@ -59,6 +60,7 @@ export function getBlocks(
   const unit = getUnits(settings.type);
 
   for (let project of projects) {
+    let isEmpty = project.start_date === undefined && project.end_date === undefined;
     let projectStart = dayjs(project?.start_date?.substring(0, 10));
     let projectEnd = dayjs(project?.end_date?.substring(0, 10));
     let isBeforeDate = projectEnd.isBefore(month, unit.compare);
@@ -94,6 +96,7 @@ export function getBlocks(
       monthsDuration,
       realCols,
       cols,
+      isEmpty,
     });
   }
 
