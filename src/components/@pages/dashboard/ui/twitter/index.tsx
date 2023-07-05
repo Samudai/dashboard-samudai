@@ -76,7 +76,9 @@ export const Twitter: React.FC = () => {
                             />
 
                             <p className={styles.empty_text}>
-                                Your Twitter Activity will appear here, connect Twitter now!
+                                {access 
+                                    ? "Your Twitter Activity will appear here, connect Twitter now!"
+                                    : "Message DAO Admin to Connect Twitter"}
                             </p>
 
                             {access && (

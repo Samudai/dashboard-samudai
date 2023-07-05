@@ -1,13 +1,17 @@
 import React, { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { getDiscoveryStatus } from '../../lib/utils';
 import { DaoTags } from '../dao-tags';
 import { IconsList } from '../icons-list';
 import { UserTickIcon } from '../icons/user-tick-icon';
 import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
+import { selectTrialDashboard } from 'store/features/Onboarding/slice';
 import { useAddDiscoveryViewMutation } from 'store/services/Discovery/Discovery';
 import { DiscoveryViewRequest } from 'store/services/Discovery/model';
 import { useCreateConnectionMutation } from 'store/services/userProfile/userProfile';
 import usePopup from 'hooks/usePopup';
+import { useTypedSelector } from 'hooks/useStore';
+import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import { SetupConnection } from 'components/@signup/ProfileSetup/steps';
 import Button from 'ui/@buttons/Button/Button';
@@ -17,10 +21,7 @@ import sendNotification from 'utils/notification/sendNotification';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import css from './discovery-card.module.scss';
-import { useNavigate } from 'react-router-dom';
-import { selectTrialDashboard } from 'store/features/Onboarding/slice';
-import { useTypedSelector } from 'hooks/useStore';
-import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
+import Sprite from 'components/sprite';
 
 const enum DaoStatus {
     JOINED = 'joined',
@@ -177,15 +178,16 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                         by: NotificationsEnums.NotificationCreatedby.MEMBER,
                         metadata: {
                             id: '',
-                            redirect_link: `/${getMemberId()}/profile`
+                            redirect_link: `/${getMemberId()}/profile`,
                         },
-                        type: NotificationsEnums.SocketEventsToServiceDiscovery.PROFILE_VIEW_NOTIFICATION,
+                        type: NotificationsEnums.SocketEventsToServiceDiscovery
+                            .PROFILE_VIEW_NOTIFICATION,
                     });
                 }
             })
             .catch((err) => console.log(err));
         navigate(href);
-    }
+    };
 
     return (
         <div
@@ -212,11 +214,7 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                                 alt="contributor"
                             />
                         ) : profilePicture ? (
-                            <img
-                                className="img-cover"
-                                src={profilePicture}
-                                alt="dao"
-                            />
+                            <img className="img-cover" src={profilePicture} alt="dao" />
                         ) : (
                             <span>{nameAbbr}</span>
                         )}
@@ -231,13 +229,13 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                     </div>
 
                     <div className={css.head_content}>
-                        <div style={{ height: '35px' }}>
-                            {statusData && (
+                        {statusData && (
+                            <div style={{ height: '35px' }}>
                                 <p className={`${css.head_status} ${statusData.className}`}>
                                     {statusData.icon} <span>{statusData.name}</span>
                                 </p>
-                            )}
-                        </div>
+                            </div>
+                        )}
                         <div
                             className={css.head_name}
                             // onClick={handleClick}
@@ -258,6 +256,10 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                             </button>
                         )}
                     </div>
+
+                    <button className={css.head_like}>
+                        <Sprite url="/img/sprite.svg#heart" />
+                    </button>
                 </div>
 
                 <div className={css.tags}>
@@ -278,7 +280,11 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                         />
                     </div>
                     {memberId !== id && connect && (
-                        <Button className={css.footer_btn} color="green-outlined" style={{ cursor: 'default' }}>
+                        <Button
+                            className={css.footer_btn}
+                            color="green-outlined"
+                            style={{ cursor: 'default' }}
+                        >
                             {/* <span>Request Sent</span> */}
                             <span>Pending</span>
                         </Button>
@@ -294,18 +300,15 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                                     : { cursor: 'default' }
                             }
                             onClick={(e) => {
-                                if (trialDashboard) {
-                                    discordModal.open()
-                                }
-                                else if (type === 'contributor' && isMember === ContributorStatus.NOT_CONNECTED) {
-                                    connectionModal.open()
-                                }
-                                else if (type === 'dao' && isMember === DaoStatus.NOT_JOINED) {
+                                if (isMember === ContributorStatus.NOT_CONNECTED) {
+                                    discordModal.open();
+                                } else if (type === 'contributor') {
+                                    connectionModal.open();
+                                } else if (type === 'dao') {
                                     joinDaoLink && navigate(joinDaoLink);
                                 }
-                                e.stopPropagation()
+                                e.stopPropagation();
                             }}
-                            disabled={type === 'dao' && !joinDaoLink && isMember === DaoStatus.NOT_JOINED}
                             data-analytics-click={buttonName + '_button'}
                         >
                             <span>{buttonName}</span>
@@ -330,7 +333,7 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                 }
             />
             <PopupBox active={discordModal.active} onClose={discordModal.toggle}>
-                <ConnectDiscordModal onClose={discordModal.close}/>
+                <ConnectDiscordModal onClose={discordModal.close} />
             </PopupBox>
         </div>
     );
