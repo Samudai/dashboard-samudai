@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import clsx from 'clsx';
 import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { addProjects } from 'store/features/projects/projectSlice';
@@ -32,6 +32,7 @@ const Projects: React.FC = () => {
     const [getProjects, { data, isSuccess, isLoading }] = useGetProjectByMemberIdMutation({
         fixedCacheKey: daoid,
     });
+    const navigate = useNavigate();
     const items = data?.data?.filter((p) => p.completed === isCompleted);
 
     const afterFetch = async (res: any) => {
@@ -74,8 +75,8 @@ const Projects: React.FC = () => {
             <Block media={media} className="projects" data-analytics-parent="projects_widget">
                   <Block.Header>
                         <Block.Title>Projects</Block.Title>
-                      <Block.Link />
-            </Block.Header>
+                        <Block.Link onClick={() => navigate(`/${daoid}/projects`)} />
+                  </Block.Header>
                   <div className="projects__tabs">
                         <button
                               className={clsx('projects__tabs-btn', {
