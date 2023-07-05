@@ -529,6 +529,19 @@ const PaymentsHistory: React.FC = () => {
                         ))}
                     </TabNavigation>
                 </header>
+                {(payments.length === 0 || isLoadingData) && (
+                    <div className="payments-empty">
+                        <img src="/img/wallet.svg" alt="wallet" className="payments-empty__img" />
+
+                        <p className="payments-empty__text">
+                            Connect a wallet to track your transactions.
+                        </p>
+
+                        <Button className="payments-empty__connectBtn" color="orange-outlined">
+                            <span>Connect Wallet</span>
+                        </Button>
+                    </div>
+                )}
                 {(isLoadingData || isPaymentLoadingData) && (
                     <ul className="payments-loading">
                         {[1, 2, 3, 4, 5].map((index) => (
@@ -566,20 +579,6 @@ const PaymentsHistory: React.FC = () => {
                             temp={temp}
                         />
                     )}
-
-                {payments.length === 0 && (
-                    <div className="payments-empty">
-                        <img src="/img/wallet.svg" alt="wallet" className="payments-empty__img" />
-
-                        <p className="payments-empty__text">
-                            Connect a wallet to track your transactions.
-                        </p>
-
-                        <Button className="payments-empty__connectBtn" color="orange-outlined">
-                            <span>Connect Wallet</span>
-                        </Button>
-                    </div>
-                )}
             </div>
         </>
     );

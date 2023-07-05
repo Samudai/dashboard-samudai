@@ -1,4 +1,6 @@
 .header {
+    background: #17191A;
+
     + * {
         // margin-top: 16px;
     }
@@ -7,6 +9,7 @@
     top: 0;
     background: #161819;
     z-index: 1;
+    width: fit-content;
 }
 .header_list {
     display: flex;
