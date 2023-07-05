@@ -22,7 +22,6 @@ import { TasksBoard } from 'components/tasks-board';
 import { useTasks } from 'components/tasks-board/lib/hooks';
 import Button from 'ui/@buttons/Button/Button';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';
-import PersonAddIcon from 'ui/SVG/PersonAddIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import SettingsIcon from 'ui/SVG/Settings';
 import Head from 'ui/head';
@@ -31,6 +30,7 @@ import { IMember } from 'utils/types/User';
 import { getMemberId } from 'utils/utils';
 import css from './projects-board.module.scss';
 import dayjs from 'dayjs';
+import { TaskCompletedModal } from 'components/@pages/projects';
 
 const ProjectsBoard: React.FC = () => {
     const [groupBy, setGroupBy] = useState(BoardGroupByEnum.STATUS);
@@ -130,7 +130,6 @@ const ProjectsBoard: React.FC = () => {
                                         setReviewer(member);
                                         setCheck(true);
                                     }}
-                                    // icon={<PersonAddIcon style={{ width: '55%', height: '55%' }} />}
                                     disabled={!access}
                                 />
                             </div>
@@ -268,6 +267,12 @@ const ProjectsBoard: React.FC = () => {
                     </PopupBox>
                 </>
             )}
+
+            {/* <PopupBox 
+                active
+                onClose={() => {}}
+                children={<TaskCompletedModal />}
+            /> */}
         </div>
     );
 };

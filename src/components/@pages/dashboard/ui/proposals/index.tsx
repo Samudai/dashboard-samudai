@@ -16,6 +16,7 @@ import Button from 'ui/@buttons/Button/Button';
 import { ProposalsPopup } from './components';
 import { ProposalsView } from './components';
 import './proposals.scss';
+import { toast } from 'utils/toast';
 
 export const Proposals: React.FC = () => {
     const proposalsPopup = usePopup();
@@ -48,6 +49,15 @@ export const Proposals: React.FC = () => {
         setLoading1(false);
     };
 
+    const emptyPopupMessage = () => {
+        toast(
+            "Attention",
+            5000,
+            "No Proposals in Progress",
+            "There are no proposals in progress."
+        )();
+    }
+
     useEffect(() => {
         fetchData();
     }, []);
@@ -68,7 +78,7 @@ export const Proposals: React.FC = () => {
                     <div style={{ display: 'flex' }}>
                         <Block.Link
                             className="proposals__header-link"
-                            onClick={proposalsPopup.open}
+                            onClick={data.length ? proposalsPopup.open : emptyPopupMessage}
                         />
                     </div>
                 </Block.Header>

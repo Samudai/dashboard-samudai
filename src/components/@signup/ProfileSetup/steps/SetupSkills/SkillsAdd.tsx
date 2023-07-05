@@ -97,11 +97,11 @@ const AddReview: React.FC<AddReviewProps> = ({ onClose, data, changeSkills }) =>
             {/* <PopupSubtitle text="Your Skills" className={styles.rateSubtitle} /> */}
             <PopupSubtitle text="Select relevant skills" className={styles.rateSubtitle} />
 
-            {skills.length === 0 ? (
+            {/* {skills.length === 0 ? (
                 <p className={styles.empty}>Simply Search and add your skills</p>
-            ) : (
+            ) : ( */}
                 <SetupSkillsSelected skills={skills} onRemoveSkill={onRemoveSkills} />
-            )}
+            {/* )} */}
 
             {/* <SetupSkillsSelected skills={skills} onRemoveSkill={onRemoveSkills} /> */}
 

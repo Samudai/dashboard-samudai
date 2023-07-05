@@ -189,7 +189,7 @@ export const DaoProgressBar: React.FC<DaoProgressBarProps> = ({
                                         (daoProgress as any) < 6 ? { cursor: 'default' } : {}
                                     }
                                 >
-                                    <img src="/img/icons/handshake.png" alt="mark" />
+                                    <img src="/img/onboarding/collaboration-pass.png" alt="mark" />
                                 </button>
                             )}
                             {/* {daoProgress >= 8 && (
