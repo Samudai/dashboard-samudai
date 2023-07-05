@@ -508,7 +508,6 @@ const PaymentsHistory: React.FC = () => {
         const fn = async () => {
             await refetchAwaitingPayments();
             setAwaitingPayments(awaitingPaymentsData?.data || []);
-            console.log(isAwaitingSuccess, awaitingPayments, !!Tabs['Initiate Payments']);
         };
         fn();
     }, [isAwaitingSuccess]);
