@@ -101,7 +101,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
     const [state, setState] = useObjectState<Inputs>({
         title: '',
         reviewer: null,
-        description: deserialize(jobData?.description || ''),
+        description: type === 'task' ? deserialize(jobData?.description || '') : deserialize(bountyData?.description || ''),
         skills: [],
         multipleApplicants: false,
         countApplicants: null,
