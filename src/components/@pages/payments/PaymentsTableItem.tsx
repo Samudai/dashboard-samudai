@@ -12,6 +12,8 @@ import dayjs from 'dayjs';
 import { selectAccount, selectProvider } from 'store/features/common/slice';
 import { daoPaymentObject } from 'store/services/payments/model';
 import { useAddPaymentsMutation, useUpdatePaymentStatusMutation } from 'store/services/payments/payments';
+import { useCompleteProjectPayoutMutation } from 'store/services/projects/totalProjects';
+import { useCompleteJobPayoutMutation } from 'store/services/jobs/totalJobs';
 import { useTypedSelector } from 'hooks/useStore';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import LinkIcon from 'ui/SVG/LinkIcon';
@@ -61,13 +63,17 @@ const PaymentsTableItem: React.FC<ownProps> = ({
     const [safeOwners, setSafeOwners] = useState<string[]>([]);
     const [awaitSafeOwners, setAwaitSafeOwners] = useState<string[]>([]);
     const [addPaymentTrigger, { isLoading }] = useAddPaymentsMutation();
+    const [completeProjectPayout] = useCompleteProjectPayoutMutation();
+    const [completeJobPayout] = useCompleteJobPayoutMutation();
+    
     // const [payIds, setPayIds] = useState<any>({});
     const { daoid } = useParams();
     // console.log(currency);
 
     const updateStatus = async (status: string) => {
         const safeTxHash: string = data?.safeTxHash;
-        const pId: string = payIds[safeTxHash] || '';
+        const payment = payIds[safeTxHash];
+        const pId: string = payIds[safeTxHash].payment_id || '';
         await updatePaymentStatus({
             paymentId: pId || '',
             status:
@@ -77,6 +83,12 @@ const PaymentsTableItem: React.FC<ownProps> = ({
             completedAt: new Date().toISOString(),
             updatedAt: new Date().toISOString(),
         });
+
+        if(payment.type === 'Job'){
+            await completeJobPayout(payment.payout_id);
+        }else{
+            await completeProjectPayout(payment.payout_id);
+        }
     };
 
     const handlePayOnClick = async () => {
@@ -86,7 +98,6 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                     data?.safeTxHash,
                     data?.amountDetails?.from
                 );
-                console.log(res);
                 toast('Success', 5000, 'Payment Successful', '')();
                 updateStat(data.safeTxHash, 'paid');
             } catch (e) {
@@ -101,6 +112,10 @@ const PaymentsTableItem: React.FC<ownProps> = ({
             // setTemp(!temp);
         } else if (pay === 'pay') {
             try {
+
+                console.log("Here is the data", data, payIds[data?.safeTxHash]);
+                
+
                 await sdkVal?.executeTransaction(data?.safeTxHash, data?.amountDetails?.from);
                 toast('Success', 5000, 'Payment Successful', '')();
 
@@ -111,7 +126,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                     origin: '/payments/complete',
                     by: NotificationsEnums.NotificationCreatedby.MEMBER,
                     metadata: {
-                        id: payIds[data?.safeTxHash] || '',
+                        id: payIds[data?.safeTxHash].payment_id || '',
                         redirect_link: `/${daoid!}/payments`,
                     },
                     type: NotificationsEnums.SocketEventsToServicePayment
@@ -125,7 +140,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                     origin: '/payments/complete',
                     by: NotificationsEnums.NotificationCreatedby.MEMBER,
                     metadata: {
-                        id: payIds[data?.safeTxHash] || '',
+                        id: payIds[data?.safeTxHash].payment_id || '',
                         redirect_link: `/${daoid!}/payments`,
                     },
                     type: NotificationsEnums.SocketEventsToServicePayment
@@ -138,7 +153,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                 //   task_id: '',
                 //   discussion_id: '',
                 //   job_id: '',
-                //   payment_id: payIds[data?.safeTxHash] || '',
+                //   payment_id: payIds[data?.safeTxHash].payment_id || '',
                 //   bounty_id: '',
                 //   action_type: ActivityEnums.ActionType.,
                 //   visibility: ActivityEnums.Visibility.PUBLIC,
@@ -308,7 +323,6 @@ const PaymentsTableItem: React.FC<ownProps> = ({
             addPaymentTrigger(payload)
                 .unwrap()
                 .then(async (res) => {
-                    console.log(res);
                     // const receiver = await getMemberIdfromAddress(res.data!.receiver);
                     sendNotification({
                         to: [daoid!],
@@ -337,7 +351,6 @@ const PaymentsTableItem: React.FC<ownProps> = ({
     useEffect(() => {
         // setAmount(!!value && value?.reduce((acc, curr) => acc + Number(curr.amount), 0));
         if (data.paymentType === 'gnosis' && data.status === 'pending') {
-            console.log(data.safeAddress);
             
             setAmount(data.amountDetails.amount);
             const sdk = new Gnosis(providerEth!, data.chainId);
@@ -346,7 +359,6 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                 .then((res) => {
                     const { isConfirmation, isOwner, isExecutable } =
                         res as GnosisTypes.SafeExecutionStatus;
-                    console.log(res);
                     setIsConfirmed(isConfirmation || false);
                     setIsOwnerVar(isOwner || false);
                     setIsExecutable(isExecutable || false);

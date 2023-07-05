@@ -247,6 +247,12 @@ export const jobsApi = createApi({
     getJobTags: builder.query<getAllTagsResponse, void>({
       query: () => `/api/tag/list/job`,
     }),
+    CompleteJobPayout : builder.mutation<any, string>({
+      query: (id) => ({
+        url: `/api/jobs/payout/complete/${id}`,
+        method: 'POST',
+      }),
+    }),
   }),
 });
 
@@ -288,4 +294,5 @@ export const {
   useDeleteOpportunityMutation,
   useDeleteBountyMutation,
   useGetJobTagsQuery,
+  useCompleteJobPayoutMutation,
 } = jobsApi;

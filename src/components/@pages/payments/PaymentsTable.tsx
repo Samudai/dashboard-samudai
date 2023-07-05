@@ -50,11 +50,11 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
 
             const a: any = {};
             payments.data.data.data.forEach((payment: any) => {
-                a[payment.transaction_hash] = payment.payment_id;
+                a[payment.safe_transaction_hash] = payment;
             });
             setPayIds(a);
         };
-        awaiting && fn();
+        fn();
     }, [daoid]);
 
     return (
