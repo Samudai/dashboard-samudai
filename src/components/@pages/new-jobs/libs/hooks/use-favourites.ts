@@ -54,13 +54,13 @@ export const useFavourites = (noFetch?: boolean) => {
 
   useEffect(() => {
     if (jobData?.data) {
-      setFavOpportunityList(jobData.data?.favourite_list);
+      setFavOpportunityList(jobData.data?.favourite_list || []);
     }
   }, [jobData])
 
   useEffect(() => {
     if (bountyData?.data) {
-      setFavBountyList(bountyData?.data.favourite_list);
+      setFavBountyList(bountyData?.data.favourite_list || []);
     }
   }, [bountyData])
 

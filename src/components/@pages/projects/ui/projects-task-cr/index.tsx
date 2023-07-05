@@ -163,14 +163,8 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
         if (!state.title) {
             return toast('Attention', 5000, 'Title is required', '')();
         }
-        if (!state.departments.length) {
-            return toast('Attention', 5000, 'Please add Departments', '')();
-        }
         if (!state.reviewer) {
             return toast('Attention', 5000, 'Please add Reviewer', '')();
-        }
-        if (!state.contributors.length) {
-            return toast('Attention', 5000, 'Please add Contributors', '')();
         }
 
         const payload = {
@@ -179,13 +173,13 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                 project_id: taskData.project_id!,
                 created_by: taskData?.created_by!,
                 poc_member_id: state?.reviewer?.member_id,
-                tags: state?.departments.map((i) => i.label),
-                assignee_member: state.contributors.map((i) => i.member_id),
-                title: state.title,
-                description: serialize(state.description),
-                description_raw: getRawText(state.description),
+                tags: state?.departments?.map((i) => i.label),
+                assignee_member: state?.contributors?.map((i) => i.member_id),
+                title: state?.title,
+                description: serialize(state?.description),
+                description_raw: getRawText(state?.description),
                 updated_by: memberId,
-                deadline: state.deadline?.toISOString()!,
+                deadline: state?.deadline?.toISOString()!,
                 // github_pr: {
                 //     id: selectedPr.id,
                 //     html_url: selectedPr.html_url,
@@ -419,7 +413,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                                 setState({ contributors: contributors || null })
                             }
                                 disabled={!editMode}
-                                title="Contributors*"
+                                title="Contributors"
                             />
                         </div>
                     </div>
