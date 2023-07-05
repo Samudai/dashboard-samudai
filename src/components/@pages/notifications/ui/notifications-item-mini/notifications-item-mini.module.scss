@@ -24,18 +24,35 @@
 
         font: 700 10px/1.2 $lato;
         text-transform: uppercase;
-        border-radius: 4px;
+        border-radius: 64px;
 
-        &:nth-child(2n + 1) {
-            background: #7896ff;
-            border: 1px solid #2555ff;
-            color: #2555ff;
-        }
+        $backgrounds: #e4acff,
+        #ffb5b5,
+        #fff7ac,
+        #c7ffac,
+        #ccfbd9,
+        #ffbf87,
+        #9cdbff,
+        #fff1ce,
+        #d1b5ff;
+        $colors: #c855ff,
+        #a50000,
+        #a19100,
+        #48ad5e,
+        #48ad5e,
+        #e06a03,
+        #00a3ff,
+        #e7a600,
+        #9757ff;
 
-        &:nth-child(2n + 2) {
-            background: #fff7ac;
-            border: 1px solid #a29100;
-            color: #a29100;
+        $length: length($backgrounds);
+
+        @for $i from 1 through $length {
+            &:nth-child(#{$length}n + #{$i}) {
+                background: nth($backgrounds, $i);
+                border: 1px solid nth($colors, $i);
+                color: nth($colors, $i);
+            }
         }
     }
 }
@@ -54,7 +71,7 @@
     font: 400 12px/1.5 $lato;
     color: $clr-gray-dark;
 
-    span + span::before {
+    span+span::before {
         content: ' • ';
     }
 }
@@ -88,7 +105,7 @@
         &:last-child {
             margin-left: 12px;
             background: $clr-green;
-        
+
             color: $clr-black-main;
         }
     }

@@ -88,8 +88,12 @@ export const Reviews: React.FC<ReviewsProps> = ({ className }) => {
                     />
                 </Block.Header>
             )}
-            <Block.Scrollable>
-                <Skeleton loading={loading} skeleton={<ReviewsSkeleton />}>
+            <Block.Scrollable className={styles.scrollable}>
+                <Skeleton
+                    className={styles.skeleton}
+                    loading={loading}
+                    skeleton={<ReviewsSkeleton />}
+                >
                     {data.length > 0 ? (
                         <div className={styles.main}>
                             <h4 className={styles.suptitle}>Overall rating</h4>
@@ -128,46 +132,48 @@ export const Reviews: React.FC<ReviewsProps> = ({ className }) => {
                                 {/* <Block.Link /> */}
                             </div>
 
-                            <h4 className={styles.preview_rating}>4.2</h4>
+                            <div className={styles.preview_content}>
+                                <h4 className={styles.preview_rating}>4.2</h4>
 
-                            <Stars
-                                className={styles.preview_stars}
-                                colorActive="transparent"
-                                colorDefault="#2B2E31"
-                                rate={3}
-                                size={17.25}
-                            />
+                                <Stars
+                                    className={styles.preview_stars}
+                                    colorActive="transparent"
+                                    colorDefault="#2B2E31"
+                                    rate={3}
+                                    size={17.25}
+                                />
 
-                            <p className={styles.preview_text}>
-                                <span>Your DAO reviews will be shown here.</span>
-                                <span>Look for a project!</span>
-                            </p>
+                                <p className={styles.preview_text}>
+                                    <span>Your DAO reviews will be shown here.</span>
+                                    <span>Look for a project!</span>
+                                </p>
 
-                            {access && (
-                                <Button
-                                    className={styles.preview_addBtn}
-                                    color="orange-outlined"
-                                    onClick={() => navigate(`/${daoid}/projects`)}
-                                >
-                                    <span>Start a Project</span>
-                                </Button>
-                            )}
+                                {access && (
+                                    <Button
+                                        className={styles.preview_addBtn}
+                                        color="orange-outlined"
+                                        onClick={() => navigate(`/${daoid}/projects`)}
+                                    >
+                                        <span>Start a Project</span>
+                                    </Button>
+                                )}
 
-                            {/* <h2 className={styles.reviewsPreviewTitle}>Reviews</h2> */}
-                            {/* {!access && (
-                                                <button
-                                   
-                                    className={styles.reviewsPreviewBtn}
-                                   
-                                    onClick={reviewAdd.open}
-                                
-                                    data-analytics-click="post_review_button"
-                                >
-                                                      <FavoriteIcon />
-                                                      <span>Post a Review</span>
-                                                </button>
-                                          )} */}
-                            {/* <ReviewPreview className={styles.reviewsPreviewPreview} /> */}
+                                {/* <h2 className={styles.reviewsPreviewTitle}>Reviews</h2> */}
+                                {/* {!access && (
+                                                    <button
+                                    
+                                        className={styles.reviewsPreviewBtn}
+                                    
+                                        onClick={reviewAdd.open}
+                                    
+                                        data-analytics-click="post_review_button"
+                                    >
+                                                        <FavoriteIcon />
+                                                        <span>Post a Review</span>
+                                                    </button>
+                                            )} */}
+                                {/* <ReviewPreview className={styles.reviewsPreviewPreview} /> */}
+                            </div>
                         </div>
                     )}
                 </Skeleton>

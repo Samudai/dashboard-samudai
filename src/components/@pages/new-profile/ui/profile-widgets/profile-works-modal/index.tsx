@@ -58,16 +58,16 @@ export const ProfileWorksModal: React.FC<ProfileWorksModalProps> = ({
 
             <PopupSubtitle text="Select relevant roles" className={css.subtitle} />
 
-            {works.length === 0 ? (
+            {/* {works.length === 0 ? (
                 <p className={css.empty}>Simply Search and add what you’re open to work for.</p>
-            ) : (
+            ) : ( */}
                 <SetupSkillsSelected 
                     isOpenWork 
                     skills={works}
                     onRemoveSkill={onRemoveTags} 
                     hideCross
                 />
-            )}
+            {/* )} */}
 
             <PopupSubtitle text="Add new roles" className={css.subtitle} />
 

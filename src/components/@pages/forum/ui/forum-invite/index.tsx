@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import clsx from 'clsx';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useLazySearchMemberByDaoQuery } from 'store/services/Search/Search';
@@ -56,9 +56,13 @@ export const ForumInvite: React.FC<ForumInviteProps> = ({
     };
 
     const onChange = ({ target }: React.ChangeEvent<HTMLInputElement>) => {
-        setSearchValue(target.value);
-        searchDelay(target.value);
+        setSearchValue(target.value || "a");
+        searchDelay(target.value || "a");
     };
+
+    useEffect(() => {
+        searchDelay('a');
+    }, []);
 
     return (
         <Popup className={css.invite} onClose={onClose} dataParentId="add_participants_modal">

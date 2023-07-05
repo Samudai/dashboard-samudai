@@ -1,6 +1,7 @@
 .root {
     padding: 24px 24px 0;
     border-radius: 25px;
+    height: 473px;
 }
 .root_open {
     margin-left: auto;
@@ -59,14 +60,34 @@
     margin-top: 7px;
 }
 
+.scrollable {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.skeleton {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    flex-grow: 1;
+}
 // Item
 
 .preview {
+    margin: auto;
     padding-bottom: 20px;
+    width: 100%;
 
     display: flex;
     flex-direction: column;
     align-items: center;
+
+    flex-grow: 1;
+}
+
+.preview_content {
+    margin: auto;
 }
 
 .preview_head {
@@ -100,6 +121,6 @@
 }
 
 .preview_addBtn {
-  margin-top: 22px;
-  padding: 14px 38px;
+    margin-top: 22px;
+    padding: 14px 38px;
 }
