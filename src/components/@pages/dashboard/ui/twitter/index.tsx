@@ -12,11 +12,11 @@ import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
 import Button from 'ui/@buttons/Button/Button';
 import {
+    TwitterConnectPopup,
     TwitterItem,
     TwitterPreview,
     TwitterSkeleton,
-    TwitterConnectPopup,
-    TwitterTweetPopup
+    TwitterTweetPopup,
 } from './components';
 import styles from './twitter.module.scss';
 
@@ -84,6 +84,7 @@ export const Twitter: React.FC = () => {
                                     className={styles.empty_connectBtn}
                                     color="orange-outlined"
                                     onClick={() => navigate(`/${daoid}/settings/dao/profile`)}
+                                    data-analytics-click="twitter_connect_settings_button"
                                 >
                                     <span>Connect Twitter</span>
                                 </Button>

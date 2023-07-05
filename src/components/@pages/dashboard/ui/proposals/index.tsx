@@ -69,6 +69,7 @@ export const Proposals: React.FC = () => {
                         <Block.Link
                             className="proposals__header-link"
                             onClick={proposalsPopup.open}
+                            data-analytics-click="proposals_widget_expand_link"
                         />
                     </div>
                 </Block.Header>

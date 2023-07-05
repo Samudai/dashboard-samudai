@@ -77,10 +77,17 @@ export const ExpectedEvents: React.FC = () => {
     }, [daoid]);
 
     return (
-        <Block media={media} className="expected-events">
+        <Block
+            media={media}
+            className="expected-events"
+            data-analytics-parent="expected_events_widget_parent"
+        >
             <Block.Header className="expected-events__header">
                 <Block.Title>Expected Events</Block.Title>
-                <Block.Link onClick={() => dispatch(setEventPopUp({ eventPopUp: true }))} />
+                <Block.Link
+                    onClick={() => dispatch(setEventPopUp({ eventPopUp: true }))}
+                    data-analytics-click="expected_events_button"
+                />
             </Block.Header>
             <Block.Scrollable>
                 <Skeleton
@@ -107,6 +114,7 @@ export const ExpectedEvents: React.FC = () => {
                                     className="events-empty__addBtn"
                                     color="orange-outlined"
                                     onClick={() => navigate(`/${daoid}/settings/dao/integrations`)}
+                                    data-analytics-click="expected_events_calendar_connect_button"
                                 >
                                     <span>Connect Calendar</span>
                                 </Button>

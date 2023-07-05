@@ -40,10 +40,15 @@ export const Transactions: React.FC = () => {
     }, [daoid]);
 
     return (
-        <Block className="transactions">
+        <Block className="transactions" data-analytics-parent="transactions_widget_parent">
             <Block.Header className="transactions__header">
                 <Block.Title>Recent Transactions</Block.Title>
-                {access && <Block.Link onClick={() => navigate(`/${daoid}/payments`)} />}
+                {access && (
+                    <Block.Link
+                        onClick={() => navigate(`/${daoid}/payments`)}
+                        data-analytics-click="recent_transactions_expand_btn"
+                    />
+                )}
             </Block.Header>
             {data.length > 0 ? (
                 <Block.Scrollable>
@@ -82,6 +87,7 @@ export const Transactions: React.FC = () => {
                                 className="trn-empty__connectBtn"
                                 color="orange-outlined"
                                 onClick={() => navigate(`/${daoid}/payments`)}
+                                data-analytics-button="connect_wallet_from_trxs_button"
                             >
                                 <span>Connect Wallet</span>
                             </Button>
