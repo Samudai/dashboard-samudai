@@ -1,13 +1,13 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { WebNotification } from '@samudai_xyz/gateway-consumer-types';
+import { useLazyFetchNotificationsQuery } from 'store/services/Notifications/Notifications';
 import { NotificationsItem, getNotificationsTabs } from 'components/@pages/notifications';
+import Button from 'ui/@buttons/Button/Button';
 import Head from 'ui/head';
 import Tabs from 'ui/tabs/tabs';
-import css from './new-notifications.module.scss';
-import Button from 'ui/@buttons/Button/Button';
-import { useLazyFetchNotificationsQuery } from 'store/services/Notifications/Notifications';
-import { WebNotification } from '@samudai_xyz/gateway-consumer-types';
 import { getMemberId } from 'utils/utils';
-import { useNavigate } from 'react-router-dom';
+import css from './new-notifications.module.scss';
 
 const tabs = getNotificationsTabs();
 
@@ -19,21 +19,21 @@ const NewNotifications = () => {
     const navigate = useNavigate();
 
     const currNotifications = useMemo(() => {
-        const currIndex = tabs.find(item => item.name === tab)?.value;
-        const sortedList = [...notifications].sort((a,b) => b.timestamp - a.timestamp)
-        return sortedList.filter(notification => notification.scope === currIndex)
-    }, [notifications, tab])
+        const currIndex = tabs.find((item) => item.name === tab)?.value;
+        const sortedList = [...notifications].sort((a, b) => b.timestamp - a.timestamp);
+        return sortedList.filter((notification) => notification.scope === currIndex);
+    }, [notifications, tab]);
 
     useEffect(() => {
         getNotifications(getMemberId())
             .unwrap()
             .then((res) => {
-                setNotifications(res.data || [])
-            })
-    }, [])
+                setNotifications(res.data || []);
+            });
+    }, []);
 
     return (
-        <div className={css.root}>
+        <div className={css.root} data-analytics-page="new_notifications_page">
             <Head
                 classNameRoot={css.head}
                 breadcrumbs={[{ name: 'Notifications' }, { name: tab }]}
@@ -47,24 +47,20 @@ const NewNotifications = () => {
                 }
             />
 
-            <div className={css.content}>
+            <div className={css.content} data-analytics-parent="new_notifications_parent">
                 <div className="container">
                     {!currNotifications.length && (
                         <div className={css.empty}>
-                            <img 
-                                className={css.empty_img} 
-                                src="/img/notif.svg" 
-                                alt="notif" 
-                            />
+                            <img className={css.empty_img} src="/img/notif.svg" alt="notif" />
 
                             <p className={css.empty_text}>
-                                You have no notifications.
-                                Let’s create a project.
+                                You have no notifications. Let’s create a project.
                             </p>
 
-                            <Button 
-                                className={css.empty_createBtn} 
+                            <Button
+                                className={css.empty_createBtn}
                                 color="orange-outlined"
+                                data-analytics-click="create_project_from_notifications_button"
                             >
                                 <span>Create a Project</span>
                             </Button>
@@ -81,12 +77,18 @@ const NewNotifications = () => {
                                     text={notification.notificationContent.notificationBody}
                                     tags={notification.notificationContent.tags}
                                     user={notification.notificationContent.metaData?.member}
-                                    onView={notification.notificationContent.metaData?.redirect_link ?
-                                    () => navigate(notification.notificationContent.metaData?.redirect_link) : undefined}
+                                    onView={
+                                        notification.notificationContent.metaData?.redirect_link
+                                            ? () =>
+                                                  navigate(
+                                                      notification.notificationContent.metaData
+                                                          ?.redirect_link
+                                                  )
+                                            : undefined
+                                    }
                                 />
                             </div>
-                        ))
-                    }
+                        ))}
 
                     {/* {!!currNotifications.length && (
                         <>

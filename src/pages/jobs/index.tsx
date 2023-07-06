@@ -22,6 +22,7 @@ import { getRangeBounty } from 'components/@pages/jobs/utils/getBountyRange';
 import { getFilterList } from 'components/@pages/jobs/utils/getFilterList';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Filter from 'components/@popups/components/elements/Filter';
+import Breadcrumbs from 'components/breadcrumbs';
 import Button from 'ui/@buttons/Button/Button';
 import ArchiveIcon from 'ui/SVG/ArchiveIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
@@ -29,7 +30,6 @@ import { JobFilter as FilterType, JobType, OpportunityResponse } from 'utils/typ
 import { toggleArrayItem } from 'utils/use';
 import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/jobs.module.scss';
-import Breadcrumbs from 'components/breadcrumbs';
 
 const getJobType = (role?: string) => {
     switch (role?.toLowerCase()) {
@@ -103,7 +103,7 @@ const Jobs: React.FC = () => {
     };
 
     useEffect(() => {
-        if(jobType === '') {
+        if (jobType === '') {
             navigate('/jobs/projects');
             return;
         }
@@ -130,12 +130,15 @@ const Jobs: React.FC = () => {
 
     return (
         <div className={styles.root} data-analytics-page="jobs">
-            <div className={clsx('container', styles.container)}>
-                <Breadcrumbs 
+            <div
+                className={clsx('container', styles.container)}
+                data-analytics-parent="jobs_parent_container"
+            >
+                <Breadcrumbs
                     className={styles.root_breadcrumbs}
                     links={[
                         { name: 'Jobs' },
-                        { name: jobType[0].toUpperCase() + jobType.slice(1) }
+                        { name: jobType[0].toUpperCase() + jobType.slice(1) },
                     ]}
                 />
                 <div className={styles.head}>
@@ -145,6 +148,7 @@ const Jobs: React.FC = () => {
                             color="green"
                             className={styles.headViewBtn}
                             onClick={() => navigate('/applicants')}
+                            data-analytics-click="view_job_applicants_btn"
                         >
                             <span>View Applicants</span>
                         </Button>
@@ -152,6 +156,7 @@ const Jobs: React.FC = () => {
                             color="orange"
                             className={styles.headPostBtn}
                             onClick={createPopup.open}
+                            data-analytics-click="post_new_job_btn"
                         >
                             <PlusIcon />
                             <span>Post New</span>
@@ -171,6 +176,7 @@ const Jobs: React.FC = () => {
                     className={styles.controlsBtn}
                     data-class="filter"
                     onClick={savedPopup.open}
+                    data-analytics-click="check_saved_jobs_btn"
                 >
                     <ArchiveIcon
                         className={savedJobs.length > 0 ? styles.controlsBtnSvgFill : null}
@@ -178,12 +184,8 @@ const Jobs: React.FC = () => {
                     <span>Saved Jobs</span>
                 </button>
 
-                <JobFilters 
-                    bounty={data.bounty} 
-                    filter={data.filter} 
-                    setFilter={handleSetFilter} 
-                />
-                
+                <JobFilters bounty={data.bounty} filter={data.filter} setFilter={handleSetFilter} />
+
                 {/* List */}
                 <ul className={styles.jobs}>
                     <JobItem placeholder />
@@ -218,7 +220,9 @@ const Jobs: React.FC = () => {
                 <JobSaved jobs={savedJobs} onDetail={infoPopup.open} onClose={savedPopup.close} />
             </PopupBox>
             <PopupBox active={infoPopup.active} onClose={infoPopup.close} effect="side">
-                {jobType && <JobInfo data={infoPopup.payload!} type={jobType} onApply={applyPopup.open} />}
+                {jobType && (
+                    <JobInfo data={infoPopup.payload!} type={jobType} onApply={applyPopup.open} />
+                )}
             </PopupBox>
             <PopupBox active={createPopup.active} onClose={createPopup.close} effect="side">
                 <JobCreate onClose={createPopup.close} />

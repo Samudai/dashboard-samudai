@@ -30,16 +30,8 @@ const Notifications = () => {
         const fun = async () => {
             try {
                 const res = await getNotifications(getMemberId()).unwrap();
-                setPaymentData(
-                    [...(res?.data || [])]
-                        ?.reverse()
-                        || ([] as WebNotification[])
-                );
-                setReviewsData(
-                    [...(res?.data || [])]
-                        ?.reverse()
-                        || ([] as WebNotification[])
-                );
+                setPaymentData([...(res?.data || [])]?.reverse() || ([] as WebNotification[]));
+                setReviewsData([...(res?.data || [])]?.reverse() || ([] as WebNotification[]));
                 dispatch(changeReviewsData({ reviewsData: reviewsData }));
                 dispatch(changePaymentsData({ paymentsData: paymentData }));
                 console.log('res', res);
@@ -71,6 +63,7 @@ const Notifications = () => {
                                 className={styles.navigationTab}
                                 active={tab === activeTab}
                                 onClick={() => navigate(tab)}
+                                data-analytics-click={`navigate_to_notifications_tab_${tab}`}
                             >
                                 <span>{tab || 'payments'}</span>
                             </TabNavigation.Button>

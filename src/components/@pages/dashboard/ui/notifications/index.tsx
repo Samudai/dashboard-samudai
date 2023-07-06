@@ -31,7 +31,11 @@ export const NotificationsCenter: React.FC = (props = {}) => {
     }, []);
 
     return (
-        <Block {...props} className="notifications">
+        <Block
+            {...props}
+            className="notifications"
+            data-analytics-parent="notifications_widget_parent"
+        >
             <Block.Header>
                 <Block.Title>Notification Center</Block.Title>
             </Block.Header>

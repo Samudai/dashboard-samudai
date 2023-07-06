@@ -11,13 +11,13 @@ import {
     useFavourites,
     useJobs,
 } from 'components/@pages/new-jobs';
+import { useJobsFilter } from 'components/@pages/new-jobs/libs/hooks/use-jobs-filter';
 import { JobsViewModal } from 'components/@pages/new-jobs/ui/jobs-view-modal';
 import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Loader from 'components/Loader/Loader';
 import { getMemberId } from 'utils/utils';
 import css from './jobs.module.scss';
-import { useJobsFilter } from 'components/@pages/new-jobs/libs/hooks/use-jobs-filter';
 
 interface JobsProps {}
 
@@ -88,7 +88,7 @@ const Jobs: React.FC<JobsProps> = () => {
                 filter={filter}
                 setFilter={setFilter}
             />
-            <div className="container">
+            <div className="container" data-analytics-parent="job_tasks_parent_container">
                 <ul className={css.jobs_list}>
                     {jobs.map((job) => (
                         <li className={css.jobs_item} key={job.job_id}>

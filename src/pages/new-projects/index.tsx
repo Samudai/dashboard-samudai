@@ -1,6 +1,11 @@
 import React, { useMemo } from 'react';
+import { useParams } from 'react-router-dom';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { selectAccessList } from 'store/features/common/slice';
+import { projectsList } from 'store/features/projects/projectSlice';
 import { useConnection } from 'hooks/use-connection';
 import usePopup from 'hooks/usePopup';
+import { useTypedSelector } from 'hooks/useStore';
 import { ProjectsList } from 'components/@pages/projects';
 import { useFetchProjects } from 'components/@pages/projects/lib';
 import Calendar from 'components/@pages/totalProjects/elements/Calendar';
@@ -12,14 +17,9 @@ import NotionPopup from 'components/UserProfile/ImportNotionIntegrate';
 import Button from 'ui/@buttons/Button/Button';
 import ImportIcon from 'ui/SVG/ImportIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
+import IncreaseIcon from 'ui/SVG/chart/IncreaseIcon';
 import Head from 'ui/head';
 import css from './projects.module.scss';
-import { useTypedSelector } from 'hooks/useStore';
-import { projectsList } from 'store/features/projects/projectSlice';
-import { selectAccessList } from 'store/features/common/slice';
-import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
-import { useParams } from 'react-router-dom';
-import IncreaseIcon from 'ui/SVG/chart/IncreaseIcon';
 
 const Projects: React.FC = () => {
     const { isLoading, fetchProjects } = useFetchProjects();
@@ -31,10 +31,12 @@ const Projects: React.FC = () => {
     const { daoid } = useParams();
     const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
 
-    const access = useMemo(() => (
-        daoAccess === AccessEnums.AccessType.MANAGE_PROJECT || 
-        daoAccess === AccessEnums.AccessType.MANAGE_DAO
-    ), [daoid]);
+    const access = useMemo(
+        () =>
+            daoAccess === AccessEnums.AccessType.MANAGE_PROJECT ||
+            daoAccess === AccessEnums.AccessType.MANAGE_DAO,
+        [daoid]
+    );
 
     const onImport = () => {
         if (notion.connected) {
@@ -44,12 +46,18 @@ const Projects: React.FC = () => {
         }
     };
 
-    if(isLoading) return <Loader />
+    if (isLoading) return <Loader />;
 
     return (
         <div className={css.projects} data-analytics-page="dao_projects">
-            <Head breadcrumbs={[{ name: 'Workspace' }, { name: 'Projects' }]} dataParentId='dao_projects_page_header'>
-                <div className={css.projects_header}>
+            <Head
+                breadcrumbs={[{ name: 'Workspace' }, { name: 'Projects' }]}
+                dataParentId="dao_projects_page_header"
+            >
+                <div
+                    className={css.projects_header}
+                    data-analytics-parent="dao_projects_page_header_parent"
+                >
                     <Head.Title title="Projects Summary" />
 
                     {/* <div className={css.projects_center}>
@@ -68,7 +76,7 @@ const Projects: React.FC = () => {
                                 className={css.projects_controls_btn}
                                 onClick={createModal.open}
                                 color="green"
-                                data-analytics-click='new_project_button'
+                                data-analytics-click="new_project_button"
                             >
                                 <PlusIcon />
                                 <span>New Project</span>
@@ -86,25 +94,21 @@ const Projects: React.FC = () => {
                     )}
 
                     {!access && (
-                        <Head.Title 
-                            style={{ 
+                        <Head.Title
+                            style={{
                                 opacity: 0,
-                                visibility: "hidden"
-                            }} 
-                            title="Projects Summary" 
+                                visibility: 'hidden',
+                            }}
+                            title="Projects Summary"
                         />
                     )}
                 </div>
             </Head>
-            <div className={css.projects_content} data-analytics-parent='dao_projects_page_content'>
+            <div className={css.projects_content} data-analytics-parent="dao_projects_page_content">
                 <div className="container">
                     {projects.length === 0 && (
                         <div className={css.empty}>
-                            <img 
-                                className={css.empty_img} 
-                                src="/img/roadmap.svg" 
-                                alt="projects" 
-                            />
+                            <img className={css.empty_img} src="/img/roadmap.svg" alt="projects" />
 
                             <p className={css.empty_text}>
                                 <span>Your Projects appear in here.</span>
@@ -115,6 +119,7 @@ const Projects: React.FC = () => {
                                 className={css.empty_createBtn}
                                 color="orange-outlined"
                                 onClick={createModal.open}
+                                data-analytics-click="create_project_from_dao_projects_page_btn"
                             >
                                 <span>Create a Project</span>
                             </Button>
@@ -129,12 +134,12 @@ const Projects: React.FC = () => {
                                 isBoard
                                 version="lite"
                             />
-                        
+
                             <div className={css.projects_projects}>
-                                <ProjectsList 
-                                    projects={projects.filter((p) => !p.pinned)} 
-                                    maxShow={6} 
-                                    isBoard 
+                                <ProjectsList
+                                    projects={projects.filter((p) => !p.pinned)}
+                                    maxShow={6}
+                                    isBoard
                                 />
                             </div>
                         </>

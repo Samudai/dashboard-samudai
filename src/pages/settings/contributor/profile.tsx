@@ -487,7 +487,8 @@ const Profile: React.FC<ProfileProps> = (props) => {
                         hints={[]}
                         onAddSkill={handleAddSkill}
                         onRemoveSkill={handleRemoveSkill}
-                        placeholder='Development, Designing etc'
+                        placeholder="Development, Designing etc"
+                        data-analytics-click="settings_edit_profile_skills_btn"
                         disableSubtitle
                     />
                 </div>
@@ -504,6 +505,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
                                     open_for_opportunity: !formData.open_for_opportunity,
                                 })
                             }
+                            data-analytics-click="switch_open_for_opportunity_btn"
                         />
                     </div>
                 </div>
@@ -517,11 +519,12 @@ const Profile: React.FC<ProfileProps> = (props) => {
                             hints={[]}
                             onAddSkill={handleAddJobTags}
                             onRemoveSkill={handleRemoveJobTags}
+                            placeholder="Development, Designing etc"
                         />
                     </div>
                 )}
 
-                <div className={css.item} id="rate">
+                <div className={css.item} id="rate" data-analytics-parent="select_rate_parent">
                     <h3 className={css.itemTitle}>Hourly Rate</h3>
 
                     <div className={css.rate}>

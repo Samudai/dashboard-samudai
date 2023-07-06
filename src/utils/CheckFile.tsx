@@ -6,192 +6,212 @@ import connectSocket from './notification/connectSocket';
 import { Siwe } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
 import { ethers } from 'ethers';
+import { useAccount, useConnect, useWalletClient } from 'wagmi';
 import Web3Modal from 'web3modal';
-import { changeAccount, changeActiveDao, changeJwt, changeProvider, changeWeb3ModalProvider, selectUrl } from 'store/features/common/slice';
+import { changeGoTo } from 'store/features/Onboarding/slice';
+import {
+    changeAccount,
+    changeActiveDao,
+    changeJwt,
+    changeProvider,
+    changeWeb3ModalProvider,
+    selectUrl,
+} from 'store/features/common/slice';
 import store from 'store/store';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import { walletClientToSigner } from 'pages/onboarding/utils';
 import Loader from 'components/Loader/Loader';
 import checkIfValidUUID from './checkIfValidUUID';
 import { toast } from './toast';
 import { getMemberId } from './utils';
-import { changeGoTo } from 'store/features/Onboarding/slice';
-
 
 require('dotenv').config();
 
 const ConnectWalletComp: React.FC = () => {
-  const web3modal = new Web3Modal({ cacheProvider: true });
-  const loadUrl = useTypedSelector(selectUrl);
-  const navigate = useNavigate();
-  const dispatch = useTypedDispatch();
-  const search = useLocation().search;
-  const inviteCode = new URLSearchParams(search).get('invite');
-  localStorage.setItem('inviteCode', inviteCode || '');
-  const [url, setUrl] = useState(
-    window.location.href.replace(window.location.origin, '')
-  );
+    const { connector: activeConnector, isConnected } = useAccount();
+    const { connect, connectors, error, isLoading, pendingConnector } = useConnect({
+        chainId: 1,
+    });
+    const {
+        data: walletClient,
+        isError,
+        isLoading: isWalletLoading,
+    } = useWalletClient({ chainId: 1 });
 
-  const routesFun = async () => {
-    const path = loadUrl!.split('/');
-    if (!!path[1] && checkIfValidUUID(path[1])) {
-      if (!!path[2] && path[2] === 'profile') {
-        navigate(`/${path[1]}/profile`);
-      } else {
-        //  path[1] = activeDAO.id;
-        dispatch(changeActiveDao({ activeDao: path[1] }));
-        let newPath: string;
-        if (path[2] === 'dashboard') newPath = path.slice(0, 4).join('/');
-        else if (path[2] === 'settings') newPath = path.slice(0, 4).join('/');
-        else if (path[2] === 'projects') newPath = path.slice(0, 8).join('/');
-        else if (path[2] === 'payments') newPath = path.slice(0, 8).join('/');
-        else if (path[2] === 'jobs') newPath = path.slice(0, 8).join('/');
-        else if (path[2] === 'applicants') newPath = path.slice(0, 8).join('/');
-        else newPath = path.slice(0, 3).join('/');
-        navigate(`${newPath}`);
-      }
-    } 
-    else if (!!path[1] && path[1] === 'jobs') {
-      navigate(`/jobs`);
-    }
-    // else if (path[1] === 'invite' && !!getMemberId()) {
-    //   //http://localhost:3000/invite/project/b066a76ee
+    // const web3modal = new Web3Modal({ cacheProvider: true });
+    const loadUrl = useTypedSelector(selectUrl);
+    const navigate = useNavigate();
+    const dispatch = useTypedDispatch();
+    const search = useLocation().search;
+    const inviteCode = new URLSearchParams(search).get('invite');
+    localStorage.setItem('inviteCode', inviteCode || '');
+    const [url, setUrl] = useState(window.location.href.replace(window.location.origin, ''));
 
-    //   const { data } = await axios.get(
-    //     `${process.env.REACT_APP_API_URL}/app/project/invite/${
-    //       path[path.length - 1] || path[path.length - 2]
-    //     }/${getMemberId()}`,
-    //     {
-    //       headers: {
-    //         Authorization: `Bearer ${localStorage.getItem('jwt')}`,
-    //       },
-    //     }
-    //   );
-    //   if (data)
-    //     navigate(`/${data?.data?.link_id}/projects/${data?.data?.project_id}/board`);
-    // }
-    else {
-      navigate('/dashboard/1');
-    }
-  };
+    const routesFun = async () => {
+        const path = loadUrl!.split('/');
+        if (!!path[1] && checkIfValidUUID(path[1])) {
+            if (!!path[2] && path[2] === 'profile') {
+                navigate(`/${path[1]}/profile`);
+            } else {
+                //  path[1] = activeDAO.id;
+                dispatch(changeActiveDao({ activeDao: path[1] }));
+                let newPath: string;
+                if (path[2] === 'dashboard') newPath = path.slice(0, 4).join('/');
+                else if (path[2] === 'settings') newPath = path.slice(0, 4).join('/');
+                else if (path[2] === 'projects') newPath = path.slice(0, 8).join('/');
+                else if (path[2] === 'payments') newPath = path.slice(0, 8).join('/');
+                else if (path[2] === 'jobs') newPath = path.slice(0, 8).join('/');
+                else if (path[2] === 'applicants') newPath = path.slice(0, 8).join('/');
+                else newPath = path.slice(0, 3).join('/');
+                navigate(`${newPath}`);
+            }
+        } else if (!!path[1] && path[1] === 'jobs') {
+            navigate(`/jobs`);
+        }
+        // else if (path[1] === 'invite' && !!getMemberId()) {
+        //   //http://localhost:3000/invite/project/b066a76ee
 
-  const connectWallet = async () => {
-    try {
-      const web3Provider = await web3modal.connect();
-      dispatch(changeWeb3ModalProvider({ web3ModalProvider: web3Provider }));
-      const provider = new ethers.providers.Web3Provider(web3Provider);
-      const signer = provider.getSigner();
-      const account = await signer.getAddress();
-      console.log('provider:', provider);
-      store.dispatch(changeProvider({ provider: provider }));
-      store.dispatch(changeAccount({ account: account }));
-      localStorage.getItem('did');
-      const localData = localStorage.getItem('signUp');
-      const parsedData = JSON.parse(localData!);
-      const discord = parsedData.discord;
-      const activeDAO = store.getState().commonReducer.activeDao;
-      window.location.pathname !==
-        ('/gcaluser' ||
-          '/gcaldao' ||
-          '/githubuser' ||
-          '/githuborg' ||
-          '/notion' ||
-          '/discordtemp' ||
-          '/botstemp') &&
-        axios
-          .post(`${process.env.REACT_APP_GATEWAY}api/member/login`, {
-            walletAddress: account,
-            chainId: 10,
-            member: {
-              did: localStorage.getItem('did'),
-            },
-          })
-          .then(({ data: res }) => {
-            store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
-            localStorage.setItem('jwt', `${res?.data?.jwt}`);
-            localStorage.setItem(
-              'signUp',
-              JSON.stringify({
-                walletAddress: account,
-                member_id: res?.data?.member?.member_id || 'test',
-                discord: discord,
-              })
-            );
-            localStorage.setItem('account_type', res?.data?.member_type!);
+        //   const { data } = await axios.get(
+        //     `${process.env.REACT_APP_API_URL}/app/project/invite/${
+        //       path[path.length - 1] || path[path.length - 2]
+        //     }/${getMemberId()}`,
+        //     {
+        //       headers: {
+        //         Authorization: `Bearer ${localStorage.getItem('jwt')}`,
+        //       },
+        //     }
+        //   );
+        //   if (data)
+        //     navigate(`/${data?.data?.link_id}/projects/${data?.data?.project_id}/board`);
+        // }
+        else {
+            navigate('/dashboard/1');
+        }
+    };
 
-            store.dispatch(changeActiveDao({ activeDao: activeDAO }));
-            store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
+    const connectWallet = async () => {
+        try {
+            console.log(isError, isLoading, walletClient);
+            const provider = !isWalletLoading && walletClientToSigner(walletClient!);
+            console.log(provider);
+            // const web3Provider = await web3modal.connect();
+            // dispatch(changeWeb3ModalProvider({ web3ModalProvider: web3Provider }));
+            // const provider = new ethers.providers.Web3Provider(web3Provider);
+            if (!provider) return;
+            const signer = provider.getSigner();
+            const account = await signer.getAddress();
+            console.log('provider:', provider);
             store.dispatch(changeProvider({ provider: provider }));
             store.dispatch(changeAccount({ account: account }));
-            localStorage.setItem('jwt', `${res?.data?.jwt}`);
-            console.log('member does not exist', res?.data?.member?.member_id);
-            connectSocket(res?.data?.member?.member_id);
+            localStorage.getItem('did');
+            const localData = localStorage.getItem('signUp');
+            const parsedData = JSON.parse(localData!);
+            const discord = parsedData.discord;
+            const activeDAO = store.getState().commonReducer.activeDao;
+            window.location.pathname !==
+                ('/gcaluser' ||
+                    '/gcaldao' ||
+                    '/githubuser' ||
+                    '/githuborg' ||
+                    '/notion' ||
+                    '/discordtemp' ||
+                    '/botstemp') &&
+                axios
+                    .post(`${process.env.REACT_APP_GATEWAY}api/member/login`, {
+                        walletAddress: account,
+                        chainId: 10,
+                        member: {
+                            did: localStorage.getItem('did'),
+                        },
+                    })
+                    .then(({ data: res }) => {
+                        store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
+                        localStorage.setItem('jwt', `${res?.data?.jwt}`);
+                        localStorage.setItem(
+                            'signUp',
+                            JSON.stringify({
+                                walletAddress: account,
+                                member_id: res?.data?.member?.member_id || 'test',
+                                discord: discord,
+                            })
+                        );
+                        localStorage.setItem('account_type', res?.data?.member_type!);
 
-            mixpanel.register({
-              member_id: res?.data?.member?.member_id,
-              dao_id: activeDAO !== '' ? activeDAO : null,
-              timestamp: new Date().toUTCString(),
-            });
+                        store.dispatch(changeActiveDao({ activeDao: activeDAO }));
+                        store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
+                        store.dispatch(changeProvider({ provider: provider }));
+                        store.dispatch(changeAccount({ account: account }));
+                        localStorage.setItem('jwt', `${res?.data?.jwt}`);
+                        console.log('member does not exist', res?.data?.member?.member_id);
+                        connectSocket(res?.data?.member?.member_id);
 
-            window.analytics.identify(`${res?.data?.member?.member_id}`, {
-                email: res?.data?.member?.email,
-                id: res?.data?.member?.member_id,
-                name: res?.data?.member?.data?.name,
-                username: res?.data?.member?.username,
-                wallet_address: res?.data?.member?.default_wallet_address,
-            });
-            // store.dispatch({ type: 'socket/connect' });
+                        mixpanel.register({
+                            member_id: res?.data?.member?.member_id,
+                            dao_id: activeDAO !== '' ? activeDAO : null,
+                            timestamp: new Date().toUTCString(),
+                        });
 
-            return res;
-          })
-          .then((res: any) => {
-            if (!res?.data?.isOnboarded) {
-              dispatch(changeGoTo({goTo: res?.data?.goTo?.step}))
-              navigate('/signup');
-            } else if (url === '' || url === '/' || '/check' || '/jobs') {
-              store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
-              store.dispatch(changeProvider({ provider: provider }));
-              store.dispatch(changeAccount({ account: account }));
-              console.log(provider);
-              // routesFun();
-              if (!!loadUrl) {
-                loadUrl !== ('/check' || '/' || '/signup' || '/jobs' || '/login')
-                  ? navigate(loadUrl)
-                  : navigate('/dashboard/1');
-              }
-              // !!loadUrl ? loadUrl!=='/check' ? navigate(loadUrl) : navigate('/dashboard/1');
-            } else {
-              routesFun();
-            }
-          })
-          .catch((err) => {
+                        window.analytics.identify(`${res?.data?.member?.member_id}`, {
+                            email: res?.data?.member?.email,
+                            id: res?.data?.member?.member_id,
+                            name: res?.data?.member?.data?.name,
+                            username: res?.data?.member?.username,
+                            wallet_address: res?.data?.member?.default_wallet_address,
+                        });
+                        // store.dispatch({ type: 'socket/connect' });
+
+                        return res;
+                    })
+                    .then((res: any) => {
+                        if (!res?.data?.isOnboarded) {
+                            dispatch(changeGoTo({ goTo: res?.data?.goTo?.step }));
+                            navigate('/signup');
+                        } else if (url === '' || url === '/' || '/check' || '/jobs') {
+                            store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
+                            store.dispatch(changeProvider({ provider: provider }));
+                            store.dispatch(changeAccount({ account: account }));
+                            console.log(provider);
+                            // routesFun();
+                            if (!!loadUrl) {
+                                loadUrl !== ('/check' || '/' || '/signup' || '/jobs' || '/login')
+                                    ? navigate(loadUrl)
+                                    : navigate('/dashboard/1');
+                            }
+                            // !!loadUrl ? loadUrl!=='/check' ? navigate(loadUrl) : navigate('/dashboard/1');
+                        } else {
+                            routesFun();
+                        }
+                    })
+                    .catch((err) => {
+                        console.error(err);
+
+                        navigate('/login');
+                    });
+        } catch (err) {
+            // console.log(res);
             console.error(err);
-
             navigate('/login');
-          });
-    } catch (err) {
-      // console.log(res);
-      console.error(err);
-      navigate('/login');
-    }
-  };
+        }
+    };
 
-  useEffect(() => {
-    if (window.location.pathname.split('/')[2] === 'form') {
-      navigate(window.location.pathname);
-    } else {
-      connectWallet();
-      const member_id = getMemberId();
-      if (!!member_id) connectSocket(member_id);
-    }
+    useEffect(() => {
+        if (window.location.pathname.split('/')[2] === 'form') {
+            navigate(window.location.pathname);
+        } else if (isConnected && walletClient) {
+            connectWallet();
+            const member_id = getMemberId();
+            if (!!member_id) connectSocket(member_id);
+        } else if (isConnected === false) {
+            navigate('/login');
+        }
+        // if (member_id) store.dispatch({ type: 'socket/connect' });
+    }, [walletClient, isConnected]);
 
-    // if (member_id) store.dispatch({ type: 'socket/connect' });
-  }, []);
-
-  return (
-    <>
-      <Loader />
-    </>
-  );
+    return (
+        <>
+            <Loader />
+        </>
+    );
 };
 
 export default ConnectWalletComp;
