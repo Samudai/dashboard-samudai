@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { BountyResponse, OpportunityResponse, Task, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import { BountyResponse, JobPayout, OpportunityResponse, Task, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import { v4 as uuidv4 } from 'uuid';
 import { useLazyGetTaskDetailsQuery } from 'store/services/projects/tasks';
@@ -7,7 +7,9 @@ import Popup from 'components/@popups/components/Popup/Popup';
 import CloseButton from 'ui/@buttons/Close/Close';
 import { JobCard } from './components';
 import css from './projects-post-job.module.scss';
-import { PayoutCurrency } from 'components/payout/types';
+import { IBountyPayout, IPayout, PayoutCurrency } from 'components/payout/types';
+import { getPositions } from 'components/payout/lib';
+import Button from 'ui/@buttons/Button/Button';
 
 interface ProjectsPostJobProps {
     data: Task;
@@ -27,7 +29,10 @@ export interface ITaskJob {
     id: string;
     type: 'Task' | 'Bounties';
     skills: string[];
-    payouts: ITaskPayout[];
+    applicantCount?: number;
+    payouts: IPayout[];
+    winnerCount?: number;
+    bountyPayouts: IBountyPayout[];
 }
 
 const getDefaultJob = (): ITaskJob => ({
@@ -35,13 +40,30 @@ const getDefaultJob = (): ITaskJob => ({
     type: 'Task',
     skills: [],
     payouts: [],
+    bountyPayouts: [],
 });
+
+export const filterUniqueRanks = (arr?: JobPayout[]) => {
+        if (!arr) return undefined;
+        const uniqueRanks = new Set();
+        const result = [];
+
+        for (const obj of arr) {
+            if (!uniqueRanks.has(obj.rank)) {
+                uniqueRanks.add(obj.rank);
+                result.push(obj);
+            }
+        }
+
+        return result;
+    }
 
 export const ProjectsPostJob: React.FC<ProjectsPostJobProps> = ({ data, onClose, opportunity, bounty }) => {
     const [jobs, setJobs] = useState<ITaskJob[]>([getDefaultJob()]);
     const [taskData, setTaskData] = useState<TaskResponse>(data!);
     const [getDetails] = useLazyGetTaskDetailsQuery();
     const [isEdit, setIsEdit] = useState(true);
+    const positions = getPositions();
 
     const fetchTask = async () => {
         localStorage.setItem('_taskid', data.task_id!);
@@ -77,12 +99,14 @@ export const ProjectsPostJob: React.FC<ProjectsPostJobProps> = ({ data, onClose,
                 id: opportunity.job_id,
                 type: 'Task',
                 skills: opportunity.skills,
-                payouts: opportunity?.payout?.map(item => ({
-                    amount: String(item.payout_amount),
+                applicantCount: opportunity.req_people_count,
+                payouts: filterUniqueRanks(opportunity?.payout)?.map(item => ({
+                    amount: String(item.payout_amount * opportunity.req_people_count),
                     currency: item.payout_currency,
-                    provider: {} as Provider,
-                    providerId: item.provider_id,
-                })) || []
+                    provider: item.provider_id,
+                    id: item.payout_id
+                })) || [],
+                bountyPayouts: []
             }]);
             setIsEdit(false);
         } else if (bounty) {
@@ -90,29 +114,24 @@ export const ProjectsPostJob: React.FC<ProjectsPostJobProps> = ({ data, onClose,
                 id: bounty.bounty_id,
                 type: 'Bounties',
                 skills: bounty?.skills || [],
-                payouts: bounty?.payout?.map(item => ({
-                    amount: String(item.payout_amount),
-                    currency: item.payout_currency,
-                    provider: {} as Provider,
-                    providerId: item.provider_id,
+                payouts: [],
+                winnerCount: bounty.winner_count,
+                bountyPayouts: bounty?.payout?.map((item, index) => ({
+                    id: item.payout_id,
+                    position: index + 1,
+                    transactions: [
+                        {
+                            id: item.payout_id,
+                            provider: item.provider_id,
+                            amount: item.payout_amount,
+                            currency: item.payout_currency,
+                        },
+                    ],
                 })) || []
             }]);
             setIsEdit(false);
         }
     }, [opportunity, bounty])
-
-    const totalPayout = useMemo(() => {
-        const total: Record<string, number> = {};
-
-        for (let { payouts } of jobs) {
-            for (let { currency, amount } of payouts) {
-                if (!+amount) continue;
-                total[currency.name] = total[amount] ? total[currency.name] + +amount : +amount;
-            }
-        }
-
-        return Object.entries(total);
-    }, [jobs]);
 
     return (
         <Popup className={css.creator} dataParentId="post_as_job_sidebar">
@@ -120,38 +139,12 @@ export const ProjectsPostJob: React.FC<ProjectsPostJobProps> = ({ data, onClose,
                 <h2 className={css.creator_title}>Post a Job</h2>
                 <CloseButton className={css.creator_closeBtn} onClick={onClose} />
             </div>
-            <div className={css.creator_content}>
-                <h3 className={css.title}>Task</h3>
-                <ul className={css.creator_content_list}>
-                    <JobCard 
-                        taskData={taskData} 
-                        data={jobs[0]} 
-                        onChange={onChangeJob}
-                        edit={isEdit}
-                    />
-                </ul>
-            </div>
-            <div className={css.creator_total}>
-                <h3 className={css.creator_content_title}>Total Payout</h3>
-                {totalPayout.length === 0 && (
-                    <div className={css.creator_total_row}>
-                        <p>Total Payout</p>
-                        <p>----</p>
-                    </div>
-                )}
-                {totalPayout.length > 0 &&
-                    totalPayout.map(([currency, count]) => (
-                        <div className={css.creator_total_row}>
-                            <p>{currency} Payout</p>
-                            <p>{count}</p>
-                        </div>
-                    ))}
-            </div>
-            {/* <div className={css.creator_controls}>
-                <Button className={css.creator_confirmBtn} color="green">
-                    <span>Post Jobs</span>
-                </Button>
-            </div> */}
+            <JobCard 
+                taskData={taskData} 
+                data={jobs[0]} 
+                onChange={onChangeJob}
+                edit={isEdit}
+            />
         </Popup>
     );
 };
