@@ -452,12 +452,12 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
             sender_safe_owner : safeOwners,
             receiver: address, //TODO fetch UUID of receive from backend
             value: {
-              currency: currency.currency,
+              currency: currency,
               amount: bounty,
               contract_address: currency.token_address || '',
             },
             dao_id: daoid!,
-            transaction_hash:
+            safe_transaction_hash:
               provider.name === 'gnosis'
                 ? transaction_hash.safeTxHash
                 : provider.name === 'parcel'
