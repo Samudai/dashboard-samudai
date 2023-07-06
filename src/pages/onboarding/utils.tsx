@@ -1,0 +1,114 @@
+import React, { useEffect } from 'react';
+import { ConnectButton } from '@rainbow-me/rainbowkit';
+import { providers } from 'ethers';
+import { useAccount, useConnect } from 'wagmi';
+import { type WalletClient, useWalletClient } from 'wagmi';
+import { mainnet } from 'wagmi/chains';
+import css from './onboarding.module.scss';
+
+export function walletClientToSigner(walletClient: WalletClient) {
+    const { account, chain, transport } = walletClient;
+    const network = {
+        chainId: chain.id,
+        name: chain.name,
+        ensAddress: chain.contracts?.ensRegistry?.address,
+    };
+    const provider = new providers.Web3Provider(transport, network);
+    return provider;
+}
+
+export const LoginComp = () => {
+    const { connector: activeConnector, isConnected } = useAccount();
+    const { connect, connectors, error, isLoading, pendingConnector } = useConnect({
+        chainId: mainnet.id,
+    });
+
+    useEffect(() => {
+        console.log('activeConnector', activeConnector);
+        console.log('isConnected', isConnected);
+        console.log('connectors', connectors);
+        console.log('error', error);
+        console.log('isLoading', isLoading);
+        console.log('pendingConnector', pendingConnector);
+    }, [isConnected]);
+
+    return (
+        <>
+            <ConnectButton.Custom>
+                {({
+                    account,
+                    chain,
+                    openAccountModal,
+                    openChainModal,
+                    openConnectModal,
+                    authenticationStatus,
+                    mounted,
+                }) => {
+                    // Note: If your app doesn't use authentication, you
+                    // can remove all 'authenticationStatus' checks
+                    const ready = mounted && authenticationStatus !== 'loading';
+                    const connected =
+                        ready &&
+                        account &&
+                        chain &&
+                        (!authenticationStatus || authenticationStatus === 'authenticated');
+
+                    return (
+                        <div
+                            {...(!ready && {
+                                'aria-hidden': true,
+                                style: {
+                                    opacity: 0,
+                                    pointerEvents: 'none',
+                                    userSelect: 'none',
+                                },
+                            })}
+                        >
+                            {(() => {
+                                if (!connected) {
+                                    return (
+                                        <button
+                                            className={css.connect_btn}
+                                            onClick={openConnectModal}
+                                        >
+                                            <img src="/img/onboarding/metamask.png" alt="icon" />
+                                            <span className={css.connect_text}>
+                                                Login with Metamask
+                                            </span>
+                                        </button>
+                                    );
+                                }
+
+                                if (chain.unsupported) {
+                                    return (
+                                        <button
+                                            className={css.connect_btn}
+                                            onClick={openChainModal}
+                                        >
+                                            <img src="/img/onboarding/metamask.png" alt="icon" />
+                                            <span className={css.connect_text}>Wrong Network</span>
+                                        </button>
+                                    );
+                                }
+
+                                return (
+                                    <div style={{ display: 'flex', gap: 12 }}>
+                                        <button
+                                            className={css.connect_btn}
+                                            onClick={openAccountModal}
+                                        >
+                                            <img src="/img/onboarding/metamask.png" alt="icon" />
+                                            <span className={css.connect_text}>
+                                                Connected to {account.displayName}
+                                            </span>
+                                        </button>
+                                    </div>
+                                );
+                            })()}
+                        </div>
+                    );
+                }}
+            </ConnectButton.Custom>
+        </>
+    );
+};

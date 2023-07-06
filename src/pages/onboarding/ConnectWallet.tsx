@@ -1,31 +1,41 @@
-import css from './onboarding.module.scss';
-import Sprite from 'components/sprite';
-import { useLoginMutation } from 'store/services/Login/login';
-import { toast } from 'utils/toast';
-import { useTypedDispatch } from 'hooks/useStore';
+import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Web3Modal from 'web3modal';
-import { changeAccount, changeJwt, changeProvider, changeUrl, changeWeb3ModalProvider } from 'store/features/common/slice';
+import { isActiveMark } from '../../components/editor/lib/utils/mark';
 import { ethers } from 'ethers';
+import { check } from 'prettier';
+import { useAccount, useWalletClient } from 'wagmi';
+import Web3Modal from 'web3modal';
 import { changeDiscordData, changeGoTo } from 'store/features/Onboarding/slice';
-import { getMemberId } from 'utils/utils';
-import mixpanel from 'utils/mixpanel/mixpanelInit';
+import {
+    changeAccount,
+    changeJwt,
+    changeProvider,
+    changeUrl,
+    changeWeb3ModalProvider,
+} from 'store/features/common/slice';
+import { useLoginMutation } from 'store/services/Login/login';
+import { useTypedDispatch } from 'hooks/useStore';
+import Sprite from 'components/sprite';
 import { ceramicInit } from 'utils/ceramic/ceramic';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
+import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
+import { LoginComp, walletClientToSigner } from './utils';
+import css from './onboarding.module.scss';
 
-const ConnectWallet = () => {
+const ConnectWallet: React.FC = () => {
+    const { connector: activeConnector, isConnected } = useAccount();
+    const { data: walletClient, isError, isLoading } = useWalletClient({ chainId: 1 });
     const dispatch = useTypedDispatch();
     const web3modal = new Web3Modal({ cacheProvider: true });
     const navigate = useNavigate();
     const inviteCode = localStorage.getItem('inviteCode');
 
     const [login] = useLoginMutation();
-    
-    const ConnectWalletHandler = async () => {
+
+    const ConnectWalletHandler = async (provider: ethers.providers.Web3Provider) => {
         localStorage.removeItem('discord bot');
         try {
-            const web3Provider = await web3modal.connect();
-            dispatch(changeWeb3ModalProvider({ web3ModalProvider: web3Provider }));
-            const provider = new ethers.providers.Web3Provider(web3Provider);
             const signer = provider.getSigner();
             const ceramic = await ceramicInit(signer);
             if (ceramic !== null) {
@@ -73,9 +83,12 @@ const ConnectWallet = () => {
                                 dispatch(changeDiscordData({ discord: discordGuilds }));
                                 dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
                                 localStorage.setItem('jwt', `${res?.data?.jwt}`);
-                                sessionStorage.setItem('memberInfo', JSON.stringify(res?.data?.member));
+                                sessionStorage.setItem(
+                                    'memberInfo',
+                                    JSON.stringify(res?.data?.member)
+                                );
                                 if (res?.data?.goTo?.step! >= 2) {
-                                    dispatch(changeGoTo({goTo: res?.data?.goTo?.step}))
+                                    dispatch(changeGoTo({ goTo: res?.data?.goTo?.step }));
                                     navigate('/signup');
                                 }
                             } else {
@@ -84,10 +97,14 @@ const ConnectWallet = () => {
                                 localStorage.setItem('jwt', `${res?.data?.jwt}`);
                                 dispatch(
                                     changeUrl({
-                                        url: !isContributor ? '/dashboard/1' : `/${getMemberId()}/profile`,
+                                        url: !isContributor
+                                            ? '/dashboard/1'
+                                            : `/${getMemberId()}/profile`,
                                     })
                                 );
-                                navigate(!isContributor ? '/dashboard/1' : `/${getMemberId()}/profile`);
+                                navigate(
+                                    !isContributor ? '/dashboard/1' : `/${getMemberId()}/profile`
+                                );
                             }
                             mixpanel.time_event('signup');
                             mixpanel.time_event('connect_wallet');
@@ -101,6 +118,15 @@ const ConnectWallet = () => {
             console.error(err);
         }
     };
+
+    useEffect(() => {
+        if (isConnected && walletClient) {
+            console.log(isError, isLoading, walletClient);
+            const provider = walletClient && walletClientToSigner(walletClient);
+            console.log(provider);
+            provider && ConnectWalletHandler(provider!);
+        } 
+    }, [isConnected, walletClient]);
 
     return (
         <div className={css.root}>
@@ -116,23 +142,17 @@ const ConnectWallet = () => {
                 </a>
 
                 <div className={css.connect_modal}>
-                    <div className={css.connect_title}>
-                        WALLET LOGIN
-                    </div>
-                    <div className={css.connect_subtitle}>
-                        Glad you’re here!
-                    </div>
-                    <button className={css.connect_btn} onClick={ConnectWalletHandler}>
-                        <img src='/img/onboarding/metamask.png' alt='icon' />
-                        <span className={css.connect_text}>
-                            Login with Metamask
-                        </span>
-                    </button>
+                    <div className={css.connect_title}>WALLET LOGIN</div>
+                    <div className={css.connect_subtitle}>Glad you’re here!</div>
+                    <LoginComp />
+                    {/* <button className={css.connect_btn} onClick={ConnectWalletHandler}>
+                        <img src="/img/onboarding/metamask.png" alt="icon" />
+                        <span className={css.connect_text}>Login with Metamask</span>
+                    </button> */}
                 </div>
-
             </div>
         </div>
     );
-}
+};
 
 export default ConnectWallet;
