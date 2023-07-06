@@ -23,6 +23,7 @@ import { onClick as onClickAnalyticsHook } from 'utils/analytics';
 import listenNotification, { listenPushNotification } from 'utils/notification/listenNotification';
 import { getMemberId } from 'utils/utils';
 import '@rainbow-me/rainbowkit/styles.css';
+import "@lottiefiles/lottie-player";
 
 const socket = store.getState().commonReducer.socket;
 

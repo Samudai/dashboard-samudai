@@ -145,6 +145,7 @@ export const Projects: React.FC = () => {
                     <Button 
                         className="pr-empty__createBtn"
                         color="orange-outlined"
+                        onClick={() => navigate(`/${daoid}/projects`)}
                     >
                         <span>Create a Project</span>
                     </Button>

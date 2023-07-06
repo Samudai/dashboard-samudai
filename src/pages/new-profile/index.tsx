@@ -24,10 +24,13 @@ import Invite from 'components/UserProfile/InvitePopUp';
 import Button from 'ui/@buttons/Button/Button';
 import Sprite from 'components/sprite';
 import { useNavigate } from 'react-router-dom';
+import { useProgress } from 'hooks/use-progress';
+import { PointAnimation } from 'ui/point-animation';
 
 const Profile: React.FC = () => {
-    const { userData, contributorProgress } = useProfile();
+    const { userData } = useProfile();
     const navigate = useNavigate();
+    const { contributorProgress } = useProgress();
 
     const isMyProfile = userData?.member.member_id === getMemberId();
     const inviteModal = usePopup();
@@ -47,6 +50,9 @@ const Profile: React.FC = () => {
                     ]}
                     breadcrumbsComp={
                         <div className={css.contributor_btn_container }>
+                            {contributorProgress === 2 && (
+                               <PointAnimation className={css.point_left} />
+                            )}
                             <button className={css.contributor_inviteBtn} onClick={inviteModal.open}>
                                 <PersonAddIcon />
                                 <span>Invite</span>
@@ -58,6 +64,9 @@ const Profile: React.FC = () => {
                                 >
                                     <Sprite url="/img/sprite.svg#edit-pen" />
                                 </button>
+                            )}
+                            {contributorProgress === 1 && (
+                               <PointAnimation className={css.point_right} />
                             )}
                         </div>
                     }

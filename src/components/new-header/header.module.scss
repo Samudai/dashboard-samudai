@@ -25,6 +25,14 @@
     align-items: center;
     // transition: background .2s ease-in-out;;
 
+    .point {
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translate(35%, -50%);
+        // z-index: 2;
+    }
+
     &Active a span {
         color: $clr-green;
     }

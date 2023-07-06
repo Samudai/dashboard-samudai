@@ -13,15 +13,19 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import { HeaderNavSubLink } from 'components/new-header/lib/getHeaderNav';
 import css from './header-nav.module.scss';
 import { JoinDaoModal } from 'components/@pages/new-onboarding/ui/join-dao-modal';
+import { getActiveNav } from 'components/new-header/lib';
+import { useProgress } from 'hooks/use-progress';
+import { PointAnimation } from 'ui/point-animation';
 
 interface HeaderNavProps {
     daoId: string;
     accountId: string;
     links: HeaderNavSubLink[];
     name?: string;
+    currLink?: ReturnType<typeof getActiveNav>;
 }
 
-export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links, name }) => {
+export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links, name, currLink }) => {
     // const { daoid: currentDaoId } = useParams();
     const currentDaoId = useTypedSelector(selectActiveDao);
     const currentAccess = useTypedSelector(selectAccess);
@@ -29,6 +33,8 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links, n
     const trialDashboard = useTypedSelector(selectTrialDashboard);
     const joinDaoModal = usePopup();
     const discordModal = usePopup();
+
+    const { contributorProgress } = useProgress();
 
     if (!links.length) return null;
 
@@ -54,6 +60,18 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links, n
                                         data-analytics-click={`header_nav_${link.name}`}
                                     >
                                         <span>{link.name}</span>
+                                        {currLink?.groupName === 'Discovery' &&
+                                            contributorProgress === 3 &&
+                                                link.name === 'Contributor' && (
+                                                    <PointAnimation className={css.point} />
+                                                )
+                                        }
+                                        {currLink?.groupName === 'Jobs' &&
+                                            contributorProgress === 4 &&
+                                                link.name === 'Task' && (
+                                                    <PointAnimation className={css.point} />
+                                                )
+                                        }
                                     </NavLink>
                                 </React.Fragment>
                             )
@@ -75,6 +93,18 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links, n
                                         data-analytics-click={`header_nav_${link.name}`}
                                     >
                                         <span>{link.name}</span>
+                                        {currLink?.groupName === 'Discovery' &&
+                                            contributorProgress === 3 &&
+                                                link.name === 'Contributor' && (
+                                                    <PointAnimation className={css.point} />
+                                                )
+                                        }
+                                        {currLink?.groupName === 'Jobs' &&
+                                            contributorProgress === 4 &&
+                                                link.name === 'Task' && (
+                                                    <PointAnimation className={css.point} />
+                                                )
+                                        }
                                     </NavLink>
                                 )}
                                 {link.type === 'link' &&

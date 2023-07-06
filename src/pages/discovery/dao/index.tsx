@@ -14,12 +14,17 @@ import Sprite from 'components/sprite';
 import Button from 'ui/@buttons/Button/Button';
 import Head from 'ui/head';
 import css from './dao.module.scss';
+import { PointAnimation } from 'ui/point-animation';
+import { useProgress } from 'hooks/use-progress';
+
 
 const Dao = () => {
     const { daoData, isMember } = useFetchDao();
     const navigate = useNavigate();
     const access =
         useTypedSelector(selectAccessList)[daoData?.dao_id!] === AccessEnums.AccessType.MANAGE_DAO;
+
+    const { daoProgress } = useProgress();
 
     return (
         <div className={css.dao} data-analytics-page="discovery_dao">
@@ -69,6 +74,10 @@ const Dao = () => {
                             >
                                 <Sprite url="/img/sprite.svg#edit-pen" />
                             </button>
+                        )}
+
+                        {access && daoProgress === 2 && (
+                            <PointAnimation className={css.point} />
                         )}
                     </div>
                 </div>

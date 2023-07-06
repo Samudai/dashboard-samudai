@@ -62,6 +62,16 @@
     }
 }
 
+.point {
+    &_left {
+        margin-right: 18px;
+    }
+
+    &_right {
+        margin-left: 24px;
+    }
+}
+
 .col {
     width: calc(50% - 40px);
 }

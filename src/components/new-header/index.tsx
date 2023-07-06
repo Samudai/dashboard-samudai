@@ -35,6 +35,7 @@ import { ClaimNFTModal } from 'components/@pages/new-onboarding/ui/claim-nft-mod
 import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import { DaoProgressBar } from './ui/progress-bar/DaoProgressBar';
 import { ContributorProgressBar } from './ui/progress-bar/ContributorProgressBar';
+import { PointAnimation } from 'ui/point-animation';
 
 const nav = getHeaderNav();
 const profileNav = getProfileNav();
@@ -218,6 +219,21 @@ const Header: React.FC = () => {
                                 >
                                     {item.icon && <item.icon />}
                                     <span>{item.name}</span>
+                                    {item.name === 'Discovery' 
+                                        && contributorProgress === 3 
+                                        && currLink?.groupName !== 'Discovery'
+                                        && (
+                                        <PointAnimation className={css.point} />
+                                    )}
+                                    {item.name === 'Jobs' && (contributorProgress === 4 || daoProgress === 5) && (
+                                        <PointAnimation className={css.point} />
+                                    )}
+                                    {item.name === 'Workspace' 
+                                        && daoProgress === 3
+                                        && currLink?.groupName !== 'Workspace'
+                                        && (
+                                            <PointAnimation className={css.point} />
+                                        )}
                                 </button>
                             ))}
                     </nav>
@@ -280,6 +296,7 @@ const Header: React.FC = () => {
             </div>
             <HeaderNav
                 daoId={activeDao}
+                currLink={currLink}
                 accountId={accountData?.data?.member_id || ''}
                 links={currLink.links}
                 name={currLink.groupName}

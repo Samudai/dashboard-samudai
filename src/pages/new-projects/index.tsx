@@ -20,6 +20,8 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import IncreaseIcon from 'ui/SVG/chart/IncreaseIcon';
 import Head from 'ui/head';
 import css from './projects.module.scss';
+import { useProgress } from 'hooks/use-progress';
+import { PointAnimation } from 'ui/point-animation';
 
 const Projects: React.FC = () => {
     const { isLoading, fetchProjects } = useFetchProjects();
@@ -30,6 +32,7 @@ const Projects: React.FC = () => {
     const createModal = usePopup();
     const { daoid } = useParams();
     const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
+    const { daoProgress } = useProgress();
 
     const access = useMemo(
         () =>
@@ -69,6 +72,10 @@ const Projects: React.FC = () => {
                             <span>3.1%</span>
                         </p>
                     </div> */}
+
+                    {access && daoProgress === 4 && (
+                        <PointAnimation className={css.point} />
+                    )}
 
                     {access && (
                         <div className={css.projects_controls}>
