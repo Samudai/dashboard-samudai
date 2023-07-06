@@ -390,7 +390,7 @@ export const projectApi = createApi({
     }),
     DeleteTask: builder.mutation<any, string>({
       query: (id) => ({
-        url: `/api/task/${id}`,
+        url: `/api/task/delete/${id}`,
         method: 'DELETE',
       }),
       invalidatesTags: ['Task'],
