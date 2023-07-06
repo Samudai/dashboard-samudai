@@ -12,6 +12,7 @@
 .nav_item {
     font: $font16;
     color: #cbcbcb;
+    position: relative;
 
     &:global(.active) {
         color: $clr-green;
@@ -20,6 +21,13 @@
 
     + .nav_item {
         margin-left: 60px;
+    }
+
+    .point {
+        position: absolute;
+        left: 100%;
+        top: 50%;
+        transform: translate(20%, -50%);
     }
 }
 .nav_container {

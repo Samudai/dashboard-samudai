@@ -8,6 +8,10 @@
             transform: scaleY(-1);
         }
     }
+    
+    +.item {
+        margin-top: 16px;
+    }
 }
 .item_button {
     display: flex;
