@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { AccessEnums, ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import { selectTrialDashboard } from 'store/features/Onboarding/slice';
 import {
     changeContributorProgress,
@@ -47,10 +47,12 @@ export const useProgress = () => {
             //     });
             // }
             dispatch(changeDaoProgress({ daoProgress: daoProgressData }));
-            Object.values(daoProgressData).forEach((item) => {
-                if (item) level = level + 1;
-                else return;
-            });
+            for (const key in ActivityEnums.DAOItems) {
+                const value = ActivityEnums.DAOItems[key as keyof typeof ActivityEnums.DAOItems];
+                if (daoProgressData[value]) {
+                    level = level + 1;
+                } else break;
+            }
         }
         return level + 1;
     }, [daoProgressResponse, accountData, memberType]);
@@ -70,10 +72,12 @@ export const useProgress = () => {
             //     });
             // }
             dispatch(changeContributorProgress({ contributorProgress: contributorProgressData }));
-            Object.values(contributorProgressData).forEach((item) => {
-                if (item) level = level + 1;
-                else return;
-            });
+            for (const key in ActivityEnums.ContributorItems) {
+                const value = ActivityEnums.ContributorItems[key as keyof typeof ActivityEnums.ContributorItems];
+                if (contributorProgressData[value]) {
+                    level = level + 1;
+                } else break;
+            }
         }
         return level + 1;
     }, [contributorProgressResponse, accountData, memberType]);
@@ -82,5 +86,6 @@ export const useProgress = () => {
         daoProgress,
         contributorProgress,
         trialDashboard,
+        memberType,
     };
 };

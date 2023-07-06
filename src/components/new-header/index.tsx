@@ -219,21 +219,26 @@ const Header: React.FC = () => {
                                 >
                                     {item.icon && <item.icon />}
                                     <span>{item.name}</span>
-                                    {item.name === 'Discovery' 
+                                    {item.name === 'Workspace'
+                                        && memberType === 'admin'
+                                        && (daoProgress === 1 || daoProgress === 2 || daoProgress === 3)
+                                        && currLink?.groupName !== 'Workspace'
+                                        && (
+                                            <PointAnimation className={css.point} />
+                                    )}
+                                    {item.name === 'Discovery'
+                                        && memberType === 'contributor'
                                         && contributorProgress === 3 
                                         && currLink?.groupName !== 'Discovery'
                                         && (
                                         <PointAnimation className={css.point} />
                                     )}
-                                    {item.name === 'Jobs' && (contributorProgress === 4 || daoProgress === 5) && (
+                                    {item.name === 'Jobs' && (
+                                        (memberType === 'contributor' && contributorProgress === 4) 
+                                        || (memberType === 'admin' && daoProgress === 5))
+                                        && currLink?.groupName !== 'Jobs' && (
                                         <PointAnimation className={css.point} />
                                     )}
-                                    {item.name === 'Workspace' 
-                                        && daoProgress === 3
-                                        && currLink?.groupName !== 'Workspace'
-                                        && (
-                                            <PointAnimation className={css.point} />
-                                        )}
                                 </button>
                             ))}
                     </nav>
@@ -291,6 +296,12 @@ const Header: React.FC = () => {
                         }}
                     >
                         <HeaderUser />
+                        {memberType === 'contributor' 
+                        && currLink?.groupName !== 'Account'
+                        && (contributorProgress === 1 || contributorProgress === 2) 
+                        && (
+                               <PointAnimation className={css.point_right} />
+                        )}
                     </div>
                 </div>
             </div>
@@ -299,7 +310,6 @@ const Header: React.FC = () => {
                 currLink={currLink}
                 accountId={accountData?.data?.member_id || ''}
                 links={currLink.links}
-                name={currLink.groupName}
             />
             {memberType === 'contributor' && !trialDashboard && (
                 <ContributorProgressBar

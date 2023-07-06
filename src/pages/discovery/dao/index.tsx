@@ -24,7 +24,7 @@ const Dao = () => {
     const access =
         useTypedSelector(selectAccessList)[daoData?.dao_id!] === AccessEnums.AccessType.MANAGE_DAO;
 
-    const { daoProgress } = useProgress();
+    const { daoProgress, memberType } = useProgress();
 
     return (
         <div className={css.dao} data-analytics-page="discovery_dao">
@@ -76,7 +76,7 @@ const Dao = () => {
                             </button>
                         )}
 
-                        {access && daoProgress === 2 && (
+                        {access && memberType === 'admin' && daoProgress === 1 && (
                             <PointAnimation className={css.point} />
                         )}
                     </div>

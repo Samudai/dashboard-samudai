@@ -30,7 +30,7 @@ import { PointAnimation } from 'ui/point-animation';
 const Profile: React.FC = () => {
     const { userData } = useProfile();
     const navigate = useNavigate();
-    const { contributorProgress } = useProgress();
+    const { contributorProgress, memberType } = useProgress();
 
     const isMyProfile = userData?.member.member_id === getMemberId();
     const inviteModal = usePopup();
@@ -50,7 +50,7 @@ const Profile: React.FC = () => {
                     ]}
                     breadcrumbsComp={
                         <div className={css.contributor_btn_container }>
-                            {contributorProgress === 2 && (
+                            {memberType === 'contributor' && contributorProgress === 2 && (
                                <PointAnimation className={css.point_left} />
                             )}
                             <button className={css.contributor_inviteBtn} onClick={inviteModal.open}>
@@ -65,7 +65,7 @@ const Profile: React.FC = () => {
                                     <Sprite url="/img/sprite.svg#edit-pen" />
                                 </button>
                             )}
-                            {contributorProgress === 1 && (
+                            {memberType === 'contributor' && contributorProgress === 1 && (
                                <PointAnimation className={css.point_right} />
                             )}
                         </div>
