@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ActivityPopup } from './components';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { selectAccessList } from 'store/features/common/slice';
 import { useLazyGetActivityQuery } from 'store/services/Dashboard/dashboard';
@@ -12,6 +11,7 @@ import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
 import Button from 'ui/@buttons/Button/Button';
 import { getTime } from 'utils/utils';
+import { ActivityPopup } from './components';
 import { ActivityItem, ActivitySkeleton } from './components';
 import './activity.scss';
 
@@ -112,7 +112,7 @@ export const Activity: React.FC = () => {
     }, [daoid]);
 
     return (
-        <Block className="activity">
+        <Block className="activity" data-analytics-parent="activity-widget">
             <Block.Header>
                 <Block.Title>Recent Activity</Block.Title>
                 {data.length > 0 && <Block.Link onClick={open} />}
@@ -154,6 +154,7 @@ export const Activity: React.FC = () => {
                                     className="act-empty__addBtn"
                                     color="orange-outlined"
                                     onClick={() => navigate(`/${daoid}/projects`)}
+                                    data-analytics-click="activity_view_button_click"
                                 >
                                     <span>Create a Project</span>
                                 </Button>

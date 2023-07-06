@@ -187,7 +187,7 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                                     <span className={css.info_tokens_val}>{payout[0].value}</span>
                                 )} */}
                             </div>
-                            <p className={css.info_label}>Payout</p>
+                            <p className={css.info_label}>{type === 'task' ? 'Per Contributor' : 'Payout'}</p>
                         </JobsCardPayout>
                     )}
                 </li>

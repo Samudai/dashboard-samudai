@@ -21,8 +21,8 @@ import Button from 'ui/@buttons/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import Head from 'ui/head';
 import sendNotification from 'utils/notification/sendNotification';
-import './payments.scss';
 import { getMemberId } from 'utils/utils';
+import './payments.scss';
 
 const Payments: React.FC = (props) => {
     const activeDao = useTypedSelector(selectActiveDao);
@@ -74,7 +74,8 @@ const Payments: React.FC = (props) => {
                         id: res.data?.data?.payment_id!,
                         // id: paymentMock.payment_id,
                     },
-                    type: NotificationsEnums.SocketEventsToServicePayment.PAYMENT_CREATED_NOTIFICATION,
+                    type: NotificationsEnums.SocketEventsToServicePayment
+                        .PAYMENT_CREATED_NOTIFICATION,
                 });
             });
     };
@@ -90,13 +91,17 @@ const Payments: React.FC = (props) => {
 
     return (
         <div className="page-payments" data-analytics-page="payments">
-            <Head breadcrumbs={[{ name: 'Workspace' }, { name: 'Payments' }]}>
+            <Head
+                breadcrumbs={[{ name: 'Workspace' }, { name: 'Payments' }]}
+                data-analytics-parent="payments_parent"
+            >
                 <div className="page-payments__head">
                     <Head.Title title="Payments" />
 
-                    <Button 
-                        onClick={addPayment.open} 
+                    <Button
+                        onClick={addPayment.open}
                         color="green"
+                        data-analytics-click="create_new_payment_btn"
                     >
                         <PlusIcon />
                         <span>New Payment</span>

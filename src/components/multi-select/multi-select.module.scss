@@ -98,6 +98,8 @@
     top: 100%;
     z-index: 2;
     padding: 20px 15px;
+    height: 140px;
+    overflow: auto;
 }
 .minput_hint_item {
     font: 400 14px/1 $lato;

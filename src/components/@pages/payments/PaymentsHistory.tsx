@@ -508,10 +508,11 @@ const PaymentsHistory: React.FC = () => {
         const fn = async () => {
             await refetchAwaitingPayments();
             setAwaitingPayments(awaitingPaymentsData?.data || []);
-            console.log(isAwaitingSuccess, awaitingPayments, !!Tabs['Initiate Payments']);
         };
         fn();
     }, [isAwaitingSuccess]);
+
+    console.log(payments);
 
     return (
         <>
@@ -529,55 +530,83 @@ const PaymentsHistory: React.FC = () => {
                         ))}
                     </TabNavigation>
                 </header>
-                {(payments.length === 0 || isLoadingData) && (
-                    <div className="payments-empty">
-                        <img src="/img/wallet.svg" alt="wallet" className="payments-empty__img" />
-
-                        <p className="payments-empty__text">
-                            Connect a wallet to track your transactions.
-                        </p>
-
-                        <Button className="payments-empty__connectBtn" color="orange-outlined">
-                            <span>Connect Wallet</span>
-                        </Button>
-                    </div>
-                )}
-                {(isLoadingData || isPaymentLoadingData) && (
-                    <ul className="payments-loading">
-                        {[1, 2, 3, 4, 5].map((index) => (
-                            <li className="payments-loading__item" key={index}>
-                                <PaymentsItemSkeleton />
-                            </li>
-                        ))}
-                    </ul>
-                )}
 
                 {isSuccess &&
-                    (!!Tabs['Pending Payments'] || !!Tabs['Past Transactions']) &&
-                    payments.length > 0 && (
-                        <PaymentsTable
-                            className="payments-history__table"
-                            data={payments}
-                            updateStatus={updateStatus}
-                            upcoming={Tabs['Pending Payments'] === paymentTab}
-                            awaiting={Tabs['Initiate Payments'] === paymentTab}
-                            setTemp={setTemp}
-                            temp={temp}
-                        />
+                    (Tabs['Pending Payments'] === paymentTab || Tabs['Past Transactions'] === paymentTab) && (
+                        <>
+                            {(payments.length === 0 && !isLoadingData) && (
+                                <div className="payments-empty">
+                                    <img src="/img/wallet.svg" alt="wallet" className="payments-empty__img" />
+
+                                    <p className="payments-empty__text">
+                                        Connect a wallet to track your transactions.
+                                    </p>
+
+                                    <Button className="payments-empty__connectBtn" color="orange-outlined">
+                                        <span>Connect Wallet</span>
+                                    </Button>
+                                </div>
+                            )}
+                            {(isLoadingData) && (
+                                <ul className="payments-loading">
+                                    {[1, 2, 3, 4, 5].map((index) => (
+                                        <li className="payments-loading__item" key={index}>
+                                            <PaymentsItemSkeleton />
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                            {payments.length > 0 && (
+                                <PaymentsTable
+                                    className="payments-history__table"
+                                    data={payments}
+                                    updateStatus={updateStatus}
+                                    upcoming={Tabs['Pending Payments'] === paymentTab}
+                                    awaiting={Tabs['Initiate Payments'] === paymentTab}
+                                    setTemp={setTemp}
+                                    temp={temp}
+                                />
+                            )}
+                        </>
                     )}
 
                 {isAwaitingSuccess &&
-                    !!Tabs['Initiate Payments'] &&
-                    awaitingPayments.length > 0 && (
-                        <PaymentsTable
-                            className="payments-history__table"
-                            awaitingData={awaitingPayments}
-                            updateStatus={updateStatus}
-                            awaiting={Tabs['Initiate Payments'] === paymentTab}
-                            upcoming={Tabs['Pending Payments'] === paymentTab}
-                            setTemp={setTemp}
-                            temp={temp}
-                        />
+                    (Tabs['Initiate Payments'] === paymentTab) && (
+                        <>
+                            {(awaitingPayments.length === 0 && !isPaymentLoadingData) && (
+                                <div className="payments-empty">
+                                    <img src="/img/wallet.svg" alt="wallet" className="payments-empty__img" />
+
+                                    <p className="payments-empty__text">
+                                        Connect a wallet to track your transactions.
+                                    </p>
+
+                                    <Button className="payments-empty__connectBtn" color="orange-outlined">
+                                        <span>Connect Wallet</span>
+                                    </Button>
+                                </div>
+                            )}
+                            {(isPaymentLoadingData) && (
+                                <ul className="payments-loading">
+                                    {[1, 2, 3, 4, 5].map((index) => (
+                                        <li className="payments-loading__item" key={index}>
+                                            <PaymentsItemSkeleton />
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                            {awaitingPayments.length > 0 && (
+                                <PaymentsTable
+                                    className="payments-history__table"
+                                    awaitingData={awaitingPayments}
+                                    updateStatus={updateStatus}
+                                    awaiting={Tabs['Initiate Payments'] === paymentTab}
+                                    upcoming={Tabs['Pending Payments'] === paymentTab}
+                                    setTemp={setTemp}
+                                    temp={temp}
+                                />
+                            )}
+                        </>
                     )}
             </div>
         </>

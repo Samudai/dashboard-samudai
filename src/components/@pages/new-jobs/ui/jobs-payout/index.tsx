@@ -3,13 +3,17 @@ import { PayoutTotal } from 'components/payout';
 import Button from 'ui/@buttons/Button/Button';
 import CloseButton from 'ui/@buttons/Close/Close';
 import css from './jobs-payout.module.scss';
+import { IBountyPayout } from 'components/payout/types';
+import { getPositions } from 'components/payout/lib';
 
 interface JobsPayoutProps {
-    totalPayout: Record<string, number>;
+    totalPayout?: Record<string, number>;
+    bountyPayout?: IBountyPayout[];
     renderPayout: React.ReactNode;
     onClose: () => void;
     onConfirm: () => void;
     type: string;
+    applicantCount?: number;
 }
 
 export const JobsPayout: React.FC<JobsPayoutProps> = ({
@@ -18,7 +22,11 @@ export const JobsPayout: React.FC<JobsPayoutProps> = ({
     totalPayout,
     renderPayout,
     type,
+    applicantCount,
+    bountyPayout,
 }) => {
+    const positions = getPositions();
+    
     return (
         <div className={css.payout} data-analytics-parent="jobs_payout_modal">
             <header className={css.head}>
@@ -30,7 +38,26 @@ export const JobsPayout: React.FC<JobsPayoutProps> = ({
                 <div className={css.content_container}>{renderPayout}</div>
             </div>
             <footer className={css.foot}>
-                <PayoutTotal title="Payout Summary" data={totalPayout} />
+                <h3 className={css.total_title}>Payout Summary</h3>
+                {type === 'task' && applicantCount && totalPayout && (
+                    <PayoutTotal data={totalPayout} count={applicantCount} />
+                )}
+                {type === 'bounty' && bountyPayout && (
+                    <>
+                        {bountyPayout.map(item => item.transactions[0]).map((payout, i) => {
+                            return (
+                                <div className={css.view_payout}>
+                                    <span>
+                                        {positions[i].toLocaleUpperCase()} position
+                                    </span>
+                                    <strong>
+                                        {payout.currency.name} {payout.amount}
+                                    </strong>
+                                </div>
+                            );
+                        })}
+                    </>
+                )}
                 <div className={css.controls}>
                     <Button
                         className={css.controls_confirmBtn}

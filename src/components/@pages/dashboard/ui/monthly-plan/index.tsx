@@ -40,7 +40,7 @@ export const MonthlyPlan: React.FC = () => {
     }, []);
 
     return (
-        <Block className="mountly-plan">
+        <Block className="mountly-plan" data-analytics-parent="monthly-work-plan-widget-parent">
             <Block.Header>
                 <Block.Title>Work Plan</Block.Title>
             </Block.Header>

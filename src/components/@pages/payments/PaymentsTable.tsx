@@ -31,7 +31,7 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
 }) => {
     const { daoid } = useParams();
     const [payIds, setPayIds] = useState<any>({});
-
+    
     useEffect(() => {
         const fn = async () => {
             const headers = {
@@ -50,11 +50,11 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
 
             const a: any = {};
             payments.data.data.data.forEach((payment: any) => {
-                a[payment.transaction_hash] = payment.payment_id;
+                a[payment.safe_transaction_hash] = payment;
             });
             setPayIds(a);
         };
-        awaiting && fn();
+        fn();
     }, [daoid]);
 
     return (
@@ -66,7 +66,7 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
                     <div className="payments-table__col payments-table__col_amount">Amount</div>
                     <div className="payments-table__col payments-table__col_currency">Currency</div>
                     <div className="payments-table__col payments-table__col_request">Receiver</div>
-                    <div className="payments-table__col payments-table__col_approved">Approved</div>
+                    <div className="payments-table__col payments-table__col_approved">{awaiting ? "Type" : "Approved"}</div>
                     <div className="payments-table__col payments-table__col_status">Status</div>
                     <div className="payments-table__col payments-table__col_link">Link</div>
                 </div>
@@ -83,6 +83,8 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
                                   <PaymentsTableItem
                                       data={item}
                                       upcoming={upcoming}
+                                      awaitingData={item}
+                                      awaiting={awaiting}
                                       setTemp={setTemp}
                                       updateStat={updateStatus}
                                       temp={temp}

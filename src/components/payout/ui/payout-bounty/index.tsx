@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { IBountyPayout, IPayout } from '../../types';
 import { PayoutAdd } from '../payout-add';
 import { PayoutField } from '../payout-field';
@@ -10,24 +10,29 @@ import css from './payout-bounty.module.scss';
 interface PayoutBountyProps {
     payout: IBountyPayout[];
     winners: number;
+    disabled?: boolean;
+    hideInput?: boolean;
     onChange: (payout: IBountyPayout[]) => void;
 }
 
 const positions = getPositions();
 
-export const PayoutBounty: React.FC<PayoutBountyProps> = ({ payout, winners, onChange }) => {
+export const PayoutBounty: React.FC<PayoutBountyProps> = ({ 
+    payout, winners, disabled, hideInput, onChange 
+}) => {
     const [countWinners, setCountWinners] = useState(0);
     const [activePosition, setActivePosition] = useState(0);
 
-    const correctPayout = () => {
-        const payoutList = payout.slice(0, winners);
-        for (let i = payoutList.length; i < winners; i++) {
+    const correctPayout = (winnerCount: number) => {
+        const payoutList = payout.slice(0, winnerCount);
+        for (let i = payoutList.length; i < winnerCount; i++) {
             payoutList.push({
                 id: uuidv4(),
                 position: i + 1,
                 transactions: [createPayoutDef()],
             });
         }
+        console.log(payoutList)
         onChange(payoutList);
     };
 
@@ -68,7 +73,7 @@ export const PayoutBounty: React.FC<PayoutBountyProps> = ({ payout, winners, onC
     };
 
     useEffect(() => {
-        correctPayout();
+        correctPayout(winners);
         setActivePosition(Math.min(activePosition || 1, winners));
     }, [winners]);
 
@@ -76,17 +81,21 @@ export const PayoutBounty: React.FC<PayoutBountyProps> = ({ payout, winners, onC
 
     return (
         <div className={css.bounty}>
-            <h3 className={css.bounty_title}>Number of Winners</h3>
-            <Input
-                value={winners}
-                onChange={(ev) => setCountWinners(+ev.target.value || 0)}
-                placeholder="Value"
-                className={css.winners}
-                disabled
-            />
-            <h3 className={css.bounty_title} data-margin-top>
-                Payout
-            </h3>
+            {!hideInput && (
+                <>
+                    <h3 className={css.bounty_title}>Number of Winners</h3>
+                    <Input
+                        value={winners}
+                        onChange={(ev) => setCountWinners(+ev.target.value || 0)}
+                        placeholder="Value"
+                        className={css.winners}
+                        disabled
+                    />
+                    <h3 className={css.bounty_title} data-margin-top>
+                        Payout
+                    </h3>
+                </>
+            )}
             <p className={css.bounty_pos}>
                 {positions[activePosition - 1]} Position <span>{activePosition}</span>/
                 {winners}
@@ -105,12 +114,15 @@ export const PayoutBounty: React.FC<PayoutBountyProps> = ({ payout, winners, onC
                                         onNext: activePosition < payout.length ? onNext : undefined,
                                     }}
                                     controllersVoid={idx !== 0}
+                                    disabled={disabled}
                                 />
                             </li>
                         ))}
-                        <div className={css.transactions_add}>
-                            <PayoutAdd onAdd={() => addTransaction(selectedPayout)} />
-                        </div>
+                        {!disabled && (
+                            <div className={css.transactions_add}>
+                                <PayoutAdd onAdd={() => addTransaction(selectedPayout)} />
+                            </div>
+                        )}
                     </>
                 )}
                 

@@ -18,7 +18,7 @@ export const Portfolio: React.FC = () => {
     }, []);
 
     return (
-        <Block className="portfolio">
+        <Block className="portfolio" data-analytics-parent="portfolio_widget_parent">
             <Block.Header>
                 <Block.Title>Portfolio</Block.Title>
             </Block.Header>

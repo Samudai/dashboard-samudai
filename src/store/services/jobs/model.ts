@@ -26,7 +26,7 @@ export interface getBountyByIdResponse {
 }
 
 export interface JobPayoutRequest
-    extends Omit<JobPayout, 'payout_id' | 'name' | 'link_type' | 'link_id'> {
+    extends Omit<JobPayout, 'payout_id' | 'name' | 'link_type' | 'link_id' | 'rank'> {
   payout_id?: string;
   name?: string;
   link_type?: string;
@@ -34,7 +34,7 @@ export interface JobPayoutRequest
   rank?: number;
 }
 
-export interface OpportunityRequest extends Omit<Opportunity, 'job_id' | 'payout'> {
+export interface OpportunityRequest extends Omit<Opportunity, 'job_id' | 'payout' | 'transaction_count'> {
   job_id?: string;
   payout: JobPayoutRequest[];
 }

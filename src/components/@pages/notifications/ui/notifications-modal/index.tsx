@@ -45,7 +45,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
             name: string;
             value: NotificationScope;
             count?: number; 
-        }[] = [...tabs];
+        }[] = [...tabs.map(tab => ({...tab, count: 0}))];
 
         return items.map(item => {
             for(let not of notifications) {
@@ -54,6 +54,8 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
             return item;
         })
     }, [notifications, tabs]);
+
+    console.log(tabs);
 
     return (
         <div className={css.root}>

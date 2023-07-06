@@ -72,7 +72,7 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
 
         for (let { payout_currency, payout_amount } of data?.payout || []) {
             if (!+payout_amount) continue;
-            total[payout_currency.name] = total[payout_amount]
+            total[payout_currency.name] = total[payout_currency.name]
                 ? total[payout_currency.name] + +payout_amount
                 : +payout_amount;
         }
@@ -188,7 +188,7 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                         <Editor
                             className={css.editor}
                             classNameEditor={css.editor_field}
-                            value={deserialize(data.description)}
+                            value={deserialize(data?.description)}
                             readOnly
                         />
                     </div>
@@ -203,13 +203,15 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                             <div className={css.view_item}>
                                 <p className={css.deadline}>
                                     <span>Due Deadline</span>{' '}
-                                    <strong>{dayjs(data.end_date).format('MMM DD, YYYY')}</strong>
+                                    {data?.end_date && (
+                                        <strong>{dayjs(data.end_date).format('MMM DD, YYYY')}</strong>
+                                    )}
                                 </p>
                             </div>
 
                             <div className={css.view_item}>
                                 <p className={css.deadline}>
-                                    <span>Bounty Winners and Payout</span>
+                                    <span>Payout Summary</span>
                                     {data?.payout?.map((payout, i) => {
                                         return (
                                             <div className={css.view_payout}>
@@ -262,13 +264,14 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
             <div className={css.foot}>
                 {!isApply && type === 'task' && (
                     <>
+                        <h3 className={css.total_title}>Payout Summary</h3>
                         {totalPayout.length > 0 &&
                             totalPayout.map(([currency, count]) => (
                                 <PayoutTotal
-                                    title="Total Expected Payout"
                                     data={{
                                         [currency]: count,
                                     }}
+                                    count={data.req_people_count}
                                 />
                             ))}
                     </>

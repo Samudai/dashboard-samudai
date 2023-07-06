@@ -102,6 +102,7 @@ export const Profiles: React.FC = () => {
                             className="cb-profiles__nav-btn"
                             onClick={() => swiper?.slideTo(0)}
                             disabled={swiper?.isBeginning}
+                            data-analytics-click="contributor_profiles_nav_left0_button"
                         >
                             <ArrowLeftIcon />
                             <ArrowLeftIcon />
@@ -110,6 +111,7 @@ export const Profiles: React.FC = () => {
                             className="cb-profiles__nav-btn"
                             onClick={() => swiper?.slidePrev()}
                             disabled={swiper?.isBeginning}
+                            data-analytics-click="contributor_profiles_nav_left_button"
                         >
                             <ArrowLeftIcon />
                         </button>
@@ -122,6 +124,7 @@ export const Profiles: React.FC = () => {
                             className="cb-profiles__nav-btn"
                             onClick={() => swiper?.slideNext()}
                             disabled={swiper?.isEnd}
+                            data-analytics-click="contributor_profiles_nav_right_button"
                         >
                             <ArrowLeftIcon />
                         </button>
@@ -129,6 +132,7 @@ export const Profiles: React.FC = () => {
                             className="cb-profiles__nav-btn"
                             onClick={() => swiper?.slideTo(swiper.slides.length || data.length)}
                             disabled={swiper?.isEnd}
+                            data-analytics-click="contributor_profiles_nav_right_len_button"
                         >
                             <ArrowLeftIcon />
                             <ArrowLeftIcon />

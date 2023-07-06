@@ -3,7 +3,7 @@ import clsx from 'clsx';
 import css from './task-accordeon.module.scss';
 
 interface TaskAccordeonProps {
-    button: React.ReactNode;
+    button: React.ReactElement;
     children: React.ReactNode;
     disabled?: boolean;
 }
@@ -19,6 +19,8 @@ export const TaskAccordeon: React.FC<TaskAccordeonProps> = ({ button, children, 
         setActive(!active);
     }
 
+    const isEmpty = !button.props.children;
+
     useEffect(() => {
         if (contentRef.current && !disabled) {
             contentRef.current.style.height = active
@@ -33,12 +35,14 @@ export const TaskAccordeon: React.FC<TaskAccordeonProps> = ({ button, children, 
             disabled && css.rootDisabled,
             active && css.rootActive
         )}>
-            <div 
-                className={css.button}
-                onClick={onClick}
-            >
-                {button}
-            </div>
+            {!isEmpty && (
+                <div 
+                    className={css.button}
+                    onClick={onClick}
+                >
+                    {button}
+                </div>
+            )}
 
             <div 
                 className={css.content} 
