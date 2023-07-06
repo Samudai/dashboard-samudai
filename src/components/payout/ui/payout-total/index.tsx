@@ -2,11 +2,11 @@ import React, { useMemo } from 'react';
 import css from './payout-total.module.scss';
 
 interface PayoutTotalProps {
-    title?: string;
     data: Record<string, number>;
+    count: number;
 }
 
-export const PayoutTotal: React.FC<PayoutTotalProps> = ({ title, data }) => {
+export const PayoutTotal: React.FC<PayoutTotalProps> = ({ data, count }) => {
     const payout = useMemo(() => {
         const payout = Object.entries(data).map(([currency, value]) => ({ currency, value }));
 
@@ -18,13 +18,18 @@ export const PayoutTotal: React.FC<PayoutTotalProps> = ({ title, data }) => {
 
     return (
         <div className={css.total}>
-            <h3 className={css.total_title}>{title || "Confirm Payout"}</h3>
             <ul className={css.total_list}>
                 {payout.map((item) => (
-                    <li className={css.total_item} key={item.currency}>
-                        <span>{item.currency} Payout</span>
-                        <span>{item.value}</span>
-                    </li>
+                    <>
+                        <li className={css.total_item} key={item.currency}>
+                            <span>{item.currency} Payout</span>
+                            <span>{item.currency} {item.value}</span>
+                        </li>
+                        <li className={css.total_subitem} key={`${item.currency}percontributor`}>
+                            <span>Per Contributor</span>
+                            <span>{item.currency} {(+item.value)/count}</span>
+                        </li>
+                    </>
                 ))}
             </ul>
         </div>

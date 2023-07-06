@@ -16,8 +16,8 @@ import { Provider } from "@samudai_xyz/gateway-consumer-types";
 import { useGetProviderQuery } from 'store/services/payments/payments';
 import { useParams } from 'react-router-dom';
 import { useTypedSelector } from 'hooks/useStore';
-import { selectDao } from 'store/features/jobs/slice';
 import { toast } from 'utils/toast';
+import { selectActiveDao } from 'store/features/common/slice';
 
 interface PayoutFieldProps {
     controllers?: {
@@ -26,6 +26,7 @@ interface PayoutFieldProps {
     }
     controllersVoid?: boolean;
     payout: IPayout;
+    disabled?: boolean;
     onChange: (payout: IPayout) => void;
     onRemove: (payout: IPayout) => void;
 }
@@ -54,6 +55,7 @@ export const PayoutField: React.FC<PayoutFieldProps> = ({
     controllers,
     onChange,
     onRemove,
+    disabled,
     controllersVoid
 }) => {
     const [editMode, setEditMode] = useState(!!controllers || !payout.provider);
@@ -62,7 +64,7 @@ export const PayoutField: React.FC<PayoutFieldProps> = ({
 
     const { daoid } = useParams();
     const { data: providerData } = useGetProviderQuery(daoid!);
-    const currDao = useTypedSelector(selectDao);
+    const currDao = useTypedSelector(selectActiveDao);
 
     const onSubmit = () => {
         if (!localData.provider) {
@@ -103,7 +105,7 @@ export const PayoutField: React.FC<PayoutFieldProps> = ({
                 daoid={currDao}
                 onChange={(provider_id) => setData({ ...data, provider: provider_id })}
                 onProviderChange={(provider) => setActiveProvider(provider)}
-                disabled={!editMode}
+                disabled={!editMode || disabled}
                 placeholder='Provider'
             />
             <CurrencyField
@@ -112,7 +114,7 @@ export const PayoutField: React.FC<PayoutFieldProps> = ({
                 daoid={currDao}
                 provider={activeProvider}
                 onChange={(currency) => setData({ ...data, currency })}
-                disabled={!editMode}
+                disabled={!editMode || disabled}
                 placeholder='Currency'
             />
             {/* <ReactSelect 
@@ -145,13 +147,13 @@ export const PayoutField: React.FC<PayoutFieldProps> = ({
                 className={css.payout_input}
                 value={data.amount}
                 onChange={ev => setData({ ...data, amount: ev.target.value })}
-                disabled={!editMode}
+                disabled={!editMode || disabled}
                 placeholder="Value"
             />
 
             {!controllers && !controllersVoid && (
                 <div className={css.controls}>
-                    {!editMode && (
+                    {!editMode && !disabled && (
                         <SettingsDropdown 
                             className={css.dropdown}
                         >

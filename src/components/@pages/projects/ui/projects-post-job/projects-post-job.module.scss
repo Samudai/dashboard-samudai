@@ -25,7 +25,7 @@
 }
 
 .creator_content {
-    margin-top: 50px;
+    margin-top: 24px;
 }
 
 .creator_content_title {
@@ -47,14 +47,23 @@
 }
 
 .creator_total_row {
-    margin-top: 16px;
+    margin-top: 24px;
     padding-bottom: 16px;
-    border-bottom: 1px solid $clr-black;
     display: flex;
     align-items: center;
     justify-content: space-between;
     font: $font16;
     color: $clr-white;
+}
+
+.creator_total_subText {
+    padding-bottom: 16px;
+    border-bottom: 1px solid $clr-black;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font: $fontSmall;
+    color: $clr-gray-dark;
 }
 
 .creator_controls {

@@ -10,13 +10,15 @@ import css from './payout-multiple.module.scss';
 interface PayoutMultipleProps {
     countApplicants: number;
     payout: IPayout;
+    disabled?: boolean;
     onChange: (payout: IPayout) => void;
     onRemove: (payout: IPayout) => void;
 }
 
 export const PayoutMultiple: React.FC<PayoutMultipleProps> = ({ 
     countApplicants,
-    payout, 
+    payout,
+    disabled,
     onChange,
     onRemove
 }) => {
@@ -38,6 +40,7 @@ export const PayoutMultiple: React.FC<PayoutMultipleProps> = ({
                             payout={payout}
                             onChange={onChange}
                             onRemove={onRemove}
+                            disabled={disabled}
                         />
                     </div>
                     <ul className={css.stats}>

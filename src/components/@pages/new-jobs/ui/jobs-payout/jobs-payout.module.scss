@@ -39,3 +39,18 @@
 .controls_confirmBtn {
     padding: 14px 15px;
 }
+.total_title {
+    font: $fontMedium;
+    color: $clr-gray-dark;
+    margin-top: 32px;
+}
+.view_payout {
+    margin-top: 24px;
+    padding-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font: $font16;
+    color: $clr-white;
+    border-bottom: 1px solid $clr-black;
+}

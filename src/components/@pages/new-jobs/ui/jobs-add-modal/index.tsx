@@ -268,8 +268,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                 countWinners: bountyData?.winner_count,
                 associated_dao: { value: bountyData.dao_id, label: bountyData.dao_name },
                 bountyPayout: newBountyPayout
-                    ?.sort((payout1, payout2) => payout2.payout_amount - payout1.payout_amount)
-                    .map((payout, index) => {
+                    ?.map((payout, index) => {
                         return {
                             id: payout.payout_id,
                             position: index + 1,
@@ -283,7 +282,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                             ],
                         };
                     }),
-                deadline: dayjs(bountyData?.end_date),
+                deadline: bountyData?.end_date ? dayjs(bountyData?.end_date) : dayjs(),
             });
         }
     }, [jobData, bountyData, daoList]);
@@ -469,6 +468,8 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
             }
         }
     };
+
+    console.log(state.bountyPayout);
 
     return (
         <Popup className={css.creator} dataParentId="jobs_add_modal">
@@ -672,7 +673,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                 <>
                     {type === 'task' ? (
                         <div className={css.creator_item}>
-                            <PayoutTotal data={totalPayout(state.payout)} title="Total Payout" />
+                            <PayoutTotal data={totalPayout(state.payout)} count={state.countApplicants || 1} />
                         </div>
                     ) : (
                         <div className={viewModalCss.view_item}>
@@ -850,6 +851,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                                 onClose={setIsPayout.bind(null, false)}
                                 onConfirm={confirmPayout}
                                 totalPayout={totalPayout(state.payout)}
+                                applicantCount={state.countApplicants || 1}
                                 renderPayout={
                                     <>
                                         {state.payout.map((p) => (
@@ -881,6 +883,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                                 onClose={setIsPayout.bind(null, false)}
                                 onConfirm={confirmPayout}
                                 totalPayout={totalPayout(state.payout)}
+                                applicantCount={state.countApplicants || 1}
                                 renderPayout={
                                     <>
                                         <PayoutSingle
@@ -905,10 +908,11 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                                 totalPayout={totalPayout(
                                     state.bountyPayout.map((item) => item.transactions).flat()
                                 )}
+                                bountyPayout={state.bountyPayout}
                                 renderPayout={
                                     <>
                                         <PayoutBounty
-                                            payout={state.bountyPayout}
+                                            payout={state.bountyPayout || []}
                                             winners={!!state.countWinners ? state.countWinners : 0}
                                             onChange={(bountyPayout) => setState({ bountyPayout })}
                                         />

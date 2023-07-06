@@ -18,6 +18,7 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Loader from 'components/Loader/Loader';
 import { getMemberId } from 'utils/utils';
 import css from './jobs.module.scss';
+import { filterUniqueRanks } from 'components/@pages/projects/ui/projects-post-job';
 
 interface JobsProps {}
 
@@ -93,12 +94,13 @@ const Jobs: React.FC<JobsProps> = () => {
                     {jobs.map((job) => (
                         <li className={css.jobs_item} key={job.job_id}>
                             <JobsCard
+                                type='task'
                                 title={job.title}
                                 projectName={job?.project_name}
                                 daoName={job?.dao_name}
                                 daoId={job.dao_id}
                                 reviewer={job.poc_member}
-                                payout={job.payout?.map((payout) => {
+                                payout={filterUniqueRanks(job.payout)?.map((payout) => {
                                     return {
                                         currency: payout.payout_currency,
                                         value: payout.payout_amount,
