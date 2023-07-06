@@ -41,15 +41,19 @@ const Connections = () => {
     );
 
     return (
-        <div className={css.con}>
+        <div className={css.con} data-analytics-page="connections_page">
             <Head
                 breadcrumbs={[
                     { name: 'Profile', href: `/${memberid}/profile` },
                     { name: 'Connections' },
                 ]}
+                data-analytics-parent="connection_parent_breadcrumb"
                 breadcrumbsComp={
                     <div className={css.controls}>
-                        <button className={css.inviteBtn}>
+                        <button
+                            className={css.inviteBtn}
+                            data-analytics-click="invite_connections_btn"
+                        >
                             <Sprite url="/img/sprite.svg#profile-add" />
                             <span>Invite</span>
                         </button>

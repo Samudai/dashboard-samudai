@@ -12,8 +12,8 @@ import {
     useGetTasksByProjectIdQuery,
     useUpdateColumnsMutation,
     useUpdateRowMutation,
-    useDeleteTaskMutation,
 } from 'store/services/projects/totalProjects';
+import { useDeleteTaskMutation } from 'store/services/projects/tasks';
 import store from 'store/store';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { useFetchProject } from 'components/@pages/projects/lib/hooks/use-fetch-project';

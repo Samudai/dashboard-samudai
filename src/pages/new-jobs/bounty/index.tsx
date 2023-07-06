@@ -91,6 +91,7 @@ const Bounty: React.FC = () => {
                     {getFilteredList(filter).map((bounty) => (
                         <li className={css.jobs_item} key={bounty.bounty_id}>
                             <JobsCard
+                                type='bounty'
                                 title={bounty.title}
                                 projectName={bounty?.project_name}
                                 daoName={bounty?.dao_name}

@@ -45,3 +45,16 @@ em-emoji-picker {
 .capitalization {
   text-transform: capitalize;
 }
+.payments-select__content {
+  display: flex;
+  align-items: center;
+  align-items: center;
+
+  font: $fontMedium;
+  color: $clr-white;
+
+  p {
+    padding-left: 10px;
+    text-transform: capitalize;
+  }
+}

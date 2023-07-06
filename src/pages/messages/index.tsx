@@ -9,8 +9,8 @@ import useTabs from 'hooks/useTabs';
 import Button from 'ui/@buttons/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
-import styles from './messages.module.scss';
 import Head from 'ui/head';
+import styles from './messages.module.scss';
 
 const Tabs = {
     Personal: '',
@@ -27,12 +27,10 @@ const Messages: React.FC = () => {
     return (
         <div className={styles.root} data-analytics-page="messages">
             {/* <Header hello /> */}
-            <Head 
-                breadcrumbs={[
-                    { name: 'Messages' }, 
-                    { name: 'Personal' }
-                ]}
+            <Head
+                breadcrumbs={[{ name: 'Messages' }, { name: 'Personal' }]}
                 dataParentId="messages_header"
+                data-analytics-parent="messages_parent_header"
                 children={
                     <div className={styles.head}>
                         <TabNavigation className={styles.headerTabs}>
@@ -51,7 +49,7 @@ const Messages: React.FC = () => {
                             color="green"
                             className={styles.headerBtn}
                             onClick={() => dispatch(setOpenMessagePopup(true))}
-                            data-analytics-click="create_new_button"
+                            data-analytics-click="create_new_msg_button"
                         >
                             <PlusIcon />
                             <span>Create New</span>

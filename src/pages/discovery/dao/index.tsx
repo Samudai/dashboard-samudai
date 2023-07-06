@@ -14,12 +14,17 @@ import Sprite from 'components/sprite';
 import Button from 'ui/@buttons/Button/Button';
 import Head from 'ui/head';
 import css from './dao.module.scss';
+import { PointAnimation } from 'ui/point-animation';
+import { useProgress } from 'hooks/use-progress';
+
 
 const Dao = () => {
     const { daoData, isMember } = useFetchDao();
     const navigate = useNavigate();
     const access =
         useTypedSelector(selectAccessList)[daoData?.dao_id!] === AccessEnums.AccessType.MANAGE_DAO;
+
+    const { daoProgress, memberType } = useProgress();
 
     return (
         <div className={css.dao} data-analytics-page="discovery_dao">
@@ -51,8 +56,11 @@ const Dao = () => {
                             <Button
                                 className={css.joinBtn}
                                 color="green"
-                                onClick={() => daoData?.join_dao_link ? navigate(daoData?.join_dao_link) : {}}
+                                onClick={() =>
+                                    daoData?.join_dao_link ? navigate(daoData?.join_dao_link) : {}
+                                }
                                 disabled={!daoData?.join_dao_link}
+                                data-analytics-click="join_dao_from_discovery_btn"
                             >
                                 <span>Join DAO</span>
                             </Button>
@@ -62,9 +70,14 @@ const Dao = () => {
                             <button
                                 className={css.editBtn}
                                 onClick={() => navigate(`/${daoData?.dao_id}/settings/dao/profile`)}
+                                data-analytics-click="navigate_to_dao_profile_from_discovery_btn"
                             >
                                 <Sprite url="/img/sprite.svg#edit-pen" />
                             </button>
+                        )}
+
+                        {access && memberType === 'admin' && daoProgress === 1 && (
+                            <PointAnimation className={css.point} />
                         )}
                     </div>
                 </div>

@@ -20,6 +20,8 @@ import Switch from 'ui/Switch/Switch';
 import Head from 'ui/head';
 import { getMemberId } from 'utils/utils';
 import './DaoHead.scss';
+import { useProgress } from 'hooks/use-progress';
+import { PointAnimation } from 'ui/point-animation';
 
 const DaoHead: React.FC = () => {
     const addWidget = usePopup();
@@ -35,6 +37,7 @@ const DaoHead: React.FC = () => {
         dispatch(togglePrivateView(id));
     };
     const share = usePopup();
+    const { daoProgress, memberType } = useProgress();
     useEffect(() => {
         const fn = async () => {
             try {
@@ -76,6 +79,9 @@ const DaoHead: React.FC = () => {
                         </div>
                     )} */}
                     <div className="page-dao__header-right">
+                        { memberType === 'admin' && daoProgress === 3 && (
+                            <PointAnimation className="page-dao__header-point" />
+                        )}
                         {access && (
                             <button
                                 className="page-dao-header-collaborate"
@@ -106,10 +112,16 @@ const DaoHead: React.FC = () => {
                                 </>
                             )}
                         </div>
+                        {memberType === 'admin' && daoProgress === 2 && (
+                            <PointAnimation className="page-dao__header-point" />
+                        )}
                         <NavLink to={`/discovery/dao/${daoid}`} className="page-dao__go-to-profile">
                             <span data-analytics-click="go_to_profile_button">Go to Profile</span>
                             <ArrowLeftIcon />
                         </NavLink>
+                        {memberType === 'admin' && daoProgress === 1 && (
+                            <PointAnimation className="page-dao__header-point" />
+                        )}
                     </div>
                 </div>
             </Head>

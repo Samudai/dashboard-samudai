@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { TeamMember, TeamMemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { useLazyGetDaoMemberInfoQuery, useLazyGetDaoMembersQuery } from 'store/services/Dao/dao';
 import { useScrollbar } from 'hooks/useScrollbar';
@@ -8,7 +9,6 @@ import TeamSidebar from 'components/@pages/team/elements/TeamSidebar';
 import TeamUser from 'components/@pages/team/elements/TeamUser';
 import Loader from 'components/Loader/Loader';
 import styles from './team.module.scss';
-import { TeamMember, TeamMemberResponse } from '@samudai_xyz/gateway-consumer-types';
 
 const Team: React.FC = () => {
     const [candidatActive, setCandidatActive] = useState({} as TeamMember); // On change
@@ -59,7 +59,10 @@ const Team: React.FC = () => {
             ref={ref}
             data-analytics-page="dao_team"
         >
-            <div className={clsx('container', styles.container)}>
+            <div
+                className={clsx('container', styles.container)}
+                data-analytics-parent="dao_team_parent_container"
+            >
                 <div className={styles.sidebar}>
                     <TeamSidebar
                         active={candidatActive}

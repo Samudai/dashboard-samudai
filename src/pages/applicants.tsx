@@ -18,7 +18,7 @@ const Applicants: React.FC<ApplicantsProps> = (props) => {
     const [activeTab, setActiveTab] = useState(Tabs.PROJECT);
 
     return (
-        <div className={styles.applicants}>
+        <div className={styles.applicants} data-analytics-page="jobs_applicants_page">
             <div className="container">
                 <header className={styles.applicants_head}>
                     <h1 className={styles.applicants_title}>Applicants</h1>
@@ -40,7 +40,10 @@ const Applicants: React.FC<ApplicantsProps> = (props) => {
                 <div className={styles.applicants_table}>
                     <div className={styles.applicants_table_head}>
                         <h3 className={styles.applicants_table_title}>Jobs</h3>
-                        <button className={styles.applicants_table_btn}>
+                        <button
+                            className={styles.applicants_table_btn}
+                            data-analytics-click="see_all_jobs_btn"
+                        >
                             <span>See All 9 Jobs</span>
                             <ArrowDownIcon />
                         </button>
@@ -55,7 +58,10 @@ const Applicants: React.FC<ApplicantsProps> = (props) => {
                 <div className={styles.applicants_table}>
                     <div className={styles.applicants_table_head}>
                         <h3 className={styles.applicants_table_title}>Applicants</h3>
-                        <button className={styles.applicants_table_btn}>
+                        <button
+                            className={styles.applicants_table_btn}
+                            data-analytics-click="see_all_applicants_btn"
+                        >
                             <span>See All 9 Applicants</span>
                             <ArrowDownIcon />
                         </button>

@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 
-import { ITaskJob, ITaskPayout } from '../..';
+import { ITaskJob } from '../..';
 import { ProjectsAccordeon } from '../../../projects-accordeon';
 import clsx from 'clsx';
 import { ArrowDownIcon } from 'components/editor/ui/icons';
@@ -18,13 +18,17 @@ import { useParams } from 'react-router-dom';
 import { JobsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { getMemberId } from 'utils/utils';
 import { BountyRequest, OpportunityRequest } from 'store/services/jobs/model';
-import { useCreateOpportunityMutation, useCreateBountyMutation } from 'store/services/jobs/totalJobs';
+import { useCreateOpportunityMutation, useCreateBountyMutation, useGetSkillListForJobQuery } from 'store/services/jobs/totalJobs';
 import { toast } from 'utils/toast';
 import sendNotification from 'utils/notification/sendNotification';
 import Sprite from 'components/sprite';
 import SetupWallet from 'components/@pages/payments/SetupWallet';
 import { useTypedSelector } from 'hooks/useStore';
 import { selectAccess } from 'store/features/common/slice';
+import { createPayoutDef, getPositions } from 'components/payout/lib';
+import { IPayout as ITaskPayout } from 'components/payout/types';
+import { PayoutBounty, PayoutMultiple } from 'components/payout';
+import { PayoutAdd } from 'components/payout/ui/payout-add';
 
 interface JobCardProps {
     data: ITaskJob;
@@ -46,30 +50,20 @@ export const indexes = [
     'Tenth',
 ];
 
-const createPayout = (): ITaskPayout => ({
-    amount: '',
-    currency: {
-        currency: '',
-        symbol: '',
-        balance: '',
-        token_address: '',
-        name: '',
-        decimal: 0,
-        logo_uri: '',
-    },
-    provider: {} as Provider,
-});
-
-export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange, edit = true }) => {
+export const JobCard: React.FC<JobCardProps> = ({
+    taskData, data, onChange, edit = true
+}) => {
     const [localData, setLocalData] = useState<ITaskJob>(CloneObject(data));
-    const [countWinners, setCountWinners] = useState<number>(1);
     const [countContributors, setCountContributors] = useState<number>(1);
+    const [countWinners, setCountWinners] = useState<number>(1);
     const [payoutIndex, setPayoutIndex] = useState(0);
     const [isEdit, setIdEdit] = useState(edit);
+    const positions = getPositions();
 
     const { daoid, projectId } = useParams();
     const [createOpportunity] = useCreateOpportunityMutation();
     const [createBounty] = useCreateBountyMutation();
+    const { data: skillList } = useGetSkillListForJobQuery();
     const member_id = getMemberId();
     const daoAccess = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
@@ -93,32 +87,31 @@ export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange, edit
 
     const onChangeType = (type: 'Task' | 'Bounties') => {
         setLocalData({
-            ...data,
+            ...localData,
             type,
         });
         setPayoutIndex(0);
     };
 
-    const onPrevIndex = () => {
-        setPayoutIndex(Math.max(0, payoutIndex - 1));
+    const onChangePayout = (payout: ITaskPayout) => {
+        setLocalData({
+            ...localData,
+            payouts: localData.payouts.map((item) => (item.id === payout.id ? payout : item)),
+        });
     };
 
-    const onNextIndex = () => {
-        setPayoutIndex(Math.min(localData.payouts.length - 1, payoutIndex + 1));
+    const onRemovePayout = (payout: ITaskPayout) => {
+        setLocalData({
+            ...localData,
+            payouts: localData.payouts.filter((item => item.id !== payout.id))
+        });
     };
 
-    const onChangePayout = (payout: ITaskPayout, key: number) => {
-        if (localData.type === 'Task') {
-            setLocalData({
-                ...localData,
-                payouts: localData.payouts.map((item, index) => (index === key ? payout : item)),
-            });
-        } else {
-            setLocalData({
-                ...localData,
-                payouts: localData.payouts.map((item, index) => (index === payoutIndex ? payout : item)),
-            });
-        }
+    const onAddPayout = () => {
+        setLocalData({
+            ...localData,
+            payouts: [...localData.payouts, createPayoutDef()]
+        });
     };
 
     const checkPayoutList = (payouts: ITaskPayout[]) => {
@@ -126,7 +119,7 @@ export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange, edit
         payouts.forEach(payout => {
             if (!payout.currency || !payout.amount) {
                 check = false;
-            } else if (!payout.provider?.provider_id) {
+            } else if (!payout.provider) {
                 check = false;
             }
         })
@@ -179,7 +172,7 @@ export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange, edit
                     return {
                         link_type: 'task',
                         link_id: taskData.task_id!,
-                        provider_id: payout.provider.provider_id,
+                        provider_id: payout.provider,
                         payout_amount: +payout.amount,
                         payout_currency: payout.currency,
                         completed: false,
@@ -221,13 +214,13 @@ export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange, edit
                 toast('Failure', 3000, 'Failed to create job', '')();
             }
         } else if (localData.type === 'Bounties') {
-            if (!localData.payouts.length) {
+            if (!localData.bountyPayouts.length) {
                 return toast('Attention', 5000, 'Number of winners should be greater than equal to 1', '')();
             }
-            if (!checkPayoutList(localData.payouts)) {
+            if (!checkPayoutList(localData.bountyPayouts.map(item => item.transactions[0]))) {
                 return toast('Attention', 5000, 'Please fill payout for all the positions', '')();
             }
-            if (!checkPayoutAmount(localData.payouts)) {
+            if (!checkPayoutAmount(localData.bountyPayouts.map(item => item.transactions[0]))) {
                 return toast('Attention', 5000, 'Please enter valid payout amount', '')();
             }
             const payload: BountyRequest = {
@@ -241,13 +234,13 @@ export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange, edit
                 status: JobsEnums.JobStatus.OPEN,
                 tags: taskData.tags!,
                 skills: localData.skills,
-                payout: localData.payouts.map((payout) => {
+                payout: localData.bountyPayouts.map((payout, index) => {
                     return {
                         link_type: 'task',
                         link_id: taskData.task_id!,
-                        provider_id: payout.provider.provider_id,
-                        payout_amount: +payout.amount,
-                        payout_currency: payout.currency,
+                        provider_id: payout.transactions[0].provider,
+                        payout_amount: +payout.transactions[0].amount,
+                        payout_currency: payout.transactions[0].currency,
                         completed: false,
                         status: JobsEnums.JobPayoutStatus.UNASSIGNED,
                     };
@@ -289,13 +282,15 @@ export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange, edit
         }
     };
 
-    const payoutList = useMemo(() => {
-        if (localData.type === 'Task') {
-            return localData.payouts;
+    const totalPayout = useMemo(() => {
+        const total: Record<string, number> = {};
+
+        for (let { currency, amount } of localData.payouts) {
+            if (!+amount) continue;
+            total[currency.name] = total[currency.name] ? total[currency.name] + +amount : +amount;
         }
-        const payout = localData.payouts[payoutIndex];
-        return payout ? [payout] : [];
-    }, [payoutIndex, localData]);
+        return Object.entries(total);
+    }, [localData.payouts]);
 
     useEffect(() => {
         setIdEdit(edit);
@@ -303,213 +298,222 @@ export const JobCard: React.FC<JobCardProps> = ({ taskData, data, onChange, edit
 
     useEffect(() => {
         setLocalData(CloneObject(data));
+        if (data.applicantCount) setCountContributors(data.applicantCount);
+        if (data.winnerCount) setCountWinners(data.winnerCount);
     }, [data]);
 
     useEffect(() => {
-        if (localData.type === 'Bounties' && countWinners) {
-            if (countWinners < localData.payouts.length) {
-                setLocalData({ ...localData, payouts: localData.payouts.slice(0, countWinners) });
-                return;
-            }
-            const payouts = localData.payouts.slice(0, countWinners);
-            for (let i = payouts.length - 1; i < countWinners - 1; i++) {
-                payouts.push(createPayout());
-            }
-            setLocalData({ ...localData, payouts });
+        if (data.type === 'Task' && !data.payouts?.length) {
+            setLocalData(localData => ({...localData, payouts: [createPayoutDef()]}));
         }
-    }, [localData.type, countWinners]);
-
-    useEffect(() => {
-        if (localData.type === 'Task' && countContributors !== undefined) {
-            console.log('check1');
-            if (countContributors === 0) {
-                console.log('check2');
-                setLocalData({ ...localData, payouts: [] });
-                return;
-            }
-            if (countContributors < localData.payouts.length) {
-                setLocalData({
-                    ...localData,
-                    payouts: localData.payouts.slice(0, countContributors),
-                });
-                return;
-            }
-            const payouts = localData.payouts.slice(0, countContributors);
-            for (let i = payouts.length - 1; i < countContributors - 1; i++) {
-                payouts.push(createPayout());
-            }
-            setLocalData({ ...localData, payouts });
-        }
-    }, [localData.type, countContributors]);
-
-    console.log(localData.payouts, payoutList)
+    }, [data]);
 
     return (
-        <ProjectsAccordeon
-            className={css.item}
-            classNameActive={css.itemActive}
-            // onClose={() => setLocalData({...data})}
-            button={
-                (active) => (
-                    <div className={css.item_button}>
-                        <Checkbox className={css.item_checkbox} active={false} />
-                        <h4 className={css.item_title}>{taskData.title}</h4>
-                        {/* <p className={css.item_postJobTitle}>Post as Job</p> */}
-                        {!active && edit && (
-                            <p className={css.details}>
-                                <Sprite url="/img/sprite.svg#plus" />
-                                <span>Add Details</span>
-                            </p>
-                        )}
-                        {!edit && (
-                            <p className={css.details_1}>
-                                <span>Job Posted</span>
-                            </p>
-                        )}
-                        <ArrowDownIcon className={css.item_downIcon} />
-                    </div>
-                )
-            }
-            content={
-                <div
-                    className={clsx(
-                        css.item_content,
-                        localData.type === 'Task' && css.item_contentTask
-                    )}
-                >
-                    <div className={css.item_type}>
-                        <div
-                            className={css.item_type_btn}
-                            onClick={() => isEdit && onChangeType('Task')}
-                            data-analytics-click="job_type_radio_task"
-                        >
-                            <Radio
-                                className={css.item_type_radio}
-                                checked={localData.type === 'Task'}
-                            />
-                            <span>Task</span>
-                        </div>
-                        <div
-                            className={css.item_type_btn}
-                            onClick={() => isEdit && onChangeType('Bounties')}
-                            data-analytics-click="job_type_radio_bounty"
-                        >
-                            <Radio
-                                className={css.item_type_radio}
-                                checked={localData.type === 'Bounties'}
-                            />
-                            <span>Bounties</span>
-                        </div>
-                    </div>
-                    <MultiSelect
-                        data={localData.skills.map((item) => ({ label: item, value: item }))}
-                        onChange={(skills) =>
-                            setLocalData({ ...localData, skills: skills.map((i) => i.label) })
+        <>
+            <div className={css.creator_content}>
+                <ul className={css.creator_content_list}>
+                    <ProjectsAccordeon
+                        className={css.item}
+                        classNameActive={css.itemActive}
+                        // onClose={() => setLocalData({...data})}
+                        button={
+                            (active) => (
+                                <div className={css.item_button}>
+                                    <Checkbox className={css.item_checkbox} active={false} />
+                                    <h4 className={css.item_title}>{taskData.title}</h4>
+                                    {/* <p className={css.item_postJobTitle}>Post as Job</p> */}
+                                    {!active && edit && (
+                                        <p className={css.details}>
+                                            <Sprite url="/img/sprite.svg#plus" />
+                                            <span>Add Details</span>
+                                        </p>
+                                    )}
+                                    {!edit && (
+                                        <p className={css.details_1}>
+                                            <span>Job Posted</span>
+                                        </p>
+                                    )}
+                                    <ArrowDownIcon className={css.item_downIcon} />
+                                </div>
+                            )
                         }
-                        className={css.item_skills}
-                        classNameItem={css.item_skills_item}
-                        classNameAdd={css.item_skills_add}
-                        title="Skills"
-                        addLabel="Add Skill"
-                        dataClickId="job_card_skills"
-                        disabled={!isEdit}
-                    />
-                    {localData.type === 'Bounties' && (
-                        <div className={css.item_group}>
-                            <h4 className={css.item_subtitle}>Number of Winners</h4>
-                            <Input
-                                className={css.item_numberWinners}
-                                value={countWinners}
-                                onChange={onChangeWinners}
-                                disabled={!isEdit}
-                                data-analytics-click="job_card_winners_input"
-                            />
-                        </div>
-                    )}
-                    {localData.type === 'Task' && (
-                        <div className={css.item_group}>
-                            <h4 className={css.item_subtitle}>Number of Contributors</h4>
-                            <Input
-                                className={css.item_numberWinners}
-                                value={countContributors}
-                                onChange={onChangeContributors}
-                                disabled={!isEdit}
-                                data-analytics-click="job_card_contributors_input"
-                            />
-                        </div>
-                    )}
-                    <div className={css.item_group}>
-                        <h4 className={css.item_subtitle}>Payout</h4>
-                        {localData.type === 'Bounties' && payoutList.length > 0 && (
-                            <p className={css.item_enum}>
-                                {indexes[payoutIndex]} Position {payoutIndex + 1}/
-                                {localData.payouts.length}
-                            </p>
-                        )}
-                        {/* <button className={css.connectWalletBtn}>
-                            <Sprite url="/img/sprite.svg#wallet" />
-                            <span>Set Up Wallet</span>
-                        </button> */}
-                        {payoutList.map((payout, key) => (
+                        content={
                             <div
-                                className={css.item_row}
-                                key={key}
-                                data-analytics-click="job_card_payout_row"
+                                className={clsx(
+                                    css.item_content,
+                                    localData.type === 'Task' && css.item_contentTask
+                                )}
                             >
-                                <Payout
-                                    data={payout}
-                                    onChange={(payout) => onChangePayout(payout, key)}
+                                <div className={css.item_type}>
+                                    <div
+                                        className={css.item_type_btn}
+                                        onClick={() => isEdit && onChangeType('Task')}
+                                        data-analytics-click="job_type_radio_task"
+                                    >
+                                        <Radio
+                                            className={css.item_type_radio}
+                                            checked={localData.type === 'Task'}
+                                        />
+                                        <span>Task</span>
+                                    </div>
+                                    <div
+                                        className={css.item_type_btn}
+                                        onClick={() => isEdit && onChangeType('Bounties')}
+                                        data-analytics-click="job_type_radio_bounty"
+                                    >
+                                        <Radio
+                                            className={css.item_type_radio}
+                                            checked={localData.type === 'Bounties'}
+                                        />
+                                        <span>Bounties</span>
+                                    </div>
+                                </div>
+                                <MultiSelect
+                                    data={localData.skills.map((item) => ({ label: item, value: item }))}
+                                    onChange={(skills) =>
+                                        setLocalData({ ...localData, skills: skills.map((i) => i.label) })
+                                    }
+                                    className={css.item_skills}
+                                    classNameItem={css.item_skills_item}
+                                    classNameAdd={css.item_skills_add}
+                                    offerHints={skillList?.data?.skills || []}
+                                    title="Skills"
+                                    addLabel="Add Skill"
+                                    dataClickId="job_card_skills"
                                     disabled={!isEdit}
                                 />
-
                                 {localData.type === 'Bounties' && (
-                                    <div className={css.item_controls}>
-                                        <button
-                                            className={css.item_prevBtn}
-                                            disabled={payoutIndex === 0}
-                                            onClick={onPrevIndex}
-                                            data-analytics-click="job_card_bounty_amount_prev"
-                                        >
-                                            <ArrowDownIcon />
-                                        </button>
-                                        <button
-                                            className={css.item_nextBtn}
-                                            disabled={payoutIndex === localData.payouts.length - 1}
-                                            onClick={onNextIndex}
-                                            data-analytics-click="job_card_bounty_amount_next"
-                                        >
-                                            <ArrowDownIcon />
-                                        </button>
+                                    <div className={css.item_group}>
+                                        <h4 className={css.item_subtitle}>Number of Winners</h4>
+                                        <Input
+                                            className={css.item_numberWinners}
+                                            value={countWinners}
+                                            onChange={onChangeWinners}
+                                            disabled={!isEdit}
+                                            data-analytics-click="job_card_winners_input"
+                                        />
                                     </div>
                                 )}
+                                {localData.type === 'Task' && (
+                                    <div className={css.item_group}>
+                                        <h4 className={css.item_subtitle}>Number of Contributors</h4>
+                                        <Input
+                                            className={css.item_numberWinners}
+                                            value={countContributors}
+                                            onChange={onChangeContributors}
+                                            disabled={!isEdit}
+                                            data-analytics-click="job_card_contributors_input"
+                                        />
+                                    </div>
+                                )}
+                                <div className={css.item_group}>
+                                    <h4 className={css.item_subtitle}>Payout</h4>
+                                    {localData.type === 'Task' && (
+                                        <>
+                                            {localData.payouts?.map((p, key) => (
+                                                <div className={css.payout_multipleItem} key={p.id}>
+                                                    <PayoutMultiple
+                                                        countApplicants={countContributors}
+                                                        payout={p}
+                                                        onChange={onChangePayout}
+                                                        onRemove={onRemovePayout}
+                                                        disabled={!isEdit}
+                                                    />
+                                                </div>
+                                            ))}
+                                            {isEdit && (
+                                                <div className={css.payout_addItem}>
+                                                    <PayoutAdd onAdd={onAddPayout} />
+                                                </div>
+                                            )}
+                                        </>
+                                    )}
+                                    {localData.type === 'Bounties' && (
+                                        <>
+                                            <PayoutBounty
+                                                payout={localData?.bountyPayouts}
+                                                winners={countWinners}
+                                                onChange={(payouts) => {
+                                                    setLocalData({...localData, bountyPayouts: [...payouts]})
+                                                }}
+                                                disabled={!isEdit}
+                                                hideInput
+                                            />
+                                        </>
+                                    )}
+                                    {/* {localData.type === 'Task' && isEdit && (
+                                        <button className={css.item_addPayout} onClick={addPayout}>
+                                            <PlusIcon />
+                                            <span>Add a New Transaction</span>
+                                        </button>
+                                    )} */}
+                                    {daoAccess && edit && (
+                                        <div style={{ marginTop: '24px'}}>
+                                            <SetupWallet />
+                                        </div>
+                                    )}
+                                </div>
                             </div>
-                        ))}
-                        {/* {localData.type === 'Task' && isEdit && (
-                            <button className={css.item_addPayout} onClick={addPayout}>
-                                <PlusIcon />
-                                <span>Add a New Transaction</span>
-                            </button>
-                        )} */}
-                        {daoAccess && edit && (
-                            <div style={{ marginTop: '24px'}}>
-                                <SetupWallet />
+                        }
+                    />
+                </ul>
+            </div>
+            <div className={css.footer}>
+                {localData.type === 'Task' && (
+                    <div className={css.creator_total}>
+                        <h3 className={css.creator_content_title}>Payout Summary</h3>
+                        {totalPayout.length === 0 && (
+                            <div className={css.creator_total_row}>
+                                <p>Total Payout</p>
+                                <p>----</p>
                             </div>
                         )}
-                        {localData.payouts.length > 0 && isEdit && (
-                            <div className={css.item_footer}>
-                                <Button
-                                    className={css.item_submitBtn}
-                                    onClick={onSave}
-                                    color="green"
-                                    data-analytics-click='job_card_save_payout_button'
-                                >
-                                    <span>Save {localData.type === 'Task' ? "Task" : "Bounty"}</span>
-                                </Button>
-                            </div>
-                        )}
+                        {totalPayout.length > 0 &&
+                            totalPayout.map(([currency, count]) => (
+                                <>
+                                    <div className={css.creator_total_row}>
+                                        <p>{currency} Payout</p>
+                                        <p>{currency} {count}</p>
+                                    </div>
+                                    <div className={css.creator_total_subText}>
+                                        <p>Per Contributor</p>
+                                        <p>{currency} {count/countContributors}</p>
+                                    </div>
+                                </>
+                            ))}
                     </div>
-                </div>
-            }
-        />
+                )}
+                {localData.type === 'Bounties' && (
+                    <div className={css.creator_total}>
+                        <h3 className={css.creator_content_title}>Payout Summary</h3>
+                        {localData.bountyPayouts.length === 0 && (
+                            <div className={css.creator_total_row}>
+                                <p>Total Payout</p>
+                                <p>----</p>
+                            </div>
+                        )}
+                        {localData.bountyPayouts.map(item => item.transactions[0]).map((payout, index) => {
+                            return (
+                                <div className={css.view_payout}>
+                                    <span>
+                                        {positions[index].toLocaleUpperCase()} position
+                                    </span>
+                                    <strong>
+                                        {payout.currency.name} {payout.amount}
+                                    </strong>
+                                </div>
+                            );
+                        })}
+                    </div>
+                )}
+                {localData.payouts.length > 0 && isEdit && (
+                    <div className={css.creator_controls}>
+                        <Button className={css.creator_confirmBtn} color="green" onClick={onSave}>
+                            <span>Post Job</span>
+                        </Button>
+                    </div>
+                )}
+            </div>
+        </>
     );
 };

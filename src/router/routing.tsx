@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useParams } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
+import { useAccount } from 'wagmi';
 import Web3Modal from 'web3modal';
 import MainLayout from 'root/layouts/main/main.layout';
 import { changeUrl, selectUrl } from 'store/features/common/slice';
@@ -38,6 +39,7 @@ const Routing = () => {
     const urlLoad = useTypedSelector(selectUrl);
     const dispatch = useTypedDispatch();
     const [url, setUrl] = useState<string>(urlLoad!);
+    const { connector: activeConnector, isConnected } = useAccount();
 
     useEffect(() => {
         const locationCheck = [
@@ -52,7 +54,8 @@ const Routing = () => {
         ];
         const check = async () => {
             console.log(web3Modal);
-            if (!!web3Modal.cachedProvider) {
+            console.log(activeConnector, isConnected);
+            if (true) {
                 locationCheck.forEach(
                     (val) => window.location.pathname.includes(val) && navigate(url)
                 );

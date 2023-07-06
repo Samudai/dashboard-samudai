@@ -50,7 +50,7 @@ export const Tokens: React.FC = () => {
     }, [daoid]);
 
     return (
-        <Block className="tokens">
+        <Block className="tokens" data-analytics-parent="tokens_widget_parent">
             <Block.Header>
                 <Block.Title>Tokens</Block.Title>
             </Block.Header>
@@ -84,6 +84,7 @@ export const Tokens: React.FC = () => {
                                 className="token-empty__connectBtn"
                                 color="orange-outlined"
                                 onClick={() => navigate(`/${daoid}/payments`)}
+                                data-analytics-button="wallet_token_add_provider_button"
                             >
                                 <span>Add a Provider</span>
                             </Button>

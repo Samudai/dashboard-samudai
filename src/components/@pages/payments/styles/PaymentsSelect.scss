@@ -1,6 +1,9 @@
 .payments-select__content {
   display: flex;
   align-items: center;
+  
+  font: $fontMedium;
+  color: $clr-white;
 }
 .payments-select__img {
   flex-shrink: 0;

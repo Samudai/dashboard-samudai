@@ -19,6 +19,8 @@ import { JobsFilterModal } from '../jobs-filter-modal';
 import usePopup from 'hooks/usePopup';
 import { getMemberId } from 'utils/utils';
 import { useLazyDiscoveryDaoQuery } from 'store/services/Discovery/Discovery';
+import { PointAnimation } from 'ui/point-animation';
+import { useProgress } from 'hooks/use-progress';
 
 interface JobsHeaderProps {
     currentLink: string | string[];
@@ -59,6 +61,7 @@ export const JobsHeader: React.FC<JobsHeaderProps> = ({
 
     const filterModal = usePopup();
     const [getDiscoveryDao] = useLazyDiscoveryDaoQuery();
+    const { daoProgress, memberType } = useProgress();
 
     const createAccess = useMemo(() => {
         const manageAccessList = Object.values(daoAccessList).filter(
@@ -116,15 +119,20 @@ export const JobsHeader: React.FC<JobsHeaderProps> = ({
                     </NavLink>
                 )}
                 {controls.addNew && createAccess && (
-                    <Button
-                        className={css.add_btn}
-                        onClick={onCreator}
-                        color="orange"
-                        data-analytics-click="add_new_job_button"
-                    >
-                        <PlusIcon />
-                        <span>Add New</span>
-                    </Button>
+                    <>
+                        <Button
+                            className={css.add_btn}
+                            onClick={onCreator}
+                            color="orange"
+                            data-analytics-click="add_new_job_button"
+                        >
+                            <PlusIcon />
+                            <span>Add New</span>
+                        </Button>
+                        {memberType === 'admin' && daoProgress === 5 && (
+                            <PointAnimation className={css.point} />
+                        )}
+                    </>
                 )}
             </div>
             {/* <div className={css.header_row}></div> */}
