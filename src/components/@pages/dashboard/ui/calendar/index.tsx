@@ -66,6 +66,7 @@ export const Calendar: React.FC = () => {
                 <Block.Link
                     className="block-calendar__header-link"
                     onClick={() => dispatch(setEventPopUp({ eventPopUp: true }))}
+                    data-analytics-click="calender_widget_expand_link"
                 />
             </Block.Header>
             {!!data.length ? (
@@ -89,14 +90,13 @@ export const Calendar: React.FC = () => {
                                 className="cal-empty__connectBtn"
                                 color="orange-outlined"
                                 onClick={() => navigate(`/${daoid}/settings/dao/integrations`)}
+                                data-analytics-click="calender_connect_button"
                             >
                                 <span>Connect Calendar</span>
                             </Button>
                         </>
                     ) : (
-                        <p className="cal-empty__text">
-                            Ask your admin to connect Calendar.
-                        </p>
+                        <p className="cal-empty__text">Ask your admin to connect Calendar.</p>
                     )}
                 </div>
             )}

@@ -51,8 +51,11 @@ const Dao = () => {
                             <Button
                                 className={css.joinBtn}
                                 color="green"
-                                onClick={() => daoData?.join_dao_link ? navigate(daoData?.join_dao_link) : {}}
+                                onClick={() =>
+                                    daoData?.join_dao_link ? navigate(daoData?.join_dao_link) : {}
+                                }
                                 disabled={!daoData?.join_dao_link}
+                                data-analytics-click="join_dao_from_discovery_btn"
                             >
                                 <span>Join DAO</span>
                             </Button>
@@ -62,6 +65,7 @@ const Dao = () => {
                             <button
                                 className={css.editBtn}
                                 onClick={() => navigate(`/${daoData?.dao_id}/settings/dao/profile`)}
+                                data-analytics-click="navigate_to_dao_profile_from_discovery_btn"
                             >
                                 <Sprite url="/img/sprite.svg#edit-pen" />
                             </button>

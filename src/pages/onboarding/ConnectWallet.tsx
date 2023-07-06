@@ -125,12 +125,12 @@ const ConnectWallet: React.FC = () => {
             const provider = walletClient && walletClientToSigner(walletClient);
             console.log(provider);
             provider && ConnectWalletHandler(provider!);
-        } 
+        }
     }, [isConnected, walletClient]);
 
     return (
-        <div className={css.root}>
-            <div className={css.wrapper}>
+        <div className={css.root} data-analytics-page="connect_wallet_page">
+            <div className={css.wrapper} data-analytics-parent="connect_wallet_parent">
                 <div className={css.logos}>
                     <img src="/img/graphic.png" alt="logo" />
                 </div>

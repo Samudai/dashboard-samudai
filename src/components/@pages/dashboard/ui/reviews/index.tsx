@@ -153,7 +153,8 @@ export const Reviews: React.FC<ReviewsProps> = ({ className }) => {
                                         className={styles.preview_addBtn}
                                         color="orange-outlined"
                                         onClick={() => navigate(`/${daoid}/projects`)}
-                                    >
+                                        data-analytics-click="start_project_fromReview_button"
+                                >
                                         <span>Start a Project</span>
                                     </Button>
                                 )}

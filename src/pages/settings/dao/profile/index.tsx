@@ -1,21 +1,31 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { AccessEnums, ActivityEnums, DAO, DAOView } from '@samudai_xyz/gateway-consumer-types';
+import {
+    changeDaoProgress,
+    selectAccessList,
+    selectActiveDao,
+    selectDaoProgress,
+} from 'store/features/common/slice';
+import {
+    useLazyGetDaoByDaoIdQuery,
+    useUpdateDaoMutation,
+    useUpdateDaoProfilePicMutation,
+    useUpdateDaoProgressMutation,
+} from 'store/services/Dao/dao';
+import { useObjectState } from 'hooks/use-object-state';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import PorfolioLinks, { FormDataLinksType } from 'components/@pages/profile/popups/PorfolioLinks';
 import ProfilePicture from 'components/@pages/profile/popups/ProfilePicture';
 import { SettingsPoc } from 'components/@pages/settings';
 import MultiSelect from 'components/multi-select';
-import { useObjectState } from 'hooks/use-object-state';
+import Button from 'ui/@buttons/Button/Button';
 import TextArea from 'ui/@form/TextArea/TextArea';
+import { InputEditable } from 'ui/@form/input-editable';
 import Switch from 'ui/Switch/Switch';
+import { toast } from 'utils/toast';
 import { IMember } from 'utils/types/User';
 import css from './profile.module.scss';
-import { InputEditable } from 'ui/@form/input-editable';
-import { useLazyGetDaoByDaoIdQuery, useUpdateDaoMutation, useUpdateDaoProfilePicMutation, useUpdateDaoProgressMutation } from 'store/services/Dao/dao';
-import { useNavigate, useParams } from 'react-router-dom';
-import Button from 'ui/@buttons/Button/Button';
-import { toast } from 'utils/toast';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import { changeDaoProgress, selectAccessList, selectActiveDao, selectDaoProgress } from 'store/features/common/slice';
-import { AccessEnums, ActivityEnums, DAO, DAOView } from '@samudai_xyz/gateway-consumer-types';
 
 const getDefaultLinks = () => ({
     twitter: '',
@@ -42,9 +52,9 @@ interface Inputs {
 }
 
 function getValues<T, K extends keyof T>(obj: T, key: K): T[K] {
-  return obj[key];
+    return obj[key];
 }
- 
+
 const Profile: React.FC = () => {
     const [state, setState] = useObjectState<Inputs>({
         bio: '',
@@ -55,13 +65,13 @@ const Profile: React.FC = () => {
         links: getDefaultLinks(),
         avatar: null,
         NFT: null,
-        profile_picture: ''
+        profile_picture: '',
     });
     const [picUrl, setPicUrl] = useState<string>('');
 
     const { daoid } = useParams();
     const access = useTypedSelector(selectAccessList)[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
-    const [getDaoDetails, {data: daoData}] = useLazyGetDaoByDaoIdQuery();
+    const [getDaoDetails, { data: daoData }] = useLazyGetDaoByDaoIdQuery();
     const [updateDaoDetails] = useUpdateDaoMutation();
     const [uploadProfilePic] = useUpdateDaoProfilePicMutation();
     const [updateDaoProgress] = useUpdateDaoProgressMutation();
@@ -69,10 +79,10 @@ const Profile: React.FC = () => {
     const dispatch = useTypedDispatch();
     const daoProgress = useTypedSelector(selectDaoProgress);
     const currentDaoId = useTypedSelector(selectActiveDao);
-    
+
     useEffect(() => {
         if (!access && !!currentDaoId) {
-            navigate(`${currentDaoId}/dashboard/1`)
+            navigate(`${currentDaoId}/dashboard/1`);
         }
     }, [currentDaoId, access]);
 
@@ -115,11 +125,22 @@ const Profile: React.FC = () => {
 
     const handleSubmit = async () => {
         if (!state.bio) return toast('Failure', 5000, 'Bio is required', '')();
-        if (!hasNonEmptyStringValue(state.links)) return toast('Failure', 5000, 'Atleast 1 social link is required', '')();
-        if (!state.poc?.member_id) return toast('Failure', 5000, 'Point of contact for DAO is required', '')();
+        if (!hasNonEmptyStringValue(state.links))
+            return toast('Failure', 5000, 'Atleast 1 social link is required', '')();
+        if (!state.poc?.member_id)
+            return toast('Failure', 5000, 'Point of contact for DAO is required', '')();
         if (!state.works.length) return toast('Failure', 5000, 'Type of work is required', '')();
-        const { roles, socials, onboarding, members_count, poc_member, created_at, updated_at, ...restDaoData } = daoData?.data?.dao!;
-        try { 
+        const {
+            roles,
+            socials,
+            onboarding,
+            members_count,
+            poc_member,
+            created_at,
+            updated_at,
+            ...restDaoData
+        } = daoData?.data?.dao!;
+        try {
             const payload = {
                 daoProfile: {
                     ...restDaoData,
@@ -130,27 +151,30 @@ const Profile: React.FC = () => {
                     join_dao_link: state.member_application,
                     profile_picture: picUrl || state.profile_picture,
                 },
-                socials: Object.keys(state.links).map((link) => (
-                    {
-                        dao_id: daoData?.data?.dao.dao_id,
-                        type: link,
-                        url: state.links[link as keyof FormDataLinksType]
-                    }
-                )),
-            }
+                socials: Object.keys(state.links).map((link) => ({
+                    dao_id: daoData?.data?.dao.dao_id,
+                    type: link,
+                    url: state.links[link as keyof FormDataLinksType],
+                })),
+            };
             await updateDaoDetails(payload)
                 .unwrap()
                 .then(() => {
                     toast('Success', 5000, 'Updated Successfuly', '')();
                     if (!daoProgress.complete_profile) {
-                        updateDaoProgress({daoId: daoid!, itemId: ActivityEnums.DAOItems.COMPLETE_PROFILE})
+                        updateDaoProgress({
+                            daoId: daoid!,
+                            itemId: ActivityEnums.DAOItems.COMPLETE_PROFILE,
+                        })
                             .unwrap()
                             .then(() => {
-                                dispatch(changeDaoProgress({
-                                    daoProgress: {...daoProgress, complete_profile: true}
-                                }))
+                                dispatch(
+                                    changeDaoProgress({
+                                        daoProgress: { ...daoProgress, complete_profile: true },
+                                    })
+                                );
                             })
-                            .catch((err) => console.log(err))
+                            .catch((err) => console.log(err));
                     }
                 })
                 .catch(() => {
@@ -159,7 +183,7 @@ const Profile: React.FC = () => {
         } catch (err: any) {
             toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
         }
-    }
+    };
 
     useEffect(() => {
         const dao = daoData?.data?.dao;
@@ -175,19 +199,17 @@ const Profile: React.FC = () => {
                 works: dao.tags,
                 links: socials,
                 member_application: dao.join_dao_link || '',
-            })   
+            });
         }
-    }, [daoData])
+    }, [daoData]);
 
     useEffect(() => {
         daoid && getDaoDetails(daoid);
-    }, [daoid])
+    }, [daoid]);
 
     return (
-        <div className={css.root}>
-
-            <div className={css.wrapper}>
-
+        <div className={css.root} data-analytics-page="settings_dao_profile_page">
+            <div className={css.wrapper} data-analytics-parent="settings_dao_profile_parent">
                 <div className={css.item}>
                     <ProfilePicture
                         title="Profile picture"
@@ -200,22 +222,24 @@ const Profile: React.FC = () => {
 
                 <div className={css.item}>
                     <h3 className={css.title}>BIO*</h3>
-                    
+
                     <TextArea
                         placeholder="BIO"
                         value={state.bio}
-                        onChange={ev => setState({ bio: ev.target.value })}
+                        onChange={(ev) => setState({ bio: ev.target.value })}
                         className={css.textarea}
+                        data-analytics-click="settings_dao_bio_input"
                     />
                 </div>
 
                 <div className={css.item}>
                     <h3 className={css.title}>New Member Application Link</h3>
 
-                    <InputEditable 
+                    <InputEditable
                         input={state.member_application}
-                        onChange={member_application => setState({ member_application })}
+                        onChange={(member_application) => setState({ member_application })}
                         placeholder="Add Link"
+                        data-analytics-click="settings_dao_member_application_input"
                     />
                 </div>
 
@@ -232,22 +256,23 @@ const Profile: React.FC = () => {
                 <div className={css.item}>
                     <h3 className={css.title}>Select Point of Contact for DAO*</h3>
 
-                    <SettingsPoc 
+                    <SettingsPoc
                         value={state.poc}
-                        onChange={poc => setState({ poc })}
+                        onChange={(poc) => setState({ poc })}
                         daoId={daoid}
                     />
                 </div>
 
                 <div className={css.item}>
                     <div className={css.openFor}>
-                        <h3 className={css.openFor_title}>
-                            Open for Jobs
-                        </h3>
-                        <Switch 
+                        <h3 className={css.openFor_title}>Open for Jobs</h3>
+                        <Switch
                             className={css.openFor_switch}
                             active={state.open_to_collaborate}
-                            onClick={() => setState({ open_to_collaborate: !state.open_to_collaborate })}
+                            onClick={() =>
+                                setState({ open_to_collaborate: !state.open_to_collaborate })
+                            }
+                            data-analytics-click="settings_dao_open_for_jobs_switch_btn"
                         />
                     </div>
                 </div>
@@ -255,22 +280,23 @@ const Profile: React.FC = () => {
                 <div className={css.item}>
                     <h3 className={css.title}>Type of work*</h3>
 
-                    <MultiSelect 
-                        data={(state.works || []).map(item => ({value: item, label: item}))}
-                        onChange={works => setState({ works: works.map(item => item.label) })}
+                    <MultiSelect
+                        data={(state.works || []).map((item) => ({ value: item, label: item }))}
+                        onChange={(works) => setState({ works: works.map((item) => item.label) })}
                         addLabel="Add Tag"
                     />
                 </div>
-                <Button 
-                    color="green" 
+                <Button
+                    color="green"
                     className={css.saveBtn}
                     onClick={handleSubmit}
+                    data-analytics-click="settings_dao_save_btn"
                 >
                     <span>Save</span>
                 </Button>
             </div>
         </div>
     );
-}
+};
 
 export default Profile;

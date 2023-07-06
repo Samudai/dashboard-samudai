@@ -63,7 +63,7 @@ export const Balance: React.FC = (props = {}) => {
     }, [daoid]);
     const tokenCurrency = useTypedSelector(selectTokenCurrency);
     return (
-        <Block className="total-balance" data-analytics-parent="wallet_widget">
+        <Block className="total-balance" data-analytics-parent="wallet_balance_widget">
             <Block.Header>
                 <Block.Title type="h4">Total Wallet Balance</Block.Title>
             </Block.Header>
@@ -92,6 +92,7 @@ export const Balance: React.FC = (props = {}) => {
                                 className="total-empty__connectBtn"
                                 color="orange-outlined"
                                 onClick={() => navigate(`/${daoid}/payments`)}
+                                data-analytics-button="wallet_add_provider_button"
                             >
                                 <span>Add a Provider</span>
                             </Button>

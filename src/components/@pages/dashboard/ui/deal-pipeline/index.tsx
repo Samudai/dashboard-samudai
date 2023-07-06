@@ -100,7 +100,12 @@ export const DealPipeline: React.FC<DealPipelineProps> = (props) => {
 
                 <div style={{ display: 'flex' }}>
                     {!!formId && (
-                        <Button color="orange" className={styles.applyBtn} onClick={applyFormClick}>
+                        <Button
+                            color="orange"
+                            className={styles.applyBtn}
+                            onClick={applyFormClick}
+                            data-analytics-click="deal_pipeline_apply_button"
+                        >
                             <div className={styles.markIcon}>
                                 <MarkIcon />
                             </div>
@@ -113,7 +118,7 @@ export const DealPipeline: React.FC<DealPipelineProps> = (props) => {
                             color="orange"
                             className={styles.applyBtn}
                             onClick={!!formId ? updateFormPopup.open : createFormPopup.open}
-                            data-analytics-click="create_button"
+                            data-analytics-click="deal_pipeline_create_button"
                         >
                             <div className={styles.markIcon}>
                                 <MarkIcon />

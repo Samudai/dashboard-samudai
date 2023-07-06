@@ -15,105 +15,106 @@ import styles from 'styles/pages/pipeline-form.module.scss';
 interface PipelineFormProps {}
 
 const PipelineFormPage: React.FC<PipelineFormProps> = (props) => {
-  const navigate = useNavigate();
-  const { formid } = useParams();
-  const [getForm] = useLazyGetFormbyFormIdQuery();
-  const [data, setData] = useState<GetFormDataItemType[]>([]);
-  const [show, setShow] = useState(false);
-  const [account, setAccount] = useState('');
-  const [type, setType] = useState<FormEnums.FormType>();
-  const [daoid, setDaoid] = useState('');
-  const acccount1 = useTypedSelector(selectAccount);
+    const navigate = useNavigate();
+    const { formid } = useParams();
+    const [getForm] = useLazyGetFormbyFormIdQuery();
+    const [data, setData] = useState<GetFormDataItemType[]>([]);
+    const [show, setShow] = useState(false);
+    const [account, setAccount] = useState('');
+    const [type, setType] = useState<FormEnums.FormType>();
+    const [daoid, setDaoid] = useState('');
+    const acccount1 = useTypedSelector(selectAccount);
 
-  const connectWallet = async () => {
-    const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
-    const account = accounts[0];
-    setAccount(account);
-  };
-
-  useEffect(() => {
-    const fun = async () => {
-      try {
-        const res = await getForm(formid!,true);
-        const modifiedData = res?.data?.data?.form?.questions.map((item, index) => ({
-          id: index + 1,
-          question: item.question,
-          type:
-            item.type === 'text'
-              ? 'Text'
-              : item.type === 'select'
-              ? 'Single-Select'
-              : item.type === 'multi_select'
-              ? 'Multi-Select'
-              : 'Attachment',
-          text: '',
-          options: item.select.map((item, index) => ({
-            id: index + 1,
-            value: item,
-            selected: false,
-          })),
-        }));
-        setData(modifiedData as GetFormDataItemType[]);
-        setDaoid(res?.data?.data?.form?.dao_id!);
-        setType(res?.data?.data?.form?.type!);
-        setShow(!!account || res?.data?.data?.form?.type === FormEnums.FormType.SUPPORT);
-        if (res?.data?.data?.form?.type === FormEnums.FormType.SUPPORT) {
-          setAccount(getMemberId());
-        }
-      } catch (err: any) {
-        toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
-      }
+    const connectWallet = async () => {
+        const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+        const account = accounts[0];
+        setAccount(account);
     };
-    fun();
-  }, [formid, account]);
 
-  return (
-    <div className={styles.root}>
-      {!!account ? (
-        <div className="container">
-          <header className={styles.head}>
-            <img
-              src={require('images/logo.png')}
-              alt="logo"
-              style={{ cursor: 'pointer' }}
-              onClick={() => navigate(`/dashboard/1`)}
-            />
-          </header>
-          <div className={styles.form}>
-            {show && (
-              <UpdateForm
-                retreivedData={data}
-                form_id={formid!}
-                account={account}
-                isResponse
-                daoid={daoid}
-                type={type}
-              />
+    useEffect(() => {
+        const fun = async () => {
+            try {
+                const res = await getForm(formid!, true);
+                const modifiedData = res?.data?.data?.form?.questions.map((item, index) => ({
+                    id: index + 1,
+                    question: item.question,
+                    type:
+                        item.type === 'text'
+                            ? 'Text'
+                            : item.type === 'select'
+                            ? 'Single-Select'
+                            : item.type === 'multi_select'
+                            ? 'Multi-Select'
+                            : 'Attachment',
+                    text: '',
+                    options: item.select.map((item, index) => ({
+                        id: index + 1,
+                        value: item,
+                        selected: false,
+                    })),
+                }));
+                setData(modifiedData as GetFormDataItemType[]);
+                setDaoid(res?.data?.data?.form?.dao_id!);
+                setType(res?.data?.data?.form?.type!);
+                setShow(!!account || res?.data?.data?.form?.type === FormEnums.FormType.SUPPORT);
+                if (res?.data?.data?.form?.type === FormEnums.FormType.SUPPORT) {
+                    setAccount(getMemberId());
+                }
+            } catch (err: any) {
+                toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+            }
+        };
+        fun();
+    }, [formid, account]);
+
+    return (
+        <div className={styles.root} data-analytics-page="pipeline_form_page">
+            {!!account ? (
+                <div className="container" data-analytics-parent="pipeline_form_parent">
+                    <header className={styles.head}>
+                        <img
+                            src={require('images/logo.png')}
+                            alt="logo"
+                            style={{ cursor: 'pointer' }}
+                            onClick={() => navigate(`/dashboard/1`)}
+                        />
+                    </header>
+                    <div className={styles.form}>
+                        {show && (
+                            <UpdateForm
+                                retreivedData={data}
+                                form_id={formid!}
+                                account={account}
+                                isResponse
+                                daoid={daoid}
+                                type={type}
+                            />
+                        )}
+                    </div>
+                </div>
+            ) : (
+                <div
+                    style={{
+                        height: '100vh',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                    }}
+                >
+                    <Button
+                        color="green"
+                        onClick={connectWallet}
+                        style={{
+                            width: '200px',
+                        }}
+                        data-analytics-click="pipeline_form_connect_btn"
+                    >
+                        Connect Wallet
+                    </Button>
+                </div>
             )}
-          </div>
         </div>
-      ) : (
-        <div
-          style={{
-            height: '100vh',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
-          <Button
-            color="green"
-            onClick={connectWallet}
-            style={{
-              width: '200px',
-            }}
-          >
-            Connect Wallet
-          </Button>
-        </div>
-      )}
-    </div>
-  );
+    );
 };
 
 export default PipelineFormPage;

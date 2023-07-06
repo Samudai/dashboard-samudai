@@ -70,6 +70,7 @@ export const LoginComp = () => {
                                         <button
                                             className={css.connect_btn}
                                             onClick={openConnectModal}
+                                            data-analytics-click="connect_web3_button"
                                         >
                                             <img src="/img/onboarding/metamask.png" alt="icon" />
                                             <span className={css.connect_text}>
@@ -96,6 +97,7 @@ export const LoginComp = () => {
                                         <button
                                             className={css.connect_btn}
                                             onClick={openAccountModal}
+                                            data-analytics-click="connected_web3_button"
                                         >
                                             <img src="/img/onboarding/metamask.png" alt="icon" />
                                             <span className={css.connect_text}>
