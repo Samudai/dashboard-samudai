@@ -195,18 +195,18 @@ const PaymentsTableItem: React.FC<ownProps> = ({
 
     const handleInitiate = async () => {
         if (awaitingData?.provider?.provider_type === 'gnosis') {
-            // if (!!providerEth) {
-            //     const connectedWallet = await providerEth.getSigner().getAddress();
-            //     if (!awaitSafeOwners.includes(connectedWallet)) {
-            //         toast(
-            //             'Failure',
-            //             5000,
-            //             'Unable to create transaction',
-            //             'You are not an owner of this safe'
-            //         )();
-            //         return;
-            //     }
-            // }
+            if (!!providerEth) {
+                const connectedWallet = await providerEth.getSigner().getAddress();
+                if (!awaitSafeOwners.includes(connectedWallet)) {
+                    toast(
+                        'Failure',
+                        5000,
+                        'Unable to create transaction',
+                        'You are not an owner of this safe'
+                    )();
+                    return;
+                }
+            }
         }
         try {
             let chainId: number = await providerEth!
@@ -221,7 +221,6 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                 if (chainId === awaitingData.provider.chain_id) {
                     const sdkVale = new Gnosis(providerEth!, chainId);
                     console.log('here!!', awaitingData);
-                    return;
                     transaction_hash = (await (sdkVale as Gnosis).createSingleGnosisTx(
                         awaitingData?.receiver_address,
                         awaitingData?.payout_amount.toString(),
