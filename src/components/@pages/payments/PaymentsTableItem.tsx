@@ -48,6 +48,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({
     payIds,
 }) => {
     const objDate = data.executionDate ? dayjs(data.executionDate) : dayjs(data.submissionDate);
+    const awaitPaymentDate = awaitingData?.created_at ? dayjs(awaitingData.created_at) : dayjs(Date().toString());
     const [sdkVal, setSdkVal] = useState<Gnosis | null>(null);
     const [approvers, setApprovers] = useState<number>(0);
     const [confirmationReq, setConfirmationReq] = useState<number>(0);
@@ -428,10 +429,10 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                 <div className="payments-table__col payments-table__col_date">
                     <p className="payments-table__date">
                         <span className="payments-table__date-date">
-                            {objDate.format('MMM D, YYYY') || ''}
+                            {awaiting ? awaitPaymentDate.format('MMM D, YYYY') || '' : objDate.format('MMM D, YYYY') || ''}
                         </span>
                         <span className="payments-table__date-time">
-                            {objDate.format('HH:mm A') || ''}
+                            {awaiting ? awaitPaymentDate.format('HH:mm A') || '' : objDate.format('HH:mm A') || ''}
                         </span>
                     </p>
                 </div>
