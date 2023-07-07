@@ -21,7 +21,7 @@ import Button from 'ui/@buttons/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import Head from 'ui/head';
 import sendNotification from 'utils/notification/sendNotification';
-import { getMemberId } from 'utils/utils';
+import { getMemberId, getMemberIdfromAddress } from 'utils/utils';
 import './payments.scss';
 
 const Payments: React.FC = (props) => {
@@ -63,7 +63,7 @@ const Payments: React.FC = (props) => {
             .unwrap()
             .then(async (res) => {
                 console.log(res);
-                // const receiver = await getMemberIdfromAddress(res.data!.receiver);
+                const receiver = await getMemberIdfromAddress(res.data!.data.receiver);
                 sendNotification({
                     to: [activeDao],
                     for: NotificationsEnums.NotificationFor.ADMIN,
@@ -74,8 +74,21 @@ const Payments: React.FC = (props) => {
                         id: res.data?.data?.payment_id!,
                         // id: paymentMock.payment_id,
                     },
-                    type: NotificationsEnums.SocketEventsToServicePayment
-                        .PAYMENT_CREATED_NOTIFICATION,
+                    type: NotificationsEnums.SocketEventsToServicePayment.PAYMENT_CREATED_NOTIFICATION,
+                });
+
+                sendNotification({
+                    to: [receiver],
+                    for: NotificationsEnums.NotificationFor.MEMBER,
+                    from: member_id,
+                    origin: '/payments',
+                    by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                    metadata: {
+                        id: res.data!.data.payment_id!,
+                        redirect_link: `/${daoid!}/payments`,
+                        // id: paymentMock.payment_id,
+                    },
+                    type: NotificationsEnums.SocketEventsToServicePayment.PAYMENT_CREATED_TO_CONTRIBUTOR_NOTIFICATION,
                 });
             });
     };
