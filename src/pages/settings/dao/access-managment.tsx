@@ -1,10 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import {
-    AccessEnums,
-    ActivityEnums,
-    NotificationsEnums,
-} from '@samudai_xyz/gateway-consumer-types';
+import { getSettingsRoutes } from '../utils/settings-routes';
+import { AccessEnums, ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import { DAO } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
@@ -17,17 +14,15 @@ import {
     useUpdateAccessMutation,
     useUpdateAllAccessMutation,
 } from 'store/services/Settings/settings';
-// import { IMember } from 'store/services/projects/model';
 import store from 'store/store';
 import { useTypedSelector } from 'hooks/useStore';
 import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem';
 import SelectMembers from 'components/@pages/settings/SelectMembers';
 import SelectRole from 'components/@pages/settings/SelectRole';
+import { SettingsItem } from 'components/@pages/settings/settings-item';
 import Loader from 'components/Loader/Loader';
 import Button from 'ui/@buttons/Button/Button';
-import { RequestType } from 'utils/activity/sendActivityUpdate';
 import { updateActivity } from 'utils/activity/updateActivity';
-import sendNotification from 'utils/notification/sendNotification';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/access-managment.module.scss';
@@ -466,8 +461,8 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
                     roles: formData.dao.roles,
                     members: formData.dao.members.map((member) => member.member_id),
                     access: AccessEnums.AccessType.MANAGE_DAO,
-                }
-            ]
+                },
+            ],
         })
             .unwrap()
             .then((res) => {
@@ -507,13 +502,138 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
             .catch((err) => {
                 toast('Failure', 5000, 'Failed to update access', '')();
             });
-    }
+    };
 
     return (
-        <React.Fragment>
-            {load ? (
-                <ul className={styles.root} data-analytics-parent="access_management">
-                    <AccessManagmentItem title="Manage DAO">
+        <SettingsLayout
+            routes={getSettingsRoutes}
+            breadcrumbsComp={
+                <Button
+                    color="green"
+                    className={styles.saveBtn}
+                    onClick={handleSave}
+                    disabled={formData.view.roles.length === 0 || !access}
+                    data-analytics-click="save_view_button"
+                >
+                    <span>Save</span>
+                </Button>
+            }
+        >
+            <React.Suspense fallback={<Loader />}>
+                {load ? (
+                    <ul className={styles.root} data-analytics-parent="access_management">
+                        <SettingsItem
+                            title="DAO Management"
+                            description="Members granted this permission have the authority to edit DAO profile and edit the below mentioned."
+                            children={
+                                <>
+                                    <div className={styles.item}>
+                                        <SelectRole
+                                            roles={roles || []}
+                                            setFormData={setFormData}
+                                            id="dao"
+                                            formData={formData}
+                                        />
+                                    </div>
+                                    <div className={styles.item}>
+                                        <SelectMembers
+                                            roles={roles || []}
+                                            setFormData={setFormData}
+                                            id="dao"
+                                            formData={formData}
+                                        />
+                                    </div>
+                                </>
+                            }
+                        />
+
+                        <SettingsItem
+                            title="Project Management"
+                            description="Members granted this permission have the authority to edit everything inside Projects."
+                            children={
+                                <>
+                                    <div className={styles.item}>
+                                        <SelectRole
+                                            roles={roles || []}
+                                            setFormData={setFormData}
+                                            id="project"
+                                            formData={formData}
+                                        />
+                                    </div>
+                                    <div className={styles.item}>
+                                        <SelectMembers
+                                            roles={roles || []}
+                                            setFormData={setFormData}
+                                            id="project"
+                                            formData={formData}
+                                        />
+                                    </div>
+                                </>
+                            }
+                        />
+
+                        <SettingsItem
+                            title="Payments Management"
+                            description="All members having payment management access will be able to make all the changes related to payments."
+                            children={<></>}
+                        />
+
+                        <SettingsItem
+                            title="Jobs & Bounty Management"
+                            description="All members with jobs & bounty management access will be able to make all the changes related to jobs & bounty management."
+                            children={<></>}
+                        />
+
+                        <SettingsItem
+                            title="Only View Access"
+                            description="All the members with only view access wont be able to make any changes on the platform. All new members will be in only view access by default"
+                            children={
+                                <>
+                                    <div className={styles.item}>
+                                        <SelectRole
+                                            roles={roles || []}
+                                            setFormData={setFormData}
+                                            id="view"
+                                            formData={formData}
+                                        />
+                                    </div>
+                                    <div className={styles.item}>
+                                        <SelectMembers
+                                            roles={roles || []}
+                                            setFormData={setFormData}
+                                            id="view"
+                                            formData={formData}
+                                        />
+                                    </div>
+                                </>
+                            }
+                        />
+
+                        <SettingsItem
+                            title="Create Task"
+                            description="???"
+                            children={
+                                <>
+                                    <div className={styles.item}>
+                                        <SelectRole
+                                            roles={roles || []}
+                                            setFormData={setFormData}
+                                            id="task"
+                                            formData={formData}
+                                        />
+                                    </div>
+                                    <div className={styles.item}>
+                                        <SelectMembers
+                                            roles={roles || []}
+                                            setFormData={setFormData}
+                                            id="task"
+                                            formData={formData}
+                                        />
+                                    </div>
+                                </>
+                            }
+                        />
+                        {/* <AccessManagmentItem title="Manage DAO">
                         <SelectRole
                             roles={roles || []}
                             setFormData={setFormData}
@@ -526,8 +646,8 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
                             id="dao"
                             formData={formData}
                         />
-                    </AccessManagmentItem>
-                    {/* <li className={styles.controls}>
+                    </AccessManagmentItem> */}
+                        {/* <li className={styles.controls}>
                         <Button
                             color="green"
                             className={styles.saveBtn}
@@ -537,7 +657,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
                             <span>Save</span>
                         </Button>
                     </li> */}
-                    <AccessManagmentItem title="Manage project" className={styles.irow}>
+                        {/* <AccessManagmentItem title="Manage project" className={styles.irow}>
                         <SelectRole
                             roles={roles || []}
                             setFormData={setFormData}
@@ -550,8 +670,8 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
                             id="project"
                             formData={formData}
                         />
-                    </AccessManagmentItem>
-                    {/* <li className={styles.controls}>
+                    </AccessManagmentItem> */}
+                        {/* <li className={styles.controls}>
                         <Button
                             color="green"
                             className={styles.saveBtn}
@@ -561,7 +681,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
                             <span>Save</span>
                         </Button>
                     </li> */}
-                    <AccessManagmentItem title="Create Task" className={styles.irow}>
+                        {/* <AccessManagmentItem title="Create Task" className={styles.irow}>
                         <SelectRole
                             roles={roles || []}
                             setFormData={setFormData}
@@ -574,8 +694,8 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
                             id="task"
                             formData={formData}
                         />
-                    </AccessManagmentItem>
-                    {/* <li className={styles.controls}>
+                    </AccessManagmentItem> */}
+                        {/* <li className={styles.controls}>
                         <Button
                             color="green"
                             className={styles.saveBtn}
@@ -585,7 +705,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
                             <span>Save</span>
                         </Button>
                     </li> */}
-                    <AccessManagmentItem title="View" className={styles.irow}>
+                        {/* <AccessManagmentItem title="View" className={styles.irow}>
                         <SelectRole
                             roles={roles || []}
                             setFormData={setFormData}
@@ -598,8 +718,8 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
                             id="view"
                             formData={formData}
                         />
-                    </AccessManagmentItem>
-                    <li className={styles.controls}>
+                    </AccessManagmentItem> */}
+                        {/* <li className={styles.controls}>
                         <Button
                             color="green"
                             className={styles.saveBtn}
@@ -609,12 +729,13 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
                         >
                             <span>Save</span>
                         </Button>
-                    </li>
-                </ul>
-            ) : (
-                <Loader />
-            )}
-        </React.Fragment>
+                    </li> */}
+                    </ul>
+                ) : (
+                    <Loader />
+                )}
+            </React.Suspense>
+        </SettingsLayout>
     );
 };
 

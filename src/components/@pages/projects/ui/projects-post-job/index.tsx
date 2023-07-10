@@ -104,7 +104,7 @@ export const ProjectsPostJob: React.FC<ProjectsPostJobProps> = ({ data, onClose,
                     amount: String(item.payout_amount * opportunity.req_people_count),
                     currency: item.payout_currency,
                     provider: item.provider_id,
-                    id: item.payout_id
+                    id: item.payout_id,
                 })) || [],
                 bountyPayouts: []
             }]);
