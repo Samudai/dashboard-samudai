@@ -12,13 +12,14 @@ interface PayoutBountyProps {
     winners: number;
     disabled?: boolean;
     hideInput?: boolean;
+    daoId: string;
     onChange: (payout: IBountyPayout[]) => void;
 }
 
 const positions = getPositions();
 
 export const PayoutBounty: React.FC<PayoutBountyProps> = ({ 
-    payout, winners, disabled, hideInput, onChange 
+    payout, winners, disabled, hideInput, daoId, onChange 
 }) => {
     const [countWinners, setCountWinners] = useState(0);
     const [activePosition, setActivePosition] = useState(0);
@@ -115,6 +116,7 @@ export const PayoutBounty: React.FC<PayoutBountyProps> = ({
                                     }}
                                     controllersVoid={idx !== 0}
                                     disabled={disabled}
+                                    daoId={daoId}
                                 />
                             </li>
                         ))}

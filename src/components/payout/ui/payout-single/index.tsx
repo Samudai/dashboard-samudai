@@ -11,10 +11,11 @@ import { createPayoutDef } from 'components/payout/lib';
 
 interface PayoutSingleProps {
     payout: IPayout[];
+    daoId: string;
     onChange: (payout: IPayout[]) => void;
 }
 
-export const PayoutSingle: React.FC<PayoutSingleProps> = ({ payout, onChange }) => {
+export const PayoutSingle: React.FC<PayoutSingleProps> = ({ payout, daoId, onChange }) => {
     const changePayout = (newPayout: IPayout) => {
         onChange(
             payout.map(p => p.id === newPayout.id ? newPayout : p)
@@ -50,6 +51,7 @@ export const PayoutSingle: React.FC<PayoutSingleProps> = ({ payout, onChange }) 
                                     onChange={changePayout}
                                     onRemove={removePayout}
                                     key={item.id}
+                                    daoId={daoId}
                                 />
                             </div>
                         ))}
