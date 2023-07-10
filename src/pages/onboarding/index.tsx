@@ -171,7 +171,7 @@ const Onboarding = () => {
     }, [goto]);
 
     useEffect(() => {
-        process.env.REACT_APP_ENV !== 'production' && checkAuth();
+        checkAuth();
     }, []);
 
     return (

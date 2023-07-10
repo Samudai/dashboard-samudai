@@ -47,7 +47,7 @@ const SignUp: React.FC = () => {
   };
 
   useEffect(() => {
-    process.env.REACT_APP_ENV !== 'production' && checkAuth();
+    checkAuth();
   }, []);
 
   useEffect(() => {
