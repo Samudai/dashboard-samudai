@@ -369,7 +369,6 @@ function TasksBoardWrapper({
                         columns={columns}
                         onClose={detailState.close}
                         access={adminAccess || taskAccess}
-                        isEdit={detailState.payload?.created_at === detailState.payload?.updated_at}
                     />
                 }
             />

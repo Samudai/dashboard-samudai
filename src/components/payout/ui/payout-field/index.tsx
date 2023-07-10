@@ -62,9 +62,8 @@ export const PayoutField: React.FC<PayoutFieldProps> = ({
     const [localData, setLocalData] = useState(payout);
     const [activeProvider, setActiveProvider] = useState({} as Provider);
 
-    const { daoid } = useParams();
-    const { data: providerData } = useGetProviderQuery(daoid!);
     const currDao = useTypedSelector(selectActiveDao);
+    const { data: providerData } = useGetProviderQuery(currDao!, {skip: !currDao});
 
     const onSubmit = () => {
         if (!localData.provider) {
