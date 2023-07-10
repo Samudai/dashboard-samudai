@@ -25,6 +25,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
     const [notifications, setNotifications] = useState<WebNotification[]>([]);
 
     const [getNotifications] = useLazyFetchNotificationsQuery();
+    const navigate = useNavigate();
 
     const currNotifications = useMemo(() => {
         const currIndex = tabs.find(item => item.name === tab)?.value;
@@ -54,8 +55,6 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
             return item;
         })
     }, [notifications, tabs]);
-
-    console.log(tabs);
 
     return (
         <div className={css.root}>
@@ -98,6 +97,10 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
                     <li 
                         className={css.list_item}
                         key={notification.notificationId}
+                        onClick={() => 
+                            !!notification.notificationContent.metaData?.redirect_link
+                            && navigate(notification.notificationContent.metaData?.redirect_link)
+                        }
                     >
                         <NotificationsItemMini 
                             type="not-9"

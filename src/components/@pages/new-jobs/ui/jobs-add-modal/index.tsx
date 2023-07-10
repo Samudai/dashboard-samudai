@@ -861,6 +861,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                                                     payout={p}
                                                     onChange={changePayout}
                                                     onRemove={removePayout}
+                                                    daoId={state.associated_dao?.value!}
                                                 />
                                             </div>
                                         ))}
@@ -889,6 +890,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                                         <PayoutSingle
                                             payout={state.payout}
                                             onChange={(payout) => setState({ payout })}
+                                            daoId={state.associated_dao?.value!}
                                         />
                                         {daoAccess && (
                                             <div style={{ marginTop: '16px'}}>
@@ -915,6 +917,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                                             payout={state.bountyPayout || []}
                                             winners={!!state.countWinners ? state.countWinners : 0}
                                             onChange={(bountyPayout) => setState({ bountyPayout })}
+                                            daoId={state.associated_dao?.value!}
                                         />
                                         {daoAccess && (
                                             <div style={{ marginTop: '16px'}}>
