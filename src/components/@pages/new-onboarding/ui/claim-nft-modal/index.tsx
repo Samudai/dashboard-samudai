@@ -7,7 +7,6 @@ interface ClaimNFTModalProps {
 }
 
 export const ClaimNFTModal: React.FC<ClaimNFTModalProps> = ({ onClose }) => {
-
     return (
         <Popup className={css.root} onClose={onClose}>
             <h2 className={css.title}>
@@ -15,20 +14,12 @@ export const ClaimNFTModal: React.FC<ClaimNFTModalProps> = ({ onClose }) => {
                 <span>Claim NFT</span>
             </h2>
 
-            <p className={css.text}>
-                You now are eligible for this 1 of 1 exclusive Samudai NFT
-            </p>
+            <p className={css.text}>You now are eligible for this 1 of 1 exclusive Samudai NFT</p>
 
-            <img 
-              src={'/img/onboarding/claim-nft.png'}
-              alt="screen"
-              className={css.screen_image}
-            />
-        
-            <button 
-                className={css.button} 
-                onClick={() => {}}
-            >
+            <img src={'/img/onboarding/claim-nft.png'} alt="screen" className={css.screen_image} />
+
+            <div id="bueno-embed-container"></div>
+            <button className={css.button} onClick={() => {}}>
                 Claim NFT
             </button>
         </Popup>

@@ -31,7 +31,7 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
 }) => {
     const { daoid } = useParams();
     const [payIds, setPayIds] = useState<any>({});
-    
+
     useEffect(() => {
         const fn = async () => {
             const headers = {
@@ -61,37 +61,34 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
         <div className={clsx('payments-table', className)}>
             <div className="payments-table__row payments-table__row_title">
                 <div className="payments-table__row-content">
-                    <div className="payments-table__col payments-table__col_type">Type</div>
+                    <div className="payments-table__col payments-table__col_type">Provider</div>
                     <div className="payments-table__col payments-table__col_date">Date</div>
                     <div className="payments-table__col payments-table__col_amount">Amount</div>
                     <div className="payments-table__col payments-table__col_currency">Currency</div>
                     <div className="payments-table__col payments-table__col_request">Receiver</div>
-                    <div className="payments-table__col payments-table__col_approved">{awaiting ? "Type" : "Approved"}</div>
+                    <div className="payments-table__col payments-table__col_approved">
+                        {awaiting ? 'Type' : 'Approved'}
+                    </div>
                     <div className="payments-table__col payments-table__col_status">Status</div>
                     <div className="payments-table__col payments-table__col_link">Link</div>
                 </div>
             </div>
             <TransitionGroup className="payments-table__items" component="ul">
                 {awaiting
-                    ? awaitingData
-                          ?.map((item) => (
-                              <CSSTransition
-                                  key={item.payout_id}
-                                  timeout={500}
-                                  classNames="table-item"
-                              >
-                                  <PaymentsTableItem
-                                      data={item}
-                                      upcoming={upcoming}
-                                      awaitingData={item}
-                                      awaiting={awaiting}
-                                      setTemp={setTemp}
-                                      updateStat={updateStatus}
-                                      temp={temp}
-                                      payIds={payIds}
-                                  />
-                              </CSSTransition>
-                          ))
+                    ? awaitingData?.map((item) => (
+                          <CSSTransition key={item.payout_id} timeout={500} classNames="table-item">
+                              <PaymentsTableItem
+                                  data={item}
+                                  upcoming={upcoming}
+                                  awaitingData={item}
+                                  awaiting={awaiting}
+                                  setTemp={setTemp}
+                                  updateStat={updateStatus}
+                                  temp={temp}
+                                  payIds={payIds}
+                              />
+                          </CSSTransition>
+                      ))
                     : data
                           ?.sort((a, b) => +b.id - +a.id)
                           .map((item) => (
