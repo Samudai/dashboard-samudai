@@ -184,7 +184,6 @@ const ConnectWalletComp: React.FC = () => {
                     })
                     .catch((err) => {
                         console.error(err);
-
                         navigate('/login');
                     });
         } catch (err) {

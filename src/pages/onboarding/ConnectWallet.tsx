@@ -110,12 +110,14 @@ const ConnectWallet: React.FC = () => {
                             mixpanel.time_event('connect_wallet');
                         })
                         .catch((err) => {
+                            navigate(`/login`);
                             toast('Failure', 5000, err?.data?.message, '')();
                         });
                 }
             }
         } catch (err) {
             console.error(err);
+            navigate(`/login`);
         }
     };
 

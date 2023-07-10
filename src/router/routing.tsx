@@ -104,9 +104,7 @@ const Routing = () => {
 
     return (
         <Routes>
-            {process.env.REACT_APP_ENV !== 'production' && (
-                <Route path="/login" element={<ConnectWallet />} />
-            )}
+            <Route path="/login" element={<ConnectWallet />} />
             <Route path="" element={<Onboarding />} />
             <Route path="/signup" element={<Onboarding />} />
             <Route path="/onboarding" element={<Onboarding />} />
