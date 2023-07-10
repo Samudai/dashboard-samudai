@@ -418,6 +418,7 @@ export const JobCard: React.FC<JobCardProps> = ({
                                                         onChange={onChangePayout}
                                                         onRemove={onRemovePayout}
                                                         disabled={!isEdit}
+                                                        daoId={daoid!}
                                                     />
                                                 </div>
                                             ))}
@@ -438,6 +439,7 @@ export const JobCard: React.FC<JobCardProps> = ({
                                                 }}
                                                 disabled={!isEdit}
                                                 hideInput
+                                                daoId={daoid!}
                                             />
                                         </>
                                     )}
