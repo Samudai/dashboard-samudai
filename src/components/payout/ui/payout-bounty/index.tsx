@@ -12,13 +12,14 @@ interface PayoutBountyProps {
     winners: number;
     disabled?: boolean;
     hideInput?: boolean;
+    daoId: string;
     onChange: (payout: IBountyPayout[]) => void;
 }
 
 const positions = getPositions();
 
 export const PayoutBounty: React.FC<PayoutBountyProps> = ({ 
-    payout, winners, disabled, hideInput, onChange 
+    payout, winners, disabled, hideInput, daoId, onChange 
 }) => {
     const [countWinners, setCountWinners] = useState(0);
     const [activePosition, setActivePosition] = useState(0);
@@ -32,7 +33,6 @@ export const PayoutBounty: React.FC<PayoutBountyProps> = ({
                 transactions: [createPayoutDef()],
             });
         }
-        console.log(payoutList)
         onChange(payoutList);
     };
 
@@ -48,19 +48,40 @@ export const PayoutBounty: React.FC<PayoutBountyProps> = ({
 
     const changeTransaction = (payoutId: string, transaction: IPayout) => {
         onChange(
-            payout.map(p => p.id === payoutId ? {
-                ...p, transactions: p.transactions.map(t => t.id === transaction.id ? transaction : t)
-            } : p)
-        )
-    }
+            payout.map((p) =>
+                p.id === payoutId
+                    ? {
+                          ...p,
+                          transactions: p.transactions.map((t) => {
+                              const transactionNew = t.id === transaction.id ? transaction : t;
+
+                              return {
+                                  ...transactionNew,
+                                  completed: !!(
+                                      transactionNew.amount &&
+                                      transactionNew.currency &&
+                                      transactionNew.provider
+                                  ),
+                              };
+                          }),
+                      }
+                    : p
+            )
+        );
+    };
 
     const removeTransaction = (payoutId: string, transaction: IPayout) => {
         onChange(
-            payout.map(p => p.id === payoutId ? {
-                ...p, transactions: p.transactions.filter(t => t.id !== transaction.id)
-            } : p)
-        )
-    }
+            payout.map((p) =>
+                p.id === payoutId
+                    ? {
+                          ...p,
+                          transactions: p.transactions.filter((t) => t.id !== transaction.id),
+                      }
+                    : p
+            )
+        );
+    };
 
     const onPrev = () => {
         if (activePosition === 1) return;
@@ -97,8 +118,7 @@ export const PayoutBounty: React.FC<PayoutBountyProps> = ({
                 </>
             )}
             <p className={css.bounty_pos}>
-                {positions[activePosition - 1]} Position <span>{activePosition}</span>/
-                {winners}
+                {positions[activePosition - 1]} Position <span>{activePosition}</span>/{winners}
             </p>
             <ul className={css.transactions}>
                 {!!selectedPayout && (
@@ -115,6 +135,7 @@ export const PayoutBounty: React.FC<PayoutBountyProps> = ({
                                     }}
                                     controllersVoid={idx !== 0}
                                     disabled={disabled}
+                                    daoId={daoId}
                                 />
                             </li>
                         ))}
@@ -125,7 +146,6 @@ export const PayoutBounty: React.FC<PayoutBountyProps> = ({
                         )}
                     </>
                 )}
-                
             </ul>
         </div>
     );

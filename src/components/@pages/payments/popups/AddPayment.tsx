@@ -186,10 +186,8 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                                     : safeGnosisData.chain_id === 1 || safeGnosisData.chain_id === 5
                                     ? 'ETH'
                                     : 'MATIC',
-                                decimal: !!item.token
-                                        ? item.token.decimals : 0,
-                                logo_uri: !!item.token
-                                    ? item.token.logoUri : "",
+                                decimal: !!item.token ? item.token.decimals : 0,
+                                logo_uri: !!item.token ? item.token.logoUri : '',
                             });
                         });
 
@@ -237,10 +235,8 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                                                   safeParcelData.chain_id === 5
                                                 ? 'ETH'
                                                 : 'MATIC',
-                                            decimal: !!item.token
-                                                ? item.token.decimals : 0,
-                                            logo_uri: !!item.token
-                                                ? item.token.logoUri : "",
+                                            decimal: !!item.token ? item.token.decimals : 0,
+                                            logo_uri: !!item.token ? item.token.logoUri : '',
                                         });
                                     }
                                 );
@@ -249,7 +245,8 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                             }
                         });
                 }
-            } else if (provider.name === 'wallet') { // TODO: Commented for now
+            } else if (provider.name === 'wallet') {
+                // TODO: Commented for now
                 setCurrency({} as IPaymentCurrency);
                 setCurrencyList([] as IPaymentCurrency[]);
                 const tokenBalance = new UserTokenBalance();
@@ -267,8 +264,8 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                         balance: item.balance || '0',
                         token_address: item.contractAddress || '',
                         name: item.symbol || 'ETH',
-                        decimal : 0,
-                        logo_uri : "",
+                        decimal: 0,
+                        logo_uri: '',
                     });
                 });
 
@@ -344,32 +341,31 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
             return;
         }
 
-    if (Number(bounty) > Number(currency.name)) {
-      return toast('Failure', 5000, 'Insufficient Balance', '')();
-    }
-    if (provider.name === 'gnosis') {
-      if (!!providerEth) {
-        const connectedWallet = await providerEth.getSigner().getAddress();
-        if (!safeOwners.includes(connectedWallet)) {
-          toast(
-            'Failure',
-            5000,
-            'Unable to create transaction',
-            'You are not an owner of this safe'
-          )();
-          return;
+        if (Number(bounty) > Number(currency.name)) {
+            return toast('Failure', 5000, 'Insufficient Balance', '')();
         }
-      }
-    }
-    try {
-      let chainId: number = await providerEth!
-        .getNetwork()
-        .then((network: any) => network.chainId);
-      let transaction_hash:
-        | GnosisTypes.SafeTransactionResponse
-        | GnosisTypes.ErrorResponse = {} as GnosisTypes.SafeTransactionResponse;
-      let proposalId = '';
-      let hash = '';
+        if (provider.name === 'gnosis') {
+            if (!!providerEth) {
+                const connectedWallet = await providerEth.getSigner().getAddress();
+                if (!safeOwners.includes(connectedWallet)) {
+                    toast(
+                        'Failure',
+                        5000,
+                        'Unable to create transaction',
+                        'You are not an owner of this safe'
+                    )();
+                    return;
+                }
+            }
+        }
+        try {
+            let chainId: number = await providerEth!
+                .getNetwork()
+                .then((network: any) => network.chainId);
+            let transaction_hash: GnosisTypes.SafeTransactionResponse | GnosisTypes.ErrorResponse =
+                {} as GnosisTypes.SafeTransactionResponse;
+            let proposalId = '';
+            let hash = '';
 
             if (!!address && !!bounty) {
                 if (provider.name === 'gnosis') {
@@ -379,7 +375,8 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                             address,
                             bounty,
                             safeGnosisData.name,
-                            account!
+                            account!,
+                            currency.token_address
                         )) as GnosisTypes.SafeTransactionResponse;
                     } else {
                         await window.ethereum!.request({
@@ -441,47 +438,47 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                 }
                 const date = new Date().toISOString();
 
-        onSubmit({
-          payment: {
-            sender:
-              provider.name === 'gnosis'
-                ? safeGnosisData.name
-                : provider.name === 'parcel'
-                ? safeParcelData.name
-                : connectedWallet!,
-            sender_safe_owner : safeOwners,
-            receiver: address, //TODO fetch UUID of receive from backend
-            value: {
-              currency: currency,
-              amount: bounty,
-              contract_address: currency.token_address || '',
-            },
-            dao_id: daoid!,
-            safe_transaction_hash:
-              provider.name === 'gnosis'
-                ? transaction_hash.safeTxHash
-                : provider.name === 'parcel'
-                ? proposalId
-                : hash,
-            payment_type: provider.name,
-            initiated_at: date,
-            created_by: member_id,
-            status: provider.name === 'wallet' ? 'paid' : 'pending',
-            chain_id:
-              provider.name === 'gnosis'
-                ? safeGnosisData.chain_id!
-                : provider.name === 'parcel'
-                ? safeParcelData.chain_id!
-                : chainId!,
-          },
-        });
-        setComplete(true);
-      }
-    } catch (err) {
-      //toast
-      toast('Failure', 5000, 'Something went wrong', '')();
-    }
-  };
+                onSubmit({
+                    payment: {
+                        sender:
+                            provider.name === 'gnosis'
+                                ? safeGnosisData.name
+                                : provider.name === 'parcel'
+                                ? safeParcelData.name
+                                : connectedWallet!,
+                        sender_safe_owner: safeOwners,
+                        receiver: address, //TODO fetch UUID of receive from backend
+                        value: {
+                            currency: currency,
+                            amount: bounty,
+                            contract_address: currency.token_address || '',
+                        },
+                        dao_id: daoid!,
+                        safe_transaction_hash:
+                            provider.name === 'gnosis'
+                                ? transaction_hash.safeTxHash
+                                : provider.name === 'parcel'
+                                ? proposalId
+                                : hash,
+                        payment_type: provider.name,
+                        initiated_at: date,
+                        created_by: member_id,
+                        status: provider.name === 'wallet' ? 'paid' : 'pending',
+                        chain_id:
+                            provider.name === 'gnosis'
+                                ? safeGnosisData.chain_id!
+                                : provider.name === 'parcel'
+                                ? safeParcelData.chain_id!
+                                : chainId!,
+                    },
+                });
+                setComplete(true);
+            }
+        } catch (err) {
+            //toast
+            toast('Failure', 5000, 'Something went wrong', '')();
+        }
+    };
 
     const allowButton = [address, bounty].every((val) => val.trim() !== '');
 

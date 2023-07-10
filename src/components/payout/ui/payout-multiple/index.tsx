@@ -11,6 +11,7 @@ interface PayoutMultipleProps {
     countApplicants: number;
     payout: IPayout;
     disabled?: boolean;
+    daoId: string;
     onChange: (payout: IPayout) => void;
     onRemove: (payout: IPayout) => void;
 }
@@ -19,6 +20,7 @@ export const PayoutMultiple: React.FC<PayoutMultipleProps> = ({
     countApplicants,
     payout,
     disabled,
+    daoId,
     onChange,
     onRemove
 }) => {
@@ -41,6 +43,7 @@ export const PayoutMultiple: React.FC<PayoutMultipleProps> = ({
                             onChange={onChange}
                             onRemove={onRemove}
                             disabled={disabled}
+                            daoId={daoId}
                         />
                     </div>
                     <ul className={css.stats}>

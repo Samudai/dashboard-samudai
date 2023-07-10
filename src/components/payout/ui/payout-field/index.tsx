@@ -27,6 +27,7 @@ interface PayoutFieldProps {
     controllersVoid?: boolean;
     payout: IPayout;
     disabled?: boolean;
+    daoId: string;
     onChange: (payout: IPayout) => void;
     onRemove: (payout: IPayout) => void;
 }
@@ -56,15 +57,14 @@ export const PayoutField: React.FC<PayoutFieldProps> = ({
     onChange,
     onRemove,
     disabled,
-    controllersVoid
+    controllersVoid,
+    daoId
 }) => {
     const [editMode, setEditMode] = useState(!!controllers || !payout.provider);
     const [localData, setLocalData] = useState(payout);
     const [activeProvider, setActiveProvider] = useState({} as Provider);
 
-    const { daoid } = useParams();
-    const { data: providerData } = useGetProviderQuery(daoid!);
-    const currDao = useTypedSelector(selectActiveDao);
+    const { data: providerData } = useGetProviderQuery(daoId!, {skip: !daoId});
 
     const onSubmit = () => {
         if (!localData.provider) {
@@ -76,13 +76,18 @@ export const PayoutField: React.FC<PayoutFieldProps> = ({
         if (!localData.amount) {
             return toast('Attention', 5000, 'Please enter a valid payout amount', '')();
         }
-        onChange(localData);
+        onChange({ ...localData, completed: true });
         setEditMode(false);
     }
 
     const onCancel = () => {
-        setLocalData({ ...payout });
+        setLocalData({ ...payout, completed: true });
         setEditMode(false);
+    }
+
+    const onEdit = () => {
+        onChange({ ...payout, completed: false });
+        setEditMode(true);
     }
 
     const data = !!controllers ? payout : localData;
@@ -102,7 +107,7 @@ export const PayoutField: React.FC<PayoutFieldProps> = ({
             <ProviderField
                 className={css.payout_provider}
                 value={data.provider}
-                daoid={currDao}
+                daoid={daoId}
                 onChange={(provider_id) => setData({ ...data, provider: provider_id })}
                 onProviderChange={(provider) => setActiveProvider(provider)}
                 disabled={!editMode || disabled}
@@ -111,7 +116,7 @@ export const PayoutField: React.FC<PayoutFieldProps> = ({
             <CurrencyField
                 className={css.payout_currency}
                 value={data.currency.name}
-                daoid={currDao}
+                daoid={daoId}
                 provider={activeProvider}
                 onChange={(currency) => setData({ ...data, currency })}
                 disabled={!editMode || disabled}
@@ -159,7 +164,7 @@ export const PayoutField: React.FC<PayoutFieldProps> = ({
                         >
                             <SettingsDropdown.Item 
                                 className={css.dropdown_item} 
-                                onClick={setEditMode.bind(null, true)}
+                                onClick={onEdit}
                             >
                                 <PenIcon />
                                 <span>Edit Payout</span>

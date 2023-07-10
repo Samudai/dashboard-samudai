@@ -19,6 +19,7 @@ import ConnectTwitter from 'components/@pages/settings/connects/ConnectTwitter';
 import Loader from 'components/Loader/Loader';
 import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/integrations.module.scss';
+import { getSettingsRoutes } from '../utils/settings-routes';
 
 interface IntegrationsProps {}
 
@@ -220,51 +221,55 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
     }, []);
 
     return (
-        <React.Fragment data-analytics-page="settings_dao_integrations">
-            {isLoading ? (
-                <Loader />
-            ) : (
-                <ul className={styles.list} data-analytics-parent="dao_integrations">
-                    <IntegrationsConnectItem
-                        name="Discord"
-                        icon="/img/socials/discord.svg"
-                        isConnected
-                        value={list.discord.value}
-                        getConnections={getConnectedApps}
-                        component="dao"
-                    />
-                    <IntegrationsConnectItem
-                        name="Safe"
-                        icon="/img/icons/gnosis.png"
-                        isConnected={list.gnosis.connected}
-                        value={list.gnosis.value}
-                        getConnections={getConnectedApps}
-                    />
-                    <IntegrationsConnectItem
-                        name="Snapshot"
-                        icon={'/img/icons/snapshot.png'}
-                        contentModal={<ConnectSnapshot />}
-                        isConnected={list.snapshot.connected}
-                        value={list.snapshot.value}
-                        getConnections={getConnectedApps}
-                    />
-                    <GcalIntegration
-                        name="Google Calendar"
-                        icon="/img/socials/google-calendar.svg"
-                        isConnected={list.gcal.connected || gcalConnected}
-                        value={list.gcal.value}
-                    />
-                    <IntegrationsConnectItem
-                        name="Twitter"
-                        icon="/img/socials/twitter.svg"
-                        contentModal={<ConnectTwitter />}
-                        isConnected={list.twitter.connected || twitterData.connected}
-                        value={list.twitter.value || twitterData.value}
-                        getConnections={getConnectedApps}
-                    />
-                </ul>
-            )}
-        </React.Fragment>
+        <SettingsLayout routes={getSettingsRoutes}>
+            <React.Suspense fallback={<Loader />}>
+                <React.Fragment data-analytics-page="settings_dao_integrations">
+                    {isLoading ? (
+                        <Loader />
+                    ) : (
+                        <ul className={styles.list} data-analytics-parent="dao_integrations">
+                            <IntegrationsConnectItem
+                                name="Discord"
+                                icon="/img/socials/discord.svg"
+                                isConnected
+                                value={list.discord.value}
+                                getConnections={getConnectedApps}
+                                component="dao"
+                            />
+                            <IntegrationsConnectItem
+                                name="Safe"
+                                icon="/img/icons/gnosis.png"
+                                isConnected={list.gnosis.connected}
+                                value={list.gnosis.value}
+                                getConnections={getConnectedApps}
+                            />
+                            <IntegrationsConnectItem
+                                name="Snapshot"
+                                icon={'/img/icons/snapshot.png'}
+                                contentModal={<ConnectSnapshot />}
+                                isConnected={list.snapshot.connected}
+                                value={list.snapshot.value}
+                                getConnections={getConnectedApps}
+                            />
+                            <GcalIntegration
+                                name="Google Calendar"
+                                icon="/img/socials/google-calendar.svg"
+                                isConnected={list.gcal.connected || gcalConnected}
+                                value={list.gcal.value}
+                            />
+                            <IntegrationsConnectItem
+                                name="Twitter"
+                                icon="/img/socials/twitter.svg"
+                                contentModal={<ConnectTwitter />}
+                                isConnected={list.twitter.connected || twitterData.connected}
+                                value={list.twitter.value || twitterData.value}
+                                getConnections={getConnectedApps}
+                            />
+                        </ul>
+                    )}
+                </React.Fragment>
+            </React.Suspense>
+        </SettingsLayout>
     );
 };
 

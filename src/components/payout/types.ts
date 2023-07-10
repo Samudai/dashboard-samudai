@@ -3,6 +3,7 @@ export interface IPayout {
     provider: string;
     currency: PayoutCurrency;
     amount: string | number; 
+    completed?: boolean;
 }
 
 export interface PayoutCurrency {

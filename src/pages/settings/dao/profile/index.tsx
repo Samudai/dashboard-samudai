@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { AccessEnums, ActivityEnums, DAO, DAOView } from '@samudai_xyz/gateway-consumer-types';
+import SettingsLayout from 'root/layouts/settings/settings.layout';
 import {
     changeDaoProgress,
     selectAccessList,
@@ -15,9 +16,11 @@ import {
 } from 'store/services/Dao/dao';
 import { useObjectState } from 'hooks/use-object-state';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import { getSettingsRoutes } from 'pages/settings/utils/settings-routes';
 import PorfolioLinks, { FormDataLinksType } from 'components/@pages/profile/popups/PorfolioLinks';
 import ProfilePicture from 'components/@pages/profile/popups/ProfilePicture';
 import { SettingsPoc } from 'components/@pages/settings';
+import Loader from 'components/Loader/Loader';
 import MultiSelect from 'components/multi-select';
 import Button from 'ui/@buttons/Button/Button';
 import TextArea from 'ui/@form/TextArea/TextArea';
@@ -208,94 +211,108 @@ const Profile: React.FC = () => {
     }, [daoid]);
 
     return (
-        <div className={css.root} data-analytics-page="settings_dao_profile_page">
-            <div className={css.wrapper} data-analytics-parent="settings_dao_profile_parent">
-                <div className={css.item}>
-                    <ProfilePicture
-                        title="Profile picture"
-                        className={css.avatar}
-                        avatar={state.avatar || state.NFT}
-                        onChange={handleAvatar}
-                        handleNFT={handleNFT}
-                    />
-                </div>
+        <SettingsLayout routes={getSettingsRoutes}>
+            <React.Suspense fallback={<Loader />}>
+                <div className={css.root} data-analytics-page="settings_dao_profile_page">
+                    <div
+                        className={css.wrapper}
+                        data-analytics-parent="settings_dao_profile_parent"
+                    >
+                        <div className={css.item}>
+                            <ProfilePicture
+                                title="Profile picture"
+                                className={css.avatar}
+                                avatar={state.avatar || state.NFT}
+                                onChange={handleAvatar}
+                                handleNFT={handleNFT}
+                            />
+                        </div>
 
-                <div className={css.item}>
-                    <h3 className={css.title}>BIO*</h3>
+                        <div className={css.item}>
+                            <h3 className={css.title}>BIO*</h3>
 
-                    <TextArea
-                        placeholder="BIO"
-                        value={state.bio}
-                        onChange={(ev) => setState({ bio: ev.target.value })}
-                        className={css.textarea}
-                        data-analytics-click="settings_dao_bio_input"
-                    />
-                </div>
+                            <TextArea
+                                placeholder="BIO"
+                                value={state.bio}
+                                onChange={(ev) => setState({ bio: ev.target.value })}
+                                className={css.textarea}
+                                data-analytics-click="settings_dao_bio_input"
+                            />
+                        </div>
 
-                <div className={css.item}>
-                    <h3 className={css.title}>New Member Application Link</h3>
+                        <div className={css.item}>
+                            <h3 className={css.title}>New Member Application Link</h3>
 
-                    <InputEditable
-                        input={state.member_application}
-                        onChange={(member_application) => setState({ member_application })}
-                        placeholder="Add Link"
-                        data-analytics-click="settings_dao_member_application_input"
-                    />
-                </div>
+                            <InputEditable
+                                input={state.member_application}
+                                onChange={(member_application) => setState({ member_application })}
+                                placeholder="Add Link"
+                                data-analytics-click="settings_dao_member_application_input"
+                            />
+                        </div>
 
-                <div className={css.item}>
-                    <h3 className={css.title}>Social links* (atleast 1)</h3>
-                    <PorfolioLinks
-                        className={css.portfolioLinks}
-                        links={state.links}
-                        filledLinks={{} as any}
-                        onChange={handleLinks}
-                    />
-                </div>
+                        <div className={css.item}>
+                            <h3 className={css.title}>Social links* (atleast 1)</h3>
+                            <PorfolioLinks
+                                className={css.portfolioLinks}
+                                links={state.links}
+                                filledLinks={{} as any}
+                                onChange={handleLinks}
+                            />
+                        </div>
 
-                <div className={css.item}>
-                    <h3 className={css.title}>Select Point of Contact for DAO*</h3>
+                        <div className={css.item}>
+                            <h3 className={css.title}>Select Point of Contact for DAO*</h3>
 
-                    <SettingsPoc
-                        value={state.poc}
-                        onChange={(poc) => setState({ poc })}
-                        daoId={daoid}
-                    />
-                </div>
+                            <SettingsPoc
+                                value={state.poc}
+                                onChange={(poc) => setState({ poc })}
+                                daoId={daoid}
+                            />
+                        </div>
 
-                <div className={css.item}>
-                    <div className={css.openFor}>
-                        <h3 className={css.openFor_title}>Open for Jobs</h3>
-                        <Switch
-                            className={css.openFor_switch}
-                            active={state.open_to_collaborate}
-                            onClick={() =>
-                                setState({ open_to_collaborate: !state.open_to_collaborate })
-                            }
-                            data-analytics-click="settings_dao_open_for_jobs_switch_btn"
-                        />
+                        <div className={css.item}>
+                            <div className={css.openFor}>
+                                <h3 className={css.openFor_title}>Open for Jobs</h3>
+                                <Switch
+                                    className={css.openFor_switch}
+                                    active={state.open_to_collaborate}
+                                    onClick={() =>
+                                        setState({
+                                            open_to_collaborate: !state.open_to_collaborate,
+                                        })
+                                    }
+                                    data-analytics-click="settings_dao_open_for_jobs_switch_btn"
+                                />
+                            </div>
+                        </div>
+
+                        <div className={css.item}>
+                            <h3 className={css.title}>Type of work*</h3>
+
+                            <MultiSelect
+                                data={(state.works || []).map((item) => ({
+                                    value: item,
+                                    label: item,
+                                }))}
+                                onChange={(works) =>
+                                    setState({ works: works.map((item) => item.label) })
+                                }
+                                addLabel="Add Tag"
+                            />
+                        </div>
+                        <Button
+                            color="green"
+                            className={css.saveBtn}
+                            onClick={handleSubmit}
+                            data-analytics-click="settings_dao_save_btn"
+                        >
+                            <span>Save</span>
+                        </Button>
                     </div>
                 </div>
-
-                <div className={css.item}>
-                    <h3 className={css.title}>Type of work*</h3>
-
-                    <MultiSelect
-                        data={(state.works || []).map((item) => ({ value: item, label: item }))}
-                        onChange={(works) => setState({ works: works.map((item) => item.label) })}
-                        addLabel="Add Tag"
-                    />
-                </div>
-                <Button
-                    color="green"
-                    className={css.saveBtn}
-                    onClick={handleSubmit}
-                    data-analytics-click="settings_dao_save_btn"
-                >
-                    <span>Save</span>
-                </Button>
-            </div>
-        </div>
+            </React.Suspense>
+        </SettingsLayout>
     );
 };
 

@@ -308,6 +308,12 @@ export const JobCard: React.FC<JobCardProps> = ({
         }
     }, [data]);
 
+    const isCompleted = localData.type === 'Bounties'
+        ? localData.bountyPayouts.every(p => p.transactions.every(t => !!t.completed))
+        : localData.payouts.every(p => !!p.completed);
+
+    console.log(localData)
+
     return (
         <>
             <div className={css.creator_content}>
@@ -319,18 +325,28 @@ export const JobCard: React.FC<JobCardProps> = ({
                         button={
                             (active) => (
                                 <div className={css.item_button}>
-                                    <Checkbox className={css.item_checkbox} active={false} />
+                                    <Checkbox 
+                                        className={css.item_checkbox} 
+                                        active={isCompleted} 
+                                        mark
+                                    />
                                     <h4 className={css.item_title}>{taskData.title}</h4>
                                     {/* <p className={css.item_postJobTitle}>Post as Job</p> */}
-                                    {!active && edit && (
+                                    {!active && edit && !isCompleted && (
                                         <p className={css.details}>
-                                            <Sprite url="/img/sprite.svg#plus" />
-                                            <span>Add Details</span>
+                                            {/* <Sprite url="/img/sprite.svg#plus" /> */}
+                                            <span>Post as Job</span>
                                         </p>
                                     )}
                                     {!edit && (
                                         <p className={css.details_1}>
                                             <span>Job Posted</span>
+                                        </p>
+                                    )}
+                                    {isCompleted && (
+                                        <p className={css.setted}>
+                                            {localData.type === 'Bounties' ? '1' : localData.payouts.length}{' '}
+                                            Payout(s) Set
                                         </p>
                                     )}
                                     <ArrowDownIcon className={css.item_downIcon} />
@@ -418,6 +434,7 @@ export const JobCard: React.FC<JobCardProps> = ({
                                                         onChange={onChangePayout}
                                                         onRemove={onRemovePayout}
                                                         disabled={!isEdit}
+                                                        daoId={daoid!}
                                                     />
                                                 </div>
                                             ))}
@@ -438,6 +455,7 @@ export const JobCard: React.FC<JobCardProps> = ({
                                                 }}
                                                 disabled={!isEdit}
                                                 hideInput
+                                                daoId={daoid!}
                                             />
                                         </>
                                     )}
