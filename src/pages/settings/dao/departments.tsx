@@ -17,6 +17,8 @@ import Input from 'ui/@form/Input/Input';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/settings-departments.module.scss';
+import SettingsLayout from 'root/layouts/settings/settings.layout';
+import { getSettingsRoutes } from '../utils/settings-routes';
 
 interface AccessManagmentProps {}
 
@@ -93,48 +95,53 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
     };
 
     return (
-        <React.Fragment>
-            {load ? (
-                <div className={styles.root} data-analytics-parent="dao_departments">
-                    <h2 className={styles.title}>Added Departments</h2>
-                    {formData.length > 0 ? (
-                        <SetUpDepartments skills={formData} onRemoveSkill={onRemoveDepartment} />
-                    ) : (
-                        <p className={styles.noDepartments}>No departments.</p>
-                    )}
-                    <form className={styles.form} onSubmit={handleAddDepartment}>
-                        <h2 className={styles.title}>Add New Departments</h2>
+        <SettingsLayout routes={getSettingsRoutes}>
+            <React.Suspense fallback={<Loader />}>
+                {load ? (
+                    <div className={styles.root} data-analytics-parent="dao_departments">
+                        <h2 className={styles.title}>Added Departments</h2>
+                        {formData.length > 0 ? (
+                            <SetUpDepartments
+                                skills={formData}
+                                onRemoveSkill={onRemoveDepartment}
+                            />
+                        ) : (
+                            <p className={styles.noDepartments}>No departments.</p>
+                        )}
+                        <form className={styles.form} onSubmit={handleAddDepartment}>
+                            <h2 className={styles.title}>Add New Departments</h2>
 
-                        <Input
-                            placeholder="Deparment name"
-                            className={styles.input}
-                            value={text}
-                            onChange={setText}
-                            data-analytics-click="department_name_input"
-                            controls={
-                                text.length > 0 ? (
-                                    <button className={styles.input_cross}>
-                                        <Sprite url="/img/sprite.svg#cross-box" />
-                                    </button>
-                                ) : undefined
-                            }
-                        />
+                            <Input
+                                placeholder="Deparment name"
+                                className={styles.input}
+                                value={text}
+                                onChange={setText}
+                                data-analytics-click="department_name_input"
+                                controls={
+                                    text.length > 0 ? (
+                                        <button className={styles.input_cross}>
+                                            <Sprite url="/img/sprite.svg#cross-box" />
+                                        </button>
+                                    ) : undefined
+                                }
+                            />
 
-                        <Button
-                            color="orange"
-                            className={styles.addBtn}
-                            type="submit"
-                            disabled={!access}
-                            data-analytics-click="add_department_button"
-                        >
-                            <span>Add</span>
-                        </Button>
-                    </form>
-                </div>
-            ) : (
-                <Loader />
-            )}
-        </React.Fragment>
+                            <Button
+                                color="orange"
+                                className={styles.addBtn}
+                                type="submit"
+                                disabled={!access}
+                                data-analytics-click="add_department_button"
+                            >
+                                <span>Add</span>
+                            </Button>
+                        </form>
+                    </div>
+                ) : (
+                    <Loader />
+                )}
+            </React.Suspense>
+        </SettingsLayout>
     );
 };
 
