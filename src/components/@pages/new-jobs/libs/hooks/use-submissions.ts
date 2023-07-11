@@ -153,7 +153,19 @@ export const useSubmissions = (noFetch?: boolean) => {
     if (dao_ids.length && !noFetch) {
       fetchBounties({dao_ids})
         .unwrap()
-        .then((res) => setBountyList(res.data[0].bounty || []));
+        .then((res) => {
+          const newBounties: BountyResponse[] = [];
+          if (res.data && !!res.data.length) {
+            res.data.forEach((item: any) => {
+              newBounties.push(...item?.bounty);
+            })
+          }
+          setBountyList(newBounties.sort(function(a,b){
+            const t1 = Date.parse(a.created_at!);
+            const t2 = Date.parse(b.created_at!);
+            return t2 - t1;
+          }))
+        });
     }
   }, [accessList]);
 

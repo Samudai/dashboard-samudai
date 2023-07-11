@@ -13,15 +13,29 @@ import css from './onboarding.module.scss';
 
 interface DiscordConnectButtonProps {
     isTrialComplete?: boolean;
+    type?: 'default' | 'new';
 }
 
-const DiscordConnectButton: React.FC<DiscordConnectButtonProps> = ({ isTrialComplete }) => {
+const DiscordConnectButton: React.FC<DiscordConnectButtonProps> = ({ 
+    isTrialComplete, type = 'default'
+ }) => {
     const dispatch = useTypedDispatch();
     const navigate = useNavigate();
     const memberType = localStorage.getItem('account_type');
     const memberId = getMemberId();
 
     const [completeTrial] = useCompleteTrialDashboardMutation();
+
+    const handleClick = () => {
+        mixpanel.track('connect_discord', {
+            step: 'connect_apps',
+            member_id: getMemberId(),
+            type_of_member: localStorage.account_type,
+            timestamp: new Date().toUTCString(),
+        });
+        const host = encodeURIComponent(window.location.origin + '/discord');
+        window.open(discordOAuth(host));
+    }
 
     useEffect(() => {
         function checkUserData() {
@@ -62,23 +76,27 @@ const DiscordConnectButton: React.FC<DiscordConnectButtonProps> = ({ isTrialComp
     }, []);
 
     return (
-        <button
-            className={css.controls_discordBtn}
-            onClick={() => {
-                mixpanel.track('connect_discord', {
-                    step: 'connect_apps',
-                    member_id: getMemberId(),
-                    type_of_member: localStorage.account_type,
-                    timestamp: new Date().toUTCString(),
-                });
-                const host = encodeURIComponent(window.location.origin + '/discord');
-                window.open(discordOAuth(host));
-            }}
-            data-analytics-click="connect_discord_button"
-        >
-            <Sprite url="/img/sprite.svg#inline-discord" />
-            <span>Connect Discord</span>
-        </button>
+        <>
+            {type === 'default' ? (
+                <button
+                    className={css.controls_discordBtn}
+                    onClick={handleClick}
+                    data-analytics-click="connect_discord_button"
+                >
+                    <Sprite url="/img/sprite.svg#inline-discord" />
+                    <span>Connect Discord</span>
+                </button>
+            ) : (
+                <button
+                    className={css.controls_discordBtn_new}
+                    onClick={handleClick}
+                    data-analytics-click="connect_discord_button"
+                >
+                    <img src="/img/discord-connect.png" alt="discord-connect" />
+                    <span>Connect</span>
+                </button>
+            )}
+        </>
     );
 };
 
