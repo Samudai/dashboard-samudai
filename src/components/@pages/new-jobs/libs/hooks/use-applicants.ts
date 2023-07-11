@@ -170,7 +170,11 @@ export const useApplicants = (noFetch?: boolean) => {
               newOpportunites.push(...item?.opportunities);
             })
           }
-          setOpportunities(newOpportunites)
+          setOpportunities(newOpportunites.sort(function(a,b){
+            const t1 = Date.parse(a.created_at!);
+            const t2 = Date.parse(b.created_at!);
+            return t2 - t1;
+          }))
         });
     }
   }, [accessList]);
