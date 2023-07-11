@@ -18,8 +18,6 @@ const Prompt = () => {
       stepId: 'TRIAL_DASHBOARD'
     }).catch((err) => console.log(err))
   }
-  
-  console.log(memberType);
 
   return (
     <>

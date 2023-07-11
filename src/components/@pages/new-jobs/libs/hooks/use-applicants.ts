@@ -163,7 +163,15 @@ export const useApplicants = (noFetch?: boolean) => {
     if (dao_ids.length && !noFetch) {
       fetchJobs({dao_ids})
         .unwrap()
-        .then((res) => setOpportunities(res.data[0].opportunities || []));
+        .then((res) => {
+          const newOpportunites: OpportunityResponse[] = [];
+          if (res.data && !!res.data.length) {
+            res.data.forEach((item: any) => {
+              newOpportunites.push(...item?.opportunities);
+            })
+          }
+          setOpportunities(newOpportunites)
+        });
     }
   }, [accessList]);
 
