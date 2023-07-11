@@ -89,7 +89,7 @@ function TasksBoardWrapper({
 
     const taskAccess = useMemo(
         () =>
-            daoAccess === AccessEnums.AccessType.CREATE_TASK || project.poc_member_id === memberId,
+            project.poc_member_id === memberId,
         [daoid, project]
     );
 
