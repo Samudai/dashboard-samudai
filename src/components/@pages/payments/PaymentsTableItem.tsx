@@ -1,7 +1,7 @@
 import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { updateActivity } from '../../../utils/activity/updateActivity';
-import { getMemberId } from '../../../utils/utils';
+import { getMemberId, getMemberIdfromAddress } from '../../../utils/utils';
 import { IProviderList, goToURL } from './utils/constants';
 import { Auth, NotificationsEnums, PaymentEnums } from '@samudai_xyz/gateway-consumer-types';
 import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types/';
@@ -326,7 +326,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({
             addPaymentTrigger(payload)
                 .unwrap()
                 .then(async (res) => {
-                    // const receiver = await getMemberIdfromAddress(res.data!.receiver);
+                    const receiver = await getMemberIdfromAddress(res.data!.data.receiver);
                     sendNotification({
                         to: [daoid!],
                         for: NotificationsEnums.NotificationFor.ADMIN,
@@ -340,6 +340,21 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                         type: NotificationsEnums.SocketEventsToServicePayment
                             .PAYMENT_CREATED_NOTIFICATION,
                     });
+
+                    sendNotification({
+                        to: [receiver],
+                        for: NotificationsEnums.NotificationFor.MEMBER,
+                        from: member_id,
+                        origin: '/payments',
+                        by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                        metadata: {
+                            id: res.data!.data.payment_id!,
+                            redirect_link: `/${daoid!}/payments`,
+                            // id: paymentMock.payment_id,
+                        },
+                        type: NotificationsEnums.SocketEventsToServicePayment.PAYMENT_CREATED_TO_CONTRIBUTOR_NOTIFICATION,
+                     });
+
 
                     toast('Success', 3000, 'Payment initiated successfully', '')();
                 });
