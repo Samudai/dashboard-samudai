@@ -402,6 +402,14 @@ export const projectApi = createApi({
       }),
       invalidatesTags: ['Task', 'SubTask'],
     }),
+    createBulkPayout: builder.mutation<any, { payouts: IPayoutRequest[] }>({
+      query: (body) => ({
+        url: `/api/payout/createbulk`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Task', 'SubTask', 'Payout'],
+    }),
   }),
 });
 
@@ -460,5 +468,6 @@ export const {
   useUpdateSubTaskMutation,
   useDeletePayoutMutation,
   useDeleteTaskMutation,
-  useDeleteSubTaskMutation
+  useDeleteSubTaskMutation,
+  useCreateBulkPayoutMutation,
 } = projectApi;

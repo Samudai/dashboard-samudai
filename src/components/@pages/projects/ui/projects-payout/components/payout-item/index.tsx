@@ -52,7 +52,7 @@ export const PayoutItem: React.FC<PayoutItemProps> = ({
         setSelectedContributors(existing);
     }, [payoutList, data.assignees]);
 
-    console.log(payoutList, data);
+    // console.log(payoutList, data);
 
     // const handleChangePayout = (payout: IPayout) => {
     //     onChangePayout(

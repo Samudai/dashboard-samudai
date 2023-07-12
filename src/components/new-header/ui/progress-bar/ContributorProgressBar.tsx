@@ -89,7 +89,7 @@ export const ContributorProgressBar: React.FC<ContributorProgressBarProps> = ({
                                     : {}
                             }
                         >
-                            INVITE YOUR FRIENDS
+                            INVITE A FRIEND
                         </button>
                         <button
                             className={daoCss.progress_link}

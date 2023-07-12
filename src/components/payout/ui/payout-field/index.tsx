@@ -74,6 +74,9 @@ export const PayoutField: React.FC<PayoutFieldProps> = ({
             return toast('Attention', 5000, 'Please select a currency', '')();
         }
         if (!localData.amount) {
+            return toast('Attention', 5000, 'Please enter a payout amount', '')();
+        }
+        if (!+localData.amount) {
             return toast('Attention', 5000, 'Please enter a valid payout amount', '')();
         }
         onChange({ ...localData, completed: true });

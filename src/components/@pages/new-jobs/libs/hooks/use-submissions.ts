@@ -167,7 +167,7 @@ export const useSubmissions = (noFetch?: boolean) => {
           }))
         });
     }
-  }, [accessList]);
+  }, [accessList, noFetch]);
 
   return {
     isLoading: firstLoading || secondLoading,
