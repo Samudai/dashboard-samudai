@@ -9,6 +9,9 @@ import { AccessEnums, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import { selectAccessList } from 'store/features/common/slice';
 import { useParams } from 'react-router-dom';
 import { getMemberId } from 'utils/utils';
+import Button from 'ui/@buttons/Button/Button';
+import { usePayouts } from 'components/tasks-board/lib/hooks/use-payouts';
+import { toast } from 'utils/toast';
 
 interface ProjectsPayoutProps {
     link: {
@@ -28,6 +31,7 @@ export interface ITransaction {
 
 export const ProjectsPayout: React.FC<ProjectsPayoutProps> = ({ link, taskData, onClose }) => {
     const { daoid } = useParams();
+    const { addBulkPayout } = usePayouts(link);
     const payoutList = useTypedSelector(payoutsList);
     const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
 
@@ -35,8 +39,8 @@ export const ProjectsPayout: React.FC<ProjectsPayoutProps> = ({ link, taskData, 
         const total: Record<string, number> = {};
 
         for(let {payout_currency, payout_amount} of payoutList) {
-            if(!+payout_amount) continue;
-            total[payout_currency.name] = total[payout_currency.name] ? total[payout_currency.name] + +payout_amount : +payout_amount;
+            if(!+payout_amount!) continue;
+            total[payout_currency.name] = total[payout_currency.name] ? total[payout_currency.name] + +payout_amount! : +payout_amount!;
         }
 
         return Object.entries(total);
@@ -50,6 +54,15 @@ export const ProjectsPayout: React.FC<ProjectsPayoutProps> = ({ link, taskData, 
             taskData?.poc_member_id === getMemberId(),
         [daoid, taskData]
     );
+
+    const handleSubmit = async () => {
+        console.log(payoutList);
+        const newPayoutList = [...payoutList.filter(payout => !payout.payout_id)]
+        if (!newPayoutList.length) {
+            return toast('Attention', 5000, 'Please add payouts', '')();
+        }
+        await addBulkPayout(payoutList.filter(payout => !payout.payout_id))
+    }
 
     return (
         <Popup className={css.payout}>
@@ -83,11 +96,16 @@ export const ProjectsPayout: React.FC<ProjectsPayoutProps> = ({ link, taskData, 
                     </div>
                 ))}
             </div>
-            {/* <div className={css.payout_controls}>
-                <Button className={css.payout_confirmBtn} color="green">
+            <div className={css.payout_controls}>
+                <Button
+                    className={css.payout_confirmBtn} 
+                    color="green"
+                    onClick={handleSubmit}
+                    disabled={!payoutList.filter(payout => !payout.payout_id).length}
+                >
                     <span>Confirm Payout</span>
                 </Button>
-            </div> */}
+            </div>
         </Popup>
     );
 };

@@ -74,15 +74,23 @@ export const PayoutField: React.FC<PayoutFieldProps> = ({
             return toast('Attention', 5000, 'Please select a currency', '')();
         }
         if (!localData.amount) {
+            return toast('Attention', 5000, 'Please enter a payout amount', '')();
+        }
+        if (!+localData.amount) {
             return toast('Attention', 5000, 'Please enter a valid payout amount', '')();
         }
-        onChange(localData);
+        onChange({ ...localData, completed: true });
         setEditMode(false);
     }
 
     const onCancel = () => {
-        setLocalData({ ...payout });
+        setLocalData({ ...payout, completed: true });
         setEditMode(false);
+    }
+
+    const onEdit = () => {
+        onChange({ ...payout, completed: false });
+        setEditMode(true);
     }
 
     const data = !!controllers ? payout : localData;
@@ -159,7 +167,7 @@ export const PayoutField: React.FC<PayoutFieldProps> = ({
                         >
                             <SettingsDropdown.Item 
                                 className={css.dropdown_item} 
-                                onClick={setEditMode.bind(null, true)}
+                                onClick={onEdit}
                             >
                                 <PenIcon />
                                 <span>Edit Payout</span>

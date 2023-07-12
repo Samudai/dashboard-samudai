@@ -35,6 +35,8 @@ const Profile: React.FC = () => {
     const isMyProfile = userData?.member.member_id === getMemberId();
     const inviteModal = usePopup();
 
+    const memberData = userData?.member;
+
     return (
         <ProfileLayout
             className={css.contributor}
@@ -81,9 +83,11 @@ const Profile: React.FC = () => {
                 <>
                     <div className={css.row}>
                         <div className={css.col}>
-                            <div className={css.col_item}>
-                                <ProfileWorks />
-                            </div>
+                           {!!memberData?.open_for_opportunity && (
+                                <div className={css.col_item}>
+                                    <ProfileWorks />
+                                </div>
+                            )}
 
                             <div className={css.col_item}>
                                 <ProfileSkills />
