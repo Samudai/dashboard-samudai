@@ -20,7 +20,7 @@ import { useLazyGetDaoByDaoIdQuery, useLazyGetDaoQuery } from 'store/services/Da
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { getArrayFromObject } from 'utils/arrayHelperFunctions';
 import checkIfValidUUID from 'utils/checkIfValidUUID';
-import { getMemberId } from 'utils/utils';
+import { getMemberId, getTrailDaoId } from 'utils/utils';
 import { getInitial } from '../getInitial';
 import { selectTrialDashboard } from 'store/features/Onboarding/slice';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
@@ -191,7 +191,7 @@ export const useDAO = (callback?: () => void) => {
     };
 
     const fetchTrialDao = async () => {
-        const trialDao = 'dd304ed6-f758-4dec-8413-3d972eb08a39';
+        const trialDao = getTrailDaoId();
         localStorage.setItem('daoid', trialDao);
         try {
             const response = await getTrialDao(trialDao).unwrap();

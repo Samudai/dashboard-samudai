@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ContributorScreens } from '../contributor-screens';
 import { OnboardingCarousel } from '../onboarding-carousel';
 import { SurveyModal } from '../survey-modal';
@@ -13,7 +13,18 @@ interface ContributorCarouselModalProps {
 }
 
 export const ContributorCarouselModal: React.FC<ContributorCarouselModalProps> = ({ onClose }) => {
+    const [isDisabled, setIsDisabled] = useState(true);
+
     const surveyPopup = usePopup();
+
+    useEffect(() => {
+        const timer = setTimeout(() => {
+        setIsDisabled(false);
+        }, 8000);
+
+        return () => clearTimeout(timer);
+
+    }, []);
 
     return (
         <>
@@ -44,6 +55,7 @@ export const ContributorCarouselModal: React.FC<ContributorCarouselModalProps> =
                             surveyPopup.open();
                         }}
                         data-anlaytics-click="dont_feel_like_button"
+                        disabled={isDisabled}
                     >
                         <span>I don't feel like</span>
                     </button>

@@ -17,11 +17,12 @@ import { selectProvider } from 'store/features/common/slice';
 import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import { parcelSign } from 'utils/parcelUtils';
 import { IPayoutRequest } from 'store/services/projects/model';
+import { toast } from 'utils/toast';
 
 interface PayoutDataProps {
     data: IPayoutRequest;
     index: number;
-    onChange: (data: IPayoutRequest, type: 'add' | 'edit') => void;
+    onChange: (data: IPayoutRequest, type: 'add' | 'edit', index: number) => void;
     onRemove: (index: number) => void;
     onDelete: (payoutId?: string) => void
 }
@@ -71,7 +72,15 @@ export const PayoutData: React.FC<PayoutDataProps> = ({
     const { data: providerData } = useGetProviderQuery(daoid!);
 
     const onSubmit = () => {
-        onChange({...localData, provider_id: activeProvider.provider_id}, type ? 'edit' : 'add');
+        if (!activeProvider.provider_id)
+			return toast('Attention', 5000, 'Select a provider', '')();
+        if (!localData.payout_currency.name)
+            return toast('Attention', 5000, 'Select a currency', '')();
+        if (!localData.payout_amount)
+            return toast('Attention', 5000, 'Enter a payout amount', '')();
+        if (!+localData.payout_amount)
+            return toast('Attention', 5000, 'Enter a valid payout amount', '')();
+        onChange({...localData, payout_amount: +localData.payout_amount, provider_id: activeProvider.provider_id}, type ? 'edit' : 'add', index);
         setType(true);
         setEditMode(false);
     }
@@ -231,7 +240,7 @@ export const PayoutData: React.FC<PayoutDataProps> = ({
             <Input 
                 className={css.data_input}
                 value={localData.payout_amount}
-                onChange={(ev) => setLocalData({ ...localData, payout_amount: Number(ev.target.value) })}
+                onChange={(ev) => setLocalData({ ...localData, payout_amount: ev.target.value })}
                 pattern="[0-9]*"
                 disabled={!editMode}
                 placeholder='Amount'
@@ -239,7 +248,7 @@ export const PayoutData: React.FC<PayoutDataProps> = ({
             />
 
             <div className={css.data_controls}>
-                {!editMode && (
+                {!editMode && !data.payout_id && (
                     <SettingsDropdown className={css.data_dropdown}>
                         <SettingsDropdown.Item 
                             className={css.data_dropdown_item} 
@@ -250,7 +259,7 @@ export const PayoutData: React.FC<PayoutDataProps> = ({
                         </SettingsDropdown.Item>
                         <SettingsDropdown.Item 
                             className={css.data_dropdown_item} 
-                            onClick={() => onDelete(data.payout_id)}
+                            onClick={() => onRemove(index)}
                         >
                             <TrashIcon />
                             <span>Remove Payout</span>

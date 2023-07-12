@@ -145,7 +145,7 @@ export const Reviews: React.FC<ReviewsProps> = ({ className }) => {
 
                                 <p className={styles.preview_text}>
                                     <span>Your DAO reviews will be shown here.</span>
-                                    <span>Look for a project!</span>
+                                    {access && (<span>Look for a project!</span>)}
                                 </p>
 
                                 {access && (

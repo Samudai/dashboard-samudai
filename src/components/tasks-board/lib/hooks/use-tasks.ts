@@ -52,7 +52,7 @@ export const useTasks = (project_id?: string) => {
 
     const fetchTasks = () => {
         if (!!activeDAO && projectSuccess) {
-            setTasks(taskData?.data || []);
+            setTasks(taskData?.data?.filter(task => !(task?.source === 'job' && !task?.assignee_member?.length)) || []);
             setContributors(taskData?.contributors || [])
         }
     };
