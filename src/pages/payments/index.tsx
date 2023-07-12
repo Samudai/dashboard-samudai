@@ -90,6 +90,20 @@ const Payments: React.FC = (props) => {
                     },
                     type: NotificationsEnums.SocketEventsToServicePayment.PAYMENT_CREATED_TO_CONTRIBUTOR_NOTIFICATION,
                 });
+
+                sendNotification({
+                    to: payment.payment.sender_safe_owner,
+                    for: NotificationsEnums.NotificationFor.ADMIN,
+                    from: member_id,
+                    origin: '/payments',
+                    by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                    metadata: {
+                        id: res.data!.data.payment_id!,
+                        redirect_link: `/${daoid!}/payments`,
+                        // id: paymentMock.payment_id,
+                    },
+                    type: NotificationsEnums.SocketEventsToServicePayment.FIRST_SIGNING_PAYMENT,
+                });
             });
     };
 
