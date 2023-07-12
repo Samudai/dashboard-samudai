@@ -470,6 +470,7 @@ export interface updateSubTaskRowRequest {
   updated_by: string;
 }
 
-export interface IPayoutRequest extends Omit<Payout, 'payout_id'> {
+export interface IPayoutRequest extends Omit<Payout, 'payout_id' | 'payout_amount'> {
   payout_id?: string;
+  payout_amount: string | number;
 }

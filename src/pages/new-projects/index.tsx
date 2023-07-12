@@ -32,7 +32,7 @@ const Projects: React.FC = () => {
     const createModal = usePopup();
     const { daoid } = useParams();
     const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
-    const { daoProgress, memberType } = useProgress();
+    const { daoProgress, memberType, manageDaoAccess } = useProgress();
 
     const access = useMemo(
         () =>
@@ -73,7 +73,7 @@ const Projects: React.FC = () => {
                         </p>
                     </div> */}
 
-                    {access && memberType === 'admin' && daoProgress === 4 && (
+                    {manageDaoAccess && memberType === 'admin' && daoProgress === 4 && (
                         <PointAnimation className={css.point} />
                     )}
 

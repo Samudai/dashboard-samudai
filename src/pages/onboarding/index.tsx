@@ -28,7 +28,7 @@ import Input from 'ui/@form/Input/Input';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { discordBot } from 'utils/urls';
-import { getMemberId } from 'utils/utils';
+import { getMemberId, getTrailDaoId } from 'utils/utils';
 import DiscordConnectButton from './DiscordConnectButton';
 import css from './onboarding.module.scss';
 
@@ -70,7 +70,7 @@ const Onboarding = () => {
     };
 
     const handleTrialClick = () => {
-        const trialDao = 'dd304ed6-f758-4dec-8413-3d972eb08a39';
+        const trialDao = getTrailDaoId();
         localStorage.setItem('daoid', trialDao);
         dispatch(changeTrailDashboard({ trial_dashboard: true }));
         navigate(`/${trialDao}/dashboard/1`);
