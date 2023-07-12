@@ -163,9 +163,21 @@ export const useApplicants = (noFetch?: boolean) => {
     if (dao_ids.length && !noFetch) {
       fetchJobs({dao_ids})
         .unwrap()
-        .then((res) => setOpportunities(res.data[0].opportunities || []));
+        .then((res) => {
+          const newOpportunites: OpportunityResponse[] = [];
+          if (res.data && !!res.data.length) {
+            res.data.forEach((item: any) => {
+              newOpportunites.push(...item?.opportunities);
+            })
+          }
+          setOpportunities(newOpportunites.sort(function(a,b){
+            const t1 = Date.parse(a.created_at!);
+            const t2 = Date.parse(b.created_at!);
+            return t2 - t1;
+          }))
+        });
     }
-  }, [accessList]);
+  }, [accessList, noFetch]);
 
   return {
     isLoading: firstLoading || secondLoading,

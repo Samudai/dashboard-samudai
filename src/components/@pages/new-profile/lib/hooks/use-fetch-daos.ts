@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { changeContributorProgress, selectContributorProgress, selectMemberConnections, selectMemberData, setMemberData } from 'store/features/common/slice';
 import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
-import { useLazyGetConnectionsByMemberIdQuery, useLazyGetConnectionsByReceiverIdQuery, useUpdateConnectionMutation, useUpdateContributorProgressMutation } from 'store/services/userProfile/userProfile';
+import { useLazyGetAllConnectionsByReceiverIdQuery, useLazyGetConnectionsByMemberIdQuery, useLazyGetConnectionsByReceiverIdQuery, useUpdateConnectionMutation, useUpdateContributorProgressMutation } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
@@ -20,6 +20,7 @@ export const useFetchProfileDaos = () => {
     const { memberid } = useParams();
     const dispatch = useTypedDispatch();
     const [getConnections, {isLoading}] = useLazyGetConnectionsByMemberIdQuery();
+    const [getAllConnections] = useLazyGetAllConnectionsByReceiverIdQuery();
     const [getRequests] = useLazyGetConnectionsByReceiverIdQuery();
     const [updateConnection] = useUpdateConnectionMutation();
     const [getMostActiveContributor] = useLazyGetMostActiveContributorQuery();
@@ -125,6 +126,7 @@ export const useFetchProfileDaos = () => {
             getRequests(memberid)
                 .unwrap()
                 .then((res) => setMemberRequests(res.data?.connections || []));
+            
         }
         if (!sameMember) {
             getConnections(memberid!, true)
@@ -136,17 +138,23 @@ export const useFetchProfileDaos = () => {
     }, [memberid]);
 
     useEffect(() => {
-        if (!contributorProgress.connect_with_contributors && memberConnections.length >= 2) {
-            updateContributorProgress({memberId: getMemberId(), itemId: ActivityEnums.ContributorItems.CONNECT_WITH_CONTRIBUTORS})
+        if (!!memberid && !contributorProgress.connect_with_contributors) {
+            getAllConnections(memberid)
                 .unwrap()
-                .then(() => {
-                    dispatch(changeContributorProgress({
-                        contributorProgress: {...contributorProgress, connect_with_contributors: true}
-                    }))
+                .then(res => {
+                    if (res.data?.connections && res.data?.connections.length >= 2) {
+                        updateContributorProgress({memberId: getMemberId(), itemId: ActivityEnums.ContributorItems.CONNECT_WITH_CONTRIBUTORS})
+                            .unwrap()
+                            .then(() => {
+                                dispatch(changeContributorProgress({
+                                    contributorProgress: {...contributorProgress, connect_with_contributors: true}
+                                }))
+                            })
+                            .catch((err) => console.log(err))
+                    }
                 })
-                .catch((err) => console.log(err))
         }
-    }, [memberConnections, contributorProgress])
+    }, [memberid, contributorProgress])
 
     useEffect(() => {
         fetchStatusDetails();

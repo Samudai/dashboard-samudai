@@ -9,9 +9,6 @@
   <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
   <link rel="icon" type="image/png" href="/favicon.png">
   <title>Samudai</title>
-  <!-- Google tag (gtag.js) -->
-  <script async
-    src="https://www.googletagmanager.com/gtag/js?id=G-S07DF5VB6B"></script>
   <script>
     !function () {
       var analytics = window.analytics = window.analytics || []; if (!analytics.initialize) if (analytics.invoked) window.console && console.error && console.error("Segment snippet included twice."); else {
@@ -20,6 +17,9 @@
         analytics.page();
       }
     }();
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-S07DF5VB6B">
   </script>
   <script>
     if (window.location.hostname === 'dev.samudai.xyz') {
@@ -31,8 +31,23 @@
     }
   </script>
   <!-- Google tag (gtag.js) -->
-  <script async
-    src="https://www.googletagmanager.com/gtag/js?id=G-T75FW9RLNT"></script>
+  <script type="module">
+    import { BuenoWidget } from "https://app.bueno.art/widget/latest.js";
+
+    const widget = new BuenoWidget(
+      document.getElementById("bueno-embed-container")
+    );
+
+    widget.init({
+      contractId: "co7hIXn035Wi2-hy5DRe7",
+      button: { background: "#5062FE" },
+      showPrice: true,
+      showSupply: true,
+      autoConnect: true,
+    });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T75FW9RLNT">
+  </script>
   <script>
     if (window.location.hostname === 'stage.samudai.xyz') {
       window.dataLayer = window.dataLayer || [];

@@ -74,6 +74,7 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
     const handleMemberClaim = async () => {
         if (!subdomain) {
             toast('Attention', 5000, 'Enter subdomain name', '')();
+            return;
         }
         try {
             const sdk = new Subdomain(process.env.REACT_APP_ENV!);
