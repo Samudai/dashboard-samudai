@@ -469,8 +469,6 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
         }
     };
 
-    console.log(state.bountyPayout);
-
     return (
         <Popup className={css.creator} dataParentId="jobs_add_modal">
             <div className={css.head}>

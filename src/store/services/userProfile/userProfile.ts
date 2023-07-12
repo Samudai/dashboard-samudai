@@ -187,6 +187,10 @@ export const userProfileApi = createApi({
     getDiscordGuilds: builder.query<getDiscordGuilds, string>({
       query: (id) => `/api/discord/get/guilds/${id}`,
     }),
+    getAllConnectionsByReceiverId: builder.query<getConnectionsById, string>({
+      query: (id) => `/api/member/connection/listall/${id}`,
+      providesTags: ['Connections'],
+    }),
   }),
 });
 
@@ -214,4 +218,5 @@ export const {
   useGetContributorProgressQuery,
   useLazyGetDiscordGuildsQuery,
   useUpdateContributorProgressMutation,
+  useLazyGetAllConnectionsByReceiverIdQuery,
 } = userProfileApi;

@@ -32,7 +32,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links, c
     const trialDashboard = useTypedSelector(selectTrialDashboard);
     const joinDaoModal = usePopup();
 
-    const { daoProgress, contributorProgress, memberType } = useProgress();
+    const { daoProgress, contributorProgress, memberType, manageDaoAccess } = useProgress();
 
     if (!links.length) return null;
 
@@ -60,6 +60,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links, c
                                         <span>{link.name}</span>
                                         {currLink?.groupName === 'Workspace' &&
                                             memberType === 'admin' &&
+                                            manageDaoAccess &&
                                             daoProgress === 4 &&
                                                 link.name === 'Projects' && (
                                                     <PointAnimation className={css.point} />
@@ -88,6 +89,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links, c
                                         <span>{link.name}</span>
                                         {currLink?.groupName === 'Workspace' &&
                                             memberType === 'admin' &&
+                                            manageDaoAccess &&
                                             daoProgress === 4 &&
                                                 link.name === 'Projects' && (
                                                     <PointAnimation className={css.point} />
@@ -114,6 +116,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links, c
                                             <span>{link.name}</span>
                                             {currLink?.groupName === 'Workspace' &&
                                                 memberType === 'admin' &&
+                                                manageDaoAccess &&
                                                 daoProgress === 4 &&
                                                     link.name === 'Projects' && (
                                                         <PointAnimation className={css.point} />

@@ -2,11 +2,11 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { JobsCardPayout } from '../jobs-card-payout';
 import { JobsTags } from '../jobs-tags';
-import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { AccessEnums, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/jobs/types';
 import clsx from 'clsx';
 import { selectTrialDashboard } from 'store/features/Onboarding/slice';
-import { selectAccessList } from 'store/features/common/slice';
+import { selectAccessList, selectContributorProgress } from 'store/features/common/slice';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
 import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
@@ -17,6 +17,7 @@ import { getMemberId } from 'utils/utils';
 import { EditIcon, FolderIcon, SaveIcon, TrashIcon } from '../icons';
 import css from './jobs-card.module.scss';
 import { PayoutCurrency } from 'components/payout/types';
+import sendNotification from 'utils/notification/sendNotification';
 
 
 interface JobsCardProps {
@@ -78,6 +79,7 @@ export const JobsCard: React.FC<JobsCardProps> = ({
     const memberId = getMemberId();
     const discordModal = usePopup();
     const trialDashboard = useTypedSelector(selectTrialDashboard);
+    const contributorProgress = useTypedSelector(selectContributorProgress);
 
     const editAccess = useMemo(
         () =>
@@ -198,7 +200,22 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                 <button
                     className={css.big_button}
                     onClick={() => {
-                        trialDashboard ? discordModal.open() : onApply();
+                        if (trialDashboard) discordModal.open();
+                        else if(!contributorProgress.complete_profile){
+                            sendNotification({
+                                to: [memberId],
+                                for: NotificationsEnums.NotificationFor.MEMBER,
+                                from: memberId,
+                                origin: '',
+                                by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                                metadata: {
+                                    id: '',
+                                    redirect_link: `/${memberId}/settings/contributor`
+                                },
+                                type: NotificationsEnums.SocketEventsToServiceContributorProfile.CONTRIBUTOR_COMPLETE_PROFILE,
+                            });
+                        }
+                        else onApply();
                     }}
                     data-analytics-click="apply_button"
                 >

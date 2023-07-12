@@ -1,4 +1,4 @@
-import { useCreatePayoutMutation, useDeletePayoutMutation, useUpdatePayoutMutation } from "store/services/projects/totalProjects";
+import { useCreateBulkPayoutMutation, useCreatePayoutMutation, useDeletePayoutMutation, useUpdatePayoutMutation } from "store/services/projects/totalProjects";
 import { toast } from "utils/toast";
 import { IPayoutRequest } from "store/services/projects/model";
 import { useLazyGetSubTaskDetailsQuery, useLazyGetTaskDetailsQuery } from "store/services/projects/tasks";
@@ -32,6 +32,7 @@ export const usePayouts = (link?: {
   }>();
   const dispatch = useTypedDispatch();
 	const [ createPayout ] = useCreatePayoutMutation();
+  const [ createBulkPayout ] = useCreateBulkPayoutMutation();
 	const [ updatePayout ] = useUpdatePayoutMutation();
   const [ deletePayout ] = useDeletePayoutMutation();
   const [ getTaskDetails ] = useLazyGetTaskDetailsQuery();
@@ -96,6 +97,41 @@ export const usePayouts = (link?: {
 		}
 	};
 
+  const addBulkPayout = async (payouts: IPayoutRequest[]) => {
+		const payload = { payouts };
+		try {
+				await createBulkPayout(payload).unwrap();
+        payouts.forEach(payout => {
+          sendNotification({
+            to: [payout.member_id],
+            for: NotificationsEnums.NotificationFor.MEMBER,
+            from: member_id,
+            by: NotificationsEnums.NotificationCreatedby.MEMBER,
+            metadata: {
+                id: payout.link_id,
+                redirect_link: `/${daoid}/projects/${projectId}/board`
+            },
+            type: NotificationsEnums.SocketEventsToServiceProject.PAYOUT_ASSIGNED_CONTRIBUTOR,
+          });
+          sendNotification({
+            to: [daoid!],
+            for: NotificationsEnums.NotificationFor.ADMIN,
+            from: member_id,
+            by: NotificationsEnums.NotificationCreatedby.MEMBER,
+            metadata: {
+                id: payout.link_id,
+                redirect_link: `/${daoid}/projects/${projectId}/board`
+            },
+            type: NotificationsEnums.SocketEventsToServiceProject.PAYOUT_ASSIGNED_DAO,
+          });
+        })
+        fetchData();
+        toast('Success', 5000, 'Payout added successfully', '')();
+		} catch (error) {
+				toast('Failure', 5000, 'Failed to add payout', '')();
+		}
+	};
+
   const editPayout = async (payout: IPayoutRequest) => {
     const payload = { payout };
 
@@ -125,6 +161,7 @@ export const usePayouts = (link?: {
 	return {
     data,
 		addPayout,
+    addBulkPayout,
     editPayout,
     removePayout,
 	};

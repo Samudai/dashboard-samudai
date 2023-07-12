@@ -47,7 +47,7 @@ interface FormDataType {
     present_role: string;
     open_for_opportunity: boolean;
     domain_tags_for_work: string[];
-    hourly_rate: number | null;
+    hourly_rate: string;
 }
 
 const getDefaultLinks = () => ({
@@ -132,7 +132,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
         present_role: '',
         open_for_opportunity: false,
         domain_tags_for_work: [],
-        hourly_rate: null,
+        hourly_rate: '',
     });
 
     const AfterFetch = (res: getMemberByIdResponse) => {
@@ -156,7 +156,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
             present_role: member?.present_role || '',
             open_for_opportunity: member?.open_for_opportunity || false,
             domain_tags_for_work: member?.domain_tags_for_work || [],
-            hourly_rate: member?.hourly_rate ? Number(member?.hourly_rate) : null,
+            hourly_rate: member?.hourly_rate || '',
         };
         setFormData(data);
         setUserLinks(socials);
@@ -205,6 +205,8 @@ const Profile: React.FC<ProfileProps> = (props) => {
         return values.some((value) => typeof value === 'string' && value.trim() !== '');
     };
 
+    console.log(formData.hourly_rate)
+
     const handleSave = async () => {
         if (trialDashboard) {
             return discordModal.open();
@@ -225,9 +227,10 @@ const Profile: React.FC<ProfileProps> = (props) => {
         if (!hasNonEmptyStringValue(formData.links))
             return toast('Failure', 5000, 'Atleast 1 portfolio link is required', '')();
         if (!formData.skills.length) return toast('Failure', 5000, 'Skills are required', '')();
-        if (!formData.domain_tags_for_work.length)
+        if (!!formData.open_for_opportunity && !formData.domain_tags_for_work.length)
             return toast('Failure', 5000, 'Domain tags are required', '')();
-
+        if (!!formData.hourly_rate && !+formData.hourly_rate)
+            return toast('Failure', 5000, 'Please enter valid hourly rate', '')();
         try {
             setLoad(false);
             if (formData.avatar) {
@@ -270,7 +273,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
                     ceramin_stream: data?.ceramic_stream || '',
                     present_role: formData?.present_role,
                     domain_tags_for_work: formData?.domain_tags_for_work,
-                    hourly_rate: String(formData?.hourly_rate),
+                    hourly_rate: !formData?.hourly_rate ? undefined : String(+formData?.hourly_rate),
                     currency: data?.currency || 'USDT',
                 },
                 socials: [
@@ -544,15 +547,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
                             className={css.rate_input}
                             placeholder="Amount"
                             value={formData.hourly_rate || ''}
-                            onChange={(e) => {
-                                const re = /^\d+(\.\d+)*$/;
-                                if (e.target.value === '' || re.test(e.target.value)) {
-                                    setFormData({
-                                        ...formData,
-                                        hourly_rate: +e.target.value,
-                                    });
-                                }
-                            }}
+                            onChange={(e) => setFormData({...formData, hourly_rate: e.target.value})}
                             data-analytics-click="amount_input"
                         />
                     </div>

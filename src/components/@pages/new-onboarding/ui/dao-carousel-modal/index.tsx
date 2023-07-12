@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { DaoScreens } from '../dao-screens';
 import { OnboardingCarousel } from '../onboarding-carousel';
 import { SurveyModal } from '../survey-modal';
@@ -13,7 +13,18 @@ interface DaoCarouselModalProps {
 }
 
 export const DaoCarouselModal: React.FC<DaoCarouselModalProps> = ({ onClose }) => {
+    const [isDisabled, setIsDisabled] = useState(true);
+    
     const surveyPopup = usePopup();
+
+    useEffect(() => {
+        const timer = setTimeout(() => {
+        setIsDisabled(false);
+        }, 8000);
+
+        return () => clearTimeout(timer);
+
+    }, []);
 
     return (
         <>
@@ -46,6 +57,7 @@ export const DaoCarouselModal: React.FC<DaoCarouselModalProps> = ({ onClose }) =
                             surveyPopup.open();
                         }}
                         data-analytics-click="dont_feel_like_button"
+                        disabled={isDisabled}
                     >
                         <span>I don’t feel like</span>
                     </button>

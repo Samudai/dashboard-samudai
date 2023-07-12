@@ -61,7 +61,7 @@ export const JobsHeader: React.FC<JobsHeaderProps> = ({
 
     const filterModal = usePopup();
     const [getDiscoveryDao] = useLazyDiscoveryDaoQuery();
-    const { daoProgress, memberType } = useProgress();
+    const { daoProgress, memberType, manageDaoAccess } = useProgress();
 
     const createAccess = useMemo(() => {
         const manageAccessList = Object.values(daoAccessList).filter(
@@ -129,7 +129,7 @@ export const JobsHeader: React.FC<JobsHeaderProps> = ({
                             <PlusIcon />
                             <span>Add New</span>
                         </Button>
-                        {memberType === 'admin' && daoProgress === 5 && (
+                        {memberType === 'admin' && manageDaoAccess && daoProgress === 5 && (
                             <PointAnimation className={css.point} />
                         )}
                     </>
