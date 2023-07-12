@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { useApplicants } from '../../libs/hooks';
 import { JobsSkills } from '../jobs-skills';
 import { OpportunityResponse ,Applicant, JobsEnums } from '@samudai_xyz/gateway-consumer-types';
-import { ProfileSocials } from 'components/@pages/new-profile';
+import { ProfileDaoItem, ProfileSocials } from 'components/@pages/new-profile';
 import Popup from 'components/@popups/components/Popup/Popup';
 import { deserialize } from 'components/editor';
 import Button from 'ui/@buttons/Button/Button';
@@ -43,6 +43,8 @@ export const JobsProfileModal: React.FC<JobsProfileModalProps> = ({
             return acc;
         }, obj);
     }, [data]);
+
+    console.log(data);
 
     const handleSelect = () => {
         acceptApplicant({
@@ -95,14 +97,14 @@ export const JobsProfileModal: React.FC<JobsProfileModalProps> = ({
                 )}
             </div>
 
-            <div className={css.socials}>
+            {/* <div className={css.socials}>
                 <h4 className={css.profile_title}>Portfolio</h4>
                 {Object.keys(socials).length > 0 ? (
                     <ProfileSocials {...socials} />
                 ) : (
                     <p className={css.empty}>No Porfolio Links Mentioned</p>
                 )}
-            </div>
+            </div> */}
 
             <div className={css.message}>
                 <h4 className={css.profile_title}>Messsage from the Contributor</h4>
@@ -116,28 +118,15 @@ export const JobsProfileModal: React.FC<JobsProfileModalProps> = ({
 
             <div className={css.worked}>
                 <h4 className={css.subtitle}>DAOs worked with</h4>
-                {true ? (
-                    <p className={css.empty}>No Porfolio Links Mentioned</p>
+                {!member?.dao_worked_with.length ? (
+                    <p className={css.empty}>Not worked with any DAO currently.</p>
                 ) : (
                     <ul className={css.worked_list}>
-                        <li className={css.worked_item}>
-                            <div className={css.worked_image}>
-                                <img src="/img/mk-dao.png" alt="dao" className="img-cover" />
-                            </div>
-                            <p className={css.worked_name}>Developer DAO</p>
-                        </li>
-                        <li className={css.worked_item}>
-                            <div className={css.worked_image}>
-                                <img src="/img/mk-dao.png" alt="dao" className="img-cover" />
-                            </div>
-                            <p className={css.worked_name}>Developer DAO</p>
-                        </li>
-                        <li className={css.worked_item}>
-                            <div className={css.worked_image}>
-                                <img src="/img/mk-dao.png" alt="dao" className="img-cover" />
-                            </div>
-                            <p className={css.worked_name}>Developer DAO</p>
-                        </li>
+                        {member?.dao_worked_with.map((item, index) => (
+                            <li className={css.worked_item} key={index}>
+                                <ProfileDaoItem data={item} />
+                            </li>
+                        ))}
                     </ul>
                 )}
             </div>

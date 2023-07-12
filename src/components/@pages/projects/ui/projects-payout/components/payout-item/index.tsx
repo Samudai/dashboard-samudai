@@ -44,8 +44,8 @@ export const PayoutItem: React.FC<PayoutItemProps> = ({
     useEffect(() => {
         const existing: IMember[] = [];
         payoutList.forEach((payout) => {
-            if (!existing.map((payout) => payout.name).includes(payout.name)) {
-                const item = data.assignees.find((contributor) => contributor.name === payout.name);
+            if (!existing.map((payout) => payout.member_id).includes(payout.member_id)) {
+                const item = data.assignees.find((contributor) => contributor.member_id === payout.member_id);
                 if (item) existing.push(item);
             }
         });
