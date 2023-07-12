@@ -105,7 +105,7 @@ export const ProfileRating = () => {
             <div className={css.content}>
                 <div className={css.content_data}>
                     <div className={css.content_data_inner}>
-                        <h4 className={css.content_rating}>{overallRating}</h4>
+                        <h4 className={css.content_rating}>{overallRating.toFixed(1)}</h4>
                         <div className={css.content_col}>
                             <Stars rate={overallRating} />
                             <p className={css.content_votes}>{reviewList.length} Votes</p>

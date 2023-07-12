@@ -55,16 +55,19 @@ export const PayoutMember: React.FC<PayoutMemberProps> = ({ memberData, link, ac
         ]));
     };
 
-    const updateTransaction = async (data: IPayoutRequest, type: 'add' | 'edit') => {
-        if (!data.provider_id)
-			return toast('Attention', 5000, 'Invalid Provider', 'Select a provider')();
-        if (!data.payout_currency)
-            return toast('Attention', 5000, 'Invalid Currency', 'Select a currency')();
-        if (!data.payout_amount)
-            return toast('Attention', 5000, 'Invalid Amount', 'Enter an amount')();
+    const updateTransaction = async (data: IPayoutRequest, type: 'add' | 'edit', index: number) => {
+        // if (!data.provider_id)
+		// 	return toast('Attention', 5000, 'Invalid Provider', 'Select a provider')();
+        // if (!data.payout_currency)
+        //     return toast('Attention', 5000, 'Invalid Currency', 'Select a currency')();
+        // if (!data.payout_amount)
+        //     return toast('Attention', 5000, 'Invalid Amount', 'Enter an amount')();
+        // if (!+data.payout_amount)
+        //     return toast('Attention', 5000, 'Invalid Amount', 'Enter a valid amount')();
 
-        if (type === 'add') await addPayout(data);
-        else if (type === 'edit') await editPayout(data);
+        // if (type === 'add') await addPayout(data);
+        // else if (type === 'edit') await editPayout(data);
+        dispatch(updatePayoutList(payout.map((item ,i) => i === index ? data : item)));
     }
 
     const removeTransaction = async (index: number) => {
@@ -85,7 +88,7 @@ export const PayoutMember: React.FC<PayoutMemberProps> = ({ memberData, link, ac
     }, [memberData.member_id]);
 
     useEffect(() => {
-        setPayout(payoutList.filter(payout => payout.name === memberData.name))
+        setPayout(payoutList.filter(payout => payout.member_id === memberData.member_id))
     }, [payoutList, memberData])
 
     return (
@@ -112,7 +115,7 @@ export const PayoutMember: React.FC<PayoutMemberProps> = ({ memberData, link, ac
             content={
                 <div className={css.item_content}>
                     <div className={css.item_list}>
-                        {payoutList.filter(payout => payout.name === memberData.name)?.map((item, idx) => (
+                        {payoutList.filter(payout => payout.member_id === memberData.member_id)?.map((item, idx) => (
                             <PayoutData
                                 data={item}
                                 onRemove={removeTransaction}

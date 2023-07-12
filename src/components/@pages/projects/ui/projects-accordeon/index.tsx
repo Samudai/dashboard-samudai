@@ -21,7 +21,7 @@ export const ProjectsAccordeon: React.FC<ProjectsAccordeonProps> = ({
     onClose,
     dataAnalyticsId,
 }) => {
-    const [active, setActive] = useState(false);
+    const [active, setActive] = useState(true);
     const contentRef = useRef<HTMLDivElement>(null);
 
     const toggle = () => {

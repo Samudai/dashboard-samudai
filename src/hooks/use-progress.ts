@@ -87,5 +87,6 @@ export const useProgress = () => {
         contributorProgress,
         trialDashboard,
         memberType,
+        manageDaoAccess: accessDao === AccessEnums.AccessType.MANAGE_DAO,
     };
 };

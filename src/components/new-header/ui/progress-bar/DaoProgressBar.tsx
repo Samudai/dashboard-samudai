@@ -113,7 +113,7 @@ export const DaoProgressBar: React.FC<DaoProgressBarProps> = ({
                                 (daoProgress as any) !== 3 ? { cursor: 'default' } : {}
                             }
                         >
-                            INVITE YOUR FRIENDS
+                            INVITE A FRIEND
                         </button>
                         <button
                             className={daoCss.progress_link}

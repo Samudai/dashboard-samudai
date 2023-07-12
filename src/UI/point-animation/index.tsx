@@ -16,7 +16,7 @@ export const PointAnimation: React.FC<PointAnimationProps> = ({
                     autoplay
                     loop
                     src="/img/ripple.json"
-                    style={{ fill: "#B2FFC3" }}
+                    style={{ fill: "#FFF1CE" }}
                 />
             </div>
         </div>

@@ -12,26 +12,28 @@ export const OnboardingCarousel: React.FC<OnboardingCarouselProps> = ({ items })
     const [activeIndex, setActiveIndex] = useState(0);
 
     const onClickPrev = () => {
-        if (activeIndex > 0) {
-            setActiveIndex(activeIndex - 1);
-        }
+        setActiveIndex((index) => {
+            if (index === 0) return items.length - 1;
+            else return index - 1;
+        });
     };
 
     const onClickNext = () => {
-        if (activeIndex < items.length - 1) {
-            setActiveIndex(activeIndex + 1);
-        }
+        setActiveIndex((index) => {
+            if (index === items.length - 1) return 0;
+            else return index + 1;
+        });
     };
 
-    // useEffect(() => {
-    //     const interval = setInterval(() => {
-    //         onClickNext();
-    //     }, 2000);
+    useEffect(() => {
+        const interval = setInterval(() => {
+            onClickNext();
+        }, 4000);
 
-    //     return () => {
-    //         clearInterval(interval);
-    //     };
-    // }, []);
+        return () => {
+            clearInterval(interval);
+        };
+    }, []);
 
     if (items.length === 0) return null;
 

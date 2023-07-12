@@ -6,7 +6,7 @@ import {
     NotificationsEnums,
     Task,
 } from '@samudai_xyz/gateway-consumer-types';
-import { selectActiveDao } from 'store/features/common/slice';
+import { selectActiveDao, selectProvider } from 'store/features/common/slice';
 import { updateItem } from 'store/features/jobs/slice';
 import {
     useGetTasksByProjectIdQuery,
@@ -15,6 +15,7 @@ import {
 } from 'store/services/projects/totalProjects';
 import { useDeleteTaskMutation } from 'store/services/projects/tasks';
 import store from 'store/store';
+import { Gnosis } from '@samudai_xyz/web3-sdk';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { useFetchProject } from 'components/@pages/projects/lib/hooks/use-fetch-project';
 import { updateActivity } from 'utils/activity/updateActivity';
@@ -29,6 +30,7 @@ export interface ITaskData extends Omit<Task, 'created_by'> {
 
 export const useTasks = (project_id?: string) => {
     const { projectData, isSuccess: projectSuccess, isLoading: projectLoading } = useFetchProject();
+    const providerEth = useTypedSelector(selectProvider);
     const [updateColumn] = useUpdateColumnsMutation();
     const [updateRow] = useUpdateRowMutation();
     const [removeTask] = useDeleteTaskMutation();
@@ -50,7 +52,7 @@ export const useTasks = (project_id?: string) => {
 
     const fetchTasks = () => {
         if (!!activeDAO && projectSuccess) {
-            setTasks(taskData?.data || []);
+            setTasks(taskData?.data?.filter(task => !(task?.source === 'job' && !task?.assignee_member?.length)) || []);
             setContributors(taskData?.contributors || [])
         }
     };
@@ -141,6 +143,38 @@ export const useTasks = (project_id?: string) => {
                                 type: NotificationsEnums.SocketEventsToServiceProject.REVIEW_NUDGE_CONTRIBUTOR,
                             });
                         }
+
+                        if(newTask.payout?.length) {
+                            // const uniqueProviders = Array.from(new Set(newTask.payout.map((item : any)=> item.provider[0])));
+                            // let uniqueSafeAddress = [...new Set(safeAddresses)]
+                            // uniqueSafeAddress?.map((safeAddress) => {
+                                
+                            //         if (!!providerEth && !!provider.chain_id) {
+                            //             const value = new Gnosis(providerEth, provider.chain_id);
+                            //             const res = (await value.getSafeOwners(provider.address)) as string[];
+                            //             // if (!res) {
+                            //             //   toast('Failure', 5000, 'You are not a safe owner', '')();
+                            //             // }
+                            //             if (res.length > 0) {
+                            //                 setSafeOwners(res);
+                            //             }
+                            //         }
+                            //      }
+                            // )
+                            
+                            sendNotification({
+                                to: [daoid!],
+                                for: NotificationsEnums.NotificationFor.ADMIN,
+                                from: member_id,
+                                by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                                metadata: {
+                                    id: '',
+                                    redirect_link: `/${daoid!}/payments`,
+                                },
+                                type: NotificationsEnums.SocketEventsToServicePayment.INITIATE_PAYMENT,
+                            });
+                        }
+                        
 
                         updateActivity({
                             dao_id: daoid!,
