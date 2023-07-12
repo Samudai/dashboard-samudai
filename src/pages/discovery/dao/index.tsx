@@ -16,6 +16,7 @@ import Head from 'ui/head';
 import css from './dao.module.scss';
 import { PointAnimation } from 'ui/point-animation';
 import { useProgress } from 'hooks/use-progress';
+import { toast } from 'utils/toast';
 
 
 const Dao = () => {
@@ -24,7 +25,7 @@ const Dao = () => {
     const access =
         useTypedSelector(selectAccessList)[daoData?.dao_id!] === AccessEnums.AccessType.MANAGE_DAO;
 
-    const { daoProgress, memberType, manageDaoAccess } = useProgress();
+    const { daoProgress, memberType } = useProgress();
 
     return (
         <div className={css.dao} data-analytics-page="discovery_dao">
@@ -39,10 +40,17 @@ const Dao = () => {
                 <div className={css.head_row}>
                     <Head.Title title={daoData?.name || ''} />
                     <div className={css.head_controls}>
-                        <Button className={css.collaborateBtn} color="green-outlined" disabled>
-                            <Sprite url="/img/sprite.svg#collaborate" />
-                            <span>Collaborate</span>
-                        </Button>
+                        <div
+                            style={{ marginRight: '24px' }}
+                            onClick={() => {
+                                return toast('Attention', 3000, 'Collect collaboration pass to unlock collaborate', '')();
+                            }}
+                        >
+                            <Button className={css.collaborateBtn} color="green-outlined" disabled>
+                                <Sprite url="/img/sprite.svg#collaborate" />
+                                <span>Collaborate</span>
+                            </Button>
+                        </div>
 
                         {isMember ? (
                             <Button
@@ -53,17 +61,25 @@ const Dao = () => {
                                 <span>Joined</span>
                             </Button>
                         ) : (
-                            <Button
-                                className={css.joinBtn}
-                                color="green"
-                                onClick={() =>
-                                    daoData?.join_dao_link ? navigate(daoData?.join_dao_link) : {}
-                                }
-                                disabled={!daoData?.join_dao_link}
-                                data-analytics-click="join_dao_from_discovery_btn"
+                            <div
+                                onClick={() => {
+                                    if (!daoData?.join_dao_link) {
+                                        return toast('Attention', 3000, 'DAO is currently not looking for new participants', '')();
+                                    }
+                                }}
                             >
-                                <span>Join DAO</span>
-                            </Button>
+                                <Button
+                                    className={css.joinBtn}
+                                    color="green"
+                                    onClick={() =>
+                                        daoData?.join_dao_link ? navigate(daoData?.join_dao_link) : {}
+                                    }
+                                    disabled={!daoData?.join_dao_link}
+                                    data-analytics-click="join_dao_from_discovery_btn"
+                                >
+                                    <span>Join DAO</span>
+                                </Button>
+                            </div>
                         )}
 
                         {access && (
@@ -76,7 +92,7 @@ const Dao = () => {
                             </button>
                         )}
 
-                        {manageDaoAccess && memberType === 'admin' && daoProgress === 1 && (
+                        {access && memberType === 'admin' && daoProgress === 1 && (
                             <PointAnimation className={css.point} />
                         )}
                     </div>

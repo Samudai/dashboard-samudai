@@ -88,7 +88,7 @@ export const PayoutMember: React.FC<PayoutMemberProps> = ({ memberData, link, ac
     }, [memberData.member_id]);
 
     useEffect(() => {
-        setPayout(payoutList.filter(payout => payout.name === memberData.name))
+        setPayout(payoutList.filter(payout => payout.member_id === memberData.member_id))
     }, [payoutList, memberData])
 
     return (
@@ -115,7 +115,7 @@ export const PayoutMember: React.FC<PayoutMemberProps> = ({ memberData, link, ac
             content={
                 <div className={css.item_content}>
                     <div className={css.item_list}>
-                        {payoutList.filter(payout => payout.name === memberData.name)?.map((item, idx) => (
+                        {payoutList.filter(payout => payout.member_id === memberData.member_id)?.map((item, idx) => (
                             <PayoutData
                                 data={item}
                                 onRemove={removeTransaction}
