@@ -1,5 +1,4 @@
 import React from 'react';
-import { Navigate } from 'react-router-dom';
 import { redirectRoutes } from './routes/redirects';
 import { daoSettingRoutes, contributorSettingRoutes } from './routes/settings';
 import { IRoute } from './types';
