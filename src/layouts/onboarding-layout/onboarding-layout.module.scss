@@ -52,3 +52,21 @@
         width: 567px;
     }
 }
+
+
+.progress {
+    height: 22px;
+    background: $clr-black;
+
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    &_line {
+        display: block;
+        border-radius: 72px;
+        height: 22px;
+        background: linear-gradient(to right, #6CFFB1, #FFC266);
+    }
+}

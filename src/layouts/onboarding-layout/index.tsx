@@ -31,6 +31,13 @@ export const OnboardingLayout: React.FC<OnboardingLayoutProps> = ({
                     {children}
                 </div>
             </div>
+
+            <div className={css.progress}>
+                <span 
+                    className={css.progress_line} 
+                    style={{ width: `${progress}%` }}
+                />
+            </div>
         </div>
     );
 }
