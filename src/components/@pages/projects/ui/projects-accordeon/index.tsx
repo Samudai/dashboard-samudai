@@ -11,6 +11,7 @@ interface ProjectsAccordeonProps {
     content: ContentType;
     onClose?: () => void;
     dataAnalyticsId?: string;
+    active?: boolean;
 }
 
 export const ProjectsAccordeon: React.FC<ProjectsAccordeonProps> = ({
@@ -20,8 +21,9 @@ export const ProjectsAccordeon: React.FC<ProjectsAccordeonProps> = ({
     content,
     onClose,
     dataAnalyticsId,
+    active: isActive
 }) => {
-    const [active, setActive] = useState(true);
+    const [active, setActive] = useState(isActive);
     const contentRef = useRef<HTMLDivElement>(null);
 
     const toggle = () => {
@@ -46,10 +48,10 @@ export const ProjectsAccordeon: React.FC<ProjectsAccordeonProps> = ({
             data-analytics-click={dataAnalyticsId}
         >
             <div className={css.accordeon_btn} onClick={toggle}>
-                {typeof button === 'function' ? button(active) : button}
+                {typeof button === 'function' ? button(Boolean(active)) : button}
             </div>
             <div ref={contentRef} className={css.accordeon_content}>
-                {typeof content === 'function' ? content(active) : content}
+                {typeof content === 'function' ? content(Boolean(active)) : content}
             </div>
         </div>
     );
