@@ -38,7 +38,7 @@ export const PayoutItem: React.FC<PayoutItemProps> = ({
 }) => {
     const [selectedContributors, setSelectedContributors] = useState<IMember[]>([]);
     const payoutList = useTypedSelector(payoutsList);
-    const { data, addBulkPayout } = usePayouts(link);
+    const { data, addBulkPayout, fetchData } = usePayouts(link);
     const daoAccess = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
     const handleAddContributor = (data: IMember) => {
@@ -89,6 +89,12 @@ export const PayoutItem: React.FC<PayoutItemProps> = ({
         }
         await addBulkPayout(payoutList.filter(payout => !payout.payout_id))
     }
+
+    useEffect(() => {
+        fetchData()
+    }, [])
+
+    console.log(payoutList, selectedContributors, restContributors)
 
     return (
         <ProjectsAccordeon
