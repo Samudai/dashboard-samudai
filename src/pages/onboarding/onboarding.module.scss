@@ -83,6 +83,8 @@
 
     font: 400 32px/1.8 $lato;
     color: $clr-white;
+
+    display: flex;
 }
 
 .form_name {
@@ -91,6 +93,8 @@
     max-width: 237px;
 
     transform: translateY(-5px);
+
+    margin: auto auto 6px;
 
     [data-role='field'] {
         width: auto;

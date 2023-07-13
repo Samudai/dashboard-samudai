@@ -12,11 +12,13 @@ import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Sprite from 'components/sprite';
 import css from './profile-connections.module.scss';
 import Button from 'ui/@buttons/Button/Button';
+import { useNavigate } from 'react-router-dom';
 
 export const ProfileConnections = () => {
     const { connections } = useFetchProfileDaos();
     const { loading } = useProfile();
     const connectionModal = usePopup();
+    const navigate = useNavigate();
     const assigneesState = usePopup<{
         member: IMember;
     }>();
@@ -80,6 +82,7 @@ export const ProfileConnections = () => {
                         <Button
                             className={css.empty_btn}
                             color="orange-outlined"
+                            onClick={() => navigate(`/discovery/contributor`)}
                         >
                             <span>Discover Contributors</span>
                         </Button>

@@ -28,6 +28,8 @@ export const AssignedTasks: React.FC<AssignedTasksProps> = (props) => {
             )
         )
     }, [assignedTasks, search])
+
+    console.log(assignedTasks, filteredTasks)
     
     return (
         <div className={css.root}>

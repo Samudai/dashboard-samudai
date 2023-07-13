@@ -14,6 +14,7 @@ import { indexes } from 'components/@pages/projects/ui/projects-post-job/compone
 import sideBarCss from 'components/new-sidebar/ui/sidebar-daos/sidebar-daos.module.scss'
 import { getInitial } from 'utils/utils';
 import clsx from 'clsx';
+import { Editor, deserialize } from 'components/editor';
 
 interface JobsSubmissionModalProps {
     bountyId: string;
@@ -112,9 +113,11 @@ export const JobsSubmissionModal: React.FC<JobsSubmissionModalProps> = ({
             {tab !== 'award' && (
                 <div className={css.submission_item}>
                     <h4 className={css.submission_subtitle}>Description</h4>
-                    <p className={css.description}>
-                        {data.submission}
-                    </p>
+                    <Editor
+                        readOnly
+                        className={css.description}
+                        value={deserialize(data.submission)}
+                    />
                 </div>
             )}
 

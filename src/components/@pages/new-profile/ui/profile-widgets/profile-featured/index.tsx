@@ -44,7 +44,7 @@ export const ProfileFeatured: React.FC = () => {
             <div className={css.projects}>
                 <div className={css.head}>
                     <h3 className={css.title}>Featured Projects</h3>
-                    {isMyProfile && (
+                    {/* {isMyProfile && (
                         <Button 
                             className={css.addBtn}
                             color="transparent"
@@ -52,7 +52,7 @@ export const ProfileFeatured: React.FC = () => {
                             <Sprite url="/img/sprite.svg#plus" />
                             <span>Add New</span>
                         </Button>
-                    )}
+                    )} */}
                 </div>
 
                 <div className={css.skel_content}>
@@ -109,6 +109,10 @@ export const ProfileFeatured: React.FC = () => {
                     <Button 
                         className={css.addBtn}
                         color="transparent"
+                        data-analytics-click="add_featured_project_button"
+                        onClick={() => {
+                            trialDashboard ? discordModal.open() : featuredProjectsModal.open()
+                        }}
                     >
                         <Sprite url="/img/sprite.svg#plus" />
                         <span>Add New</span>

@@ -55,7 +55,6 @@ export const ProjectsPayout: React.FC<ProjectsPayoutProps> = ({ link, taskData, 
     );
 
     const handleSubmit = async () => {
-        console.log(payoutList);
         const newPayoutList = [...payoutList.filter(payout => !payout.payout_id)]
         if (!newPayoutList.length) {
             return toast('Attention', 5000, 'Please add payouts', '')();

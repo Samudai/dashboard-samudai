@@ -29,7 +29,7 @@ export const ProfilePrevDaos = () => {
                 <div className={css.skel_content}>
                     <div className={css.skel_container}>
                         <p className={css.skel_text}>
-                            Not worked with any DAO
+                            Hasn't worked with any DAO
                             currently.
                         </p>
                     </div>
