@@ -42,7 +42,7 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
     const [subTasks, setSubTasks] = useState<SubTaskResponse[]>(values);
 
     const member_id = getMemberId();
-    const { createSubTask, subTasks: newSubTasks, deleteSubTask } = useSubTasks(taskData.task_id!);
+    const { createSubTask, subTasks: newSubTasks, deleteSubTask } = useSubTasks(taskData?.task_id!);
     const [updateSubTask] = useUpdateSubTaskMutation()
     const [updateColumn] = useUpdateSubTaskColumnMutation();
 

@@ -138,7 +138,7 @@ export const useFetchProfileProjects = () => {
 
     useEffect(() => {
         if (assignedTasksData?.data?.tasks) {
-            setPersonalTasks(assignedTasksData.data.tasks || [])
+            setAssignedTasks(assignedTasksData.data.tasks || [])
         }
     }, [assignedTasksData])
 

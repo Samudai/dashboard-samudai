@@ -11,6 +11,7 @@ import Button from 'ui/@buttons/Button/Button';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import discoveryCss from '../../../new-discovery/ui/discovery-card/discovery-card.module.scss';
 import css from './connections-item.module.scss';
+import { useNavigate } from 'react-router-dom';
 
 interface ConnectionsItemProps {
     data: MemberResponse;
@@ -32,6 +33,7 @@ export const ConnectionsItem: React.FC<ConnectionsItemProps> = ({
     const assigneesState = usePopup<{
         member: IMember;
     }>();
+    const navigate = useNavigate();
 
     const handleAccept = () => {
         const oldData = [...memberRequests];
@@ -46,15 +48,19 @@ export const ConnectionsItem: React.FC<ConnectionsItemProps> = ({
             className={`${discoveryCss.container} ${statusData?.className}`}
             data-analytics-parent="looking-to-collaborate-parent"
         >
-            <div className={css.root}>
+            <div
+                className={css.root}
+                onClick={() => navigate(`/${data.member_id}/profile`)}
+                style={{ cursor: 'pointer' }}
+            >
                 <div className={css.head}>
-                    <a href="/" target="_blank" rel="noreferrer" className={css.head_img}>
+                    <div className={css.head_img}>
                         <img
                             className="img-cover"
                             src={data.profile_picture || '/img/icons/user-5.png'}
                             alt="dao"
                         />
-                    </a>
+                    </div>
 
                     <div className={css.head_content}>
                         <div style={{ height: '35px' }}>
@@ -66,9 +72,9 @@ export const ConnectionsItem: React.FC<ConnectionsItemProps> = ({
                                 </p>
                             )}
                         </div>
-                        <a href="/" target="_blank" rel="noreferrer" className={css.head_name}>
+                        <div className={css.head_name}>
                             {data.name || ''}
-                        </a>
+                        </div>
                         {data.open_for_opportunity && (
                             <button
                                 className={css.head_btn}
@@ -120,7 +126,7 @@ export const ConnectionsItem: React.FC<ConnectionsItemProps> = ({
                         <div className={css.footer_right}>
                             <button
                                 className={css.footer_msgBtn}
-                                onClick={() =>
+                                onClick={(e) =>{
                                     assigneesState.open({
                                         member: {
                                             member_id: data?.member_id!,
@@ -128,13 +134,14 @@ export const ConnectionsItem: React.FC<ConnectionsItemProps> = ({
                                             profile_picture: data?.profile_picture,
                                             name: data?.name,
                                         },
-                                    })
-                                }
+                                    });
+                                    e.stopPropagation()
+                                }}
                             >
                                 <Sprite url="/img/sprite.svg#message" />
                             </button>
 
-                            <SettingsDropdown
+                            {/* <SettingsDropdown
                                 className={css.footer_settings}
                                 button={
                                     <Sprite
@@ -146,22 +153,22 @@ export const ConnectionsItem: React.FC<ConnectionsItemProps> = ({
                                 <SettingsDropdown.Item>Option 1</SettingsDropdown.Item>
                                 <SettingsDropdown.Item>Option 2</SettingsDropdown.Item>
                                 <SettingsDropdown.Item>Option 3</SettingsDropdown.Item>
-                            </SettingsDropdown>
+                            </SettingsDropdown> */}
                         </div>
                     )}
                 </div>
-                <PopupBox
-                    active={assigneesState.active}
-                    onClose={assigneesState.close}
-                    effect="side"
-                    children={
-                        <JobsChat
-                            member={assigneesState.payload?.member!}
-                            onClose={assigneesState.close}
-                        />
-                    }
-                />
             </div>
+            <PopupBox
+                active={assigneesState.active}
+                onClose={assigneesState.close}
+                effect="side"
+                children={
+                    <JobsChat
+                        member={assigneesState.payload?.member!}
+                        onClose={assigneesState.close}
+                    />
+                }
+            />
         </div>
     );
 };

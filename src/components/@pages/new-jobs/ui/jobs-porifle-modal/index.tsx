@@ -12,6 +12,7 @@ import { Discord, Dribbble, LinkedIn, Website2 } from 'ui/SVG/socials';
 import { getRawText } from 'utils/utils';
 import { ChatIcon } from '../icons';
 import css from './jobs-profile-modal.module.scss';
+import { useNavigate } from 'react-router-dom';
 
 interface JobsProfileModalProps {
     jobData: OpportunityResponse;
@@ -27,6 +28,7 @@ export const JobsProfileModal: React.FC<JobsProfileModalProps> = ({
     onChatClick,
 }) => {
     const { acceptApplicant, rejectApplicant } = useApplicants();
+    const navigate = useNavigate()
 
     const member = data?.member_details;
 
@@ -70,7 +72,7 @@ export const JobsProfileModal: React.FC<JobsProfileModalProps> = ({
             </div>
 
             <div className={css.user}>
-                <div className={css.user_img}>
+                <div className={css.user_img} onClick={() => navigate(`/${member?.member_id}/profile`)}>
                     <img
                         src={member?.profile_picture || '/img/icons/user-4.png'}
                         alt="user"
@@ -79,7 +81,7 @@ export const JobsProfileModal: React.FC<JobsProfileModalProps> = ({
                 </div>
 
                 <div className={css.user_content}>
-                    <h3 className={css.user_name}>{member?.name}</h3>
+                    <h3 className={css.user_name} onClick={() => navigate(`/${member?.member_id}/profile`)}>{member?.name}</h3>
                     <p className={css.user_position}>{member?.present_role}</p>
                 </div>
 
@@ -119,7 +121,7 @@ export const JobsProfileModal: React.FC<JobsProfileModalProps> = ({
             <div className={css.worked}>
                 <h4 className={css.subtitle}>DAOs worked with</h4>
                 {!member?.dao_worked_with.length ? (
-                    <p className={css.empty}>Not worked with any DAO currently.</p>
+                    <p className={css.empty}>Hasn't worked with any DAO currently.</p>
                 ) : (
                     <ul className={css.worked_list}>
                         {member?.dao_worked_with.map((item, index) => (
