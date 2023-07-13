@@ -15,7 +15,7 @@ import { useParams } from "react-router-dom";
 interface IData {
     title: string;
     assignees: IMember[];
-} 
+}
 
 export const usePayouts = (link?: {
     type: 'task' | 'subtask',
@@ -153,10 +153,6 @@ export const usePayouts = (link?: {
 				toast('Failure', 5000, 'Failed to remove payout', '')();
 		}
 	};
-
-  useEffect(() => {
-    fetchData();
-  }, [link?.id])
     
 	return {
     data,
@@ -164,6 +160,7 @@ export const usePayouts = (link?: {
     addBulkPayout,
     editPayout,
     removePayout,
+    fetchData,
 	};
 };
 
