@@ -32,7 +32,7 @@ export const PayoutMember: React.FC<PayoutMemberProps> = ({ memberData, link, ac
 
     const addTransaction = () => {
         dispatch(updatePayoutList([
-            ...payoutList,
+            ...payout,
             {
                 name: memberData.name || '',
                 member_id: memberData.member_id,
@@ -67,11 +67,11 @@ export const PayoutMember: React.FC<PayoutMemberProps> = ({ memberData, link, ac
 
         // if (type === 'add') await addPayout(data);
         // else if (type === 'edit') await editPayout(data);
-        dispatch(updatePayoutList(payoutList.map((item ,i) => i === index ? data : item)));
+        dispatch(updatePayoutList(payout.map((item ,i) => i === index ? data : item)));
     }
 
     const removeTransaction = async (index: number) => {
-        dispatch(updatePayoutList(payoutList.filter((item, i) => i !== index)));
+        dispatch(updatePayoutList(payout.filter((item, i) => i !== index)));
     }
 
     const deleteTransaction = async (payoutId?: string) => {
@@ -115,19 +115,15 @@ export const PayoutMember: React.FC<PayoutMemberProps> = ({ memberData, link, ac
             content={
                 <div className={css.item_content}>
                     <div className={css.item_list}>
-                        {payoutList?.map((item, idx) => {
-                            if (item.member_id === memberData.member_id) {
-                                return (
-                                    <PayoutData
-                                        data={item}
-                                        onRemove={removeTransaction}
-                                        onChange={updateTransaction}
-                                        onDelete={deleteTransaction}
-                                        index={idx}
-                                    />
-                                )
-                            } else return null;
-                        })}
+                        {payoutList.filter(payout => payout.member_id === memberData.member_id)?.map((item, idx) => (
+                            <PayoutData
+                                data={item}
+                                onRemove={removeTransaction}
+                                onChange={updateTransaction}
+                                onDelete={deleteTransaction}
+                                index={idx}
+                            />
+                        ))}
                     </div>
                     {access && (
                         <button className={css.item_addTransaction} onClick={addTransaction} data-analytics-click='payout_selected_contributor_add_transaction'>

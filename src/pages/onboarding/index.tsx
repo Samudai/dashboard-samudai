@@ -149,7 +149,7 @@ const Onboarding = () => {
                     });
                     setTimeout(() => {
                         navigate('/dashboard/1');
-                    }, 10000);
+                    }, 1000);
                 } else {
                     timer = setTimeout(() => {
                         handleBotAdd();
