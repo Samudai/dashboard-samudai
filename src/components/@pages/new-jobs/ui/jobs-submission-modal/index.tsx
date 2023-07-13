@@ -15,6 +15,9 @@ import sideBarCss from 'components/new-sidebar/ui/sidebar-daos/sidebar-daos.modu
 import { getInitial } from 'utils/utils';
 import clsx from 'clsx';
 import { Editor, deserialize } from 'components/editor';
+import sendNotification from 'utils/notification/sendNotification';
+import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
+import { getMemberId } from 'utils/utils';
 
 interface JobsSubmissionModalProps {
     bountyId: string;
@@ -29,6 +32,7 @@ export const JobsSubmissionModal: React.FC<JobsSubmissionModalProps> = ({
     const [tab, setTab] = useState<'rejection' | 'award' | 'main'>('main');
     const [rank, setRank] = useState<number>();
     const [description, setDescription] = useState('');
+    const member_id = getMemberId();
 
     const {acceptSubmission, rejectSubmission} = useSubmissions();
 
@@ -38,7 +42,20 @@ export const JobsSubmissionModal: React.FC<JobsSubmissionModalProps> = ({
             member_id: data.member_id!,
             submission_id: data.submission_id,
             rank,
-        }).then(() => onClose())
+        }).then(() => {
+            sendNotification({
+                to: [bounty?.dao_id!],
+                for: NotificationsEnums.NotificationFor.ADMIN,
+                from: member_id,
+                by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                metadata: {
+                    id: '',
+                    redirect_link: `/${bounty?.dao_id!}/payments`,
+                },
+                type: NotificationsEnums.SocketEventsToServicePayment.INITIATE_PAYMENT,
+            });
+            onClose();
+        })
     }
 
     const handleReject = () => {
