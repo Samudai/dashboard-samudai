@@ -512,6 +512,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                                     className={css.payoutItem}
                                     title={taskData.title}
                                     access={access}
+                                    submit
                                 />
                             )}
                             {activeTab === 'files' && (

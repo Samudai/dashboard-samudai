@@ -324,7 +324,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
                 </ul>
             </AccessManagmentItem>
 
-            <AccessManagmentItem className={styles.centerItem} title="Share Project">
+            {/* <AccessManagmentItem className={styles.centerItem} title="Share Project">
                 <div className={styles.buttons}>
                     <Button
                         color="lavender"
@@ -334,16 +334,16 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
                     >
                         <span>Share</span>
                     </Button>
-                    {/* <Button
+                    <Button
                         color="green"
                         className={styles.shareBtn}
                         onClick={handleSave}
                         data-analytics-click="save_button"
                     >
                         <span>Save</span>
-                    </Button> */}
+                    </Button>
                 </div>
-            </AccessManagmentItem>
+            </AccessManagmentItem> */}
 
             <div className={styles.controls}>
                 <Button

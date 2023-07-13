@@ -15,6 +15,8 @@ import Sprite from 'components/sprite';
 import SetupWallet from 'components/@pages/payments/SetupWallet';
 import { selectAccess } from 'store/features/common/slice';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import Button from 'ui/@buttons/Button/Button';
+import { toast } from 'utils/toast';
 
 interface PayoutItemProps {
     link: {
@@ -24,17 +26,19 @@ interface PayoutItemProps {
     className?: string;
     title?: string,
     access?: boolean,
+    submit?: boolean,
 }
 
 export const PayoutItem: React.FC<PayoutItemProps> = ({
     link,
     title,
     access,
-    className
+    className,
+    submit = false
 }) => {
     const [selectedContributors, setSelectedContributors] = useState<IMember[]>([]);
     const payoutList = useTypedSelector(payoutsList);
-    const { data } = usePayouts(link);
+    const { data, addBulkPayout, fetchData } = usePayouts(link);
     const daoAccess = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
     const handleAddContributor = (data: IMember) => {
@@ -78,11 +82,24 @@ export const PayoutItem: React.FC<PayoutItemProps> = ({
         );
     }, [data.assignees, selectedContributors]);
 
+    const handleSubmit = async () => {
+        const newPayoutList = [...payoutList.filter(payout => !payout.payout_id)]
+        if (!newPayoutList.length) {
+            return toast('Attention', 5000, 'Please add payouts', '')();
+        }
+        await addBulkPayout(payoutList.filter(payout => !payout.payout_id))
+    }
+
+    useEffect(() => {
+        fetchData()
+    }, [])
+
     return (
         <ProjectsAccordeon
             className={clsx(css.item, className)}
             classNameActive={css.itemActive}
             dataAnalyticsId="payout_item"
+            active
             button={
                 <div className={css.item_button}>
                     {/* <Checkbox
@@ -100,6 +117,18 @@ export const PayoutItem: React.FC<PayoutItemProps> = ({
                         <p className={css.item_button_progress}>
                             {stats.done} of {stats.count} Payout Set
                         </p>
+                    )}
+                    {submit && (
+                        <Button
+                            style={{ marginLeft: 'auto' }}
+                            disabled={!payoutList.filter(payout => !payout.payout_id).length}
+                            onClick={(e) => {
+                                handleSubmit();
+                                e.stopPropagation()
+                            }}
+                        >
+                            <span>Confirm Payout</span>
+                        </Button>
                     )}
                     <ArrowDownIcon data-class="arrow" className={css.item_downIcon} />
                 </div>
