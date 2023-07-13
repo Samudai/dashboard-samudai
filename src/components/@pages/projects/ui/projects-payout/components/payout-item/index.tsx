@@ -94,8 +94,6 @@ export const PayoutItem: React.FC<PayoutItemProps> = ({
         fetchData()
     }, [])
 
-    console.log(payoutList, selectedContributors, restContributors)
-
     return (
         <ProjectsAccordeon
             className={clsx(css.item, className)}
