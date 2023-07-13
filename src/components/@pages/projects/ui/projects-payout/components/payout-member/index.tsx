@@ -115,15 +115,6 @@ export const PayoutMember: React.FC<PayoutMemberProps> = ({ memberData, link, ac
             content={
                 <div className={css.item_content}>
                     <div className={css.item_list}>
-                        {/* {payout?.map((item, idx) => (
-                            <PayoutData
-                                data={item}
-                                onRemove={removeTransaction}
-                                onChange={updateTransaction}
-                                onDelete={deleteTransaction}
-                                index={idx}
-                            />
-                        ))} */}
                         {payoutList?.map((item, idx) => {
                             if (item.member_id === memberData.member_id) {
                                 return (
