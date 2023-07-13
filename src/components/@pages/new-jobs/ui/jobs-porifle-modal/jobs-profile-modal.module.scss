@@ -30,6 +30,7 @@
     width: 70px;
     height: 70px;
     border-radius: 50%;
+    cursor: pointer;
 }
 
 .user_content {
@@ -39,6 +40,7 @@
 .user_name {
     font: 600 36px/1 $lato;
     color: $clr-white;
+    cursor: pointer;
 }
 
 .user_position {
