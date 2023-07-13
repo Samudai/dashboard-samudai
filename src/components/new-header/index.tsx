@@ -107,8 +107,9 @@ const Header: React.FC = () => {
                     level = level + 1;
                 } else break;
             }
+            level = level + 1
         }
-        return level + 1;
+        return level;
     }, [daoProgressResponse, memberType, daoSubdomainClaimed, accessDao, activeDao]);
 
     const contributorProgress = useMemo(() => {
@@ -132,8 +133,9 @@ const Header: React.FC = () => {
                     level = level + 1;
                 } else break;
             }
+            level = level + 1
         }
-        return level + 1;
+        return level;
     }, [contributorProgressResponse, accountData, memberType]);
 
     useEffect(() => {
