@@ -24,6 +24,7 @@ import listenNotification, { listenPushNotification } from 'utils/notification/l
 import { getMemberId } from 'utils/utils';
 import '@rainbow-me/rainbowkit/styles.css';
 import "@lottiefiles/lottie-player";
+import { TriviaNotification } from 'ui/trivia-notification';
 
 const socket = store.getState().commonReducer.socket;
 
@@ -103,6 +104,11 @@ const App = () => {
                     <Prompt />
                 </RainbowKitProvider>
             </WagmiConfig>
+
+            {/* <TriviaNotification 
+                title="FORUMS PERFECT FOR DISCUSSIONS"
+                text="Notify and discuss with you community about all proposals at one place"
+            /> */}
         </React.Fragment>
     );
 };
