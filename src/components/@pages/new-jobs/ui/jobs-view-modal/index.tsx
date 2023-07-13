@@ -303,7 +303,7 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                                                 id: '',
                                                 redirect_link: `/${memberId}/settings/contributor`
                                             },
-                                            type: NotificationsEnums.SocketEventsToServiceContributorProfile.CONTRIBUTOR_COMPLETE_PROFILE,
+                                            type: NotificationsEnums.SocketEventsToServiceContributorProfile.CONTRIBUTOR_COMPlETE_PROFILE_TO_APPLY_JOB,
                                         });
                                     }
                                     else setIsApply(true)
