@@ -4,15 +4,18 @@ import { OnboardingLayout } from 'root/layouts/onboarding-layout';
 import css from './enables.module.scss';
 import { getEnablesWordList } from './utils';
 import { getMemberId } from 'utils/utils';
+import { useNavigate } from 'react-router-dom';
 
 const Enables: React.FC = () => {
     const type = localStorage.getItem('enablesType');
     const trialDao = process.env.REACT_APP_TRIAL_DAO_ID!;
+    const navigate = useNavigate();
 
     useEffect(() => {
         setTimeout(() => {
             if (type === 'trial') {
-                window.location.href = `/${trialDao}/dashboard/1`;
+                // window.location.href = `/${trialDao}/dashboard/1`;
+                navigate(`/${trialDao}/dashboard/1`);
             } else if (type === 'dao') {
                 window.location.href = `/dashboard/1`;
             } else if (type === 'contributor') {
