@@ -107,9 +107,8 @@ const Header: React.FC = () => {
                     level = level + 1;
                 } else break;
             }
-            level = level + 1
         }
-        return level;
+        return level + 1;
     }, [daoProgressResponse, memberType, daoSubdomainClaimed, accessDao, activeDao]);
 
     const contributorProgress = useMemo(() => {
@@ -133,9 +132,8 @@ const Header: React.FC = () => {
                     level = level + 1;
                 } else break;
             }
-            level = level + 1
         }
-        return level;
+        return level + 1;
     }, [contributorProgressResponse, accountData, memberType]);
 
     useEffect(() => {
@@ -222,6 +220,7 @@ const Header: React.FC = () => {
                                     {item.icon && <item.icon />}
                                     <span>{item.name}</span>
                                     {item.name === 'Workspace'
+                                        && !trialDashboard
                                         && memberType === 'admin'
                                         && (daoProgress === 1 || daoProgress === 2 || daoProgress === 3)
                                         && currLink?.groupName !== 'Workspace'
@@ -300,7 +299,8 @@ const Header: React.FC = () => {
                         <HeaderUser />
                         {memberType === 'contributor' 
                         && currLink?.groupName !== 'Account'
-                        && (contributorProgress === 1 || contributorProgress === 2) 
+                        && (contributorProgress === 1 || contributorProgress === 2)
+                        && !trialDashboard
                         && (
                                <PointAnimation className={css.point_right} />
                         )}
