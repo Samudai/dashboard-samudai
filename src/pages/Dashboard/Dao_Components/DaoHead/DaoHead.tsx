@@ -37,7 +37,7 @@ const DaoHead: React.FC = () => {
         dispatch(togglePrivateView(id));
     };
     const share = usePopup();
-    const { daoProgress, memberType, manageDaoAccess } = useProgress();
+    const { daoProgress, memberType, manageDaoAccess, trialDashboard } = useProgress();
     useEffect(() => {
         const fn = async () => {
             try {
@@ -119,7 +119,7 @@ const DaoHead: React.FC = () => {
                             <span data-analytics-click="go_to_profile_button">Go to Profile</span>
                             <ArrowLeftIcon />
                         </NavLink>
-                        {memberType === 'admin' && manageDaoAccess && daoProgress === 1 && (
+                        {memberType === 'admin' && manageDaoAccess && daoProgress === 1 && !trialDashboard && (
                             <PointAnimation className="page-dao__header-point" />
                         )}
                     </div>
