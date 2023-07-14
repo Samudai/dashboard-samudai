@@ -109,7 +109,7 @@ const Routing = () => {
             <Route path="" element={<Onboarding />} />
             <Route path="/signup" element={<Onboarding />} />
             <Route path="/onboarding" element={<Onboarding />} />
-            <Route path="/enables" element={<OnboardingEnables />} />
+            <Route path="/loading" element={<OnboardingEnables />} />
             <Route path="/discord" element={<DiscordTemp />} />
             <Route path="/rediscord" element={<ReDiscord />} />
             <Route path="/bot" element={<BotsTemp />} />

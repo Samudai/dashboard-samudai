@@ -40,7 +40,7 @@ const Dao = () => {
                 <div className={css.head_row}>
                     <Head.Title title={daoData?.name || ''} />
                     <div className={css.head_controls}>
-                        <div
+                        {/* <div
                             style={{ marginRight: '24px' }}
                             onClick={() => {
                                 return toast('Attention', 3000, 'Collect collaboration pass to unlock collaborate', '')();
@@ -50,7 +50,7 @@ const Dao = () => {
                                 <Sprite url="/img/sprite.svg#collaborate" />
                                 <span>Collaborate</span>
                             </Button>
-                        </div>
+                        </div> */}
 
                         {isMember ? (
                             <Button

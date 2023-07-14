@@ -337,11 +337,9 @@ const Header: React.FC = () => {
             />
             <PopupBox
                 active={subdomainModal.active}
-                onClose={subdomainModal.close}
                 children={
                     <ClaimSubdomainModal
                         type={subdomainModal.payload?.type}
-                        onClose={subdomainModal.close}
                     />
                 }
             />

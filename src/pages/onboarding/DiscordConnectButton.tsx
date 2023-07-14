@@ -49,8 +49,13 @@ const DiscordConnectButton: React.FC<DiscordConnectButtonProps> = ({
                     }).catch((err) => console.log(err));
                 }
                 if (isContributor) {
+                    localStorage.setItem('enablesType', 'contributor');
                     window.location.reload();
-                    window.location.href = `/${memberId}/profile`;
+                    window.location.href = `/loading`;
+                    // setTimeout(() => {
+                    //     window.location.href = `/${memberId}/profile`;
+                    //     localStorage.removeItem('enablesType');
+                    // }, 3000);
                 } else {
                     window.location.reload();
                     window.location.href = `/signup`;
