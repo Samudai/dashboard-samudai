@@ -16,6 +16,7 @@ import { JoinDaoModal } from 'components/@pages/new-onboarding/ui/join-dao-modal
 import { getActiveNav } from 'components/new-header/lib';
 import { useProgress } from 'hooks/use-progress';
 import { PointAnimation } from 'ui/point-animation';
+import DiscordConnectButton from 'pages/onboarding/DiscordConnectButton';
 
 interface HeaderNavProps {
     daoId: string;
@@ -133,9 +134,9 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links, c
                         );
                     })}
                 </div>
-                <PopupBox active={discordModal.active} onClose={discordModal.toggle}>
-                    <ConnectDiscordModal onClose={discordModal.close} />
-                </PopupBox>
+                {trialDashboard && (
+                    <DiscordConnectButton type='new' />
+                )}
                 <PopupBox active={joinDaoModal.active} onClose={joinDaoModal.toggle}>
                     <JoinDaoModal onClose={joinDaoModal.close} />
                 </PopupBox>
