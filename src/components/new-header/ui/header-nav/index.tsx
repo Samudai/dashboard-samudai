@@ -8,6 +8,7 @@ import { selectAccess, selectActiveDao } from 'store/features/common/slice';
 import { useDaoType } from 'hooks/useDaoType';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
+import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import { HeaderNavSubLink } from 'components/new-header/lib/getHeaderNav';
 import css from './header-nav.module.scss';
@@ -15,7 +16,6 @@ import { JoinDaoModal } from 'components/@pages/new-onboarding/ui/join-dao-modal
 import { getActiveNav } from 'components/new-header/lib';
 import { useProgress } from 'hooks/use-progress';
 import { PointAnimation } from 'ui/point-animation';
-import DiscordConnectButton from 'pages/onboarding/DiscordConnectButton';
 
 interface HeaderNavProps {
     daoId: string;
@@ -31,8 +31,9 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links, c
     const daoType = useDaoType();
     const trialDashboard = useTypedSelector(selectTrialDashboard);
     const joinDaoModal = usePopup();
+    const discordModal = usePopup();
 
-    const { daoProgress, contributorProgress, memberType, manageDaoAccess } = useProgress();
+    const { daoProgress, contributorProgress, memberType } = useProgress();
 
     if (!links.length) return null;
 
@@ -60,7 +61,6 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links, c
                                         <span>{link.name}</span>
                                         {currLink?.groupName === 'Workspace' &&
                                             memberType === 'admin' &&
-                                            manageDaoAccess &&
                                             daoProgress === 4 &&
                                                 link.name === 'Projects' && (
                                                     <PointAnimation className={css.point} />
@@ -89,7 +89,6 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links, c
                                         <span>{link.name}</span>
                                         {currLink?.groupName === 'Workspace' &&
                                             memberType === 'admin' &&
-                                            manageDaoAccess &&
                                             daoProgress === 4 &&
                                                 link.name === 'Projects' && (
                                                     <PointAnimation className={css.point} />
@@ -116,7 +115,6 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links, c
                                             <span>{link.name}</span>
                                             {currLink?.groupName === 'Workspace' &&
                                                 memberType === 'admin' &&
-                                                manageDaoAccess &&
                                                 daoProgress === 4 &&
                                                     link.name === 'Projects' && (
                                                         <PointAnimation className={css.point} />
@@ -135,9 +133,9 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links, c
                         );
                     })}
                 </div>
-                {trialDashboard && (
-                    <DiscordConnectButton type='new' />
-                )}
+                <PopupBox active={discordModal.active} onClose={discordModal.toggle}>
+                    <ConnectDiscordModal onClose={discordModal.close} />
+                </PopupBox>
                 <PopupBox active={joinDaoModal.active} onClose={joinDaoModal.toggle}>
                     <JoinDaoModal onClose={joinDaoModal.close} />
                 </PopupBox>

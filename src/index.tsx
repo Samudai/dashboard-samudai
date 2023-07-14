@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import ReactDOM from 'react-dom/client';
 import { Provider } from 'react-redux';
 import { BrowserRouter as Router } from 'react-router-dom';
@@ -9,6 +9,7 @@ import supportWebp from 'utils/device/supportWebp';
 import 'styles/style.scss';
 import App from './App';
 import 'swiper/css';
+import Loader from 'components/Loader/Loader';
 
 require('dotenv').config();
 
@@ -31,9 +32,11 @@ if (!rootElement) {
 const root = ReactDOM.createRoot(rootElement);
 
 root.render(
-  <Provider store={store}>
-    <Router>
-      <App />
-    </Router>
-  </Provider>
+  <Suspense fallback={<Loader />}>
+    <Provider store={store}>
+      <Router>
+        <App />
+      </Router>
+    </Provider>
+  </Suspense>
 );

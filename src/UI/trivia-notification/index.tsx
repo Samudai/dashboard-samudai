@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import css from './trivia-notification.module.scss';
 
 interface TriviaNotificationProps {
