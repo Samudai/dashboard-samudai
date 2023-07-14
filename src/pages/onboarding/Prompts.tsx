@@ -4,6 +4,7 @@ import { useTypedSelector } from "hooks/useStore";
 import { selectTrialDashboard } from "store/features/Onboarding/slice";
 import { useCompleteTrialDashboardMutation } from "store/services/Login/login";
 import { getMemberId } from "utils/utils";
+import TriviaNotification from "./TriviaNotification";
 
 const Prompt = () => {
   const memberType = localStorage.getItem('account_type');
@@ -35,6 +36,7 @@ const Prompt = () => {
           callback={updateTrialDashboard}
         />
       )}
+      <TriviaNotification />
     </>
   );
 }
