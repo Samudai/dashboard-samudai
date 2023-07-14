@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
-import { selectAccessList } from 'store/features/common/slice';
+import { selectAccessList, selectActiveDao } from 'store/features/common/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import {
     DaoCollaborations,
@@ -22,10 +22,11 @@ import { toast } from 'utils/toast';
 const Dao = () => {
     const { daoData, isMember } = useFetchDao();
     const navigate = useNavigate();
+    const currDao = useTypedSelector(selectActiveDao);
     const access =
         useTypedSelector(selectAccessList)[daoData?.dao_id!] === AccessEnums.AccessType.MANAGE_DAO;
 
-    const { daoProgress, memberType } = useProgress();
+    const { daoProgress, memberType, trialDashboard } = useProgress();
 
     return (
         <div className={css.dao} data-analytics-page="discovery_dao">
@@ -40,7 +41,7 @@ const Dao = () => {
                 <div className={css.head_row}>
                     <Head.Title title={daoData?.name || ''} />
                     <div className={css.head_controls}>
-                        <div
+                        {/* <div
                             style={{ marginRight: '24px' }}
                             onClick={() => {
                                 return toast('Attention', 3000, 'Collect collaboration pass to unlock collaborate', '')();
@@ -50,7 +51,7 @@ const Dao = () => {
                                 <Sprite url="/img/sprite.svg#collaborate" />
                                 <span>Collaborate</span>
                             </Button>
-                        </div>
+                        </div> */}
 
                         {isMember ? (
                             <Button
@@ -92,7 +93,7 @@ const Dao = () => {
                             </button>
                         )}
 
-                        {access && memberType === 'admin' && daoProgress === 1 && (
+                        {access && currDao === daoData?.dao_id && memberType === 'admin' && daoProgress === 1 && !trialDashboard && (
                             <PointAnimation className={css.point} />
                         )}
                     </div>

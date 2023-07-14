@@ -29,6 +29,7 @@ const Notion = React.lazy(() => import('pages/Notion/Notion'));
 const PipelineFormPage = React.lazy(() => import('pages/pipeline-form'));
 const Onboarding = React.lazy(() => import('pages/onboarding'));
 const ConnectWallet = React.lazy(() => import('pages/onboarding/ConnectWallet'));
+const OnboardingEnables = React.lazy(() => import('pages/enables'));
 // const SignUp = React.lazy(() => import('pages/sign-up/SignUp'));
 
 const Routing = () => {
@@ -108,6 +109,7 @@ const Routing = () => {
             <Route path="" element={<Onboarding />} />
             <Route path="/signup" element={<Onboarding />} />
             <Route path="/onboarding" element={<Onboarding />} />
+            <Route path="/loading" element={<OnboardingEnables />} />
             <Route path="/discord" element={<DiscordTemp />} />
             <Route path="/rediscord" element={<ReDiscord />} />
             <Route path="/bot" element={<BotsTemp />} />
