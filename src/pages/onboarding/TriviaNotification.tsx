@@ -15,7 +15,7 @@ const TriviaNotification = () => {
             setIsVisible(true);
             setTimeout(() => {
                 setIsVisible(false);
-            }, 10000);
+            }, 5000);
         }, 10000);
 
         setTimeout(() => {
@@ -29,7 +29,7 @@ const TriviaNotification = () => {
             setIsVisible(true);
             setTimeout(() => {
                 setIsVisible(false);
-            }, 10000);
+            }, 5000);
         }, 40000);
 
         setTimeout(() => {
@@ -38,7 +38,7 @@ const TriviaNotification = () => {
             setIsVisible(true);
             setTimeout(() => {
                 setIsVisible(false);
-            }, 10000);
+            }, 5000);
         }, 100000);
 
         setTimeout(() => {
@@ -47,7 +47,7 @@ const TriviaNotification = () => {
             setIsVisible(true);
             setTimeout(() => {
                 setIsVisible(false);
-            }, 10000);
+            }, 5000);
         }, 140000);
     }, [memberType]);
 
