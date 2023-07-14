@@ -1,66 +1,109 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from 'react';
+import { CSSTransition, TransitionGroup } from 'react-transition-group';
+import { v4 as uuidv4 } from 'uuid';
 import { TriviaNotification as Trivia } from 'ui/trivia-notification';
+import css from './trivia-notifications.module.scss';
+
+interface INotif {
+    id: string;
+    title: string;
+    text: string;
+}
 
 const TriviaNotification = () => {
-    const [currentTitle, setCurrentTitle] = useState('');
-    const [currentText, setCurrentText] = useState('');
-    const [isVisible, setIsVisible] = useState(false);
+    const [notifications, setNotifications] = useState<INotif[]>([]);
+    const queue = useRef<NodeJS.Timeout[]>([]);
 
     const memberType = localStorage.getItem('account_type');
 
-    useEffect(() => {
-        setTimeout(() => {
-            setCurrentTitle('FORUMS PERFECT FOR DISCUSSIONS')
-            setCurrentText('Notify and discuss with you community about all proposals at one place');
-            setIsVisible(true);
-            setTimeout(() => {
-                setIsVisible(false);
-            }, 5000);
-        }, 10000);
+    const addNotification = (title: string, text: string, duration: number, delay?: number) => {
+        const fn = () => {
+            const id = uuidv4();
+            setNotifications((notifs) => [...notifs, { id, title, text }]);
+            setTimeout(
+                () => setNotifications((notifs) => notifs.filter((n) => n.id !== id)),
+                duration
+            );
+        };
 
-        setTimeout(() => {
-            if (memberType === 'contributor') {
-                setCurrentTitle('SET UP CONTRIBUTOR PROFILE')
-                setCurrentText('Every Admin also have their own Contributor profile on Samudai');
-            } else {
-                setCurrentTitle('EXPLORE OPPORTUNITIES')
-                setCurrentText('Explore jobs, bounties all at one place opportunity');
-            }
-            setIsVisible(true);
-            setTimeout(() => {
-                setIsVisible(false);
-            }, 5000);
-        }, 40000);
+        if (!delay) return fn();
 
-        setTimeout(() => {
-            setCurrentTitle('CONNECT AND ENGAGE')
-            setCurrentText('Connect with your peers, colleagues and bounty mates and form meaningful long-term relationships');
-            setIsVisible(true);
-            setTimeout(() => {
-                setIsVisible(false);
-            }, 5000);
-        }, 100000);
-
-        setTimeout(() => {
-            setCurrentTitle('ALL PROJECTS AT ONE PLACE')
-            setCurrentText('Samudai organizes and collects all your project progress at one place');
-            setIsVisible(true);
-            setTimeout(() => {
-                setIsVisible(false);
-            }, 5000);
-        }, 140000);
-    }, [memberType]);
-
-    if (!isVisible) {
-        return null;
+        const queueId = setTimeout(() => {
+            fn();
+            queue.current = queue.current.filter((id) => id !== queueId);
+        }, delay);
+    };
+    
+    const clearDelays = () => {
+        queue.current.forEach(i => clearTimeout(i));
+        queue.current = [];
     }
 
+    useEffect(() => {
+        addNotification(
+            'FORUMS PERFECT FOR DISCUSSIONS',
+            'Notify and discuss with you community about all proposals at one place',
+            15_000,
+            10_000
+        );
+
+        if (memberType === 'contributor') {
+            addNotification(
+                'SET UP CONTRIBUTOR PROFILE',
+                'Every Admin also have their own Contributor profile on Samudai',
+                5_000,
+                10_000
+            );
+        } else {
+            addNotification(
+                'EXPLORE OPPORTUNITIES',
+                'Explore jobs, bounties all at one place opportunity',
+                5_000,
+                40_000
+            );
+        }
+
+        addNotification(
+            'CONNECT AND ENGAGE',
+            'Connect with your peers, colleagues and bounty mates and form meaningful long-term relationships',
+            5_000,
+            100_000
+        );
+
+        addNotification(
+            'ALL PROJECTS AT ONE PLACE',
+            'Samudai organizes and collects all your project progress at one place',
+            5_000,
+            140_000
+        );
+
+        return () => clearDelays();
+    }, [memberType]);
+
+    useEffect(() => {
+        return () => clearDelays();
+    }, []);
+
     return (
-        <Trivia
-            title={currentTitle}
-            text={currentText}
-        />
-    )
-}
+        <ul className={css.list}>
+            <TransitionGroup>
+                {notifications.map((item) => (
+                    <CSSTransition 
+                        timeout={200}
+                        classNames={css}
+                        key={item.title + item.text}
+                        in={!!notifications.find(i => i.id === item.id)}
+                        mountOnEnter
+                        unmountOnExit
+                    >
+                        <li className={css.list_item}>
+                            <Trivia {...item} />
+                        </li>
+                    </CSSTransition>
+                ))}
+            </TransitionGroup>
+        </ul>
+    );
+};
 
 export default TriviaNotification;
