@@ -124,13 +124,15 @@ export const initialState: CommonSliceState = {
     explore_dashboard: false,
     invite_members: false,
     start_new_project: false,
-    post_a_job: false
+    post_a_job: false,
+    collaboration_pass_claim: false,
   },
   contributorProgress: {
     complete_profile: false,
     invite_members: false,
     connect_with_contributors: false,
     apply_for_job: false,
+    nft_claim: false,
   },
   daoSubdomainClaimed: true,
 };
