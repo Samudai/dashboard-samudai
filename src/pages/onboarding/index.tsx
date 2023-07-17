@@ -31,6 +31,7 @@ import { discordBot } from 'utils/urls';
 import { getMemberId, getTrailDaoId } from 'utils/utils';
 import DiscordConnectButton from './DiscordConnectButton';
 import css from './onboarding.module.scss';
+import Enables from 'pages/enables';
 
 interface Inputs {
     name: string;
@@ -70,10 +71,15 @@ const Onboarding = () => {
     };
 
     const handleTrialClick = () => {
-        const trialDao = getTrailDaoId();
+        const trialDao = process.env.REACT_APP_TRIAL_DAO_ID!;
         localStorage.setItem('daoid', trialDao);
         dispatch(changeTrailDashboard({ trial_dashboard: true }));
-        navigate(`/${trialDao}/dashboard/1`);
+        localStorage.setItem('enablesType', 'trial');
+        navigate(`/loading`);
+        // setTimeout(() => {
+        //     navigate(`/${trialDao}/dashboard/1`);
+        //     localStorage.removeItem('enablesType');
+        // }, 3000);
     };
 
     const handleStartAs = async () => {
@@ -147,9 +153,12 @@ const Onboarding = () => {
                         dao_id: localStorage.getItem('daoId') || '',
                         account_type: 'admin',
                     });
-                    setTimeout(() => {
-                        navigate('/dashboard/1');
-                    }, 10000);
+                    localStorage.setItem('enablesType', 'dao');
+                    navigate('/loading');
+                    // setTimeout(() => {
+                    //     navigate('/dashboard/1');
+                    //     localStorage.removeItem('enablesType');
+                    // }, 3000);
                 } else {
                     timer = setTimeout(() => {
                         handleBotAdd();
