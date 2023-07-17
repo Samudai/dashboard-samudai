@@ -3,6 +3,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { selectAccount, selectPushSDKSocket } from './store/features/common/slice';
 import connectSocket, { connectPushSDKSocket } from './utils/notification/connectSocket';
+import '@lottiefiles/lottie-player';
 import {
     DisclaimerComponent,
     RainbowKitProvider,
@@ -19,11 +20,11 @@ import { useTypedSelector } from 'hooks/useStore';
 import Prompt from 'pages/onboarding/Prompts';
 import FastNotifications from 'components/FastNotifications';
 import Menu from 'components/menu/menu';
+import { sendTrackingAnalytics } from 'utils/activity/sendTrackingAnalytics';
 import { onClick as onClickAnalyticsHook } from 'utils/analytics';
 import listenNotification, { listenPushNotification } from 'utils/notification/listenNotification';
 import { getMemberId } from 'utils/utils';
 import '@rainbow-me/rainbowkit/styles.css';
-import "@lottiefiles/lottie-player";
 
 const socket = store.getState().commonReducer.socket;
 
@@ -60,6 +61,7 @@ const App = () => {
 
     (window as any).navigate = navigate;
 
+    // Analytics hook and session management
     useEffect(() => {
         window.addEventListener('click', onClickAnalyticsHook);
 
@@ -79,11 +81,25 @@ const App = () => {
         listenPushNotification();
     }, [account, pushSDKSocket]);
 
-    // useEffect(() => {
-    //     window.addEventListener('click', (e) => {
-    //         console.log('click', e);
-    //     });
-    // }, []);
+    // Session management - remove session on tab close and send analytics
+    useEffect(() => {
+        const handleTabClose = (event: any) => {
+            event.preventDefault();
+
+            console.log('beforeunload event triggered');
+            sendTrackingAnalytics({ action: 'Close', data: {} });
+
+            localStorage.removeItem('session');
+
+            return (event.returnValue = 'Are you sure you want to exit?');
+        };
+
+        window.addEventListener('beforeunload', handleTabClose);
+
+        return () => {
+            window.removeEventListener('beforeunload', handleTabClose);
+        };
+    }, []);
 
     return (
         <React.Fragment>
