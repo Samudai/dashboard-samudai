@@ -3,9 +3,9 @@ import store from 'store/store';
 import { getMemberId } from 'utils/utils';
 
 export type UserActivityRequest = {
-    page_id: string;
+    page_id?: string;
     parent_id?: string;
-    element_id: string;
+    element_id?: string;
     project_id?: string;
     task_id?: string;
     subtask_id?: string;
@@ -27,7 +27,7 @@ const TrackingActionType = {
 } as const;
 
 interface AnalyticsProps {
-    action?: 'Click' | 'Submit' | 'View';
+    action?: 'Click' | 'Submit' | 'View' | 'Close';
     type?: 'User Activity';
     data: UserActivityRequest;
     extras?: any;
@@ -47,6 +47,7 @@ export const sendTrackingAnalytics = async ({
     const memberWalletAddress = store.getState().commonReducer.member?.data?.default_wallet_address;
     const memberUsername = store.getState().commonReducer.member?.data?.username;
     const memberId = getMemberId();
+    const { sessionId } = JSON.parse(localStorage.getItem('session') || '{}');
 
     console.log('sendTrackingAnalytics', action, type, data, extras);
     window.analytics.track(type, {
@@ -60,6 +61,7 @@ export const sendTrackingAnalytics = async ({
         member_username: memberUsername,
         member_default_wallet: memberWalletAddress,
         dao_name: daoName,
+        session_id: sessionId,
 
         project_id: data?.project_id || '',
         task_id: data?.task_id || '',
