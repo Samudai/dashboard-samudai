@@ -1,11 +1,14 @@
 import React, { useEffect } from 'react';
 import { NFTClaim } from '@samudai_xyz/web3-sdk';
 import { ethers } from 'ethers';
-import { selectProvider } from 'store/features/common/slice';
-import { useTypedSelector } from 'hooks/useStore';
+import { changeContributorProgress, selectContributorProgress, selectProvider } from 'store/features/common/slice';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
 import { toast } from 'utils/toast';
 import css from './claim-nft-modal.module.scss';
+import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
+import { useUpdateContributorProgressMutation } from 'store/services/userProfile/userProfile';
+import { getMemberId } from 'utils/utils';
 
 interface ClaimNFTModalProps {
     onClose?: () => void;
@@ -13,6 +16,9 @@ interface ClaimNFTModalProps {
 
 export const ClaimNFTModal: React.FC<ClaimNFTModalProps> = ({ onClose }) => {
     const provider = useTypedSelector(selectProvider);
+    const contributorProgress = useTypedSelector(selectContributorProgress);
+    const [updateContributorProgress] = useUpdateContributorProgressMutation();
+    const dispatch = useTypedDispatch();
 
     const handleClaim = async () => {
         try {
@@ -25,6 +31,16 @@ export const ClaimNFTModal: React.FC<ClaimNFTModalProps> = ({ onClose }) => {
                 //     subdomain: `${subdomain}.samudai.eth`,
                 // }).unwrap();
                 toast('Success', 50000, 'Successfully Claimed', '')();
+                if (!contributorProgress.nft_claim) {
+                    updateContributorProgress({memberId: getMemberId(), itemId: ActivityEnums.ContributorItems.NFT_CLAIM})
+                    .unwrap()
+                    .then(() => {
+                        dispatch(changeContributorProgress({
+                            contributorProgress: {...contributorProgress, nft_claim: true}
+                        }))
+                    })
+                    .catch((err) => console.log(err))
+                }
                 onClose?.();
             } else {
                 toast('Failure', 5000, 'Something went wrong', 'False')();
