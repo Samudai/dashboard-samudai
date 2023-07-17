@@ -167,7 +167,9 @@ export const useApplicants = (noFetch?: boolean) => {
           const newOpportunites: OpportunityResponse[] = [];
           if (res.data && !!res.data.length) {
             res.data.forEach((item: any) => {
-              newOpportunites.push(...item?.opportunities);
+              if (item?.opportunities) {
+                newOpportunites.push(...item?.opportunities);
+              }
             })
           }
           setOpportunities(newOpportunites.sort(function(a,b){

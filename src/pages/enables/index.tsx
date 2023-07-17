@@ -22,7 +22,7 @@ const Enables: React.FC = () => {
                 window.location.href = `/${getMemberId()}/profile`;
             }
             localStorage.removeItem('enablesType');
-        }, 4000);
+        }, 6000);
     }, [type, trialDao])
 
     if (!type) {
@@ -33,7 +33,7 @@ const Enables: React.FC = () => {
 
     else {
         return (
-            <OnboardingLayout progress={3}>
+            <OnboardingLayout progress={5}>
                 <div className={css.content}>
                     <div className={css.left}>
                         <img 
@@ -44,9 +44,8 @@ const Enables: React.FC = () => {
 
                         {type === 'trial' ? (
                             <h2 className={css.title}>
-                                Loading a powerful <strong>dashboard</strong>
-                                {`\n`}
-                                to explore
+                                Loading <strong>Dashboard</strong> to explore
+                                
                             </h2>
                         ) : (
                             <h2 className={css.title}>

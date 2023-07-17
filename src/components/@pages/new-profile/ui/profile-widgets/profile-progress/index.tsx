@@ -12,6 +12,7 @@ interface ProfileProgressProps {
         invite_members: boolean;
         connect_with_contributors: boolean;
         apply_for_job: boolean;
+        nft_claim: boolean;
     };
     openInviteModal?: () => void;
 }

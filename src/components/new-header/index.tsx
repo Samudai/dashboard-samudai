@@ -42,6 +42,8 @@ const profileNav = getProfileNav();
 
 const Header: React.FC = () => {
     const { daoid } = useParams();
+    const [showContributorProgress, setShowContributorProgress] = useState(false);
+    const [showDaoProgress, setShowDaoProgress] = useState(false);
 
     const activeDao = useTypedSelector(selectActiveDao);
     const accessDao = useTypedSelector(selectAccess);
@@ -108,6 +110,11 @@ const Header: React.FC = () => {
                 } else break;
             }
         }
+        if (level < Object.keys(ActivityEnums.DAOItems).length) {
+            setShowDaoProgress(true);
+        } else {
+            setShowDaoProgress(false);
+        }
         return level + 1;
     }, [daoProgressResponse, memberType, daoSubdomainClaimed, accessDao, activeDao]);
 
@@ -132,6 +139,11 @@ const Header: React.FC = () => {
                     level = level + 1;
                 } else break;
             }
+        }
+        if (level < Object.keys(ActivityEnums.ContributorItems).length) {
+            setShowContributorProgress(true);
+        } else {
+            setShowContributorProgress(false);
         }
         return level + 1;
     }, [contributorProgressResponse, accountData, memberType]);
@@ -313,7 +325,9 @@ const Header: React.FC = () => {
                 accountId={accountData?.data?.member_id || ''}
                 links={currLink.links}
             />
-            {memberType === 'contributor' && !trialDashboard && (
+            {memberType === 'contributor' && 
+                showContributorProgress &&
+                !trialDashboard && (
                 <ContributorProgressBar
                     contributorProgress={contributorProgress}
                     subdomainOnClick={() => subdomainModal.open({ type: 'contributor' })}
@@ -321,6 +335,7 @@ const Header: React.FC = () => {
                 />
             )}
             {memberType === 'admin' &&
+                showDaoProgress &&
                 !trialDashboard &&
                 !!activeDao &&
                 accessDao === AccessEnums.AccessType.MANAGE_DAO && (
