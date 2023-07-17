@@ -46,7 +46,6 @@ export const ClaimNFTModal: React.FC<ClaimNFTModalProps> = ({ onClose }) => {
 
             <img src={'/img/onboarding/claim-nft.png'} alt="screen" className={css.screen_image} />
 
-            <div id="bueno-embed-container" style={{ zIndex: 99 }} />
             <button
                 className={css.button}
                 onClick={() => {
