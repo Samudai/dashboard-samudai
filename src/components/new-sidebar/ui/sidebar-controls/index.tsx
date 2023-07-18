@@ -18,7 +18,10 @@ const ControlsBox = () => (
         <NavLink className={css.controls_help_item} to="/" data-analytics-click="FAQ">
             FAQs
         </NavLink>
-        <NavLink className={css.controls_help_item} to="/" data-analytics-click="report_a_bug">
+        <NavLink
+            className={css.controls_help_item}
+            to={`/${process.env.REACT_APP_FORM_ID}/form`}
+            data-analytics-click="report_a_bug">
             Report a Bug
         </NavLink>
         <NavLink className={css.controls_help_item} to="/" data-analytics-click="talk_to_us">
