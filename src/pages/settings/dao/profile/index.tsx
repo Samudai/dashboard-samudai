@@ -90,8 +90,8 @@ const Profile: React.FC = () => {
     }, [currentDaoId, access]);
 
     const handleAvatar = (file: File) => {
-        if (file!.size > 1000000) {
-            toast('Failure', 5000, 'Please Select an Image less than 1MB', '')();
+        if (file!.size > 1500000) {
+            toast('Failure', 5000, 'Please Select an Image less than 1.5MB', '')();
             return;
         }
         setState({ avatar: file, NFT: null });
