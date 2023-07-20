@@ -15,7 +15,7 @@ const Prompt = () => {
     const trial_dashboard = useTypedSelector(selectTrialDashboard);
     const [completeTrial] = useCompleteTrialDashboardMutation();
 
-    // if (!trial_dashboard) return null;
+    if (!trial_dashboard) return null;
 
     const updateTrialDashboard = () => {
         completeTrial({
