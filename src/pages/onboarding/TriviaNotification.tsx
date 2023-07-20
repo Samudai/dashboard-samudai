@@ -43,7 +43,7 @@ const TriviaNotification = () => {
         addNotification(
             'FORUMS PERFECT FOR DISCUSSIONS',
             'Notify and discuss with you community about all proposals at one place',
-            15_000,
+            5_000,
             10_000
         );
 
@@ -52,7 +52,7 @@ const TriviaNotification = () => {
                 'SET UP CONTRIBUTOR PROFILE',
                 'Every Admin also have their own Contributor profile on Samudai',
                 5_000,
-                10_000
+                40_000
             );
         } else {
             addNotification(
