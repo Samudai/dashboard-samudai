@@ -70,9 +70,11 @@
     }
 
     &_link {
-        margin-top: 8px;
+        margin: 6px;
         font: 400 10px/1.8 $lato;
         color: $clr-green;
+        display: flex;
+        align-items: center;
     }
 
     &_collab {
@@ -81,6 +83,9 @@
         color: $clr-green;
         max-width: 75px;
         text-align: center;
+        display: flex;
+        align-items: center;
+        flex-direction: row-reverse;
     }
 }
 
@@ -155,4 +160,8 @@
     + .content_item {
         margin-top: 32px;
     }
+}
+
+.point_right {
+    margin: 0 4px;
 }
