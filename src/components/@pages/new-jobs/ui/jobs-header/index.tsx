@@ -65,7 +65,7 @@ export const JobsHeader: React.FC<JobsHeaderProps> = ({
 
     const createAccess = useMemo(() => {
         const manageAccessList = Object.values(daoAccessList).filter(
-            (access) => access === AccessEnums.AccessType.MANAGE_DAO
+            (access) => access.includes(AccessEnums.AccessType.MANAGE_DAO)
         );
         return Boolean(manageAccessList.length);
     }, [daoAccessList]);

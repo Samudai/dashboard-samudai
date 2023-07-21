@@ -36,7 +36,7 @@ const GcalIntegration: React.FC<IntegrationsConnectItemProps> = ({
   const activeDAO = useTypedSelector(selectActiveDao);
   const [deleteGcal] = useDeleteGcalMutation();
   const { daoid } = useParams();
-  const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
+  const access = useTypedSelector(selectAccess).includes(AccessEnums.AccessType.MANAGE_DAO);
 
   useEffect(() => {
     setIsConnectedState(!!isConnected);

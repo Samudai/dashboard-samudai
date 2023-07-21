@@ -38,7 +38,7 @@ const EventPopup: React.FC<PopupShowProps> = ({
     contributor,
     fetchDData,
 }) => {
-    const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
+    const access = useTypedSelector(selectAccess).includes(AccessEnums.AccessType.MANAGE_DAO);
     const eventCreate = usePopup();
     const [month, setMonth] = useState<dayjs.Dayjs>(dayjs);
     const [events, setEvents] = useState<any[]>([]);

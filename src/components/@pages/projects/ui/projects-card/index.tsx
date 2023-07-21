@@ -37,8 +37,8 @@ export const ProjectsCard: React.FC<ProjectsCardProps> = ({
 
     const access = useMemo(
         () =>
-            daoAccess === AccessEnums.AccessType.MANAGE_DAO ||
-            daoAccess === AccessEnums.AccessType.MANAGE_PROJECT ||
+            daoAccess.includes(AccessEnums.AccessType.MANAGE_DAO) ||
+            daoAccess.includes(AccessEnums.AccessType.MANAGE_PROJECT) ||
             data.poc_member_id === getMemberId(),
         [daoid, data]
     );

@@ -57,7 +57,7 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
     const dispatch = useTypedDispatch();
     const navigate = useNavigate();
     const activeDao = useTypedSelector(selectActiveDao);
-    const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
+    const access = useTypedSelector(selectAccess).includes(AccessEnums.AccessType.MANAGE_DAO);
     require('dotenv').config();
 
     useEffect(() => {
