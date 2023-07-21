@@ -196,7 +196,7 @@ export const useDAO = (callback?: () => void) => {
             const response = await getTrialDao(trialDao).unwrap();
             console.log('response:', response);
             const dao = response.data?.dao!;
-            dispatch(changeAccessList({ accessList: {trialDao: AccessEnums.AccessType.VIEW} }));
+            dispatch(changeAccessList({ accessList: {trialDao: [AccessEnums.AccessType.VIEW]} }));
             dispatch(changeActiveDao({ activeDao: dao.dao_id }));
             dispatch(changeActiveDaoName({ activeDaoName: dao.name }));
             setInitial(getInitial(dao.name));

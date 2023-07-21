@@ -36,7 +36,7 @@ export interface daoData {
     }[];
     token_gating: boolean;
     dao_type: DAOEnums.DAOType;
-    access: AccessEnums.AccessType;
+    access: AccessEnums.AccessType[];
     created_at: string;
     updated_at?: string;
     snapshot: string;

@@ -34,7 +34,7 @@ export const Balance: React.FC = (props = {}) => {
     const [token, setToken] = useState<string>('');
     const [fiatBalance, setFiatBalance] = useState<number>(0);
     const access =
-        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
+        useTypedSelector(selectAccessList)?.[daoid!].includes(AccessEnums.AccessType.MANAGE_DAO);
     const dispatch = useTypedDispatch();
     useEffect(() => {
         const fun = async () => {
