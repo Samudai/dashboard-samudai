@@ -34,7 +34,7 @@ export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = f
 
     const linkHref = `/${daoid}/forum/${data.discussion_id}`;
     const access =
-        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
+        useTypedSelector(selectAccessList)?.[daoid!].includes(AccessEnums.AccessType.MANAGE_DAO);
     const discordModal = usePopup();
     const trialDashboard = useTypedSelector(selectTrialDashboard);
 

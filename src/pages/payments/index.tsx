@@ -32,7 +32,7 @@ const Payments: React.FC = (props) => {
     const navigate = useNavigate();
     const member_id = getMemberId();
     const accessActiveDao =
-        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
+        useTypedSelector(selectAccessList)?.[daoid!].includes(AccessEnums.AccessType.MANAGE_DAO);
     const [addPaymentTrigger, { isLoading }] = useAddPaymentsMutation();
     const { data: chainList, isSuccess: isChainListSuccess } = useGetChainListQuery();
     const addPayment = usePopup();

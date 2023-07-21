@@ -38,7 +38,7 @@ export const DealPipeline: React.FC<DealPipelineProps> = (props) => {
     const [type, setType] = useState<FormEnums.FormType>();
     const [responseId, setResponseId] = useState<string>('');
     const access =
-        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
+        useTypedSelector(selectAccessList)?.[daoid!].includes(AccessEnums.AccessType.MANAGE_DAO);
     const editFormClick = async () => {
         try {
             const res = await getForm(activeDao, true);

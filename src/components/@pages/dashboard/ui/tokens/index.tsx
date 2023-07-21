@@ -18,7 +18,7 @@ export const Tokens: React.FC = () => {
     const { daoid } = useParams();
     const navigate = useNavigate();
     const access =
-        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
+        useTypedSelector(selectAccessList)?.[daoid!].includes(AccessEnums.AccessType.MANAGE_DAO);
 
     const [data, setData] = useState<any[]>([]);
 

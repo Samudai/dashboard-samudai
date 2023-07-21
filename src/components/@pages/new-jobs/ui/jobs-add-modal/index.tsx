@@ -148,7 +148,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
         if (DAOList.length) {
             setDaoList(
                 DAOList.filter(
-                    (dao) => DAOAccessList[dao.id] === AccessEnums.AccessType.MANAGE_DAO
+                    (dao) => DAOAccessList[dao.id].includes(AccessEnums.AccessType.MANAGE_DAO)
                 ).map((dao) => ({
                     label: dao.name,
                     value: dao.id,

@@ -24,7 +24,7 @@ const Dao = () => {
     const navigate = useNavigate();
     const currDao = useTypedSelector(selectActiveDao);
     const access =
-        useTypedSelector(selectAccessList)[daoData?.dao_id!] === AccessEnums.AccessType.MANAGE_DAO;
+        useTypedSelector(selectAccessList)[daoData?.dao_id!].includes(AccessEnums.AccessType.MANAGE_DAO);
 
     const { daoProgress, memberType, trialDashboard } = useProgress();
 
