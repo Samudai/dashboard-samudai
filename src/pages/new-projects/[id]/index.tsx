@@ -54,8 +54,8 @@ const ProjectsBoard: React.FC = () => {
 
     const access = useMemo(
         () =>
-            daoAccess.includes(AccessEnums.AccessType.MANAGE_DAO) ||
-            daoAccess.includes(AccessEnums.AccessType.MANAGE_PROJECT) ||
+            daoAccess?.includes(AccessEnums.AccessType.MANAGE_DAO) ||
+            daoAccess?.includes(AccessEnums.AccessType.MANAGE_PROJECT) ||
             projectData?.project.poc_member_id === getMemberId(),
         [daoid, projectData]
     );

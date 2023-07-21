@@ -29,7 +29,7 @@ const Dao = () => {
     const currAccess = useTypedSelector(selectAccess);
     const daoProgressStatus = useTypedSelector(selectDaoProgress);
     const access =
-        useTypedSelector(selectAccessList)[daoData?.dao_id!].includes(AccessEnums.AccessType.MANAGE_DAO);
+        useTypedSelector(selectAccessList)[daoData?.dao_id!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
 
     const requestCollaborateModal = usePopup();
 

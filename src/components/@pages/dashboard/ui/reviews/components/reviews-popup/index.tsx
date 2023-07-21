@@ -41,7 +41,7 @@ export const ReviewsPopup: React.FC<ReviewPopupProps> = ({
         Math.ceil(reviews.length / MAX_ELEMENTS_PER_PAGE)
     );
 
-    const access = useTypedSelector(selectAccess).includes(AccessEnums.AccessType.MANAGE_DAO);
+    const access = useTypedSelector(selectAccess)?.includes(AccessEnums.AccessType.MANAGE_DAO);
 
     const handleNavPage = (next: number) => {
         let nextPage = page + next;

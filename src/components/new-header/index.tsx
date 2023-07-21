@@ -72,7 +72,7 @@ const Header: React.FC = () => {
     const navigate = useNavigate();
     const memberid = getMemberId();
     const { data: daoProgressResponse } = useGetDaoProgressQuery(activeDao!, {
-        skip: !activeDao && !accessDao.includes(AccessEnums.AccessType.MANAGE_DAO),
+        skip: !activeDao && !accessDao?.includes(AccessEnums.AccessType.MANAGE_DAO),
     });
     const { data: contributorProgressResponse } = useGetContributorProgressQuery(memberid!, {
         skip: !memberid,
@@ -99,7 +99,7 @@ const Header: React.FC = () => {
                 daoProgressData.invite_members &&
                 memberType === 'admin' &&
                 !!activeDao &&
-                accessDao.includes(AccessEnums.AccessType.MANAGE_DAO) &&
+                accessDao?.includes(AccessEnums.AccessType.MANAGE_DAO) &&
                 !daoSubdomainClaimed
             ) {
                 subdomainModal.open({
@@ -353,7 +353,7 @@ const Header: React.FC = () => {
                 showDaoProgress &&
                 !trialDashboard &&
                 !!activeDao &&
-                accessDao.includes(AccessEnums.AccessType.MANAGE_DAO) && (
+                accessDao?.includes(AccessEnums.AccessType.MANAGE_DAO) && (
                     <DaoProgressBar
                         daoProgress={daoProgress}
                         subdomainOnClick={() => subdomainModal.open({ type: 'dao' })}
