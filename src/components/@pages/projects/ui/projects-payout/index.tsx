@@ -48,8 +48,8 @@ export const ProjectsPayout: React.FC<ProjectsPayoutProps> = ({ link, taskData, 
 
     const access = useMemo(
         () =>
-            daoAccess === AccessEnums.AccessType.MANAGE_DAO ||
-            daoAccess === AccessEnums.AccessType.MANAGE_PROJECT ||
+            daoAccess.includes(AccessEnums.AccessType.MANAGE_DAO) ||
+            daoAccess.includes(AccessEnums.AccessType.MANAGE_PROJECT) ||
             taskData?.poc_member_id === getMemberId(),
         [daoid, taskData]
     );

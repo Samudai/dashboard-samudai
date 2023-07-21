@@ -89,7 +89,7 @@ export const SidebarControls: React.FC<SidebarControlsProps> = ({ extended, onSh
                     )}
                 </div>
                 <NavLink
-                    to={(!!activeDao && accessDao === AccessEnums.AccessType.MANAGE_DAO)
+                    to={(!!activeDao && accessDao.includes(AccessEnums.AccessType.MANAGE_DAO))
                         ? '/' + activeDao + '/settings/dao/profile'
                         : '/' + getMemberId() + '/settings/contributor'}
                     className={css.controls_btn}
