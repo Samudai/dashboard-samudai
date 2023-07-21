@@ -85,6 +85,7 @@
         text-align: center;
         display: flex;
         align-items: center;
+        flex-direction: row-reverse;
     }
 }
 
@@ -162,5 +163,5 @@
 }
 
 .point_right {
-    margin-left: 4px;
+    margin: 0 4px;
 }
