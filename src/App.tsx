@@ -82,24 +82,24 @@ const App = () => {
     }, [account, pushSDKSocket]);
 
     // Session management - remove session on tab close and send analytics
-    useEffect(() => {
-        const handleTabClose = (event: any) => {
-            event.preventDefault();
+    // useEffect(() => {
+    //     const handleTabClose = (event: any) => {
+    //         event.preventDefault();
 
-            console.log('beforeunload event triggered');
-            sendTrackingAnalytics({ action: 'Close', data: {} });
+    //         console.log('beforeunload event triggered');
+    //         sendTrackingAnalytics({ action: 'Close', data: {} });
 
-            localStorage.removeItem('session');
+    //         localStorage.removeItem('session');
 
-            return (event.returnValue = 'Are you sure you want to exit?');
-        };
+    //         return (event.returnValue = 'Are you sure you want to exit?');
+    //     };
 
-        window.addEventListener('beforeunload', handleTabClose);
+    //     window.addEventListener('beforeunload', handleTabClose);
 
-        return () => {
-            window.removeEventListener('beforeunload', handleTabClose);
-        };
-    }, []);
+    //     return () => {
+    //         window.removeEventListener('beforeunload', handleTabClose);
+    //     };
+    // }, []);
 
     return (
         <React.Fragment>
