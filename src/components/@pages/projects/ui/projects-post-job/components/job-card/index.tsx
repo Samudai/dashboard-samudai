@@ -65,7 +65,7 @@ export const JobCard: React.FC<JobCardProps> = ({
     const [createBounty] = useCreateBountyMutation();
     const { data: skillList } = useGetSkillListForJobQuery();
     const member_id = getMemberId();
-    const daoAccess = useTypedSelector(selectAccess).includes(AccessEnums.AccessType.MANAGE_DAO);
+    const daoAccess = useTypedSelector(selectAccess)?.includes(AccessEnums.AccessType.MANAGE_DAO);
 
     const onChangeWinners = (ev: React.ChangeEvent<HTMLInputElement>) => {
         let value = +ev.target.value.replaceAll(/\D+/g, '');

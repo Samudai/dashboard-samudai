@@ -51,7 +51,7 @@ const Buzzing: React.FC = () => {
     }, [discussionItems]);
 
     const access = useMemo(() => (
-        daoAccess.includes(AccessEnums.AccessType.MANAGE_DAO) ||
+        daoAccess?.includes(AccessEnums.AccessType.MANAGE_DAO) ||
         discussion?.created_by?.member_id === getMemberId()
     ), [daoAccess, discussion])
 

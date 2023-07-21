@@ -31,7 +31,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
     const [load, setLoad] = useState(false);
     const [formData, setFormData] = useState<{ name: string; department_id: string }[]>([]);
     const { daoid } = useParams();
-    const access = useTypedSelector(selectAccessList)[daoid!].includes(AccessEnums.AccessType.MANAGE_DAO);
+    const access = useTypedSelector(selectAccessList)[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
 
     const navigate = useNavigate();
 

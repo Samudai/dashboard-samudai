@@ -24,7 +24,7 @@ export const Blogs: React.FC = (props = {}) => {
     const [data, setData] = useState<blogData[]>([]);
     const [loading, setLoading] = useState(false);
     const access =
-        useTypedSelector(selectAccessList)?.[daoid!].includes(AccessEnums.AccessType.MANAGE_DAO);
+        useTypedSelector(selectAccessList)?.[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
 
     const fetchData = () => {
         setLoading(true);

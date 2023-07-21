@@ -149,7 +149,7 @@ export const useSubmissions = (noFetch?: boolean) => {
   }
 
   useEffect(() => {
-    const dao_ids = Object.keys(accessList).filter(daoid => accessList[daoid].includes(AccessEnums.AccessType.MANAGE_DAO));
+    const dao_ids = Object.keys(accessList).filter(daoid => accessList[daoid]?.includes(AccessEnums.AccessType.MANAGE_DAO));
     if (dao_ids.length && !noFetch) {
       fetchBounties({dao_ids})
         .unwrap()

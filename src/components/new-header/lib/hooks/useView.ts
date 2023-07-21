@@ -26,7 +26,7 @@ export const useView = () => {
     const views = useTypedSelector(selectDaoViews);
     const activeDao = useTypedSelector(selectActiveDao);
     const access =
-        useTypedSelector(selectAccessList)?.[daoid!].includes(AccessEnums.AccessType.MANAGE_DAO);
+        useTypedSelector(selectAccessList)?.[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
     const dispatch = useTypedDispatch();
     const [createDashboard] = useCreateDashboardMutation();
     const [updateDashboardName] = useUpdateDashboardNameMutation();

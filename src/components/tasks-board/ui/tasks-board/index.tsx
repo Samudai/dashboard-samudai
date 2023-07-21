@@ -81,8 +81,8 @@ function TasksBoardWrapper({
 
     const adminAccess = useMemo(
         () =>
-            daoAccess.includes(AccessEnums.AccessType.MANAGE_DAO) ||
-            daoAccess.includes(AccessEnums.AccessType.MANAGE_PROJECT) ||
+            daoAccess?.includes(AccessEnums.AccessType.MANAGE_DAO) ||
+            daoAccess?.includes(AccessEnums.AccessType.MANAGE_PROJECT) ||
             project.poc_member_id === memberId,
         [daoid, project]
     );

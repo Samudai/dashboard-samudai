@@ -106,7 +106,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links, c
                                 )}
                                 {link.type === 'link' &&
                                     checkDaoSettings &&
-                                    currentAccess.includes(AccessEnums.AccessType.MANAGE_DAO) && (
+                                    currentAccess?.includes(AccessEnums.AccessType.MANAGE_DAO) && (
                                         <NavLink
                                             to={link.getHref({ daoId, accountId, currentDaoId })}
                                             className={css.nav_item}

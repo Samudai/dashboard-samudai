@@ -26,7 +26,7 @@ export const Activity: React.FC = () => {
     const [getActivity, { isLoading }] = useLazyGetActivityQuery();
     const [projects, setProject] = useState<any[]>([]);
     const access =
-        useTypedSelector(selectAccessList)?.[daoid!].includes(AccessEnums.AccessType.MANAGE_DAO);
+        useTypedSelector(selectAccessList)?.[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
     // const [fetchData, loading] = useRequest(async function () {
     //   const { data } = await axios.get<any[]>('/mockup/activity.json');
     //   setData(data);
