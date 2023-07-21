@@ -28,7 +28,7 @@ export const Proposals: React.FC = () => {
     const providerEth = useTypedSelector(selectProvider);
     const [selectedProposal, setSelectedProposal] = useState<any>(null);
     const access =
-        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
+        useTypedSelector(selectAccessList)?.[daoid!].includes(AccessEnums.AccessType.MANAGE_DAO);
 
     const [data, setData] = useState<any[]>([]);
     const [loading1, setLoading1] = useState(true);

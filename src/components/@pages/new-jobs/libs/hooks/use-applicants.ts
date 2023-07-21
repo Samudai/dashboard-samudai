@@ -1,4 +1,4 @@
-import { JobsEnums, OpportunityResponse, NotificationsEnums } from "@samudai_xyz/gateway-consumer-types";
+import { JobsEnums, OpportunityResponse, NotificationsEnums, AccessEnums } from "@samudai_xyz/gateway-consumer-types";
 import { useTypedSelector } from "hooks/useStore";
 import { useCallback, useEffect, useState } from "react";
 import { selectAccessList } from "store/features/common/slice";
@@ -159,7 +159,7 @@ export const useApplicants = (noFetch?: boolean) => {
   }
 
   useEffect(() => {
-    const dao_ids = Object.keys(accessList).filter(daoid => accessList[daoid] === 'manage_dao');
+    const dao_ids = Object.keys(accessList).filter(daoid => accessList[daoid].includes(AccessEnums.AccessType.MANAGE_DAO));
     if (dao_ids.length && !noFetch) {
       fetchJobs({dao_ids})
         .unwrap()

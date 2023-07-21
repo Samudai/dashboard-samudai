@@ -23,7 +23,7 @@ const Forum = () => {
     const createModal = usePopup();
     const pinnedDiscussions = useTypedSelector(bookmarkedDiscussions);
     const access =
-        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
+        useTypedSelector(selectAccessList)?.[daoid!].includes(AccessEnums.AccessType.MANAGE_DAO);
 
     const getBookmarkedDiscussions = useMemo(() => {
         return items
