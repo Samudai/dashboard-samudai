@@ -7,6 +7,9 @@ import HelpCenterIcon from 'ui/SVG/HelpCenterIcon';
 import Settings from 'ui/SVG/Settings';
 import { getMemberId } from 'utils/utils';
 import css from './sidebar-controls.module.scss';
+import { useTypedSelector } from 'hooks/useStore';
+import { selectActiveDao, selectAccess } from 'store/features/common/slice';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 
 interface SidebarControlsProps {
     extended: boolean;
@@ -15,8 +18,8 @@ interface SidebarControlsProps {
 
 const ControlsBox = () => (
     <div className={css.controls_help_box} data-anlytics-click="control_box_menu">
-        <NavLink className={css.controls_help_item} to="/" data-analytics-click="FAQ">
-            FAQs
+        <NavLink className={css.controls_help_item} to="https://samudai.gitbook.io/samudai-playbook/" target="_blank" data-analytics-click="FAQ">
+            Guidebook
         </NavLink>
         <NavLink
             className={css.controls_help_item}
@@ -34,6 +37,8 @@ export const SidebarControls: React.FC<SidebarControlsProps> = ({ extended, onSh
     const [helpActive, setHelpActive] = useState(false);
     const buttonRef = useClickOutside<HTMLDivElement>(() => setHelpActive(false));
     const helpMenuRef = useRef<HTMLDivElement>(null);
+    const activeDao = useTypedSelector(selectActiveDao);
+    const accessDao = useTypedSelector(selectAccess);
 
     const toggleActive = () => setHelpActive(!helpActive);
 
@@ -84,7 +89,9 @@ export const SidebarControls: React.FC<SidebarControlsProps> = ({ extended, onSh
                     )}
                 </div>
                 <NavLink
-                    to={'/' + getMemberId() + '/settings/contributor'}
+                    to={(!!activeDao && accessDao === AccessEnums.AccessType.MANAGE_DAO)
+                        ? '/' + activeDao + '/settings/dao/profile'
+                        : '/' + getMemberId() + '/settings/contributor'}
                     className={css.controls_btn}
                     onClick={onShrinkMenu}
                     data-analytics-click="settings_button"
