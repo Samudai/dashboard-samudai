@@ -114,7 +114,7 @@ const Header: React.FC = () => {
                 } else break;
             }
         }
-        if (level < Object.keys(ActivityEnums.DAOItems).length) {
+        if (level < Object.keys(ActivityEnums.DAOItems).length || !daoSubdomainClaimed) {
             setShowDaoProgress(true);
         } else {
             setShowDaoProgress(false);
