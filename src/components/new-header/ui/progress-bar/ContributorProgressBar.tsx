@@ -1,9 +1,6 @@
 import { DaoProgressbar } from 'components/@pages/discovery-dao';
-import { useTypedSelector } from 'hooks/useStore';
 import daoCss from 'pages/discovery/dao/dao.module.scss';
 import { useNavigate } from 'react-router-dom';
-import { selectMember } from 'store/features/common/slice';
-import { PointAnimation } from 'ui/point-animation';
 import { getMemberId } from 'utils/utils';
 
 interface ContributorProgressBarProps {
@@ -17,7 +14,6 @@ export const ContributorProgressBar: React.FC<ContributorProgressBarProps> = ({
     subdomainOnClick,
     nftOnClick
 }) => {
-    const accountData = useTypedSelector(selectMember);
     const navigate = useNavigate();
 
     return (
@@ -102,9 +98,6 @@ export const ContributorProgressBar: React.FC<ContributorProgressBarProps> = ({
                             style={(contributorProgress as any) < 3 ? { cursor: 'default' } : {}}
                         >
                             Get your Subdomain
-                            {!accountData?.data?.subdomain && contributorProgress >= 5 && (
-                                <PointAnimation className={daoCss.point_right} />
-                            )}
                         </button>
                     </div>,
 
@@ -169,7 +162,7 @@ export const ContributorProgressBar: React.FC<ContributorProgressBarProps> = ({
                                 <button
                                     className={daoCss.progress_square}
                                     onClick={nftOnClick}
-                                    disabled={!((contributorProgress as any) === 5)}
+                                    disabled={(contributorProgress as any) < 5}
                                     style={
                                         (contributorProgress as any) < 5 ? { cursor: 'default' } : {}
                                     }
@@ -177,18 +170,15 @@ export const ContributorProgressBar: React.FC<ContributorProgressBarProps> = ({
                                     <img src="/img/icons/exclusive-nft.png" alt="mark" />
                                 </button>
                             )}
-                            {contributorProgress >= 6 && (
+                            {/* {contributorProgress >= 7 && (
                                 <div className={daoCss.progress_circle}>
                                     <img src="/img/icons/mark.png" alt="mark" />
                                 </div>
-                            )}
+                            )} */}
                         </div>
 
                         <p className={daoCss.progress_collab} style={{ maxWidth: 55 }}>
                             EXCLUSIVE NFT
-                            {!!accountData?.data?.subdomain && contributorProgress === 5 && (
-                                <PointAnimation className={daoCss.point_right} />
-                            )}
                         </p>
                     </div>,
                 ]}

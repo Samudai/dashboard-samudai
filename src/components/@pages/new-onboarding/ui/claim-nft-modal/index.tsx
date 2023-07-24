@@ -72,7 +72,7 @@ export const ClaimNFTModal: React.FC<ClaimNFTModalProps> = ({ onClose }) => {
                 }
                 onClose?.();
             } else {
-                toast('Failure', 5000, 'Something went wrong', '')();
+                toast('Failure', 5000, 'Something went wrong', 'False')();
             }
         } catch (err: any) {
             //Address already claimed subdomain

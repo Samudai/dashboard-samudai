@@ -2,8 +2,7 @@ import { DaoProgressbar } from 'components/@pages/discovery-dao';
 import { useTypedSelector } from 'hooks/useStore';
 import daoCss from 'pages/discovery/dao/dao.module.scss';
 import { useNavigate } from 'react-router-dom';
-import { selectActiveDao, selectDaoSubdomainClaimed } from 'store/features/common/slice';
-import { PointAnimation } from 'ui/point-animation';
+import { selectActiveDao } from 'store/features/common/slice';
 
 interface DaoProgressBarProps {
     daoProgress: number,
@@ -17,7 +16,6 @@ export const DaoProgressBar: React.FC<DaoProgressBarProps> = ({
     collaborationOnClick
 }) => {
     const activeDao = useTypedSelector(selectActiveDao);
-    const daoSubdomainClaimed = useTypedSelector(selectDaoSubdomainClaimed);
     const navigate = useNavigate();
 
     return (
@@ -126,9 +124,6 @@ export const DaoProgressBar: React.FC<DaoProgressBarProps> = ({
                             }
                         >
                             Get your Subdomain
-                            {!daoSubdomainClaimed && daoProgress >= 6 && (
-                                <PointAnimation className={daoCss.point_right} />
-                            )}
                         </button>
                     </div>,
 
@@ -189,7 +184,7 @@ export const DaoProgressBar: React.FC<DaoProgressBarProps> = ({
                                 <button
                                     className={daoCss.progress_square}
                                     onClick={collaborationOnClick}
-                                    disabled={!((daoProgress as any) === 6)}
+                                    disabled={(daoProgress as any) < 6}
                                     style={
                                         (daoProgress as any) < 6 ? { cursor: 'default' } : {}
                                     }
@@ -197,18 +192,15 @@ export const DaoProgressBar: React.FC<DaoProgressBarProps> = ({
                                     <img src="/img/onboarding/collaboration-pass.png" alt="mark" />
                                 </button>
                             )}
-                            {daoProgress >= 7 && (
+                            {/* {daoProgress >= 8 && (
                                 <div className={daoCss.progress_circle}>
                                     <img src="/img/icons/mark.png" alt="mark" />
                                 </div>
-                            )}
+                            )} */}
                         </div>
 
                         <p className={daoCss.progress_collab} style={{ maxWidth: 55 }}>
                             Collaboration Pass
-                            {!!daoSubdomainClaimed && daoProgress === 6 && (
-                                <PointAnimation className={daoCss.point_right} />
-                            )}
                         </p>
                     </div>,
                 ]}

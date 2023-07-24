@@ -110,7 +110,7 @@ const Header: React.FC = () => {
                 } else break;
             }
         }
-        if (level < Object.keys(ActivityEnums.DAOItems).length || !daoSubdomainClaimed) {
+        if (level < Object.keys(ActivityEnums.DAOItems).length) {
             setShowDaoProgress(true);
         } else {
             setShowDaoProgress(false);
@@ -140,7 +140,7 @@ const Header: React.FC = () => {
                 } else break;
             }
         }
-        if (level < Object.keys(ActivityEnums.ContributorItems).length || !accountData?.data?.subdomain) {
+        if (level < Object.keys(ActivityEnums.ContributorItems).length) {
             setShowContributorProgress(true);
         } else {
             setShowContributorProgress(false);
