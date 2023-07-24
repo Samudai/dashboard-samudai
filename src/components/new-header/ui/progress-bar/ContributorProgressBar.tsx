@@ -1,5 +1,4 @@
 import { DaoProgressbar } from 'components/@pages/discovery-dao';
-import { useTypedSelector } from 'hooks/useStore';
 import daoCss from 'pages/discovery/dao/dao.module.scss';
 import { useNavigate } from 'react-router-dom';
 import { selectMember, selectMemberSubdomainClaimed } from 'store/features/common/slice';
@@ -17,7 +16,6 @@ export const ContributorProgressBar: React.FC<ContributorProgressBarProps> = ({
     subdomainOnClick,
     nftOnClick
 }) => {
-    const accountData = useTypedSelector(selectMember);
     const navigate = useNavigate();
     const memberSubdomainClaimed = useTypedSelector(selectMemberSubdomainClaimed);
 
@@ -170,7 +168,7 @@ export const ContributorProgressBar: React.FC<ContributorProgressBarProps> = ({
                                 <button
                                     className={daoCss.progress_square}
                                     onClick={nftOnClick}
-                                    disabled={!((contributorProgress as any) === 5)}
+                                    disabled={(contributorProgress as any) < 5}
                                     style={
                                         (contributorProgress as any) < 5 ? { cursor: 'default' } : {}
                                     }
@@ -178,11 +176,11 @@ export const ContributorProgressBar: React.FC<ContributorProgressBarProps> = ({
                                     <img src="/img/icons/exclusive-nft.png" alt="mark" />
                                 </button>
                             )}
-                            {contributorProgress >= 6 && (
+                            {/* {contributorProgress >= 7 && (
                                 <div className={daoCss.progress_circle}>
                                     <img src="/img/icons/mark.png" alt="mark" />
                                 </div>
-                            )}
+                            )} */}
                         </div>
 
                         <p className={daoCss.progress_collab} style={{ maxWidth: 55 }}>

@@ -273,7 +273,7 @@ const Profile: React.FC = () => {
 
                         <div className={css.item}>
                             <div className={css.openFor}>
-                                <h3 className={css.openFor_title}>Open to Collaborate</h3>
+                                <h3 className={css.openFor_title}>Open for Jobs</h3>
                                 <Switch
                                     className={css.openFor_switch}
                                     active={state.open_to_collaborate}

@@ -12,7 +12,6 @@ import {
     changeRoles,
     changeSnapshot,
     changeTokenGating,
-    selectAccess,
     selectActiveDaoName,
     selectDaoList,
     selectUrl,
@@ -34,7 +33,6 @@ export const useDAO = (callback?: () => void) => {
     const navigate = useNavigate();
     const trialDashboard = useTypedSelector(selectTrialDashboard);
     const daoList = useTypedSelector(selectDaoList);
-    const accessDao = useTypedSelector(selectAccess);
 
     const [getDao] = useLazyGetDaoQuery();
     const [getTrialDao] = useLazyGetDaoByDaoIdQuery();
@@ -54,7 +52,16 @@ export const useDAO = (callback?: () => void) => {
 
     const routesFun = (bool?: true) => {
         const path = window.location.pathname.split('/');
-        if (!!path[1] && checkIfValidUUID(path[1])) {
+        if (!!path[1] && bool && path[1] === getMemberId()) {
+            let newPath: string;
+            if (path[2] === 'settings') {
+                path[3] = 'contributor';
+                newPath = path.slice(0, 4).join('/');
+            }
+            else newPath = path.join('/');
+            navigate(`${newPath}`);
+        }
+        else if (!!path[1] && checkIfValidUUID(path[1])) {
             if (!!path[2] && path[2] === 'profile') {
                 const newPath = path.join('/');
                 navigate(newPath);

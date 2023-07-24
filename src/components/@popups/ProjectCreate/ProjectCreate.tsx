@@ -30,10 +30,10 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ onClose }) => {
   const roles = useTypedSelector(selectRoles);
   const [ addProjectApi ] = useAddProjectsByMemberMutation();
   const [ getProjects ] = useGetProjectByMemberIdMutation();
-  const [updateDaoProgress] = useUpdateDaoProgressMutation();
-  const daoProgress = useTypedSelector(selectDaoProgress);
+const [updateDaoProgress] = useUpdateDaoProgressMutation();
+const daoProgress = useTypedSelector(selectDaoProgress);
 
-  const handleAddProject = () => {
+const handleAddProject = () => {
     const localData = localStorage.getItem('signUp');
     const parsedData = !!localData && JSON.parse(localData);
     const member_id = !!parsedData && parsedData.member_id;
