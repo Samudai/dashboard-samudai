@@ -15,7 +15,7 @@ import styles from './messages.module.scss';
 const Tabs = {
     Personal: '',
     // Clans: 'clans',
-    // Collaboration: 'collaboration',
+    Collaboration: 'collaboration',
 };
 
 const Messages: React.FC = () => {
@@ -45,15 +45,17 @@ const Messages: React.FC = () => {
                             ))}
                         </TabNavigation>
 
-                        <Button
-                            color="green"
-                            className={styles.headerBtn}
-                            onClick={() => dispatch(setOpenMessagePopup(true))}
-                            data-analytics-click="create_new_msg_button"
-                        >
-                            <PlusIcon />
-                            <span>Create New</span>
-                        </Button>
+                        {activeTab === '' && (
+                            <Button
+                                color="green"
+                                className={styles.headerBtn}
+                                onClick={() => dispatch(setOpenMessagePopup(true))}
+                                data-analytics-click="create_new_msg_button"
+                            >
+                                <PlusIcon />
+                                <span>Create New</span>
+                            </Button>
+                        )}
                     </div>
                 }
             />
