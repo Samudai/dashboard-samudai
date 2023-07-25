@@ -2,7 +2,7 @@ import { DaoProgressbar } from 'components/@pages/discovery-dao';
 import { useTypedSelector } from 'hooks/useStore';
 import daoCss from 'pages/discovery/dao/dao.module.scss';
 import { useNavigate } from 'react-router-dom';
-import { selectMember } from 'store/features/common/slice';
+import { selectMember, selectMemberSubdomainClaimed } from 'store/features/common/slice';
 import { PointAnimation } from 'ui/point-animation';
 import { getMemberId } from 'utils/utils';
 
@@ -19,6 +19,7 @@ export const ContributorProgressBar: React.FC<ContributorProgressBarProps> = ({
 }) => {
     const accountData = useTypedSelector(selectMember);
     const navigate = useNavigate();
+    const memberSubdomainClaimed = useTypedSelector(selectMemberSubdomainClaimed);
 
     return (
         <div className={daoCss.dao_progress}>
@@ -102,7 +103,7 @@ export const ContributorProgressBar: React.FC<ContributorProgressBarProps> = ({
                             style={(contributorProgress as any) < 3 ? { cursor: 'default' } : {}}
                         >
                             Get your Subdomain
-                            {!accountData?.data?.subdomain && contributorProgress >= 5 && (
+                            {!memberSubdomainClaimed && contributorProgress >= 5 && (
                                 <PointAnimation className={daoCss.point_right} />
                             )}
                         </button>
@@ -186,7 +187,7 @@ export const ContributorProgressBar: React.FC<ContributorProgressBarProps> = ({
 
                         <p className={daoCss.progress_collab} style={{ maxWidth: 55 }}>
                             EXCLUSIVE NFT
-                            {!!accountData?.data?.subdomain && contributorProgress === 5 && (
+                            {!!memberSubdomainClaimed && contributorProgress === 5 && (
                                 <PointAnimation className={daoCss.point_right} />
                             )}
                         </p>
