@@ -65,6 +65,7 @@ export const selectTokenCurrency = (state: RootState) => state.commonReducer.tok
 export const selectDaoProgress = (state: RootState) => state.commonReducer.daoProgress;
 export const selectContributorProgress = (state: RootState) => state.commonReducer.contributorProgress;
 export const selectDaoSubdomainClaimed = (state: RootState) => state.commonReducer.daoSubdomainClaimed;
+export const selectMemberSubdomainClaimed = (state: RootState) => state.commonReducer.memberSubdomainClaimed;
 export const {
   changeActiveDao,
   changeActiveDaoName,
@@ -110,7 +111,8 @@ export const {
   changeTokenCurrency,
   changeDaoProgress,
   changeContributorProgress,
-  changeDaoSubdomainClaimed
+  changeDaoSubdomainClaimed,
+  changeMemberSubdomainClaimed
 } = commonSlice.actions;
 
 export default commonSlice.reducer;
