@@ -59,7 +59,7 @@ const Dao = () => {
                                     className={css.collaborateBtn}
                                     color="green-outlined"
                                     onClick={requestCollaborateModal.open}
-                                    // disabled={!daoProgressStatus.collaboration_pass_claim}
+                                    disabled={!daoProgressStatus.collaboration_pass_claim}
                                 >
                                     <Sprite url="/img/sprite.svg#collaborate" />
                                     <span>Collaborate</span>
