@@ -85,6 +85,10 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
             toast('Attention', 5000, 'Enter subdomain name', '')();
             return;
         }
+        if (memberClaimed) {
+            toast('Attention', 5000, 'You have already requested a subdomain', '')();
+            return;
+        }
         try {
             // const sdk = new Subdomain(process.env.REACT_APP_ENV!);
             // const res = await sdk.claimSubdomain(subdomain, provider!);
@@ -130,7 +134,7 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
             return;
         }
         if (daoClaimed) {
-            toast('Attention', 5000, 'You have already claimed a subdomain', '')();
+            toast('Attention', 5000, 'You have already requested a subdomain', '')();
             return;
         }
         try {
