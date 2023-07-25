@@ -583,7 +583,7 @@ const Personal: React.FC = (props) => {
 
             {!isLoading && activeMessages.length === 0 && (
                 <div className={styles.cnt}>
-                    <ContentSkeleton />
+                    <ContentSkeleton text='Your conversations appear here with people.' />
                 </div>
             )}
             <PopupBox active={messageCreate.active} onClose={handleCloseMessageCreate}>
