@@ -502,8 +502,8 @@ const Personal: React.FC = (props) => {
                                         className={styles.hatTitle}
                                     />
                                 </div>
-                                <Settings>
-                                    {/* <Settings.Item
+                                {/* <Settings>
+                                    <Settings.Item
                                         icon="/img/icons/off-notifications.svg"
                                         title="Turn off notifications"
                                     />
@@ -516,17 +516,19 @@ const Personal: React.FC = (props) => {
                                                 <ColorPalette onClose={() => setPalette(false)} />
                                             )
                                         }
-                                    /> */}
+                                    />
                                     <Settings.Item
                                         icon="/img/icons/view-attachments.svg"
                                         title="View Attachments"
                                         onClick={() => setAttachments(true)}
                                     />
-                                    {/* <Settings.Item
+                                    <Settings.Item
                                         icon="/img/icons/delete-history.svg"
                                         title="Delete history"
-                                    /> */}
-                                    {activeChat?.groupInformation && (
+                                    />
+                                </Settings> */}
+                                {activeChat?.groupInformation && (
+                                    <Settings>
                                         <Settings.Item
                                             icon="/img/icons/information.svg"
                                             title="Group Info"
@@ -535,8 +537,8 @@ const Personal: React.FC = (props) => {
                                                 dispatch(setMode(Mode.EDIT));
                                             }}
                                         />
-                                    )}
-                                </Settings>
+                                    </Settings>
+                                )}
                             </Hat>
                             <Workspace className={styles.workspace}>
                                 {isPrevChatLoading && <Loader removeBg size={30} />}
