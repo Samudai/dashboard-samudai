@@ -289,6 +289,12 @@ const reducers = {
   ) => {
     state.daoSubdomainClaimed = payload.daoSubdomainClaimed;
   },
+  changeMemberSubdomainClaimed: (
+    state: CommonSliceState,
+    { payload }: PayloadAction<{ memberSubdomainClaimed: boolean }>
+  ) => {
+    state.memberSubdomainClaimed = payload.memberSubdomainClaimed;
+  },
 };
 
 export default reducers;

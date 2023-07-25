@@ -63,6 +63,7 @@ export interface CommonSliceState {
   daoProgress: {[key in DAOItems]: boolean};
   contributorProgress: {[key in ContributorItems]: boolean};
   daoSubdomainClaimed: boolean;
+  memberSubdomainClaimed: boolean;
 }
 
 export const initialState: CommonSliceState = {
@@ -135,4 +136,5 @@ export const initialState: CommonSliceState = {
     nft_claim: false,
   },
   daoSubdomainClaimed: true,
+  memberSubdomainClaimed: true,
 };
