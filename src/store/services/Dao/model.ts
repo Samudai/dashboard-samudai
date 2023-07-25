@@ -1,11 +1,13 @@
 import {
     AccessEnums,
+    CollaborationResponse,
     DAOEnums,
     DAOView,
     SubdomainInfo,
     TeamMember,
 } from '@samudai_xyz/gateway-consumer-types';
 import { DAOItems } from '@samudai_xyz/gateway-consumer-types/dist/types/activity/enums';
+import { InviteStatus } from '@samudai_xyz/gateway-consumer-types/dist/types/dao/enums';
 
 export interface getDaoResponse {
     message: string;
@@ -86,4 +88,30 @@ export interface fetchSubdomainInfoResponse {
     message: string;
     data?: { data: SubdomainInfo };
     error?: string;
+}
+
+export interface createCollaborationRequest {
+    collaboration: {
+        applying_member_id: string;
+        from_dao_id: string;
+        to_dao_id: string;
+        status: InviteStatus;
+        title: string;
+        scope: string;
+        description: string;
+        requirements: string[];
+        benefits: string;
+    };
+}
+
+export interface fetchCollaborationResponse {
+    message: string;
+    data?: CollaborationResponse[];
+    error?: string;
+}
+
+export interface updateCollaborationRequest {
+    collaborationId: string;
+    replyingMemberId: string;
+    status: InviteStatus;
 }

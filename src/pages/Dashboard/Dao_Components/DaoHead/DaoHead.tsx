@@ -126,9 +126,9 @@ const DaoHead: React.FC = () => {
                 </div>
             </Head>
 
-            <PopupBox active={disscussion.active} onClose={disscussion.toggle}>
+            {/* <PopupBox active={disscussion.active} onClose={disscussion.toggle}>
                 <CollaborateRequest />
-            </PopupBox>
+            </PopupBox> */}
             <PopupBox active={share.active} onClose={share.toggle}>
                 <SharePopUp onClose={share.close} />
             </PopupBox>

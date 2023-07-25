@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
-import { selectAccessList, selectActiveDao } from 'store/features/common/slice';
+import { selectAccess, selectAccessList, selectActiveDao, selectDaoProgress } from 'store/features/common/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import {
     DaoCollaborations,
@@ -17,14 +17,21 @@ import css from './dao.module.scss';
 import { PointAnimation } from 'ui/point-animation';
 import { useProgress } from 'hooks/use-progress';
 import { toast } from 'utils/toast';
+import usePopup from 'hooks/usePopup';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import CollaborateRequest from 'components/@popups/CollaborateRequest/CollaborateRequest';
 
 
 const Dao = () => {
     const { daoData, isMember } = useFetchDao();
     const navigate = useNavigate();
     const currDao = useTypedSelector(selectActiveDao);
+    const currAccess = useTypedSelector(selectAccess);
+    const daoProgressStatus = useTypedSelector(selectDaoProgress);
     const access =
         useTypedSelector(selectAccessList)[daoData?.dao_id!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
+
+    const requestCollaborateModal = usePopup();
 
     const { daoProgress, memberType, trialDashboard } = useProgress();
 
@@ -41,17 +48,24 @@ const Dao = () => {
                 <div className={css.head_row}>
                     <Head.Title title={daoData?.name || ''} />
                     <div className={css.head_controls}>
-                        {/* <div
-                            style={{ marginRight: '24px' }}
-                            onClick={() => {
-                                return toast('Attention', 3000, 'Collect collaboration pass to unlock collaborate', '')();
-                            }}
-                        >
-                            <Button className={css.collaborateBtn} color="green-outlined" disabled>
-                                <Sprite url="/img/sprite.svg#collaborate" />
-                                <span>Collaborate</span>
-                            </Button>
-                        </div> */}
+                        {currDao !== daoData?.dao_id && currAccess && daoData?.open_to_collaboration && (
+                            <div
+                                style={{ marginRight: '24px' }}
+                                onClick={!daoProgressStatus.collaboration_pass_claim ? () => {
+                                    return toast('Attention', 3000, 'Collect collaboration pass to unlock Collaborate', '')();
+                                } : undefined}
+                            >
+                                <Button
+                                    className={css.collaborateBtn}
+                                    color="green-outlined"
+                                    onClick={requestCollaborateModal.open}
+                                    // disabled={!daoProgressStatus.collaboration_pass_claim}
+                                >
+                                    <Sprite url="/img/sprite.svg#collaborate" />
+                                    <span>Collaborate</span>
+                                </Button>
+                            </div>
+                        )}
 
                         {isMember ? (
                             <Button
@@ -120,6 +134,16 @@ const Dao = () => {
                     </div>
                 </div>
             </div>
+            <PopupBox
+                active={requestCollaborateModal.active}
+                onClose={requestCollaborateModal.close}
+            >
+                <CollaborateRequest
+                    fromDaoId={currDao}
+                    toDaoId={daoData?.dao_id!}
+                    onClose={requestCollaborateModal.close}
+                />
+            </PopupBox>
         </div>
     );
 };
