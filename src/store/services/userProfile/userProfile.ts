@@ -1,10 +1,28 @@
-import { addProjectsByMemberResponse, getProjectByMemberIdQRequest, getProjectByMemberIdResponse } from '../projects/model';
+import { checkSubdomainDaoResponse, fetchSubdomainInfoResponse } from '../Dao/model';
+import {
+    addProjectsByMemberResponse,
+    getProjectByMemberIdQRequest,
+    getProjectByMemberIdResponse,
+} from '../projects/model';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { Project } from '@samudai_xyz/gateway-consumer-types';
 import { ContributorItems } from '@samudai_xyz/gateway-consumer-types/dist/types/activity/enums';
 import store from 'store/store';
-import { claimNFTResponse, createConnectionReq, getConnectionsById, getContributorProgressResponse, getDiscordGuilds, getMemberByIdResponse, getMemberWorkProgress, searchMemberRes, updateConnectionReq, updateFeaturedProjectsRequest, updateHourlyRate, updateMemberReq, updateOpenForOpportunity } from './model';
-
+import {
+    claimNFTResponse,
+    createConnectionReq,
+    getConnectionsById,
+    getContributorProgressResponse,
+    getDiscordGuilds,
+    getMemberByIdResponse,
+    getMemberWorkProgress,
+    searchMemberRes,
+    updateConnectionReq,
+    updateFeaturedProjectsRequest,
+    updateHourlyRate,
+    updateMemberReq,
+    updateOpenForOpportunity,
+} from './model';
 
 require('dotenv').config();
 
@@ -184,12 +202,28 @@ export const userProfileApi = createApi({
                 body,
             }),
         }),
+        updateClaimSubdomainRequest: builder.mutation<
+            claimNFTResponse,
+            { memberId: string; walletAddress: string; subdomain: string }
+        >({
+            query: (body) => ({
+                url: `/api/member/update/subdomainrequest`,
+                method: 'POST',
+                body,
+            }),
+        }),
         getDiscordGuilds: builder.query<getDiscordGuilds, string>({
             query: (id) => `/api/discord/get/guilds/${id}`,
         }),
         getAllConnectionsByReceiverId: builder.query<getConnectionsById, string>({
             query: (id) => `/api/member/connection/listall/${id}`,
             providesTags: ['Connections'],
+        }),
+        checkSubdomainExists: builder.query<checkSubdomainDaoResponse, string>({
+            query: (subdomain) => `/api/member/checksubdomain/${subdomain}`,
+        }),
+        fetchSubdomainInfoForMember: builder.query<fetchSubdomainInfoResponse, string>({
+            query: (memberId) => `/api/member/fetchsubdomainbymemberid/${memberId}`,
         }),
     }),
 });
@@ -218,6 +252,9 @@ export const {
     useGetContributorProgressQuery,
     useUpdateClaimNFTRequestMutation,
     useLazyGetDiscordGuildsQuery,
+    useUpdateClaimSubdomainRequestMutation,
+    useLazyCheckSubdomainExistsQuery,
+    useLazyFetchSubdomainInfoForMemberQuery,
     useUpdateContributorProgressMutation,
     useLazyGetAllConnectionsByReceiverIdQuery,
 } = userProfileApi;
