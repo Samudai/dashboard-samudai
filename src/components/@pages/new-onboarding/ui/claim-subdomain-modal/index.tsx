@@ -3,14 +3,18 @@ import { useParams } from 'react-router-dom';
 import Select from 'react-select';
 import { Gnosis, GnosisTypes, Subdomain } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
-import { selectActiveDao, selectProvider } from 'store/features/common/slice';
+import { selectAccount, selectActiveDao, selectProvider } from 'store/features/common/slice';
 import {
     useClaimSubdomainDaoMutation,
     useLazyCheckSubdomainExistsQuery,
     useLazyFetchSubdomainInfoQuery,
 } from 'store/services/Dao/dao';
 import { useGetProviderQuery } from 'store/services/payments/payments';
-import { useUpdateSubDomainMutation } from 'store/services/userProfile/userProfile';
+import {
+    useLazyFetchSubdomainInfoForMemberQuery,
+    useUpdateClaimSubdomainRequestMutation,
+    useUpdateSubDomainMutation,
+} from 'store/services/userProfile/userProfile';
 import { useTypedSelector } from 'hooks/useStore';
 import PaymentsCustomControl from 'components/@pages/payments/PaymentsCustomControl';
 import { IProviderList } from 'components/@pages/payments/utils/constants';
@@ -31,21 +35,26 @@ interface ClaimSubdomainModalProps {
 
 export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, onClose }) => {
     const daoid = useTypedSelector(selectActiveDao);
+    const walletAddress = useTypedSelector(selectAccount);
     const { data: ProviderData } = useGetProviderQuery(daoid!);
     const [subdomain, setSubdomain] = useState('');
     const [safes, setSafes] = useState<{ label: string; value: string }[]>([]);
     const providerEth = useTypedSelector(selectProvider);
     const provider = useTypedSelector(selectProvider);
     const [updateSubDomain] = useUpdateSubDomainMutation();
+    const [claimSubdomainMember] = useUpdateClaimSubdomainRequestMutation();
     const [claimSubdomainDao] = useClaimSubdomainDaoMutation();
     const [checkSubdomainExists] = useLazyCheckSubdomainExistsQuery();
     const [fetchSubdomain] = useLazyFetchSubdomainInfoQuery();
+    const [fetchSubdomainForMember] = useLazyFetchSubdomainInfoForMemberQuery();
     const [addressValue, setAddressValue] = useState<{ label: string; value: string } | undefined>(
         undefined
     );
     const [daoClaimed, setDaoClaimed] = useState(true);
+    const [memberClaimed, setMemberClaimed] = useState(true);
     const [chain, setChain] = useState<IChainList>(GnosisChainValues[0]);
     const [chainId, setChainId] = useState<number | null>(null);
+    const memberId = getMemberId();
 
     useEffect(() => {
         // getSafes();
@@ -77,19 +86,30 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
             return;
         }
         try {
-            const sdk = new Subdomain(process.env.REACT_APP_ENV!);
-            const res = await sdk.claimSubdomain(subdomain, provider!);
-            if (res === true) {
-                await updateSubDomain({
-                    memberId: getMemberId(),
-                    subdomain: `${subdomain}.samudai.eth`,
-                }).unwrap();
+            // const sdk = new Subdomain(process.env.REACT_APP_ENV!);
+            // const res = await sdk.claimSubdomain(subdomain, provider!);
+            const res = await claimSubdomainMember({
+                memberId: getMemberId(),
+                subdomain: subdomain,
+                walletAddress: walletAddress!,
+            }).unwrap();
+
+            if (res.data?.message) {
+                // await updateSubDomain({
+                //     memberId: getMemberId(),
+                //     subdomain: `${subdomain}.samudai.eth`,
+                // }).unwrap();
                 mixpanel.track('subdomain_claimed', {
                     member_id: getMemberId(),
                     timestamp: new Date().toUTCString(),
                     subdomain: `${subdomain}.samudai.eth`,
                 });
-                toast('Success', 50000, 'Successfully Claimed', '')();
+                toast(
+                    'Success',
+                    50000,
+                    'Successfully Requested',
+                    'You will recieve an airdrop soon if approved'
+                )();
                 onClose?.();
             } else {
                 toast('Failure', 5000, 'Something went wrong', 'False')();
@@ -110,7 +130,7 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
             return;
         }
         if (daoClaimed) {
-            toast('Attention', 5000, 'You have already claimed a subd', '')();
+            toast('Attention', 5000, 'You have already claimed a subdomain', '')();
             return;
         }
         try {
@@ -122,7 +142,12 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
                     providerAddress: addressValue?.value!,
                 }).unwrap();
                 if (r.data?.message === 'success') {
-                    toast('Success', 50000, 'Subdomain successfully requested', '')();
+                    toast(
+                        'Success',
+                        50000,
+                        'Subdomain successfully requested',
+                        'You will recieve an airdrop soon if approved'
+                    )();
                     onClose?.();
                 } else {
                     toast('Failure', 5000, 'Something went wrong', 'False')();
@@ -145,7 +170,7 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
         if (type === 'dao') {
             const fn = async () => {
                 const res = await fetchSubdomain(daoid!).unwrap();
-                if (res.data?.data?.approved) {
+                if (res.data?.data) {
                     setDaoClaimed(true);
                 } else if (res.data) {
                     setDaoClaimed(false);
@@ -153,7 +178,19 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
             };
             fn();
         }
-    }, [daoid]);
+
+        if (type === 'contributor') {
+            const fn = async () => {
+                const res = await fetchSubdomainForMember(memberId!).unwrap();
+                if (res.data?.data) {
+                    setMemberClaimed(true);
+                } else if (res.data) {
+                    setMemberClaimed(false);
+                }
+            };
+            fn();
+        }
+    }, [daoid, memberId]);
 
     return (
         <Popup className={css.root} onClose={onClose}>
