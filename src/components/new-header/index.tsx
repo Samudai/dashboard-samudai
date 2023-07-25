@@ -12,13 +12,15 @@ import {
     changeContributorProgress,
     changeDaoProgress,
     changeDaoSubdomainClaimed,
+    changeMemberSubdomainClaimed,
     selectAccess,
     selectActiveDao,
     selectDaoSubdomainClaimed,
     selectMember,
+    selectMemberSubdomainClaimed,
 } from 'store/features/common/slice';
 import { useGetDaoProgressQuery, useLazyFetchSubdomainInfoQuery } from 'store/services/Dao/dao';
-import { useGetContributorProgressQuery } from 'store/services/userProfile/userProfile';
+import { useGetContributorProgressQuery, useLazyFetchSubdomainInfoForMemberQuery } from 'store/services/userProfile/userProfile';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { ClaimSubdomainModal } from 'components/@pages/new-onboarding';
@@ -49,6 +51,7 @@ const Header: React.FC = () => {
     const accessDao = useTypedSelector(selectAccess);
     const accountData = useTypedSelector(selectMember);
     const daoSubdomainClaimed = useTypedSelector(selectDaoSubdomainClaimed);
+    const memberSubdomainClaimed = useTypedSelector(selectMemberSubdomainClaimed);
     const dispatch = useTypedDispatch();
     const location = useLocation();
     const [activeLink, setActiveLink] = useState(
@@ -75,6 +78,7 @@ const Header: React.FC = () => {
         skip: !memberid,
     });
     const [fetchSubdomain] = useLazyFetchSubdomainInfoQuery();
+    const [fetchSubdomainForMember] = useLazyFetchSubdomainInfoForMemberQuery();
     const memberType = localStorage.getItem('account_type');
     const trialDashboard = useTypedSelector(selectTrialDashboard);
     const newMessageStatus = useTypedSelector(selectNewMessage);
@@ -110,7 +114,7 @@ const Header: React.FC = () => {
                 } else break;
             }
         }
-        if (level < Object.keys(ActivityEnums.DAOItems).length) {
+        if (level < Object.keys(ActivityEnums.DAOItems).length || !daoSubdomainClaimed) {
             setShowDaoProgress(true);
         } else {
             setShowDaoProgress(false);
@@ -125,8 +129,7 @@ const Header: React.FC = () => {
             if (
                 contributorProgressData.invite_members &&
                 memberType === 'contributor' &&
-                accountData &&
-                !accountData.data?.subdomain
+                !memberSubdomainClaimed
             ) {
                 subdomainModal.open({
                     type: 'contributor',
@@ -140,18 +143,18 @@ const Header: React.FC = () => {
                 } else break;
             }
         }
-        if (level < Object.keys(ActivityEnums.ContributorItems).length) {
+        if (level < Object.keys(ActivityEnums.ContributorItems).length || !memberSubdomainClaimed) {
             setShowContributorProgress(true);
         } else {
             setShowContributorProgress(false);
         }
         return level + 1;
-    }, [contributorProgressResponse, accountData, memberType]);
+    }, [contributorProgressResponse, memberSubdomainClaimed, memberType]);
 
     useEffect(() => {
         const fn = async () => {
             const res = await fetchSubdomain(activeDao!).unwrap();
-            if (res.data?.data?.approved) {
+            if (res.data?.data) {
                 dispatch(changeDaoSubdomainClaimed({ daoSubdomainClaimed: true }));
             } else if (res.data) {
                 dispatch(changeDaoSubdomainClaimed({ daoSubdomainClaimed: false }));
@@ -159,6 +162,18 @@ const Header: React.FC = () => {
         };
         if (activeDao) fn();
     }, [activeDao]);
+
+    useEffect(() => {
+        const fn = async () => {
+            const res = await fetchSubdomainForMember(memberid!).unwrap();
+            if (res.data?.data) {
+                dispatch(changeMemberSubdomainClaimed({ memberSubdomainClaimed: true }));
+            } else if (res.data) {
+                dispatch(changeMemberSubdomainClaimed({ memberSubdomainClaimed: false }));
+            }
+        };
+        if (activeDao) fn();
+    }, [memberid]);
 
     useEffect(() => {
         if (!firstRender.current) {
