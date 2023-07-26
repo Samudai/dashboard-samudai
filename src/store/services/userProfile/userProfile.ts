@@ -50,7 +50,7 @@ export const userProfileApi = createApi({
             query: (id) => `/api/member/connection/list/${id}`,
             providesTags: ['Connections'],
         }),
-        getConnectionsBySenderId: builder.query<any, string>({
+        getConnectionsBySenderId: builder.query<getConnectionsById, string>({
             query: (id) => `/api/member/connection/sender/${id}`,
             providesTags: ['Connections'],
         }),
