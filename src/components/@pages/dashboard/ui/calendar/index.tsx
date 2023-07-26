@@ -81,7 +81,7 @@ export const Calendar: React.FC = () => {
                 <div className="cal-empty">
                     <img src="/img/events-calendar.svg" alt="calendar" className="cal-empty__img" />
 
-                    {access === AccessEnums.AccessType.MANAGE_DAO ? (
+                    {access?.includes(AccessEnums.AccessType.MANAGE_DAO) ? (
                         <>
                             <p className="cal-empty__text">
                                 Connect your Calendar to have all your calendars.
