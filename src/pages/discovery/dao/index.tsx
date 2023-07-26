@@ -48,7 +48,7 @@ const Dao = () => {
                 <div className={css.head_row}>
                     <Head.Title title={daoData?.name || ''} />
                     <div className={css.head_controls}>
-                        {currDao !== daoData?.dao_id && currAccess && daoData?.open_to_collaboration && (
+                        {/* {currDao !== daoData?.dao_id && currAccess && daoData?.open_to_collaboration && (
                             <div
                                 style={{ marginRight: '24px' }}
                                 onClick={!daoProgressStatus.collaboration_pass_claim ? () => {
@@ -65,7 +65,7 @@ const Dao = () => {
                                     <span>Collaborate</span>
                                 </Button>
                             </div>
-                        )}
+                        )} */}
 
                         {isMember ? (
                             <Button

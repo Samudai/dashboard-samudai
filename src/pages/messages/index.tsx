@@ -15,7 +15,7 @@ import styles from './messages.module.scss';
 const Tabs = {
     Personal: '',
     // Clans: 'clans',
-    Collaboration: 'collaboration',
+    // Collaboration: 'collaboration',
 };
 
 const Messages: React.FC = () => {
