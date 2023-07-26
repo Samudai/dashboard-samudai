@@ -48,7 +48,7 @@ const SocialPortfolio: React.FC<IProps> = () => {
     const [popupData, setPopUpdata] = useState<any[]>([]);
     const [temp, setTemp] = useState<boolean>(false);
     const access =
-        useTypedSelector(selectAccessList)?.[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
+        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
 
     const [formData, setFormData] = useState<any>({
         links: {

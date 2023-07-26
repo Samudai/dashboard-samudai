@@ -91,7 +91,7 @@ const reducers = {
   },
   changeAccess: (
     state: CommonSliceState,
-    { payload }: PayloadAction<{ access: AccessEnums.AccessType[] }>
+    { payload }: PayloadAction<{ access: AccessEnums.AccessType }>
   ) => {
     state.access = payload.access;
   },
@@ -253,7 +253,7 @@ const reducers = {
       payload,
     }: PayloadAction<{
       accessList: {
-        [key: string]: AccessEnums.AccessType[];
+        [key: string]: AccessEnums.AccessType;
       };
     }>
   ) => {

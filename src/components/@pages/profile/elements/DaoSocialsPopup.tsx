@@ -79,7 +79,7 @@ const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({
     const [socials, setSocials] = useState(order);
     const { daoid } = useParams();
 
-    const access: boolean = useTypedSelector(selectAccess)?.includes(AccessEnums.AccessType.MANAGE_DAO);
+    const access: boolean = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
     useEffect(() => {
         setSocials(order.map((item) => ({ ...item, value: links[item.name] })));

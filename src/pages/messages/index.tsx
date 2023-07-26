@@ -20,7 +20,7 @@ const Tabs = {
 
 const Messages: React.FC = () => {
     const { activeTab, navigate } = useTabs(Tabs);
-    const access = useTypedSelector(selectAccess)?.includes(AccessEnums.AccessType.MANAGE_DAO);
+    const access = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
 
     const dispatch = useTypedDispatch();
 

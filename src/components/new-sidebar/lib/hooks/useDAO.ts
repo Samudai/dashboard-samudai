@@ -66,7 +66,7 @@ export const useDAO = (callback?: () => void) => {
                 let newPath: string;
                 if (path[2] === 'dashboard') newPath = path.slice(0, 4).join('/');
                 else if (path[2] === 'settings') {
-                    if (path[3] === 'dao' && !!activeDAO.id && accessDao?.includes(AccessEnums.AccessType.MANAGE_DAO)) {
+                    if (path[3] === 'dao' && !!activeDAO.id && accessDao === AccessEnums.AccessType.MANAGE_DAO) {
                         path[1] = activeDAO.id;
                         path[3] = 'dao/profile';
                         newPath = path.slice(0, 4).join('/');
@@ -196,7 +196,7 @@ export const useDAO = (callback?: () => void) => {
             const response = await getTrialDao(trialDao).unwrap();
             console.log('response:', response);
             const dao = response.data?.dao!;
-            dispatch(changeAccessList({ accessList: {trialDao: [AccessEnums.AccessType.VIEW]} }));
+            dispatch(changeAccessList({ accessList: {trialDao: AccessEnums.AccessType.VIEW} }));
             dispatch(changeActiveDao({ activeDao: dao.dao_id }));
             dispatch(changeActiveDaoName({ activeDaoName: dao.name }));
             setInitial(getInitial(dao.name));

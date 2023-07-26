@@ -35,7 +35,7 @@ export const Twitter: React.FC = () => {
 
     const media = { '< 400': 'small' };
     const access =
-        useTypedSelector(selectAccessList)?.[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
+        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
     const navigate = useNavigate();
 
     useEffect(() => {

@@ -41,8 +41,9 @@ export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns, taskData 
     const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
 
     const adminAccess = useMemo(() => (
-        daoAccess?.includes(AccessEnums.AccessType.MANAGE_DAO) ||
-        daoAccess?.includes(AccessEnums.AccessType.MANAGE_PROJECT) ||
+        daoAccess === AccessEnums.AccessType.MANAGE_DAO ||
+        daoAccess === AccessEnums.AccessType.MANAGE_PROJECT ||
+        daoAccess === AccessEnums.AccessType.CREATE_TASK ||
         projectData?.project.poc_member_id === memberId || 
         taskData.poc_member_id === memberId
     ), [daoid, projectData, taskData]);

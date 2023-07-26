@@ -52,7 +52,7 @@ const DaoViewBtn: React.FC = () => {
   const activeDao = useTypedSelector(selectActiveDao);
   const { daoid } = useParams();
   const access =
-    useTypedSelector(selectAccessList)?.[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
+    useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
   const handleCreateView = async () => {
     try {
       toast('Attention', 5000, 'Please wait', 'Creating a New View for the dashboard')();
