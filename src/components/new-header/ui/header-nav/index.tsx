@@ -43,7 +43,18 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links, c
                     {links.map((link) => {
                         const path = link.getHref({ daoId, accountId, currentDaoId }).split('/');
                         const checkDaoSettings = path[2] === 'settings' && path[3] === 'dao';
-                        if (link.daoType && link.daoType !== daoType) return null;
+                        if (link.daoType && link.daoType !== daoType){
+                            if(!link.subType){
+                                return null;
+                            }
+                            else{
+                                if(link.subType === 'Payments'){
+                                    if(!currentAccess?.includes(AccessEnums.AccessType.MANAGE_PAYMENT)){
+                                        return null;
+                                    }
+                                }
+                            }
+                        }    
                         if (currLink?.groupName === 'Workspace' && !daoId) {
                             return (
                                 <React.Fragment key={link.name}>
@@ -106,7 +117,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links, c
                                 )}
                                 {link.type === 'link' &&
                                     checkDaoSettings &&
-                                    currentAccess === AccessEnums.AccessType.MANAGE_DAO && (
+                                    currentAccess?.includes(AccessEnums.AccessType.MANAGE_DAO) && (
                                         <NavLink
                                             to={link.getHref({ daoId, accountId, currentDaoId })}
                                             className={css.nav_item}
