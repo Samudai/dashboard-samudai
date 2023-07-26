@@ -76,7 +76,7 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
     const gcalConnected = useTypedSelector(selectGcal);
     const twitterData = useTypedSelector(selectTwitterData);
     const { daoid } = useParams();
-    const access = useTypedSelector(selectAccessList)[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
+    const access = useTypedSelector(selectAccessList)[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
 
     const navigate = useNavigate();
 

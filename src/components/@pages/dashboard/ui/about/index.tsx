@@ -31,7 +31,7 @@ export const About: React.FC = () => {
     const showText = usePopup();
     const [daoData, setDaoData] = useState<any>();
     const access =
-        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
+        useTypedSelector(selectAccessList)?.[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
 
     const onChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
         setValue(e.target.value);
