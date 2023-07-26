@@ -2,7 +2,13 @@ import { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { changeContributorProgress, selectContributorProgress, selectMemberConnections, selectMemberData, setMemberData } from 'store/features/common/slice';
 import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
-import { useLazyGetAllConnectionsByReceiverIdQuery, useLazyGetConnectionsByMemberIdQuery, useLazyGetConnectionsByReceiverIdQuery, useUpdateConnectionMutation, useUpdateContributorProgressMutation } from 'store/services/userProfile/userProfile';
+import { 
+    useLazyGetConnectionsByMemberIdQuery,
+    useLazyGetConnectionsByReceiverIdQuery,
+    useLazyGetConnectionsBySenderIdQuery,
+    useUpdateConnectionMutation,
+    useUpdateContributorProgressMutation
+} from 'store/services/userProfile/userProfile';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
@@ -20,7 +26,7 @@ export const useFetchProfileDaos = () => {
     const { memberid } = useParams();
     const dispatch = useTypedDispatch();
     const [getConnections, {isLoading}] = useLazyGetConnectionsByMemberIdQuery();
-    const [getAllConnections] = useLazyGetAllConnectionsByReceiverIdQuery();
+    const [getConnectionsBySenderId] = useLazyGetConnectionsBySenderIdQuery();
     const [getRequests] = useLazyGetConnectionsByReceiverIdQuery();
     const [updateConnection] = useUpdateConnectionMutation();
     const [getMostActiveContributor] = useLazyGetMostActiveContributorQuery();
@@ -139,7 +145,7 @@ export const useFetchProfileDaos = () => {
 
     useEffect(() => {
         if (!!memberid && !contributorProgress.connect_with_contributors) {
-            getAllConnections(memberid)
+            getConnectionsBySenderId(memberid)
                 .unwrap()
                 .then(res => {
                     if (res.data?.connections && res.data?.connections.length >= 2) {

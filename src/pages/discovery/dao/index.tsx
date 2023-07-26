@@ -48,24 +48,26 @@ const Dao = () => {
                 <div className={css.head_row}>
                     <Head.Title title={daoData?.name || ''} />
                     <div className={css.head_controls}>
-                        {/* {currDao !== daoData?.dao_id && currAccess && daoData?.open_to_collaboration && (
+                        {currDao !== daoData?.dao_id && currAccess && daoData?.open_to_collaboration && (
                             <div
                                 style={{ marginRight: '24px' }}
                                 onClick={!daoProgressStatus.collaboration_pass_claim ? () => {
                                     return toast('Attention', 3000, 'Collect collaboration pass to unlock Collaborate', '')();
+                                } : daoData.collaborations.some((item) => item.dao_id === currDao) ? () => {
+                                    return toast('Attention', 3000, 'Collaboration already exists', '')();
                                 } : undefined}
                             >
                                 <Button
                                     className={css.collaborateBtn}
                                     color="green-outlined"
                                     onClick={requestCollaborateModal.open}
-                                    disabled={!daoProgressStatus.collaboration_pass_claim}
+                                    disabled={!daoProgressStatus.collaboration_pass_claim || daoData.collaborations.some((item) => item.dao_id === currDao)}
                                 >
                                     <Sprite url="/img/sprite.svg#collaborate" />
                                     <span>Collaborate</span>
                                 </Button>
                             </div>
-                        )} */}
+                        )}
 
                         {isMember ? (
                             <Button
