@@ -15,9 +15,12 @@ import sideBarCss from 'components/new-sidebar/ui/sidebar-daos/sidebar-daos.modu
 import { getInitial } from 'utils/utils';
 import clsx from 'clsx';
 import { Editor, deserialize } from 'components/editor';
+<<<<<<< HEAD
 import sendNotification from 'utils/notification/sendNotification';
 import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { getMemberId } from 'utils/utils';
+=======
+>>>>>>> develop
 
 interface JobsSubmissionModalProps {
     bountyId: string;

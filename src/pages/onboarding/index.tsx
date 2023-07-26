@@ -71,7 +71,11 @@ const Onboarding = () => {
     };
 
     const handleTrialClick = () => {
+<<<<<<< HEAD
         const trialDao = process.env.REACT_APP_TRIAL_DAO_ID!;
+=======
+        const trialDao = getTrailDaoId();
+>>>>>>> develop
         localStorage.setItem('daoid', trialDao);
         dispatch(changeTrailDashboard({ trial_dashboard: true }));
         localStorage.setItem('enablesType', 'trial');

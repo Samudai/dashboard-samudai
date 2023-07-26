@@ -212,7 +212,11 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                                     id: '',
                                     redirect_link: `/${memberId}/settings/contributor`
                                 },
+<<<<<<< HEAD
                                 type: NotificationsEnums.SocketEventsToServiceContributorProfile.CONTRIBUTOR_COMPlETE_PROFILE_TO_APPLY_JOB,
+=======
+                                type: NotificationsEnums.SocketEventsToServiceContributorProfile.CONTRIBUTOR_COMPLETE_PROFILE,
+>>>>>>> develop
                             });
                         }
                         else onApply();

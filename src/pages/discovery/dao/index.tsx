@@ -17,9 +17,12 @@ import css from './dao.module.scss';
 import { PointAnimation } from 'ui/point-animation';
 import { useProgress } from 'hooks/use-progress';
 import { toast } from 'utils/toast';
+<<<<<<< HEAD
 import usePopup from 'hooks/usePopup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import CollaborateRequest from 'components/@popups/CollaborateRequest/CollaborateRequest';
+=======
+>>>>>>> develop
 
 
 const Dao = () => {
@@ -48,6 +51,7 @@ const Dao = () => {
                 <div className={css.head_row}>
                     <Head.Title title={daoData?.name || ''} />
                     <div className={css.head_controls}>
+<<<<<<< HEAD
                         {currDao !== daoData?.dao_id && currAccess && daoData?.open_to_collaboration && (
                             <div
                                 style={{ marginRight: '24px' }}
@@ -66,6 +70,19 @@ const Dao = () => {
                                 </Button>
                             </div>
                         )}
+=======
+                        <div
+                            style={{ marginRight: '24px' }}
+                            onClick={() => {
+                                return toast('Attention', 3000, 'Collect collaboration pass to unlock collaborate', '')();
+                            }}
+                        >
+                            <Button className={css.collaborateBtn} color="green-outlined" disabled>
+                                <Sprite url="/img/sprite.svg#collaborate" />
+                                <span>Collaborate</span>
+                            </Button>
+                        </div>
+>>>>>>> develop
 
                         {isMember ? (
                             <Button
