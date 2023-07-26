@@ -52,7 +52,7 @@ const DaoHead: React.FC = () => {
     }, [daoid]);
 
     const access =
-        useTypedSelector(selectAccessList)?.[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
+        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
 
     return (
         <>

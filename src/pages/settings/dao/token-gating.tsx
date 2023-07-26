@@ -59,7 +59,7 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
     const [value, setValue] = useState<string>('');
     const [type, setType] = useState<string>('');
     const { daoid } = useParams();
-    const access = useTypedSelector(selectAccessList)[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
+    const access = useTypedSelector(selectAccessList)[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
     const activeDao = useTypedSelector(selectActiveDao);
     const navigate = useNavigate();
 

@@ -36,8 +36,8 @@ const Projects: React.FC = () => {
 
     const access = useMemo(
         () =>
-            daoAccess?.includes(AccessEnums.AccessType.MANAGE_DAO) ||
-            daoAccess?.includes(AccessEnums.AccessType.MANAGE_PROJECT),
+            daoAccess === AccessEnums.AccessType.MANAGE_PROJECT ||
+            daoAccess === AccessEnums.AccessType.MANAGE_DAO,
         [daoid]
     );
 

@@ -19,7 +19,7 @@ export const Transactions: React.FC = () => {
     const [defaultProvider] = useLazyGetDefaultProviderQuery();
     const navigate = useNavigate();
     const access =
-        useTypedSelector(selectAccessList)?.[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
+        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
 
     useEffect(() => {
         const fun = async () => {

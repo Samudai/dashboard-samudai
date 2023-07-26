@@ -83,7 +83,7 @@ export const JobsCard: React.FC<JobsCardProps> = ({
 
     const editAccess = useMemo(
         () =>
-            (daoId && daoAccessList[daoId]?.includes(AccessEnums.AccessType.MANAGE_DAO)) ||
+            (daoId && daoAccessList[daoId] === AccessEnums.AccessType.MANAGE_DAO) ||
             reviewer?.member_id === memberId,
         [daoAccessList, daoId]
     );

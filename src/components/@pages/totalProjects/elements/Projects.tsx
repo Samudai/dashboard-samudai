@@ -84,8 +84,8 @@ const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
 
     useEffect(() => {
         setAccess(
-            daoAccess?.includes(AccessEnums.AccessType.MANAGE_DAO) ||
-            daoAccess?.includes(AccessEnums.AccessType.MANAGE_PROJECT)
+            daoAccess === AccessEnums.AccessType.MANAGE_DAO ||
+                daoAccess === AccessEnums.AccessType.MANAGE_PROJECT
         );
     }, [daoid, access]);
 

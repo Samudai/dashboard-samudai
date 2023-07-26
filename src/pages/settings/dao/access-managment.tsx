@@ -57,7 +57,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
     const [roles, setRoles] = useState<roles[]>([]);
     const [load, setLoad] = useState(false);
     const { daoid } = useParams();
-    const access = useTypedSelector(selectAccessList)[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
+    const access = useTypedSelector(selectAccessList)[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
     const [formData, setFormData] = useState<FormDataType>({
         dao: {
             roles: [],

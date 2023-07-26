@@ -23,7 +23,7 @@ export const BlogsPopup: React.FC<BlogsPopupProps> = ({ blogs, fetchData, onClos
     const blogsAdd = usePopup();
     const { daoid } = useParams();
     const access =
-        useTypedSelector(selectAccessList)?.[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
+        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
 
     return (
         <Popup
