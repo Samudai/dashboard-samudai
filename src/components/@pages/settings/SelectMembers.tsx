@@ -19,7 +19,7 @@ import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/
 interface SelectMembersProps {
   roles: roles[];
   setFormData: React.Dispatch<React.SetStateAction<FormDataType>>;
-  id: 'dao' | 'project' | 'task' | 'view';
+  id: 'dao' | 'project' | 'job' | 'payment' | 'task' | 'view';
   formData: FormDataType;
 }
 // interface IMember {
