@@ -7,6 +7,7 @@ import VerifyIcon from 'ui/SVG/VerifyIcon';
 import styles from '../styles/Item.module.scss';
 import { membersDetail } from 'store/features/members/slice';
 import { IFeedsNew } from 'store/features/messages/state';
+import { CollaborationResponse } from '@samudai_xyz/gateway-consumer-types';
 
 type ItemBaseProps = {
   hideMessage?: boolean;

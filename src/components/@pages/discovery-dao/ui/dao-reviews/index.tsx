@@ -99,7 +99,7 @@ export const DaoReviews: React.FC<DaoReviewsProps> = (props) => {
                     <>
                         <div className={css.data}>
                             <h5 className={css.data_title}>Overall rating:</h5>
-                            <p className={css.data_rating}>{overallRating}</p>
+                            <p className={css.data_rating}>{overallRating.toFixed(2)}</p>
                             <Stars className={css.data_stars} rate={overallRating} />
                             <p className={css.data_votes}>{reviewList.length} Votes</p>
                         </div>

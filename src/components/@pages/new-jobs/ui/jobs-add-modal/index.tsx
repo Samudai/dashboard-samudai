@@ -132,7 +132,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
     const positions = getPositions();
     const [updateDaoProgress] = useUpdateDaoProgressMutation();
     const daoProgress = useTypedSelector(selectDaoProgress);
-    const daoAccess = useTypedSelector(selectAccess) === AccessEnums.AccessType.MANAGE_DAO;
+    const daoAccess = useTypedSelector(selectAccess)?.includes(AccessEnums.AccessType.MANAGE_DAO);
 
     useEffect(() => {
         const myDetails = {
@@ -148,7 +148,8 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
         if (DAOList.length) {
             setDaoList(
                 DAOList.filter(
-                    (dao) => DAOAccessList[dao.id] === AccessEnums.AccessType.MANAGE_DAO
+                    (dao) => DAOAccessList[dao.id]?.includes(AccessEnums.AccessType.MANAGE_DAO) ||
+                        DAOAccessList[dao.id]?.includes(AccessEnums.AccessType.MANAGE_JOB)
                 ).map((dao) => ({
                     label: dao.name,
                     value: dao.id,

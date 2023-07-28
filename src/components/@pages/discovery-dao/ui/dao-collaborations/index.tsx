@@ -7,25 +7,17 @@ import Sprite from 'components/sprite';
 import useLoading from 'hooks/use-loading';
 import { Skeleton } from 'components/new-skeleton';
 import { useNavigate } from 'react-router-dom';
+import useFetchDao from 'components/@pages/new-discovery/lib/hooks/use-fetch-dao';
+import { getAbbr } from 'utils/getAbbr';
 
 interface DaoCollaborationsProps {
 
 }
 
-const items = [
-    { name: 'Crust', picture: '/mockup/img/crust.png' },
-    { name: 'HydraDX', picture: '/mockup/img/hydradx.png' },
-    { name: 'Sakura', picture: '/mockup/img/sakura.png' },
-    { name: 'Samudai', picture: '/mockup/img/samudai.png' },
-    { name: 'Samudai 2', picture: '/mockup/img/samudai-2.png' },
-    { name: 'Crust 2', picture: '/mockup/img/crust.png' },
-    { name: 'Crust 3', picture: '/mockup/img/crust.png' },
-]
-
 export const DaoCollaborations: React.FC<DaoCollaborationsProps> = (props) => {
-    const isEmpty = true;
-    const loading = useLoading(3000);
     const [swiperCore, setSwiperCore] = useState<SwiperCore>();
+
+    const { daoData, loading } = useFetchDao();
 
     const navigate = useNavigate();
 
@@ -33,6 +25,10 @@ export const DaoCollaborations: React.FC<DaoCollaborationsProps> = (props) => {
         slidesPerView: 5,
         allowTouchMove: false,
     };
+
+    const nameAbbr = (name: string) => {
+        return getAbbr(name, {separator: '_'})
+    }
 
     if(loading) {
         return (
@@ -51,7 +47,7 @@ export const DaoCollaborations: React.FC<DaoCollaborationsProps> = (props) => {
         <div className={css.clb}>
             <div className={css.head}>
                 <h3 className={css.head_title}>Past Collaborations</h3>
-                {!isEmpty && (
+                {!!daoData?.collaborations.length && (
                     <div className={css.controls}>
                         <button 
                             className={css.controls_btn}
@@ -71,7 +67,7 @@ export const DaoCollaborations: React.FC<DaoCollaborationsProps> = (props) => {
             </div>
 
             <div className={css.content}>
-                {isEmpty && (
+                {!daoData?.collaborations.length && (
                     <div className={css.empty}>
                         <img 
                             className={css.empty_img} 
@@ -94,22 +90,26 @@ export const DaoCollaborations: React.FC<DaoCollaborationsProps> = (props) => {
                     </div>
                 )}
 
-                {!isEmpty && (
+                {!!daoData?.collaborations.length && (
                     <div className={css.collaborations}>
                         <Swiper 
                             {...swiperOptions} 
                             onInit={setSwiperCore} 
                             className={css.swiper}
                         >
-                            {items.map((item) => (
+                            {daoData?.collaborations?.map((item) => (
                                 <SwiperSlide className={css.swiper_slide} key={item.name}>
                                     <div className={css.item}>
                                         <div className={css.item_img}>
-                                            <img 
-                                                src={item.picture}
-                                                alt="logo"
-                                                className="img-cover"
-                                            />
+                                            {item?.profile_picture ? (
+                                                <img 
+                                                    src={item.profile_picture}
+                                                    alt="logo"
+                                                    className="img-cover"
+                                                />
+                                            ) : (
+                                                <span>{nameAbbr(item.name)}</span>
+                                            )}
                                         </div>
 
                                         <p className={css.item_name}>{item.name}</p>

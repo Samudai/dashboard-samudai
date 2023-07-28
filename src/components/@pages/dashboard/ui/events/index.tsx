@@ -109,7 +109,7 @@ export const ExpectedEvents: React.FC = () => {
                                 will appear here.
                             </p>
 
-                            {access === AccessEnums.AccessType.MANAGE_DAO && (
+                            {access?.includes(AccessEnums.AccessType.MANAGE_DAO) && (
                                 <Button
                                     className="events-empty__addBtn"
                                     color="orange-outlined"
