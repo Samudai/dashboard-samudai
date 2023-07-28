@@ -27,7 +27,7 @@ export interface CommonSliceState {
     name: string;
     database_id: string;
   };
-  access: AccessEnums.AccessType | null;
+  access: AccessEnums.AccessType[];
   projectid: string;
   taskid: string;
   token_gating: boolean;
@@ -57,7 +57,7 @@ export interface CommonSliceState {
   };
   pinnedProjects: string[];
   accessList: {
-    [key: string]: AccessEnums.AccessType;
+    [key: string]: AccessEnums.AccessType[];
   };
   tokenCurrency: number | null;
   daoProgress: {[key in DAOItems]: boolean};
@@ -89,7 +89,7 @@ export const initialState: CommonSliceState = {
     name: '',
     database_id: '',
   },
-  access: null,
+  access: [],
   projectid: '',
   taskid: '',
   member: {

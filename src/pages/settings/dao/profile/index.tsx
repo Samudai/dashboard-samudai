@@ -73,7 +73,7 @@ const Profile: React.FC = () => {
     const [picUrl, setPicUrl] = useState<string>('');
 
     const { daoid } = useParams();
-    const access = useTypedSelector(selectAccessList)[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
+    const access = useTypedSelector(selectAccessList)[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
     const [getDaoDetails, { data: daoData }] = useLazyGetDaoByDaoIdQuery();
     const [updateDaoDetails] = useUpdateDaoMutation();
     const [uploadProfilePic] = useUpdateDaoProfilePicMutation();
