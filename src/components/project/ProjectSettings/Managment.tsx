@@ -55,6 +55,14 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
             roles: [],
             members: [],
         },
+        payment: {
+            roles: [],
+            members: [],
+        },
+        job: {
+            roles: [],
+            members: [],
+        },
         task: {
             roles: [],
             members: [],

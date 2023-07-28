@@ -52,7 +52,7 @@ const DaoHead: React.FC = () => {
     }, [daoid]);
 
     const access =
-        useTypedSelector(selectAccessList)?.[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
+        useTypedSelector(selectAccessList)?.[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
 
     return (
         <>
@@ -126,9 +126,9 @@ const DaoHead: React.FC = () => {
                 </div>
             </Head>
 
-            <PopupBox active={disscussion.active} onClose={disscussion.toggle}>
+            {/* <PopupBox active={disscussion.active} onClose={disscussion.toggle}>
                 <CollaborateRequest />
-            </PopupBox>
+            </PopupBox> */}
             <PopupBox active={share.active} onClose={share.toggle}>
                 <SharePopUp onClose={share.close} />
             </PopupBox>

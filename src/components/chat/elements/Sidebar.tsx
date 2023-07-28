@@ -4,6 +4,7 @@ import Search from 'ui/@form/Input/Input';
 import Magnifier from 'ui/SVG/Magnifier';
 import Item from './Item';
 import styles from '../styles/Sidebar.module.scss';
+import CollaborationItem from './CollaborationItem';
 
 interface SidebarProps {
     title: string;
@@ -70,4 +71,4 @@ const Sidebar: React.FC<SidebarProps> = ({
     );
 };
 
-export default Object.assign(Sidebar, { Item });
+export default Object.assign(Sidebar, { Item, CollaborationItem });

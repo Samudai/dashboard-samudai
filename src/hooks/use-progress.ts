@@ -23,7 +23,7 @@ export const useProgress = () => {
     const trialDashboard = useTypedSelector(selectTrialDashboard);
 
     const { data: daoProgressResponse } = useGetDaoProgressQuery(activeDao!, {
-        skip: !activeDao && accessDao !== AccessEnums.AccessType.MANAGE_DAO,
+        skip: !activeDao && !accessDao?.includes(AccessEnums.AccessType.MANAGE_DAO),
     });
 
     const { data: contributorProgressResponse } = useGetContributorProgressQuery(memberid!, {
@@ -87,6 +87,6 @@ export const useProgress = () => {
         contributorProgress,
         trialDashboard,
         memberType,
-        manageDaoAccess: accessDao === AccessEnums.AccessType.MANAGE_DAO,
+        manageDaoAccess: accessDao?.includes(AccessEnums.AccessType.MANAGE_DAO),
     };
 };

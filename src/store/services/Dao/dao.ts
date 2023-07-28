@@ -6,12 +6,15 @@ import store from 'store/store';
 import {
     addDaoResponse,
     checkSubdomainDaoResponse,
+    createCollaborationRequest,
+    fetchCollaborationResponse,
     fetchSubdomainInfoResponse,
     getDaoMembersResponse,
     getDaoProgressResponse,
     getDaoResponse,
     getSingleDaoResponse,
     inviteDaoResponse,
+    updateCollaborationRequest,
 } from './model';
 
 require('dotenv').config();
@@ -29,7 +32,7 @@ export const daoApi = createApi({
             return headers;
         },
     }),
-    tagTypes: ['dao', 'member', 'progress'],
+    tagTypes: ['dao', 'member', 'progress', 'collaborate'],
     endpoints: (builder) => ({
         getDao: builder.query<getDaoResponse, string>({
             query: (memberId) => `/api/dao/getformember/${memberId}`,
@@ -114,6 +117,26 @@ export const daoApi = createApi({
         fetchSubdomainInfo: builder.query<fetchSubdomainInfoResponse, string>({
             query: (daoId) => `/api/dao/fetchsubdomainbydaoid/${daoId}`,
         }),
+        fetchCollaborations: builder.query<fetchCollaborationResponse, string>({
+            query: (daoId) => `/api/dao/collaboration/get/${daoId}`,
+            providesTags: ['collaborate']
+        }),
+        createCollaboration: builder.mutation<any, createCollaborationRequest>({
+            query: (body) => ({
+                url: `/api/dao/collaboration/create`,
+                method: 'POST',
+                body,
+            }),
+            invalidatesTags: ['collaborate']
+        }),
+        updateCollaboration: builder.mutation<any, updateCollaborationRequest>({
+            query: (body) => ({
+                url: `/api/dao/collaboration/update/status`,
+                method: 'POST',
+                body,
+            }),
+            invalidatesTags: ['collaborate']
+        }),
     }),
 });
 
@@ -133,4 +156,7 @@ export const {
     useLazyFetchSubdomainInfoQuery,
     useUpdateDaoProgressMutation,
     useClaimSubdomainDaoMutation,
+    useCreateCollaborationMutation,
+    useFetchCollaborationsQuery,
+    useUpdateCollaborationMutation
 } = daoApi;

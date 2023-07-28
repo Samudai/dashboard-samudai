@@ -37,6 +37,14 @@ export interface FormDataType {
         roles: string[];
         members: IMember[];
     };
+    payment: {
+        roles: string[];
+        members: IMember[];
+    };
+    job: {
+        roles: string[];
+        members: IMember[];
+    };
     task: {
         roles: string[];
         members: IMember[];
@@ -57,13 +65,21 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
     const [roles, setRoles] = useState<roles[]>([]);
     const [load, setLoad] = useState(false);
     const { daoid } = useParams();
-    const access = useTypedSelector(selectAccessList)[daoid!] === AccessEnums.AccessType.MANAGE_DAO;
+    const access = useTypedSelector(selectAccessList)[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
     const [formData, setFormData] = useState<FormDataType>({
         dao: {
             roles: [],
             members: [],
         },
         project: {
+            roles: [],
+            members: [],
+        },
+        payment: {
+            roles: [],
+            members: [],
+        },
+        job: {
             roles: [],
             members: [],
         },
@@ -110,6 +126,26 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
                     members:
                         access?.data?.data?.find(
                             (res) => res.access === AccessEnums.AccessType.MANAGE_PROJECT
+                        )?.members || [],
+                },
+                payment: {
+                    roles:
+                        access?.data?.data?.find(
+                            (res) => res.access === AccessEnums.AccessType.MANAGE_PAYMENT
+                        )?.roles || [],
+                    members:
+                        access?.data?.data?.find(
+                            (res) => res.access === AccessEnums.AccessType.MANAGE_PAYMENT
+                        )?.members || [],
+                },
+                job: {
+                    roles:
+                        access?.data?.data?.find(
+                            (res) => res.access === AccessEnums.AccessType.MANAGE_JOB
+                        )?.roles || [],
+                    members:
+                        access?.data?.data?.find(
+                            (res) => res.access === AccessEnums.AccessType.MANAGE_JOB
                         )?.members || [],
                 },
                 task: {
@@ -458,6 +494,18 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
                 },
                 {
                     dao_id: activeDao!,
+                    roles: formData.payment.roles,
+                    members: formData.payment.members.map((member) => member.member_id),
+                    access: AccessEnums.AccessType.MANAGE_PAYMENT,
+                },
+                {
+                    dao_id: activeDao!,
+                    roles: formData.job.roles,
+                    members: formData.job.members.map((member) => member.member_id),
+                    access: AccessEnums.AccessType.MANAGE_JOB,
+                },
+                {
+                    dao_id: activeDao!,
                     roles: formData.dao.roles,
                     members: formData.dao.members.map((member) => member.member_id),
                     access: AccessEnums.AccessType.MANAGE_DAO,
@@ -575,13 +623,51 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
                         <SettingsItem
                             title="Payments Management"
                             description="All members having payment management access will be able to make all the changes related to payments."
-                            children={<></>}
+                            children={
+                                <>
+                                    <div className={styles.item}>
+                                            <SelectRole
+                                                roles={roles || []}
+                                                setFormData={setFormData}
+                                                id="payment"
+                                                formData={formData}
+                                            />
+                                        </div>
+                                        <div className={styles.item}>
+                                            <SelectMembers
+                                                roles={roles || []}
+                                                setFormData={setFormData}
+                                                id="payment"
+                                                formData={formData}
+                                            />
+                                        </div>
+                                </>
+                            }
                         />
 
                         <SettingsItem
                             title="Jobs & Bounty Management"
                             description="All members with jobs & bounty management access will be able to make all the changes related to jobs & bounty management."
-                            children={<></>}
+                            children={
+                                <>
+                                    <div className={styles.item}>
+                                        <SelectRole
+                                            roles={roles || []}
+                                            setFormData={setFormData}
+                                            id="job"
+                                            formData={formData}
+                                        />
+                                    </div>
+                                    <div className={styles.item}>
+                                        <SelectMembers
+                                            roles={roles || []}
+                                            setFormData={setFormData}
+                                            id="job"
+                                            formData={formData}
+                                        />
+                                    </div>
+                                </>
+                            }
                         />
 
                         <SettingsItem
@@ -609,7 +695,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
                             }
                         />
 
-                        <SettingsItem
+                        {/* <SettingsItem
                             title="Create Task"
                             description="???"
                             children={
@@ -632,7 +718,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
                                     </div>
                                 </>
                             }
-                        />
+                        /> */}
                         {/* <AccessManagmentItem title="Manage DAO">
                         <SelectRole
                             roles={roles || []}
