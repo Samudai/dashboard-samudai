@@ -3,6 +3,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { selectAccount, selectPushSDKSocket } from './store/features/common/slice';
 import connectSocket, { connectPushSDKSocket } from './utils/notification/connectSocket';
+import IntractAttribution from '@intract/attribution';
 import '@lottiefiles/lottie-player';
 import {
     DisclaimerComponent,
@@ -100,6 +101,12 @@ const App = () => {
     //         window.removeEventListener('beforeunload', handleTabClose);
     //     };
     // }, []);
+
+    useEffect(() => {
+        IntractAttribution(process.env.REACT_APP_INTRACT_PROJECT_ID!, {
+            configAllowCookie: true,
+        });
+    }, []);
 
     return (
         <React.Fragment>

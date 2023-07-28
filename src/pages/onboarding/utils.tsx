@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { trackCustomWallet } from '@intract/attribution';
 import { ConnectButton } from '@rainbow-me/rainbowkit';
 import { providers } from 'ethers';
 import { useAccount, useConnect } from 'wagmi';
@@ -14,6 +15,7 @@ export function walletClientToSigner(walletClient: WalletClient) {
         ensAddress: chain.contracts?.ensRegistry?.address,
     };
     const provider = new providers.Web3Provider(transport, network);
+    trackCustomWallet(account.address);
     return provider;
 }
 

@@ -9,6 +9,7 @@
     "@emoji-mart/data": "^1.1.1",
     "@emoji-mart/react": "^1.1.1",
     "@hookform/resolvers": "^3.0.0",
+    "@intract/attribution": "^2.0.0",
     "@lit-protocol/sdk-browser": "^1.1.228",
     "@lottiefiles/lottie-player": "^2.0.2",
     "@pushprotocol/restapi": "^1.2.4",
