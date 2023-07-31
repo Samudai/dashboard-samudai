@@ -128,7 +128,7 @@ export const Reviews: React.FC<ReviewsProps> = ({ className }) => {
                     ) : (
                         <div className={styles.preview}>
                             <div className={styles.preview_head}>
-                                <Block.Title>Reviews</Block.Title>
+                                {/* <Block.Title>Reviews</Block.Title> */}
                                 {/* <Block.Link /> */}
                             </div>
 
@@ -137,26 +137,31 @@ export const Reviews: React.FC<ReviewsProps> = ({ className }) => {
 
                                 <Stars
                                     className={styles.preview_stars}
-                                    colorActive="transparent"
+                                    colorActive="#2B2E31"
                                     colorDefault="#2B2E31"
-                                    rate={3}
+                                    rate={4.2}
                                     size={17.25}
                                 />
 
-                                <p className={styles.preview_text}>
-                                    <span>Your DAO reviews will be shown here.</span>
-                                    {access && (<span>Look for a project!</span>)}
-                                </p>
-
-                                {access && (
-                                    <Button
-                                        className={styles.preview_addBtn}
-                                        color="orange-outlined"
-                                        onClick={() => navigate(`/${daoid}/projects`)}
-                                        data-analytics-click="start_project_fromReview_button"
-                                >
-                                        <span>Start a Project</span>
-                                    </Button>
+                                {access ? (
+                                    <p className={styles.preview_text}>
+                                        <span>Your DAO reviews will be shown here.</span>
+                                    </p>
+                                ) : (
+                                    <>
+                                        <p className={styles.preview_text}>
+                                            <span>Your reviews will come in here.</span>
+                                            <span>Look for a project!</span>
+                                        </p>
+                                        <Button
+                                            className={styles.preview_addBtn}
+                                            color="orange-outlined"
+                                            onClick={() => navigate(`/${daoid}/projects`)}
+                                            data-analytics-click="start_project_fromReview_button"
+                                    >
+                                            <span>Start a Project</span>
+                                        </Button>
+                                    </>
                                 )}
 
                                 {/* <h2 className={styles.reviewsPreviewTitle}>Reviews</h2> */}

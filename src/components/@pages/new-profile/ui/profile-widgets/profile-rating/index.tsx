@@ -49,9 +49,9 @@ export const ProfileRating = () => {
                         <Stars
                             className={css.skel_stars}
                             size={19}
-                            rate={3}
-                            colorActive="#1F2123"
-                            colorDefault="#2B2E31"
+                            rate={4.2}
+                            colorActive="#2B2E31"
+                            colorDefault="#1F2123"
                         />
                     </div>
                     <div className={css.skel_col}>

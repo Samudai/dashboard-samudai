@@ -15,6 +15,7 @@ interface ProjectsListProps {
     version?: 'lite' | 'full';
     maxShow?: number;
     isBoard?: boolean;
+    view?: 'block' | 'row';
 }
 
 interface IState {
@@ -28,10 +29,11 @@ export const ProjectsList: React.FC<ProjectsListProps> = ({
     maxShow,
     isBoard = false,
     version = 'full',
+    view,
 }) => {
     const [state, setState] = useObjectState<IState>({
         all: false,
-        view: 'block',
+        view: view || 'block',
     });
 
     const onAll = () => setState({ all: !state.all });
