@@ -4,13 +4,13 @@ import { getDiscoveryStatus } from '../../lib/utils';
 import { DaoTags } from '../dao-tags';
 import { IconsList } from '../icons-list';
 import { UserTickIcon } from '../icons/user-tick-icon';
-import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
+import { ActivityEnums, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { selectTrialDashboard } from 'store/features/Onboarding/slice';
 import { useAddDiscoveryViewMutation } from 'store/services/Discovery/Discovery';
 import { DiscoveryViewRequest } from 'store/services/Discovery/model';
-import { useCreateConnectionMutation } from 'store/services/userProfile/userProfile';
+import { useCreateConnectionMutation, useLazyGetConnectionsBySenderIdQuery, useUpdateContributorProgressMutation } from 'store/services/userProfile/userProfile';
 import usePopup from 'hooks/usePopup';
-import { useTypedSelector } from 'hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import { SetupConnection } from 'components/@signup/ProfileSetup/steps';
@@ -22,6 +22,7 @@ import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import css from './discovery-card.module.scss';
 import Sprite from 'components/sprite';
+import { changeContributorProgress, selectContributorProgress } from 'store/features/common/slice';
 
 const enum DaoStatus {
     JOINED = 'joined',
@@ -71,10 +72,15 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
     const memberId = getMemberId();
     const connectionModal = usePopup();
     const discordModal = usePopup();
+    const trialDashboard = useTypedSelector(selectTrialDashboard);
+    const contributorProgress = useTypedSelector(selectContributorProgress);
+    const memberType = localStorage.getItem('account_type');
     const [addView] = useAddDiscoveryViewMutation();
     const [createConnection] = useCreateConnectionMutation();
+    const [getConnectionsBySenderId] = useLazyGetConnectionsBySenderIdQuery();
+    const [updateContributorProgress] = useUpdateContributorProgressMutation();
     const navigate = useNavigate();
-    const trialDashboard = useTypedSelector(selectTrialDashboard);
+    const dispatch = useTypedDispatch();
 
     const buttonName = useMemo(() => {
         if (type === 'dao') {
@@ -127,6 +133,22 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                 message,
             };
             const res = await createConnection({ connection: payload });
+            if (!!memberId && memberType === 'contributor' && !contributorProgress.connect_with_contributors) {
+                getConnectionsBySenderId(memberId)
+                    .unwrap()
+                    .then(res => {
+                        if (res.data?.connections && res.data?.connections.length >= 2) {
+                            updateContributorProgress({memberId: getMemberId(), itemId: ActivityEnums.ContributorItems.CONNECT_WITH_CONTRIBUTORS})
+                                .unwrap()
+                                .then(() => {
+                                    dispatch(changeContributorProgress({
+                                        contributorProgress: {...contributorProgress, connect_with_contributors: true}
+                                    }))
+                                })
+                                .catch((err) => console.log(err))
+                        }
+                    })
+            }
             sendNotification({
                 to: [id!],
                 for: NotificationsEnums.NotificationFor.MEMBER,
