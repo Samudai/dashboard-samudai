@@ -85,7 +85,7 @@ export const Twitter: React.FC = () => {
                                 <Button
                                     className={styles.empty_connectBtn}
                                     color="orange-outlined"
-                                    onClick={() => navigate(`/${daoid}/settings/dao/profile`)}
+                                    onClick={connectTwitterPopup.open}
                                     data-analytics-click="twitter_connect_settings_button"
                                 >
                                     <span>Connect Twitter</span>

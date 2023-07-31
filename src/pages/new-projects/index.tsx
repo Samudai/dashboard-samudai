@@ -118,18 +118,22 @@ const Projects: React.FC = () => {
                             <img className={css.empty_img} src="/img/roadmap.svg" alt="projects" />
 
                             <p className={css.empty_text}>
-                                <span>Your Projects appear in here.</span>
-                                <span>Create a project and track.</span>
+                                <span>DAO Projects appear in here.</span>
+                                {access && (
+                                    <span>Create a project and track.</span>
+                                )}
                             </p>
 
-                            <Button
-                                className={css.empty_createBtn}
-                                color="orange-outlined"
-                                onClick={createModal.open}
-                                data-analytics-click="create_project_from_dao_projects_page_btn"
-                            >
-                                <span>Create a Project</span>
-                            </Button>
+                            {access && (
+                                <Button
+                                    className={css.empty_createBtn}
+                                    color="orange-outlined"
+                                    onClick={createModal.open}
+                                    data-analytics-click="create_project_from_dao_projects_page_btn"
+                                >
+                                    <span>Create a Project</span>
+                                </Button>
+                            )}
                         </div>
                     )}
 
@@ -147,6 +151,7 @@ const Projects: React.FC = () => {
                                     projects={projects.filter((p) => !p.pinned)}
                                     maxShow={6}
                                     isBoard
+                                    view='row'
                                 />
                             </div>
                         </>
