@@ -13,7 +13,7 @@ export const chartPeriod: ChartPeriodType[] = [
 export const chartTabs: ChartTabType[] = [
   {
     type: 'chart-users',
-    name: 'Daily Active users',
+    name: '24 hours page visit',
     color: colors.blue,
     gradient: [
       { offset: 0, color: 'rgba(174, 212, 255, .5)' },
@@ -25,7 +25,7 @@ export const chartTabs: ChartTabType[] = [
   },
   {
     type: 'chart-contributors',
-    name: 'Active contributors',
+    name: 'Job Applicants',
     color: colors.orange,
     gradient: [
       { offset: 0, color: 'rgba(253, 192, 135, .5)' },
@@ -37,7 +37,7 @@ export const chartTabs: ChartTabType[] = [
   },
   {
     type: 'chart-tokens',
-    name: 'Owners tokens',
+    name: 'Pending Proposals',
     color: colors.lavender,
     gradient: [
       { offset: 0, color: 'rgba(221, 195, 245, .5)' },
@@ -49,7 +49,7 @@ export const chartTabs: ChartTabType[] = [
   },
   {
     type: 'chart-total-amount',
-    name: 'Total amount',
+    name: 'Active Projects',
     color: colors.yellow,
     gradient: [
       { offset: 0, color: 'rgba(255, 231, 140, .5)' },
@@ -57,11 +57,11 @@ export const chartTabs: ChartTabType[] = [
     ],
     value: 'Coming Soon',
     // icon: ChartIcons.TotalAmount,
-    icon: '#dollar'
+    icon: '#tasks'
   },
   {
     type: 'chart-expected-income',
-    name: 'Expected income',
+    name: 'Active Forums',
     color: colors.green,
     gradient: [
       { offset: 0, color: 'rgba(178, 255, 195, .5)' },
@@ -69,7 +69,7 @@ export const chartTabs: ChartTabType[] = [
     ],
     value: 'Coming Soon',
     // icon: ChartIcons.ExpectedIncome,
-    icon: '#expected'
+    icon: '#messages'
   },
 ];
 

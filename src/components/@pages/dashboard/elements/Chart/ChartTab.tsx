@@ -30,7 +30,7 @@ const ChartTab: React.FC<ChartTabProps> = ({
                         {tab.name}
                     </h4>
                     <p className="chart-tab__value">
-                        {tab?.name !== 'Daily Active users'
+                        {tab?.type !== 'chart-users'
                             ? '....'
                             : !isNaN(values1?.[0]?.value)
                             ? values1?.[0]?.value

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import clsx from 'clsx';
 import { selectActiveDao, selectRoles } from 'store/features/common/slice';
 import { addProjects } from 'store/features/projects/projectSlice';
@@ -26,6 +26,7 @@ export const Projects: React.FC = () => {
     const activeDAO = useTypedSelector(selectActiveDao);
     const roles = useTypedSelector(selectRoles);
     const dispatch = useTypedDispatch();
+    const navigate = useNavigate();
     const localData = localStorage.getItem('signUp');
     const parsedData = !!localData && JSON.parse(localData);
     const member_id = !!parsedData && parsedData.member_id;
@@ -74,7 +75,7 @@ export const Projects: React.FC = () => {
         <Block media={media} className="projects" data-analytics-parent="projects_widget">
             <Block.Header>
                 <Block.Title>Projects</Block.Title>
-                <Block.Link />
+                <Block.Link onClick={() => navigate(`/${daoid}/projects`)} />
             </Block.Header>
             <div className="projects__tabs">
                 <button

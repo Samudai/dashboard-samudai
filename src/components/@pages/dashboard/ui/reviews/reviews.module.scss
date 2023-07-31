@@ -106,10 +106,12 @@
 
 .preview_stars {
     margin-top: 8px;
+    display: flex;
+    justify-content: center;
 }
 
 .preview_text {
-    margin: 13px auto 0;
+    margin: 26px auto 0;
     text-align: center;
     max-width: 260px;
 
@@ -121,6 +123,6 @@
 }
 
 .preview_addBtn {
-    margin-top: 22px;
     padding: 14px 38px;
+    margin: 22px auto 0;
 }

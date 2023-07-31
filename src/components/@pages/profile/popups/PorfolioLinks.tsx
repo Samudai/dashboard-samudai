@@ -106,7 +106,7 @@ const order2: OrderType2 = {
   },
   linkedIn: {
     icon: <Socials.LinkedIn />,
-    placeholder: 'https://linkedin.com/username',
+    placeholder: 'https://linkedin.com/in/username',
     checkValue: 'https://linkedin.com/',
   },
   mirror: {
