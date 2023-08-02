@@ -130,7 +130,7 @@ const Discovery: React.FC = () => {
                     </div>
 
                     <Input
-                        placeholder="Search Job"
+                        placeholder={`Search ${role === 'dao' ? 'DAO' : 'Contributor'}`}
                         value={filter.search}
                         onChange={(ev) => setFilter({ search: ev.target.value })}
                         className={css.search}

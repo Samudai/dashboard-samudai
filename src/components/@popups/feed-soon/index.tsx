@@ -20,7 +20,7 @@ const FeedSoon: React.FC<FeedSoonProps> = ({ onClose }) => {
                 <img src="/img/icons/stars.png" alt="stars" />
             </p>
             <div className={css.feed_box}>
-                <img src="/img/feeds.png" alt="stars" />
+                <img src="/img/feeds.png" alt="feeds" />
                 {/* <FeedSkeleton className={css.feed_skeleton} /> */}
             </div>
             <ul className={css.feed_list}>
