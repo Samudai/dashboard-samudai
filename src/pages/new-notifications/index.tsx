@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { WebNotification } from '@samudai_xyz/gateway-consumer-types';
 import { useLazyFetchNotificationsQuery } from 'store/services/Notifications/Notifications';
 import { NotificationsItem, getNotificationsTabs } from 'components/@pages/notifications';
@@ -17,6 +17,7 @@ const NewNotifications = () => {
 
     const [getNotifications] = useLazyFetchNotificationsQuery();
     const navigate = useNavigate();
+    const { daoid } = useParams();
 
     const currNotifications = useMemo(() => {
         const currIndex = tabs.find((item) => item.name === tab)?.value;
@@ -61,6 +62,7 @@ const NewNotifications = () => {
                                 className={css.empty_createBtn}
                                 color="orange-outlined"
                                 data-analytics-click="create_project_from_notifications_button"
+                                onClick={() => navigate(`/${daoid}/projects`)}
                             >
                                 <span>Create a Project</span>
                             </Button>
