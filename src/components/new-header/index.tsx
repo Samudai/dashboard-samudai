@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { getProfileNav } from './lib/getHeaderNav';
+import { HeaderNavItem, getProfileNav } from './lib/getHeaderNav';
 import { HeaderNav } from './ui/header-nav';
 import { HeaderNotifications } from './ui/header-notifications';
 import { HeaderSearch } from './ui/header-search';
@@ -15,12 +15,14 @@ import {
     changeMemberSubdomainClaimed,
     selectAccess,
     selectActiveDao,
+    selectContributorProgress,
+    selectDaoProgress,
     selectDaoSubdomainClaimed,
     selectMember,
     selectMemberSubdomainClaimed,
 } from 'store/features/common/slice';
-import { useGetDaoProgressQuery, useLazyFetchSubdomainInfoQuery } from 'store/services/Dao/dao';
-import { useGetContributorProgressQuery, useLazyFetchSubdomainInfoForMemberQuery } from 'store/services/userProfile/userProfile';
+import { useGetDaoProgressQuery, useLazyFetchSubdomainInfoQuery, useUpdateDaoProgressMutation } from 'store/services/Dao/dao';
+import { useGetContributorProgressQuery, useLazyFetchSubdomainInfoForMemberQuery, useUpdateContributorProgressMutation } from 'store/services/userProfile/userProfile';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { ClaimSubdomainModal } from 'components/@pages/new-onboarding';
@@ -79,9 +81,13 @@ const Header: React.FC = () => {
     });
     const [fetchSubdomain] = useLazyFetchSubdomainInfoQuery();
     const [fetchSubdomainForMember] = useLazyFetchSubdomainInfoForMemberQuery();
+    const [updateContributorProgress] = useUpdateContributorProgressMutation();
+    const [updateDaoProgress] = useUpdateDaoProgressMutation();
     const memberType = localStorage.getItem('account_type');
     const trialDashboard = useTypedSelector(selectTrialDashboard);
     const newMessageStatus = useTypedSelector(selectNewMessage);
+    const currDaoProgress = useTypedSelector(selectDaoProgress);
+    const currContributorProgress = useTypedSelector(selectContributorProgress);
 
     const joinDaoModal = usePopup();
     const feedModal = usePopup();
@@ -152,6 +158,53 @@ const Header: React.FC = () => {
         return level + 1;
     }, [contributorProgressResponse, memberSubdomainClaimed, memberType]);
 
+    const handleNavClick = (item: HeaderNavItem) => {
+        if (item.name === 'Workspace' && !activeDao) {
+            return joinDaoModal.open()
+        }
+        if (item.name === 'Jobs') {
+            if (!currContributorProgress.apply_for_job) {
+                updateContributorProgress({
+                    memberId: getMemberId(),
+                    itemId: ActivityEnums.ContributorItems.APPLY_FOR_JOB
+                })
+                .unwrap()
+                .then(() => {
+                    dispatch(changeContributorProgress({
+                        contributorProgress: {...currContributorProgress, apply_for_job: true}
+                    }))
+                })
+                .catch((err) => console.log(err))
+            }
+            if (!currDaoProgress.post_a_job) {
+                updateDaoProgress({
+                    daoId: activeDao!,
+                    itemId: ActivityEnums.DAOItems.POST_A_JOB,
+                })
+                    .unwrap()
+                    .then(() => {
+                        dispatch(
+                            changeDaoProgress({
+                                daoProgress: { ...currDaoProgress, post_a_job: true },
+                            })
+                        );
+                    })
+                    .catch((err) => console.log(err));
+            }
+        }
+        setActiveLink({
+            groupName: item.name,
+            links: item.sublinks.slice(),
+        });
+        navigate(
+            item.sublinks[0].getHref({
+                daoId: activeDao,
+                accountId: accountData?.data?.member_id || '',
+                currentDaoId: activeDao,
+            })
+        );
+    }
+
     useEffect(() => {
         const fn = async () => {
             const res = await fetchSubdomain(activeDao!).unwrap();
@@ -215,22 +268,7 @@ const Header: React.FC = () => {
                             .filter((item) => item.name !== 'Settings')
                             .map((item) => (
                                 <button
-                                    onClick={() => {
-                                        if (item.name === 'Workspace' && !activeDao) {
-                                            return joinDaoModal.open()
-                                        }
-                                        setActiveLink({
-                                            groupName: item.name,
-                                            links: item.sublinks.slice(),
-                                        });
-                                        navigate(
-                                            item.sublinks[0].getHref({
-                                                daoId: activeDao,
-                                                accountId: accountData?.data?.member_id || '',
-                                                currentDaoId: activeDao,
-                                            })
-                                        );
-                                    }}
+                                    onClick={() => handleNavClick(item)}
                                     data-analytics-click={`header_item_${item.name}`}
                                     className={clsx(
                                         css.header_nav_item,

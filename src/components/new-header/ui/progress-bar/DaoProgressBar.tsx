@@ -176,7 +176,7 @@ export const DaoProgressBar: React.FC<DaoProgressBarProps> = ({
                                 (daoProgress as any) !== 5 ? { cursor: 'default' } : {}
                             }
                         >
-                            LET'S PUT A JOB
+                            EXPLORE JOBS
                         </button>
                     </div>,
 
