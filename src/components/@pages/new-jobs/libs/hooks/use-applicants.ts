@@ -82,7 +82,8 @@ export const useApplicants = (noFetch?: boolean) => {
 
   const acceptApplicant = async (data: ApplicantStatusRequest) => {
     const payload: updateApplicantStatusRequest = {
-      jobAssociatedTaskId : data.jobData.task_id!,
+      jobAssociatedTaskId: data.jobData.task_id!,
+      jobAssociatedProjectId: data.jobData.project_id!,
       applicant: {
         job_id: data.jobData.job_id,
         member_id: data.member_id,
@@ -122,6 +123,7 @@ export const useApplicants = (noFetch?: boolean) => {
   const rejectApplicant = async (data: ApplicantStatusRequest) => {
     const payload: updateApplicantStatusRequest = {
       jobAssociatedTaskId : data.jobData.task_id!,
+      jobAssociatedProjectId: data.jobData.project_id!,
       applicant: {
         job_id: data.jobData.job_id,
         member_id: data.member_id,
