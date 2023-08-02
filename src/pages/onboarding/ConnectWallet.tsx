@@ -22,6 +22,7 @@ import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import { LoginComp, walletClientToSigner } from './utils';
 import css from './onboarding.module.scss';
+import EyeIcon from 'ui/SVG/EyeIcon';
 
 const ConnectWallet: React.FC = () => {
     const { connector: activeConnector, isConnected } = useAccount();
@@ -147,6 +148,10 @@ const ConnectWallet: React.FC = () => {
                     <div className={css.connect_title}>WALLET LOGIN</div>
                     <div className={css.connect_subtitle}>Glad you’re here!</div>
                     <LoginComp />
+                    <div className={css.connect_message}>
+                        <EyeIcon />
+                        <span>We will never do anything without your approval.</span>
+                    </div>
                     {/* <button className={css.connect_btn} onClick={ConnectWalletHandler}>
                         <img src="/img/onboarding/metamask.png" alt="icon" />
                         <span className={css.connect_text}>Login with Metamask</span>
