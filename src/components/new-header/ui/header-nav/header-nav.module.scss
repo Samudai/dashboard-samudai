@@ -16,7 +16,7 @@
 
     &:global(.active) {
         color: $clr-green;
-        cursor: default;
+        // cursor: default;
     }
 
     + .nav_item {
