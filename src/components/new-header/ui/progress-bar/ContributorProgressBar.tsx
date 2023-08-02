@@ -157,7 +157,7 @@ export const ContributorProgressBar: React.FC<ContributorProgressBarProps> = ({
                                     : {}
                             }
                         >
-                            APPLY FOR A JOB
+                            EXPLORE JOBS
                         </button>
                     </div>,
 
