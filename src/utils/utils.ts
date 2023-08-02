@@ -123,3 +123,10 @@ export const getTrailDaoId = () => {
         return 'dd304ed6-f758-4dec-8413-3d972eb08a39'
     }
 }
+
+export const ensureHttpsProtocol = (link: string) => {
+  if (!link.startsWith('http://') && !link.startsWith('https://')) {
+    return 'https://' + link;
+  }
+  return link;
+}

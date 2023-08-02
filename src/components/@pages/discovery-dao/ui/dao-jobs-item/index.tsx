@@ -1,13 +1,32 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import UserSkill from 'ui/UserSkill/UserSkill';
 import css from './dao-jobs-item.module.scss';
-import { OpportunityResponse } from '@samudai_xyz/gateway-consumer-types';
+import { JobPayout, OpportunityResponse } from '@samudai_xyz/gateway-consumer-types';
+import { totalPayout } from 'components/payout/lib';
 
 interface DaoJobsItemProps {
-    data: OpportunityResponse;
+    data: {
+        type: string;
+        id: string;
+        title: string;
+        payout?: JobPayout[];
+        department?: string;
+        count?: number;
+        skills?: string[];
+    };
 }
 
 export const DaoJobsItem: React.FC<DaoJobsItemProps> = ({data}) => {
+    const payout = useMemo(() => {
+        const payouts = data.payout?.map(item => ({ amount: item.payout_amount, currency: item.payout_currency })) || [];
+        const payout = Object.entries(totalPayout(payouts)).map(([currency, value]) => ({ currency, value }));
+
+        if (payout.length <= 1)
+            return [{ currency: `${payout[0]?.currency || ''}`, value: `${payout[0]?.value || 0}` }];
+
+        return payout;
+    }, [data]);
+    
     return (
         <div className={css.root}>
             <div className={css.head}>
@@ -21,12 +40,15 @@ export const DaoJobsItem: React.FC<DaoJobsItemProps> = ({data}) => {
             <div className={css.body}>
                 <div className={css.body_item}>
                     <p className={css.body_label}>Payout</p>
-                    <p className={css.body_value}>{data.payout?.[0]?.payout_amount} {data.payout?.[0]?.payout_currency?.name}</p>
+                    {payout.map(item => (
+                        <p className={css.body_value}>{item.value} {item.currency}</p>
+                    ))}
+                    {/* <p className={css.body_value}>{data.payout?.[0]?.payout_amount} {data.payout?.[0]?.payout_currency?.name}</p> */}
                 </div>
 
                 <div className={css.body_item}>
-                    <p className={css.body_label}>People required</p>
-                    <p className={css.body_value}>{data.req_people_count}</p>
+                    <p className={css.body_label}>{data.type === 'job' ? 'People required' : 'Winners'}</p>
+                    <p className={css.body_value}>{data.count}</p>
                 </div>
                 
                 {/* <div className={css.body_item}>
@@ -37,7 +59,7 @@ export const DaoJobsItem: React.FC<DaoJobsItemProps> = ({data}) => {
 
             <div className={css.tags}>
                 <ul className={css.tags_list}>
-                    {data.skills.map((item) => (
+                    {data.skills?.map((item) => (
                         <li className={css.tags_item} key={item}>
                             <UserSkill 
                                 skill={item}

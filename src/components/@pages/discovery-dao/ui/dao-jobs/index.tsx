@@ -65,7 +65,7 @@ export const DaoJobs: React.FC<DaoJobsProps> = (props) => {
                             alt="icon"
                         />
                         <p className={css.empty_text}>
-                            {daoData?.name} has no active jobs.
+                            {daoData?.name} has no active jobs/bounties.
                         </p>
                         {isMember && (
                             <Button 
@@ -73,7 +73,7 @@ export const DaoJobs: React.FC<DaoJobsProps> = (props) => {
                                 color="orange-outlined"
                                 onClick={() => navigate('/jobs/tasks')}
                             >
-                                <span>Create a Job</span>
+                                <span>Create a Job/Bounty</span>
                             </Button>
                         )}
                     </div>
@@ -82,7 +82,7 @@ export const DaoJobs: React.FC<DaoJobsProps> = (props) => {
                 {!!jobsList.length && (
                     <ul className={css.list}>
                         {jobsList.slice(0,2).map((item) => (
-                            <li className={css.list_item} key={item.job_id}>
+                            <li className={css.list_item} key={item.id}>
                                 <DaoJobsItem data={item} />
                             </li>
                         ))}
@@ -94,7 +94,7 @@ export const DaoJobs: React.FC<DaoJobsProps> = (props) => {
                     <PopupTitle className={css.popup_title} title='Recent Jobs' icon="/img/icons/magnifier.png" />
                     <ul className={clsx(css.list, css.popup_list)}>
                         {jobsList.map((item) => (
-                            <li className={css.list_item} key={item.job_id}>
+                            <li className={css.list_item} key={item.id}>
                                 <DaoJobsItem data={item} />
                             </li>
                         ))}

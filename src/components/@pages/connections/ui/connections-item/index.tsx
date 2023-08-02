@@ -35,7 +35,8 @@ export const ConnectionsItem: React.FC<ConnectionsItemProps> = ({
     }>();
     const navigate = useNavigate();
 
-    const handleAccept = () => {
+    const handleAccept = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+        e.stopPropagation();
         const oldData = [...memberRequests];
         setData?.([...memberRequests.filter((member) => member.member_id !== data.member_id)]);
         acceptConnection(data.member_id).catch(() => {

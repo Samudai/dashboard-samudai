@@ -164,6 +164,7 @@ function TasksBoardPersonalWrapper({
                                                 shaking={null}
                                                 cancelShaking={() => {}}
                                                 fields={['department', 'person']}
+                                                personal
                                             />
                                         )}
                                         renderCreator={(columnId) => (

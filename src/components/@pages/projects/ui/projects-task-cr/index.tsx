@@ -419,7 +419,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                     </div>
                 )}
 
-                {personal && (
+                {/* {personal && (
                     <div className={css.creator_members}>
                         <div className={css.creator_members_col}>
                             <ProjectsMember
@@ -432,7 +432,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                             />
                         </div>
                     </div>
-                )}
+                )} */}
 
                 <div className={css.creator_description}>
                     <h3 className={css.creator_description_title}>Description</h3>

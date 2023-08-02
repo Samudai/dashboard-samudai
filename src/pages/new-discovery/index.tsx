@@ -102,6 +102,8 @@ const Discovery: React.FC = () => {
         return <DiscoveryLoadState role={role} />;
     }
 
+    console.log()
+
     return (
         <div className={css.discovery} data-analytics-page={'discovery_' + role}>
             <Head
@@ -128,7 +130,7 @@ const Discovery: React.FC = () => {
                     </div>
 
                     <Input
-                        placeholder="Search Job"
+                        placeholder={`Search ${role === 'dao' ? 'DAO' : 'Contributor'}`}
                         value={filter.search}
                         onChange={(ev) => setFilter({ search: ev.target.value })}
                         className={css.search}

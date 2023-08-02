@@ -11,6 +11,9 @@ import { Skeleton } from 'components/new-skeleton';
 import Button from 'ui/@buttons/Button/Button';
 import { Stars } from 'ui/stars';
 import css from './profile-rating.module.scss';
+import Popup from 'components/@popups/components/Popup/Popup';
+import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
+import Sprite from 'components/sprite';
 
 export const ProfileRating = () => {
     const { reviewList, isMyProfile, isLoading } = useFetchReviews();
@@ -18,6 +21,7 @@ export const ProfileRating = () => {
     const navigate = useNavigate();
     const activeDao = useTypedSelector(selectActiveDao);
     const reviewAdd = usePopup();
+    const reviewsModal = usePopup();
 
     const overallRating = useMemo(() => {
         if (!reviewList.length) return null;
@@ -100,6 +104,12 @@ export const ProfileRating = () => {
             <div className={css.addbtn_container}>
                 <h3 className={css.title}>Overall Rating</h3>
                 {!isMyProfile && <Button onClick={reviewAdd.open}>Add Review</Button>}
+                <button
+                    className={css.head_link}
+                    onClick={() => reviewList.length && reviewsModal.open()}
+                >
+                    <Sprite url="/img/sprite.svg#arrow-send" />
+                </button>
             </div>
 
             <div className={css.content}>
@@ -141,6 +151,40 @@ export const ProfileRating = () => {
             </div>
             <PopupBox active={reviewAdd.active} onClose={reviewAdd.toggle}>
                 <ReviewsAddPopup onClose={reviewAdd.close} user />
+            </PopupBox>
+            <PopupBox active={reviewsModal.active} onClose={reviewsModal.toggle}>
+                <Popup className={css.popup_root}>
+                    <PopupTitle
+                        className={css.popup_title}
+                        title="Reviews"
+                        icon="/img/icons/file.png"
+                    />
+                    {reviewList.map((item) => (
+                        <div className={css.item} style={{ width: '100%' }} key={item.id}>
+                            <div className={css.item_head}>
+                                <div className={css.item_picture}>
+                                    <img
+                                        src={item.profile_picture || '/img/icons/user-2.png'}
+                                        alt="avatar"
+                                        className="img-cover"
+                                    />
+                                </div>
+
+                                <h5 className={css.item_name}>{item.name}</h5>
+
+                                <Stars
+                                    className={css.item_stars}
+                                    rate={item.rating}
+                                    colorActive="#E6CCFF"
+                                />
+                            </div>
+
+                            <p className={css.item_text}>{item.content}</p>
+
+                            {/* <Sprite className={css.item_note} url="/img/sprite.svg#note" /> */}
+                        </div>
+                    ))}
+                </Popup>
             </PopupBox>
         </div>
     );

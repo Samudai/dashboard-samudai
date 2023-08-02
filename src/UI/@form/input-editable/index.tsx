@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 import Sprite from 'components/sprite';
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Input from '../Input/Input';
 import css from './input-editable.module.scss';
 import isURL from 'validator/lib/isURL';
@@ -30,6 +30,10 @@ export const InputEditable: React.FC<InputEditableProps> = ({
         onChange(localValue);
         setIsEditable(false);
     }
+
+    useEffect(() => {
+        setLocalValue(input);
+    }, [input])
 
     return (
         <div className={clsx(css.root, !isEditable && css.rootReadonly)}>
