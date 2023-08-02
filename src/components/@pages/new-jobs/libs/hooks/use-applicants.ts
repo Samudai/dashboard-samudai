@@ -169,7 +169,7 @@ export const useApplicants = (noFetch?: boolean) => {
           if (res.data && !!res.data.length) {
             res.data.forEach((item: any) => {
               if (item?.opportunities) {
-                newOpportunites.push(...item?.opportunities);
+                item?.opportunities && newOpportunites.push(...item?.opportunities);
               }
             })
           }

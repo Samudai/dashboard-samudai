@@ -93,7 +93,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
             </div>
 
             <ul className={css.list}>
-                {currNotifications.map((notification) => (
+                {[...currNotifications].map((notification) => (
                     <li 
                         className={css.list_item}
                         key={notification.notificationId}

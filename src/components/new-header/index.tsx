@@ -326,7 +326,7 @@ const Header: React.FC = () => {
                     >
                         <HeaderUser />
                         {memberType === 'contributor' 
-                        && currLink?.groupName !== 'Account'
+                        && activeLink?.groupName !== 'Account'
                         && (contributorProgress === 1 || contributorProgress === 2)
                         && !trialDashboard
                         && (

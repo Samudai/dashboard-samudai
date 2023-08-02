@@ -20,13 +20,15 @@ const FeedSoon: React.FC<FeedSoonProps> = ({ onClose }) => {
                 <img src="/img/icons/stars.png" alt="stars" />
             </p>
             <div className={css.feed_box}>
-                <FeedSkeleton className={css.feed_skeleton} />
+                <img src="/img/feeds.png" alt="stars" />
+                {/* <FeedSkeleton className={css.feed_skeleton} /> */}
             </div>
             <ul className={css.feed_list}>
                 {feedData.map((item, id) => (
                     <li className={css.feed_item} key={id}>
                         <div className={css.feed_item_content}>
-                            <MarkIcon className={css.feed_item_markIcon} />
+                            {/* <MarkIcon className={css.feed_item_markIcon} /> */}
+                            <img src={`/img/icons/${item.icon}`} alt="stars" className={css.feed_item_markIcon} />
                             <p className={css.feed_item_text}>{item.text}</p>
                         </div>
                     </li>
