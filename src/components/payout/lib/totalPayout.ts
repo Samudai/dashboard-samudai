@@ -1,6 +1,13 @@
+import { PayoutCurrency } from "@samudai_xyz/gateway-consumer-types";
 import { IPayout } from "../types";
 
-export const totalPayout = (payout: IPayout[]) => {
+interface CustomPayout {
+  amount: string | number;
+  currency: PayoutCurrency;
+  [key: string]: any;
+}
+
+export const totalPayout = (payout: CustomPayout[]) => {
     const total: Record<string, number> = {};
 
     for(let { currency, amount } of payout) {

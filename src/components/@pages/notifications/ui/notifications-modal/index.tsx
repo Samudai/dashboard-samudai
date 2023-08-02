@@ -56,6 +56,8 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
         })
     }, [notifications, tabs]);
 
+    console.log(currNotifications)
+
     return (
         <div className={css.root}>
             <div className={css.head}>
@@ -93,10 +95,10 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
             </div>
 
             <ul className={css.list}>
-                {currNotifications.map((notification) => (
+                {[...currNotifications].map((notification, index) => (
                     <li 
                         className={css.list_item}
-                        key={notification.notificationId}
+                        key={index}
                         onClick={() => 
                             !!notification.notificationContent.metaData?.redirect_link
                             && navigate(notification.notificationContent.metaData?.redirect_link)

@@ -10,12 +10,15 @@ interface OnboardingCarouselProps {
 
 export const OnboardingCarousel: React.FC<OnboardingCarouselProps> = ({ items }) => {
     const [activeIndex, setActiveIndex] = useState(0);
+    const [intervalId, setIntervalId] = useState<NodeJS.Timeout | null>(null);
 
     const onClickPrev = () => {
         setActiveIndex((index) => {
             if (index === 0) return items.length - 1;
             else return index - 1;
         });
+        stopAutoScroll();
+        startAutoScroll();
     };
 
     const onClickNext = () => {
@@ -23,15 +26,32 @@ export const OnboardingCarousel: React.FC<OnboardingCarouselProps> = ({ items })
             if (index === items.length - 1) return 0;
             else return index + 1;
         });
+        stopAutoScroll();
+        startAutoScroll();
+    };
+
+    const startAutoScroll = () => {
+        const interval = setInterval(() => {
+            setActiveIndex((index) => {
+                if (index === items.length - 1) return 0;
+                else return index + 1;
+            });
+        }, 4000);
+        setIntervalId(interval);
+    };
+
+    const stopAutoScroll = () => {
+        if (intervalId) {
+            clearInterval(intervalId);
+            setIntervalId(null);
+        }
     };
 
     useEffect(() => {
-        const interval = setInterval(() => {
-            onClickNext();
-        }, 4000);
+        startAutoScroll();
 
         return () => {
-            clearInterval(interval);
+            stopAutoScroll();
         };
     }, []);
 
