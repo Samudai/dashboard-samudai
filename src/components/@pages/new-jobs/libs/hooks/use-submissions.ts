@@ -158,7 +158,7 @@ export const useSubmissions = (noFetch?: boolean) => {
           const newBounties: BountyResponse[] = [];
           if (res.data && !!res.data.length) {
             res.data.forEach((item: any) => {
-              newBounties.push(...item?.bounty);
+              item?.bounty && newBounties.push(...item?.bounty);
             })
           }
           setBountyList(newBounties.sort(function(a,b){

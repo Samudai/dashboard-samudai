@@ -117,7 +117,7 @@ export const DaoInformation: React.FC<DaoInformationProps> = (props) => {
                         {!isMember && (
                             <button className={css.aboutUsBtn} onClick={handlePocContact}>
                                 <span className={css.aboutUsBtn_img}>
-                                    <img src="/img/icons/user-4.png" alt="user" className="img-cover" />
+                                    <img src={daoData?.poc_member?.profile_picture || "/img/icons/user-4.png"} alt="user" className="img-cover" />
                                 </span>
 
                                 <span className={css.aboutUsBtn_text}>Get to know us</span>
@@ -136,7 +136,7 @@ export const DaoInformation: React.FC<DaoInformationProps> = (props) => {
                 <div className={css.controls}>
                     <button className={css.aboutUsBtn} onClick={handlePocContact}>
                         <span className={css.aboutUsBtn_img}>
-                            <img src="/img/icons/user-4.png" alt="user" className="img-cover" />
+                            <img src={daoData?.poc_member?.profile_picture || "/img/icons/user-4.png"} alt="user" className="img-cover" />
                         </span>
 
                         <span className={css.aboutUsBtn_text}>Get to know us</span>

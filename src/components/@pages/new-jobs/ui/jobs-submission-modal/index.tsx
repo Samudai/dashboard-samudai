@@ -12,7 +12,7 @@ import { BountyResponse, JobsEnums, Submission } from '@samudai_xyz/gateway-cons
 import { useSubmissions } from '../../libs/hooks';
 import { indexes } from 'components/@pages/projects/ui/projects-post-job/components/job-card';
 import sideBarCss from 'components/new-sidebar/ui/sidebar-daos/sidebar-daos.module.scss'
-import { getInitial } from 'utils/utils';
+import { ensureHttpsProtocol, getInitial } from 'utils/utils';
 import clsx from 'clsx';
 import { Editor, deserialize } from 'components/editor';
 import sendNotification from 'utils/notification/sendNotification';
@@ -102,7 +102,7 @@ export const JobsSubmissionModal: React.FC<JobsSubmissionModalProps> = ({
                                             className="img-cover"
                                         />
                                     </div>
-                                    <p className={css.profile_name}>{data.member_details?.name}</p>
+                                    <p className={css.profile_name}>{data?.member_details?.name}</p>
                                 </div>
                             </div>
                             <div className={css.submission_col}>
@@ -119,8 +119,8 @@ export const JobsSubmissionModal: React.FC<JobsSubmissionModalProps> = ({
 
                     <div className={css.submission_item}>
                         <h4 className={css.submission_subtitle}>Link to the Project</h4>
-                        <a className={css.link} href="/" target="_blank">
-                            <span>{data.file}</span>
+                        <a className={css.link} href={data?.file && ensureHttpsProtocol(data?.file)} target="_blank" rel="noreferrer">
+                            <span>{data?.file}</span>
                             <LinkIcon />
                         </a>
                     </div>

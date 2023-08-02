@@ -165,3 +165,23 @@
     justify-content: space-between;
     align-items: center;
 }
+
+.head_link {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+
+    svg {
+        width: 100%;
+        height: 100%;
+        stroke: $clr-gray-dark;
+    }
+}
+
+.popup_root {
+    padding: 45px 30px 30px;
+}
+
+.popup_title {
+    margin-bottom: 20px;
+}

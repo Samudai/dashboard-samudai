@@ -156,7 +156,7 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
                 />
                 <GcalIntegration
                     name="Google Calendar"
-                    icon="/img/socials/google-calendar.svg"
+                    icon="/img/icons/gcalendar.png"
                     isConnected={list.gcal.connected}
                     value={list.gcal.value}
                     contributor
