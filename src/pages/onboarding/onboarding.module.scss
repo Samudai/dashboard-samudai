@@ -267,6 +267,10 @@
         border-radius: 52px;
         background: #1f2123;
         margin-top: 40px;
+
+        &_img {
+            width: 200px;
+        }
     }
 
     &_text {
@@ -277,3 +281,33 @@
         color: #ffffff;
     }
 }
+
+.connect_message {
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+    border: 1px solid #2b2e31;
+    border-radius: 7px;
+    padding: 8px 16px;
+
+    svg {
+        width: 24px;
+        height: 24px;
+        margin-right: 16px;
+
+        [data-full],
+        [data-stroke] {
+            stroke: $clr-white;
+        }
+
+        [data-fill] {
+            fill: $clr-white;
+        }
+    }
+
+    span {
+        font: 400 14px/1.5 $lato;
+        color: $clr-white;
+    }
+}
+
