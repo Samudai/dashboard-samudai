@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
-import Select from 'react-select';
-import { Gnosis, GnosisTypes, Subdomain } from '@samudai_xyz/web3-sdk';
+import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
 import { selectAccount, selectActiveDao, selectProvider } from 'store/features/common/slice';
 import {
@@ -16,10 +14,7 @@ import {
     useUpdateSubDomainMutation,
 } from 'store/services/userProfile/userProfile';
 import { useTypedSelector } from 'hooks/useStore';
-import PaymentsCustomControl from 'components/@pages/payments/PaymentsCustomControl';
-import { IProviderList } from 'components/@pages/payments/utils/constants';
 import { GnosisChainValues, IChainList } from 'components/@pages/payments/utils/providerConstants';
-import { paymentsSelectStyles } from 'components/@pages/payments/utils/selectStyles';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import Input from 'ui/@form/Input/Input';
@@ -27,6 +22,7 @@ import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import css from './claim-subdomain-modal.module.scss';
+import { ethers } from 'ethers';
 
 interface ClaimSubdomainModalProps {
     type?: 'dao' | 'contributor';
@@ -47,9 +43,7 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
     const [checkSubdomainExists] = useLazyCheckSubdomainExistsQuery();
     const [fetchSubdomain] = useLazyFetchSubdomainInfoQuery();
     const [fetchSubdomainForMember] = useLazyFetchSubdomainInfoForMemberQuery();
-    const [addressValue, setAddressValue] = useState<{ label: string; value: string } | undefined>(
-        undefined
-    );
+    const [addressValue, setAddressValue] = useState<string>('');
     const [daoClaimed, setDaoClaimed] = useState(true);
     const [memberClaimed, setMemberClaimed] = useState(true);
     const [chain, setChain] = useState<IChainList>(GnosisChainValues[0]);
@@ -58,7 +52,6 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
 
     useEffect(() => {
         // getSafes();
-        setAddressValue(undefined);
         setSafes([]);
         const funGnosis = async () => {
             let chainId: number = await providerEth!
@@ -129,8 +122,12 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
             toast('Attention', 5000, 'Enter subdomain name', '')();
             return;
         }
-        if (!addressValue || !addressValue?.value) {
-            toast('Attention', 5000, 'Select a SAFE Address', '')();
+        if (!addressValue) {
+            toast('Attention', 5000, 'Enter a SAFE Address', '')();
+            return;
+        }
+        if (!ethers.utils.isAddress(addressValue)) {
+            toast('Attention', 5000, 'Enter a valid SAFE Address', '')();
             return;
         }
         if (daoClaimed) {
@@ -143,7 +140,7 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
                 const r = await claimSubdomainDao({
                     daoId: daoid!,
                     subdomain: `${subdomain}`,
-                    providerAddress: addressValue?.value!,
+                    providerAddress: addressValue,
                 }).unwrap();
                 if (r.data?.message === 'success') {
                     toast(
@@ -223,13 +220,13 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
 
             {type === 'dao' && (
                 <div className={css.input_container}>
-                    {/* <Input
-                        className={css.input}
-                        value={subdomain}
-                        onChange={(ev) => setSubdomain(ev.target.value)}
-                        placeholder={type === 'dao' ? 'Your DAO Name' : 'Your Name'}
-                    /> */}
-                    <Select
+                    <Input
+                        className={clsx(css.input, css.input_wallet)}
+                        value={addressValue}
+                        onChange={(ev) => setAddressValue(ev.target.value)}
+                        placeholder={'Wallet Address'}
+                    />
+                    {/* <Select
                         className={clsx(css.select)}
                         classNamePrefix="rs"
                         // defaultValue={
@@ -253,7 +250,7 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
                             setAddressValue(value as { label: string; value: string });
                         }}
                         data-analytics-click="safe_select"
-                    />
+                    /> */}
                 </div>
             )}
 
@@ -261,7 +258,7 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
                 className={css.button}
                 onClick={() => (type === 'dao' ? handleDaoClaim() : handleMemberClaim())}
             >
-                Claim Subdomain
+                Request Subdomain
             </button>
         </Popup>
     );
