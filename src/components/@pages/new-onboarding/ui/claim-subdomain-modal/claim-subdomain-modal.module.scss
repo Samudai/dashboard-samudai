@@ -39,7 +39,7 @@
 }
 
 .button {
-    max-width: 188px;
+    // max-width: 188px;
     margin: 32px auto 0;
 
     padding: 17px 28px;
@@ -54,6 +54,10 @@
     margin-top: 14px;
     margin-right: 14px;
     width: 300px;
+
+    &_wallet {
+        width: 420px !important;
+    }
 }
 
 .input_container {
