@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
-import { selectAccount, selectActiveDao, selectProvider } from 'store/features/common/slice';
+import { changeDaoSubdomainClaimed, changeMemberSubdomainClaimed, selectAccount, selectActiveDao, selectProvider } from 'store/features/common/slice';
 import {
     useClaimSubdomainDaoMutation,
     useLazyCheckSubdomainExistsQuery,
@@ -13,7 +13,7 @@ import {
     useUpdateClaimSubdomainRequestMutation,
     useUpdateSubDomainMutation,
 } from 'store/services/userProfile/userProfile';
-import { useTypedSelector } from 'hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { GnosisChainValues, IChainList } from 'components/@pages/payments/utils/providerConstants';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
@@ -49,6 +49,7 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
     const [chain, setChain] = useState<IChainList>(GnosisChainValues[0]);
     const [chainId, setChainId] = useState<number | null>(null);
     const memberId = getMemberId();
+    const dispatch = useTypedDispatch();
 
     useEffect(() => {
         // getSafes();
@@ -107,6 +108,7 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
                     'Successfully Requested',
                     'You will recieve an airdrop soon if approved'
                 )();
+                dispatch(changeMemberSubdomainClaimed({ memberSubdomainClaimed: true }));
                 onClose?.();
             } else {
                 toast('Failure', 5000, 'Something went wrong', 'False')();
@@ -149,6 +151,7 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
                         'Subdomain successfully requested',
                         'You will recieve an airdrop soon if approved'
                     )();
+                    dispatch(changeDaoSubdomainClaimed({ daoSubdomainClaimed: true }));
                     onClose?.();
                 } else {
                     toast('Failure', 5000, 'Something went wrong', 'False')();

@@ -73,12 +73,18 @@
     margin-top: 4px;
     font: 600 18px/1 $lato;
     color: $clr-white;
+    width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .item_link {
-    margin-top: 4px;
+    margin-top: 8px;
     font: 400 12px/1.25 $lato;
     color: $clr-gray-dark;
+    width: 200px;
+    word-wrap: break-word;
 }
 
 .item_text {
