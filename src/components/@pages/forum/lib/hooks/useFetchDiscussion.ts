@@ -168,7 +168,11 @@ export const useFetchDiscussion = (postId?: string) => {
                     updated_by: getMemberId(),
                 }
             }).unwrap();
-            toast('Success', 5000, 'Bookmarked successfully', '')();
+            if (pinned) {
+                toast('Success', 5000, 'Bookmarked successfully', '')();
+            } else {
+                toast('Success', 5000, 'Unbookmarked successfully', '')();
+            }
             const updatedCount = pinned ? pinnedCount + 1 : pinnedCount - 1;
             dispatch(updateBookmarkCount(updatedCount));
             const newPinnedDiscussion = pinned ? [...pinnedDiscussions, postId!] : pinnedDiscussions.filter(item => item !== postId!);
