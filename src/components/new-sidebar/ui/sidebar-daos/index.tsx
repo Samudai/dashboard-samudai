@@ -49,9 +49,14 @@ export const SidebarDaos: React.FC<SidebarDaosProps> = ({ extended, className, o
                         key={dao.id}
                         data-analytics-click={dao.name}
                     >
-                        <span className={css.daos_logo}>
-                            <span>{getInitial(dao.name)}</span>
-                        </span>
+                        {!!dao?.profilePicture
+                            ? <img src={dao.profilePicture} alt="logo" className={css.daos_image} />
+                            : (
+                                <span className={css.daos_logo}>
+                                    <span>{getInitial(dao.name)}</span> 
+                                </span>
+                            )
+                        }
                         <span className={css.daos_name}>
                             <span>{dao.name}</span>
                         </span>

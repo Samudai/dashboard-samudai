@@ -49,4 +49,14 @@
 .screen_image {
   margin-top: 16px;
   align-self: center;
+  width: 220px;
+}
+
+.screen_message {
+  max-width: 270px;
+  font: 400 14px/1.25 $lato;
+  color: $clr-gray-dark;
+  align-self: center;
+  text-align: center;
+  margin-top: 20px;
 }
