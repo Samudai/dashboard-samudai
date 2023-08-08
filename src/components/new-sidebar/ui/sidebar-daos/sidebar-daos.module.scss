@@ -71,6 +71,11 @@
         color: $clr-gray-dark;
     }
 }
+.daos_image {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+}
 .daos_name {
     flex-grow: 1;
     padding-inline: 20px 9px;

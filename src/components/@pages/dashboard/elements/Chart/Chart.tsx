@@ -60,7 +60,7 @@ const Chart: React.FC = () => {
             case 'chart-project-tasks':
                 return activeTaskData?.data.open_task_count;
             case 'chart-forums':
-                return activeForumData?.data;
+                return activeForumData?.data.active_forum_count;
             default:
                 return null;
         }

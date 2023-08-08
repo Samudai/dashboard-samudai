@@ -37,7 +37,9 @@ export interface GetActiveProjectTasksResponse {
 export interface GetActiveForumsResponse {
   message: string;
   data: {
+    active_forum_count: {
       date: string;
       value: number;
-  }[];
+    }[];
+  };
 }
