@@ -5,6 +5,7 @@ import {
   GetJobApplicantssResponse,
   GetActiveProjectTasksResponse,
   GetActiveForumsResponse,
+  GetPendingProposalsResponse,
 } from './model';
 
 require('dotenv').config();
@@ -36,6 +37,9 @@ export const daoAnalyticsApi = createApi({
     getActiveForums: builder.query<GetActiveForumsResponse, string>({
       query: (id) => `/api/dao/analytics/get/activeforum/${id}`,
     }),
+    getPendingProposals: builder.query<GetPendingProposalsResponse, string>({
+      query: (id) => `/api/dao/analytics/get/pendingproposal/${id}`,
+    }),
   }),
 });
 
@@ -45,4 +49,5 @@ export const {
   useGetJobApplicantsQuery,
   useGetActiveProjectTasksQuery,
   useGetActiveForumsQuery,
+  useGetPendingProposalsQuery,
 } = daoAnalyticsApi;

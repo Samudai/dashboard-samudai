@@ -43,3 +43,13 @@ export interface GetActiveForumsResponse {
     }[];
   };
 }
+
+export interface GetPendingProposalsResponse {
+  message: string;
+  data: {
+    pending_proposal_count: {
+      date: string;
+      value: number;
+    }[];
+  };
+}

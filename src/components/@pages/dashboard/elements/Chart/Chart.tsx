@@ -17,7 +17,7 @@ import {
     Tooltip,
 } from 'chart.js';
 import clsx from 'clsx';
-import { useGetActiveForumsQuery, useGetActiveProjectTasksQuery, useGetJobApplicantsQuery, useGetPageVisitsQuery, useLazyGetPageVisitsQuery } from 'store/services/DaoAnalytics/daoAnalytics';
+import { useGetActiveForumsQuery, useGetActiveProjectTasksQuery, useGetJobApplicantsQuery, useGetPageVisitsQuery, useGetPendingProposalsQuery, useLazyGetPageVisitsQuery } from 'store/services/DaoAnalytics/daoAnalytics';
 import useRequest from 'hooks/useRequest';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
@@ -39,6 +39,7 @@ const Chart: React.FC = () => {
     const {data: jobApplicantData} = useGetJobApplicantsQuery(daoid!, {skip: !daoid});
     const {data: activeTaskData} = useGetActiveProjectTasksQuery(daoid!, {skip: !daoid});
     const {data: activeForumData} = useGetActiveForumsQuery(daoid!, {skip: !daoid});
+    const {data: pendingProposalsData} = useGetPendingProposalsQuery(daoid!, {skip: !daoid});
     // const [pageVisitData, setPageVisitData] = useState<any[]>([]);
     const [fetchData, loading] = useRequest(async function (period: number) {
         const { data } = await axios.get<any[]>('/mockup/chart.json');
@@ -56,7 +57,7 @@ const Chart: React.FC = () => {
             case 'chart-applicants':
                 return jobApplicantData?.data.counts;
             case 'chart-proposals':
-                return [];
+                return pendingProposalsData?.data.pending_proposal_count;
             case 'chart-project-tasks':
                 return activeTaskData?.data.open_task_count;
             case 'chart-forums':
