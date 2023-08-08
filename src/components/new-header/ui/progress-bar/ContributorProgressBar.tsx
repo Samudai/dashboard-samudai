@@ -175,7 +175,7 @@ export const ContributorProgressBar: React.FC<ContributorProgressBarProps> = ({
                                         (contributorProgress as any) < 5 ? { cursor: 'default' } : {}
                                     }
                                 >
-                                    <img src="/img/icons/exclusive-nft.png" alt="mark" />
+                                    <img src="/img/icons/contributor-nft.png" alt="mark" style={{ maxWidth: '90px' }} />
                                 </button>
                             )}
                             {contributorProgress >= 6 && (
