@@ -1,5 +1,11 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import store from 'store/store';
+import {
+  GetPageVisitsResponse,
+  GetJobApplicantssResponse,
+  GetActiveProjectTasksResponse,
+  GetActiveForumsResponse,
+} from './model';
 
 require('dotenv').config();
 const jwt = localStorage.getItem('jwt');
@@ -18,10 +24,25 @@ export const daoAnalyticsApi = createApi({
   }),
   tagTypes: ['discussion', 'message'],
   endpoints: (builder) => ({
-    getPageVisits: builder.query<any, string>({
+    getPageVisits: builder.query<GetPageVisitsResponse, string>({
       query: (id) => `/api/dao/analytics/dao/${id}`,
+    }),
+    getJobApplicants: builder.query<GetJobApplicantssResponse, string>({
+      query: (id) => `/api/dao/analytics/applicantcount/${id}`,
+    }),
+    getActiveProjectTasks: builder.query<GetActiveProjectTasksResponse, string>({
+      query: (id) => `/api/dao/analytics/get/activetask/${id}`,
+    }),
+    getActiveForums: builder.query<GetActiveForumsResponse, string>({
+      query: (id) => `/api/dao/analytics/get/activeforum/${id}`,
     }),
   }),
 });
 
-export const { useLazyGetPageVisitsQuery } = daoAnalyticsApi;
+export const {
+  useLazyGetPageVisitsQuery,
+  useGetPageVisitsQuery,
+  useGetJobApplicantsQuery,
+  useGetActiveProjectTasksQuery,
+  useGetActiveForumsQuery,
+} = daoAnalyticsApi;

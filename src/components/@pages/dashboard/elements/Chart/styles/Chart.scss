@@ -6,7 +6,7 @@
 }
 .chart__tabs {
     margin-right: 24px;
-    max-width: 201px;
+    max-width: 203px;
     flex-shrink: 0;
 }
 
@@ -101,7 +101,7 @@
 .chart__box {
     flex-grow: 1;
     border-radius: inherit;
-    padding: 24px 21px 0;
+    padding: 24px 18px 0;
     position: relative;
 }
 .chart__header {
@@ -175,10 +175,10 @@
 // Active
 $modifiers: (
     chart-users: $clr-blue,
-    chart-contributors: $clr-orange,
-    chart-tokens: $clr-lavender,
-    chart-total-amount: $clr-yellow,
-    chart-expected-income: $clr-green,
+    chart-applicants: $clr-orange,
+    chart-proposals: $clr-lavender,
+    chart-project-tasks: $clr-yellow,
+    chart-forums: $clr-green,
 );
 .chart__header {
     @each $mod, $color in $modifiers {

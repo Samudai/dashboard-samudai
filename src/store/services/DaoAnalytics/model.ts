@@ -4,7 +4,7 @@ import {
   Message,
 } from '@samudai_xyz/gateway-consumer-types';
 
-export interface discussionResponse {
+export interface GetPageVisitsResponse {
   message: string;
   data: {
     analytics: {
@@ -12,4 +12,32 @@ export interface discussionResponse {
       value: number;
     }[];
   };
+}
+
+export interface GetJobApplicantssResponse {
+  message: string;
+  data: {
+    counts: {
+      date: string;
+      value: number;
+    }[];
+  };
+}
+
+export interface GetActiveProjectTasksResponse {
+  message: string;
+  data: {
+    open_task_count: {
+      date: string;
+      value: number;
+    }[];
+  };
+}
+
+export interface GetActiveForumsResponse {
+  message: string;
+  data: {
+      date: string;
+      value: number;
+  }[];
 }

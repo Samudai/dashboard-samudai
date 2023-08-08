@@ -17,7 +17,7 @@ import {
     Tooltip,
 } from 'chart.js';
 import clsx from 'clsx';
-import { useLazyGetPageVisitsQuery } from 'store/services/DaoAnalytics/daoAnalytics';
+import { useGetActiveForumsQuery, useGetActiveProjectTasksQuery, useGetJobApplicantsQuery, useGetPageVisitsQuery, useLazyGetPageVisitsQuery } from 'store/services/DaoAnalytics/daoAnalytics';
 import useRequest from 'hooks/useRequest';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
@@ -33,9 +33,13 @@ const Chart: React.FC = () => {
     const [data, setData] = useState<any[]>([]);
     const [activeTab, setActiveTab] = useState<ChartTabType>(chartTabs[0]);
     const [activePeriod, setActivePeriod] = useState<ChartPeriodType>(chartPeriod[0]);
-    const [fetchPageVisits] = useLazyGetPageVisitsQuery();
     const { daoid } = useParams();
-    const [pageVisitData, setPageVisitData] = useState<any[]>([]);
+
+    const {data: pageVisitData} = useGetPageVisitsQuery(daoid!, {skip: !daoid});
+    const {data: jobApplicantData} = useGetJobApplicantsQuery(daoid!, {skip: !daoid});
+    const {data: activeTaskData} = useGetActiveProjectTasksQuery(daoid!, {skip: !daoid});
+    const {data: activeForumData} = useGetActiveForumsQuery(daoid!, {skip: !daoid});
+    // const [pageVisitData, setPageVisitData] = useState<any[]>([]);
     const [fetchData, loading] = useRequest(async function (period: number) {
         const { data } = await axios.get<any[]>('/mockup/chart.json');
         setData(filterData(data).slice(0, period));
@@ -45,19 +49,36 @@ const Chart: React.FC = () => {
         setActiveTab(tab);
     };
 
-    const AfterPageVisit = (data: any) => {
-        console.log('analytics data', data.data.analytics);
-        setPageVisitData(data.data.analytics);
-        console.log('analytics period', activePeriod);
-    };
+    const currData = (type: string) => {
+        switch (type) {
+            case 'chart-users':
+                return pageVisitData?.data.analytics;
+            case 'chart-applicants':
+                return jobApplicantData?.data.counts;
+            case 'chart-proposals':
+                return [];
+            case 'chart-project-tasks':
+                return activeTaskData?.data.open_task_count;
+            case 'chart-forums':
+                return activeForumData?.data;
+            default:
+                return null;
+        }
+    }
 
-    useEffect(() => {
-        const fn = async () => {
-            const data = await fetchPageVisits(daoid!).unwrap();
-            setPageVisitData(data.data.analytics);
-        };
-        fn();
-    }, [daoid]);
+    // const AfterPageVisit = (data: any) => {
+    //     console.log('analytics data', data.data.analytics);
+    //     setPageVisitData(data.data.analytics);
+    //     console.log('analytics period', activePeriod);
+    // };
+
+    // useEffect(() => {
+    //     const fn = async () => {
+    //         const data = await fetchPageVisits(daoid!).unwrap();
+    //         setPageVisitData(data.data.analytics);
+    //     };
+    //     fn();
+    // }, [daoid]);
 
     useEffect(() => {
         fetchData(activePeriod.value);
@@ -76,8 +97,8 @@ const Chart: React.FC = () => {
                         tab={tab}
                         key={tab.type}
                         active={tab.type === activeTab.type}
-                        onChangeTab={() => {}}
-                        values={pageVisitData}
+                        onChangeTab={(tab) => onChangeTab(tab)}
+                        values={currData(tab.type)}
                     />
                 ))}
             </Skeleton>
@@ -113,7 +134,7 @@ const Chart: React.FC = () => {
                     </Block.Header>
                     <div className="chart__container">
                         <div className="chart__container_line">
-                            <Line values={pageVisitData} period={activePeriod} tab={activeTab} />
+                            <Line values={currData(activeTab.type) || []} period={activePeriod} tab={activeTab} />
                         </div>
                     </div>
                 </Skeleton>
