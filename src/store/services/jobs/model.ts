@@ -199,3 +199,16 @@ export interface getFavouriteBounties {
     favourite_list: BountyResponse[];
   }
 }
+
+export interface totalApplicantAndAppliedCountRequest {
+  memberId: string;
+  daoIds: string[];
+}
+
+export interface totalApplicantAndAppliedCountResponse {
+  message: string;
+  data?: {
+    appliedJobCount: number;
+    applicantCount: number;
+  }
+}

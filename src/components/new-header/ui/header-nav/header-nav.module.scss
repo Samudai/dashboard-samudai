@@ -13,6 +13,8 @@
     font: $font16;
     color: #cbcbcb;
     position: relative;
+    display: flex;
+    align-items: center;
 
     &:global(.active) {
         color: $clr-green;
@@ -33,4 +35,11 @@
 .nav_container {
     display: flex;
     justify-content: space-between;
+}
+.nav_item_count {
+    margin-left: 8px;
+    padding: 4px 6px;
+    border-radius: 100px;
+    background: #fdc087;
+    color: $clr-black;
 }

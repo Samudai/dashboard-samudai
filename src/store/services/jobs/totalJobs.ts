@@ -21,6 +21,8 @@ import {
   getSubmissionsByIdResponse,
   getSubmissionsByMemberIdResponse,
   reviewSubmissionRequest,
+  totalApplicantAndAppliedCountRequest,
+  totalApplicantAndAppliedCountResponse,
   updateApplicantStatusRequest,
   updateBountyStatusRequest,
   updateOpportunityStatusRequest
@@ -247,10 +249,17 @@ export const jobsApi = createApi({
     getJobTags: builder.query<getAllTagsResponse, void>({
       query: () => `/api/tag/list/job`,
     }),
-    CompleteJobPayout : builder.mutation<any, string>({
+    CompleteJobPayout: builder.mutation<any, string>({
       query: (id) => ({
         url: `/api/jobs/payout/complete/${id}`,
         method: 'POST',
+      }),
+    }),
+    totalApplicantAndAppliedCount: builder.mutation<totalApplicantAndAppliedCountResponse, totalApplicantAndAppliedCountRequest>({
+      query: (body) => ({
+        url: `/api/jobs/analytics/jobstats`,
+        method: 'POST',
+        body,
       }),
     }),
   }),
@@ -295,4 +304,5 @@ export const {
   useDeleteBountyMutation,
   useGetJobTagsQuery,
   useCompleteJobPayoutMutation,
+  useTotalApplicantAndAppliedCountMutation,
 } = jobsApi;
