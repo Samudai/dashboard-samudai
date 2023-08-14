@@ -94,13 +94,12 @@ const SelectMembers: React.FC<SelectMembersProps> = ({
     }
   }, [activeDAO])
 
-  console.log(list);
-
   return (
     <div className={styles.root}>
-      <h3 className={styles.suptitle}>Members</h3>
+        <h3 className={styles.suptitle}>Members</h3>
         <Select
             defaultValue={defaultOptions}
+            value={formData[id].members}
             classNamePrefix="rs"
             className={styles.selectRole}
             inputValue={search}
