@@ -95,6 +95,8 @@ export const selectRoleStyles: StylesConfig<any> = {
         ...selectStyles.valueContainer?.(base, props),
         display: 'flex',
         justifyContent: 'flex-start',
+        maxWidth: 'none',
+        marginRight: '10px',
     }),
 };
 
