@@ -61,7 +61,7 @@ export const selectStyles: StylesConfig<any> = {
     top: 'calc(100% - 22px)',
     padding: '22px 0 0',
     borderRadius: '0 0 15px 15px',
-    zIndex: 1,
+    zIndex: 999,
     width: '100%',
   }),
   menuList: () => ({

@@ -35,6 +35,11 @@ const SelectMembers: React.FC<SelectMembersProps> = ({
   formData,
 }) => {
   const [defaultOptions, setDefaultOptions] = useState<IMember[]>([]);
+  const [search, setSearch] = useState('');
+  const activeDAO = useTypedSelector(selectActiveDao);
+  const [members, setMembers] = useState<IMember[]>([] as IMember[]);
+  const [list, setList] = useState<IMember[]>([] as IMember[]);
+  const [searchDaoMember] = useLazySearchMemberByDaoQuery();
   const { daoid } = useParams();
 
   useEffect(() => {
@@ -48,22 +53,20 @@ const SelectMembers: React.FC<SelectMembersProps> = ({
     //     });
     //   }
     // });
-    setDefaultOptions(formData[id]['members']);
-  }, [defaultOptions, formData, id, daoid]);
+    setDefaultOptions([...formData[id].members]);
+  }, [formData, id, list, daoid, activeDAO]);
 
-  const [search, setSearch] = useState('');
-  const activeDAO = useTypedSelector(selectActiveDao);
-  const [list, setList] = useState<IMember[]>([] as IMember[]);
-  const [searchDaoMember] = useLazySearchMemberByDaoQuery();
   const searchDelay = useDelayedSearch(async (value: string) => {
-    const value1 = search.toLowerCase().trim();
-    if (value !== '') {
-      const res = await searchDaoMember({ daoId: activeDAO, value: value1 }).unwrap();
-      setList(res?.data || ([] as IMember[]));
+    const search = value.toLowerCase().trim();
+    if (search !== '') {
+        const v = members.filter((m) => {
+            return m.username.trim().toLowerCase().includes(search) || (m?.name && m.name.trim().toLowerCase().includes(search))
+        });
+        setList(v);
     } else {
-      setList([] as IMember[]);
+        setList(members);
     }
-  }, 200);
+  }, 0);
 
   const handleSearch = (value: string) => {
     setSearch(value);
@@ -71,7 +74,6 @@ const SelectMembers: React.FC<SelectMembersProps> = ({
   };
 
   const handleChange = (e: any) => {
-    console.log(id, e, Array.isArray(e) ? e.map((x) => x) : []);
     setFormData((prev) => ({
       ...prev,
       [id]: {
@@ -81,41 +83,53 @@ const SelectMembers: React.FC<SelectMembersProps> = ({
     }));
   };
 
+  useEffect(() => {
+    const fn = async () => {
+        const res = await searchDaoMember({ daoId: activeDAO, value: '' }).unwrap();
+        setMembers(res.data || [])
+        setList(res.data || [])
+    }
+    if (activeDAO) {
+        fn();
+    }
+  }, [activeDAO])
+
+  console.log(list);
+
   return (
     <div className={styles.root}>
       <h3 className={styles.suptitle}>Members</h3>
-      <Select
-        value={defaultOptions}
-        defaultValue={defaultOptions}
-        classNamePrefix="rs"
-        inputValue={search}
-        isMulti={true}
-        isSearchable
-        isClearable
-        onChange={handleChange}
-        onInputChange={handleSearch}
-        options={list.map((item) => ({
-          ...item,
-          value: item.member_id,
-          label: item.username,
-        }))}
-        placeholder=""
-        styles={selectRoleStyles}
-        formatOptionLabel={(user: IMember) => (
-          <div className={styles.content}>
-            <div className={styles.contentImg} data-select-avatar>
-              <img
-                src={user.profile_picture || '/img/icons/user-4.png'}
-                alt="avatar"
-                className="img-cover"
-              />
-            </div>
-            <p className={styles.contentName} data-select-name>
-              <Highlighter search={search} text={user.username} />
-            </p>
-          </div>
-        )}
-      />
+        <Select
+            defaultValue={defaultOptions}
+            classNamePrefix="rs"
+            className={styles.selectRole}
+            inputValue={search}
+            isClearable={true}
+            isMulti={true}
+            onInputChange={handleSearch}
+            onChange={handleChange}
+            options={list.map((item) => ({
+                ...item,
+                value: item.member_id,
+                label: item.username,
+            }))}
+            styles={selectRoleStyles}
+            placeholder="select members"
+            formatOptionLabel={(user: IMember) => (
+                <div className={styles.content} key={user.member_id}>
+                    <div className={styles.contentImg} data-select-avatar>
+                        <img
+                            src={user.profile_picture || '/img/icons/user-4.png'}
+                            alt="avatar"
+                            className="img-cover"
+                        />
+                    </div>
+                    <p className={styles.contentName} data-select-name>
+                        <Highlighter search={search} text={user.username} />
+                    </p>
+                </div>
+            )}
+        />
     </div>
   );
 };
