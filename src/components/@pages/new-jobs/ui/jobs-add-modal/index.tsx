@@ -383,26 +383,23 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                 };
 
                 createOpportunity(payload).then(() => {
-                    if (!daoProgress.post_a_job) {
-                        updateDaoProgress({
-                            daoId: payload.opportunity.dao_id!,
-                            itemId: ActivityEnums.DAOItems.POST_A_JOB,
-                        })
-                            .unwrap()
-                            .then(() => {
-                                dispatch(
-                                    changeDaoProgress({
-                                        daoProgress: { ...daoProgress, post_a_job: true },
-                                    })
-                                );
-                            })
-                            .catch((err) => console.log(err));
-                    }
-                    mixpanel.track('job_posted', {
-                        dao_id: payload.opportunity.dao_id!,
-                        member_id: getMemberId(),
-                        timestamp: new Date().toUTCString(),
-                    });
+
+                    // if (!daoProgress.post_a_job) {
+                    //     updateDaoProgress({
+                    //         daoId: payload.opportunity.dao_id!,
+                    //         itemId: ActivityEnums.DAOItems.POST_A_JOB,
+                    //     })
+                    //         .unwrap()
+                    //         .then(() => {
+                    //             dispatch(
+                    //                 changeDaoProgress({
+                    //                     daoProgress: { ...daoProgress, post_a_job: true },
+                    //                 })
+                    //             );
+                    //         })
+                    //         .catch((err) => console.log(err));
+                    // }
+                  
                     onClose();
                 });
             }

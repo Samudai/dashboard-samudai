@@ -153,20 +153,18 @@ export const useJobs = (noFetch?: boolean) => {
             },
             type: NotificationsEnums.SocketEventsToServiceJob.JOB_APPLICANT_SUBMITTED,
           });
-          if (!contributorProgress.apply_for_job) {
-            updateContributorProgress({memberId: getMemberId(), itemId: ActivityEnums.ContributorItems.APPLY_FOR_JOB})
-              .unwrap()
-              .then(() => {
-                  dispatch(changeContributorProgress({
-                      contributorProgress: {...contributorProgress, apply_for_job: true}
-                  }))
-                  mixpanel.track('contributor_explore_jobs', {
-                    member_id: getMemberId(),
-                    timestamp: new Date().toUTCString(),
-                  });
-              })
-              .catch((err) => console.log(err))
-          }
+
+          // if (!contributorProgress.apply_for_job) {
+          //   updateContributorProgress({memberId: getMemberId(), itemId: ActivityEnums.ContributorItems.APPLY_FOR_JOB})
+          //     .unwrap()
+          //     .then(() => {
+          //         dispatch(changeContributorProgress({
+          //             contributorProgress: {...contributorProgress, apply_for_job: true}
+          //         }))
+          //     })
+          //     .catch((err) => console.log(err))
+          // }
+
         })
         .catch(() => {
           toast('Failure', 5000, 'Failed to apply', '')();

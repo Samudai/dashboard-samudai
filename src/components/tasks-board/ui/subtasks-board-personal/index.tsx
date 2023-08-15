@@ -151,7 +151,7 @@ export const SubtasksBoardPersonal: React.FC<SubtasksBoardPersonalProps> = ({ co
                                         <Board
                                             data={item.data}
                                             onChange={handleChange.bind(null, index)}
-                                            renderElement={(item) => <Subtask data={item} />}
+                                            renderElement={(item) => <Subtask data={item} personal />}
                                             renderCreator={(columnId) => (
                                                 <Creator
                                                     columnId={columnId}

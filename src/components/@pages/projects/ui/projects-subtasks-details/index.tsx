@@ -221,7 +221,7 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
                         </div>
                     </div>
                 )}
-                {personal && (
+                {/* {personal && (
                     <div className={css.subtask_members}>
                         <div className={css.subtask_members_col}>
                             <ProjectsMember
@@ -234,7 +234,7 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
                             />
                         </div>
                     </div>
-                )}
+                )} */}
                 <div className={css.subtask_description}>
                     <h4 className={css.subtask_description_title}>Description</h4>
                     {editMode && (

@@ -1,10 +1,10 @@
-import React from 'react';
-import { NavLink, useParams } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { NavLink } from 'react-router-dom';
 import { HeaderView } from '../header-view';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { selectTrialDashboard } from 'store/features/Onboarding/slice';
-import { selectAccess, selectActiveDao } from 'store/features/common/slice';
+import { selectAccess, selectAccessList, selectActiveDao } from 'store/features/common/slice';
 import { useDaoType } from 'hooks/useDaoType';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
@@ -16,6 +16,8 @@ import { getActiveNav } from 'components/new-header/lib';
 import { useProgress } from 'hooks/use-progress';
 import { PointAnimation } from 'ui/point-animation';
 import DiscordConnectButton from 'pages/onboarding/DiscordConnectButton';
+import { useTotalApplicantAndAppliedCountMutation } from 'store/services/jobs/totalJobs';
+import { getMemberId } from 'utils/utils';
 
 interface HeaderNavProps {
     daoId: string;
@@ -25,12 +27,37 @@ interface HeaderNavProps {
 }
 
 export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links, currLink }) => {
+    const [jobStats, setJobStats] = useState({
+        applicantCount: 0,
+        appliedJobCount: 0,
+    });
     // const { daoid: currentDaoId } = useParams();
     const currentDaoId = useTypedSelector(selectActiveDao);
     const currentAccess = useTypedSelector(selectAccess);
     const daoType = useDaoType();
     const trialDashboard = useTypedSelector(selectTrialDashboard);
     const joinDaoModal = usePopup();
+    const accessList = useTypedSelector(selectAccessList);
+
+    const memberId = getMemberId();
+
+    const [getJobStats] = useTotalApplicantAndAppliedCountMutation();
+
+    useEffect(() => {
+        const job_dao_ids = Object.keys(accessList).filter(daoid => accessList[daoid]?.includes(AccessEnums.AccessType.MANAGE_DAO) ||
+             accessList[daoid]?.includes(AccessEnums.AccessType.MANAGE_JOB));
+        const fn = async () => {
+            await getJobStats({
+                memberId: getMemberId(),
+                daoIds: job_dao_ids,
+            })
+                .unwrap()
+                .then((res) => {
+                    !!res?.data && setJobStats(res.data)
+                })
+        }
+        if (!!memberId) fn();
+    }, [memberId, accessList])
 
     const { daoProgress, contributorProgress, memberType, manageDaoAccess } = useProgress();
 
@@ -73,9 +100,9 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links, c
                                             memberType === 'admin' &&
                                             manageDaoAccess &&
                                             daoProgress === 4 &&
-                                                link.name === 'Projects' && (
-                                                    <PointAnimation className={css.point} />
-                                                )
+                                            link.name === 'Projects' && (
+                                                <PointAnimation className={css.point} />
+                                            )
                                         }
                                     </NavLink>
                                 </React.Fragment>
@@ -113,6 +140,11 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links, c
                                                     <PointAnimation className={css.point} />
                                                 )
                                         }
+                                        {currLink?.groupName === 'Jobs' &&
+                                                link.name === 'Applicants' && (
+                                                    <div className={css.nav_item_count}>{jobStats.applicantCount}</div>
+                                                )
+                                        }
                                     </NavLink>
                                 )}
                                 {link.type === 'link' &&
@@ -125,21 +157,6 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links, c
                                             data-analytics-click={`header_nav_${link.name}`}
                                         >
                                             <span>{link.name}</span>
-                                            {currLink?.groupName === 'Workspace' &&
-                                                memberType === 'admin' &&
-                                                manageDaoAccess &&
-                                                daoProgress === 4 &&
-                                                    link.name === 'Projects' && (
-                                                        <PointAnimation className={css.point} />
-                                                    )
-                                            }
-                                            {currLink?.groupName === 'Discovery' &&
-                                                memberType === 'contributor' &&
-                                                contributorProgress === 3 &&
-                                                    link.name === 'Contributor' && (
-                                                        <PointAnimation className={css.point} />
-                                                    )
-                                            } 
                                         </NavLink>
                                     )}
                             </React.Fragment>

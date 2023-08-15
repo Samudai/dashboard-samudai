@@ -16,6 +16,16 @@ export type UserActivityRequest = {
     action_type?: ActivityEnums.ActionType;
 };
 
+export type EventAnalyticsPayload = {
+    type: 'GET' | 'POST';
+    endpoint: string;
+    endpointName: string;
+    data?: any;
+    response: any;
+    args?: any;
+    fulfilled: boolean;
+};
+
 const RequestType = {
     USER_ACTIVITY: 'User Activity',
 } as const;
@@ -73,5 +83,25 @@ export const sendTrackingAnalytics = async ({
         metadata: {
             payload: extras?.payload || '',
         },
+    });
+};
+
+export const sendEventAnalytics = async (data: EventAnalyticsPayload): Promise<void> => {
+    const daoId = store.getState().commonReducer.activeDao;
+    const daoName = store.getState().commonReducer.activeDaoName;
+    const memberWalletAddress = store.getState().commonReducer.member?.data?.default_wallet_address;
+    const memberUsername = store.getState().commonReducer.member?.data?.username;
+    const memberId = getMemberId();
+    const { sessionId } = JSON.parse(localStorage.getItem('session') || '{}');
+
+    window.analytics.track('User Events', {
+        dao_id: daoId,
+        member_id: memberId,
+        member_username: memberUsername,
+        member_default_wallet: memberWalletAddress,
+        dao_name: daoName,
+        session_id: sessionId,
+
+        data,
     });
 };

@@ -117,6 +117,8 @@ export const ClaimNFTModal: React.FC<ClaimNFTModalProps> = ({ onClose }) => {
             >
                 Claim NFT
             </button>
+
+            <span className={css.screen_message}>We disperse NFTs weekly to all our users. We are working on it to make it faster</span>
         </Popup>
     );
 };

@@ -45,8 +45,7 @@
 }
 
 .content {
-    overflow: hidden;
-    transition: height .2s ease-in-out;
+    height: fit-content;
 
     &_inner {
         padding-top: 36px;

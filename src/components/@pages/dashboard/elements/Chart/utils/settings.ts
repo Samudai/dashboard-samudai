@@ -24,7 +24,7 @@ export const chartTabs: ChartTabType[] = [
     icon: "#daily"
   },
   {
-    type: 'chart-contributors',
+    type: 'chart-applicants',
     name: 'Job Applicants',
     color: colors.orange,
     gradient: [
@@ -36,7 +36,7 @@ export const chartTabs: ChartTabType[] = [
     icon: '#contributors'
   },
   {
-    type: 'chart-tokens',
+    type: 'chart-proposals',
     name: 'Pending Proposals',
     color: colors.lavender,
     gradient: [
@@ -48,8 +48,8 @@ export const chartTabs: ChartTabType[] = [
     icon: '#tokens'
   },
   {
-    type: 'chart-total-amount',
-    name: 'Active Projects',
+    type: 'chart-project-tasks',
+    name: 'Active Project Tasks',
     color: colors.yellow,
     gradient: [
       { offset: 0, color: 'rgba(255, 231, 140, .5)' },
@@ -60,7 +60,7 @@ export const chartTabs: ChartTabType[] = [
     icon: '#tasks'
   },
   {
-    type: 'chart-expected-income',
+    type: 'chart-forums',
     name: 'Active Forums',
     color: colors.green,
     gradient: [

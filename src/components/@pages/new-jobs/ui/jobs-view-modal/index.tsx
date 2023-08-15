@@ -261,7 +261,7 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
 
                     <div className={css.view_item}>
                         <h4 className={css.view_subtitle}>
-                            {type === 'task' ? 'Anything you’d like to mention:' : 'Description'}
+                            {type === 'task' ? 'Anything you’d like to mention:' : 'Description*'}
                         </h4>
                         <Editor
                             value={state.description}

@@ -74,10 +74,7 @@ export const LoginComp = () => {
                                             onClick={openConnectModal}
                                             data-analytics-click="connect_web3_button"
                                         >
-                                            <img src="/img/onboarding/metamask.png" alt="icon" />
-                                            <span className={css.connect_text}>
-                                                Login with Metamask
-                                            </span>
+                                            <img className={css.connect_btn_img} src="/img/onboarding/wallet-connect.png" alt="icon" />
                                         </button>
                                     );
                                 }

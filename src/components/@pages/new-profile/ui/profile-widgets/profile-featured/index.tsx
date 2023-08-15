@@ -144,7 +144,7 @@ export const ProfileFeatured: React.FC = () => {
 
                                     <h3 className={css.item_title}>{item.about}</h3>
 
-                                    <a href={item.url} className={css.item_link}>
+                                    <a href={item.url} target='_blank' rel="noreferrer" className={css.item_link}>
                                         {item.url}
                                     </a>
                                 </div>

@@ -149,6 +149,7 @@ export interface updateBountyStatusRequest {
 
 export interface updateApplicantStatusRequest {
   jobAssociatedTaskId : string,
+  jobAssociatedProjectId: string;
   applicant: {
     job_id: string;
     member_id: string;
@@ -196,5 +197,18 @@ export interface getFavouriteBounties {
   message: string;
   data?: {
     favourite_list: BountyResponse[];
+  }
+}
+
+export interface totalApplicantAndAppliedCountRequest {
+  memberId: string;
+  daoIds: string[];
+}
+
+export interface totalApplicantAndAppliedCountResponse {
+  message: string;
+  data?: {
+    appliedJobCount: number;
+    applicantCount: number;
   }
 }

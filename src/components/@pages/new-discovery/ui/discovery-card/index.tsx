@@ -19,7 +19,7 @@ import { getAbbr } from 'utils/getAbbr';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
 import sendNotification from 'utils/notification/sendNotification';
 import { toast } from 'utils/toast';
-import { getMemberId } from 'utils/utils';
+import { ensureHttpsProtocol, getMemberId } from 'utils/utils';
 import css from './discovery-card.module.scss';
 import Sprite from 'components/sprite';
 import { changeContributorProgress, selectContributorProgress } from 'store/features/common/slice';
@@ -344,21 +344,23 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                                         : { cursor: 'default' }
                                 }
                                 onClick={(e) => {
+                                    e.stopPropagation()
                                     if (trialDashboard) {
                                         discordModal.open()
                                     }
                                     else if (type === 'contributor' && isMember === ContributorStatus.NOT_CONNECTED) {
                                         connectionModal.open()
                                     }
+
                                     else if (type === 'dao' && isMember === DaoStatus.NOT_JOINED) {
                                         mixpanel.track('join_dao_clicked', {
                                             dao_id: id,
                                             member_id: getMemberId(),
                                             timestamp: new Date().toUTCString(),
                                         });
-                                        joinDaoLink && navigate(joinDaoLink);
+                                        window.open(ensureHttpsProtocol(joinDaoLink), '_blank');
+
                                     }
-                                    e.stopPropagation()
                                 }}
                                 disabled={type === 'dao' && !joinDaoLink && isMember === DaoStatus.NOT_JOINED}
                                 data-analytics-click={buttonName + '_button'}
