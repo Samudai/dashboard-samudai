@@ -17,6 +17,7 @@ import Popup from 'components/@popups/components/Popup/Popup';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import css from './claim-nft-modal.module.scss';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
 
 interface ClaimNFTModalProps {
     onClose?: () => void;
@@ -67,6 +68,14 @@ export const ClaimNFTModal: React.FC<ClaimNFTModalProps> = ({ onClose }) => {
                                     },
                                 })
                             );
+                            mixpanel.track('contributor_nft_claim', {
+                                member_id: getMemberId(),
+                                timestamp: new Date().toUTCString(),
+                            });
+                            mixpanel.track('contributor_onboarding_finish', {
+                                member_id: getMemberId(),
+                                timestamp: new Date().toUTCString(),
+                            });
                         })
                         .catch((err) => console.log(err));
                 }

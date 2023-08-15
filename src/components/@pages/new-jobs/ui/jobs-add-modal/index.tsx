@@ -53,6 +53,7 @@ import viewModalCss from '../jobs-view-modal/jobs-view-modal.module.scss';
 import css from './jobs-add-modal.module.scss';
 import SetupWallet from 'components/@pages/payments/SetupWallet';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
 
 interface JobsAddModalProps {
     type: 'task' | 'bounty';
@@ -397,6 +398,11 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                             })
                             .catch((err) => console.log(err));
                     }
+                    mixpanel.track('job_posted', {
+                        dao_id: payload.opportunity.dao_id!,
+                        member_id: getMemberId(),
+                        timestamp: new Date().toUTCString(),
+                    });
                     onClose();
                 });
             }
@@ -464,8 +470,14 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                         tags: [],
                     },
                 };
-
-                createBounty(payload).then(() => onClose());
+                createBounty(payload).then(() => {
+                    mixpanel.track('job_posted', {
+                        dao_id: payload.bounty.dao_id!,
+                        member_id: getMemberId(),
+                        timestamp: new Date().toUTCString(),
+                    });
+                    onClose();
+                });
             }
         }
     };

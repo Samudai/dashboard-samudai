@@ -42,6 +42,10 @@ const Invite: React.FC<IProps> = ({ onClose, code, count }) => {
                 dispatch(changeContributorProgress({
                     contributorProgress: {...contributorProgress, invite_members: true}
                 }))
+                mixpanel.track('contributor_invite_friend', {
+                  member_id: getMemberId(),
+                  timestamp: new Date().toUTCString(),
+                });
             })
             .catch((err) => console.log(err))
     }

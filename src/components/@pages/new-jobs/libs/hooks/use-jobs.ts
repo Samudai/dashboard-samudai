@@ -16,6 +16,7 @@ import sendNotification from "utils/notification/sendNotification";
 import { toast } from "utils/toast";
 import { getMemberId } from "utils/utils";
 import { JobsFilterInputs } from "../../ui/types";
+import mixpanel from 'utils/mixpanel/mixpanelInit';
 
 export const useJobs = (noFetch?: boolean) => {
   const [opportunities, setOpportunities] = useState<OpportunityResponse[]>([]);
@@ -159,6 +160,10 @@ export const useJobs = (noFetch?: boolean) => {
                   dispatch(changeContributorProgress({
                       contributorProgress: {...contributorProgress, apply_for_job: true}
                   }))
+                  mixpanel.track('contributor_explore_jobs', {
+                    member_id: getMemberId(),
+                    timestamp: new Date().toUTCString(),
+                  });
               })
               .catch((err) => console.log(err))
           }

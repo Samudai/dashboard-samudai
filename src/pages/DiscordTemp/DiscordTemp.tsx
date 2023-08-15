@@ -9,6 +9,7 @@ import Loader from 'components/Loader/Loader';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/pipeline-form.module.scss';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
 
 require('dotenv').config();
 
@@ -69,6 +70,10 @@ function DiscordTemp() {
             window.opener = null;
             window.open('', '_self');
             window.close();
+            mixpanel.track('contributor_discord_connect', {
+              member_id: getMemberId(),
+              timestamp: new Date().toUTCString(),
+            });
           }
         })
         .catch((err) => {
