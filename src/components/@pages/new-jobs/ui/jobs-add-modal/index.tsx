@@ -400,6 +400,12 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                     //         .catch((err) => console.log(err));
                     // }
                   
+                    mixpanel.track('job_posted', {
+                        dao_id: payload.opportunity.dao_id!,
+                        member_id: getMemberId(),
+                        timestamp: new Date().toUTCString(),
+                    });
+
                     onClose();
                 });
             }
