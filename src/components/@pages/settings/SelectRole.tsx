@@ -53,6 +53,7 @@ const SelectRole: React.FC<SelectRoleProps> = ({ roles, setFormData, id, formDat
         setSearch(value);
         searchDelay(value);
     };
+
     const handleChange = (e: any) => {
         setFormData((prev) => ({
             ...prev,
