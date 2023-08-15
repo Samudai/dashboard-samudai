@@ -19,12 +19,12 @@ export const SettingsItem: React.FC<SettingsItemProps> = ({
     // const clickRef = useClickOutside<HTMLDivElement>(() => setActive(false));
     const contentRef = useRef<HTMLDivElement>(null);
 
-    useEffect(() => {
-        const element = contentRef.current;
-        if(element) {
-            element.style.height = `${active ? element.scrollHeight : 0}px`;
-        }
-    });
+    // useEffect(() => {
+    //     const element = contentRef.current;
+    //     if(element) {
+    //         element.style.height = `${active ? element.scrollHeight : 0}px`;
+    //     }
+    // });
 
     return (
         <div 
@@ -41,14 +41,16 @@ export const SettingsItem: React.FC<SettingsItemProps> = ({
                     url="/img/sprite.svg#arrow-down" 
                 />
             </div>
-            <div 
-                className={css.content} 
-                ref={contentRef}
-            >
-                <div className={css.content_inner}>
-                    {children}
+            {active && (
+                <div 
+                    className={css.content} 
+                    ref={contentRef}
+                >
+                    <div className={css.content_inner}>
+                        {children}
+                    </div>
                 </div>
-            </div>
+            )}
         </div>
     );
 }
