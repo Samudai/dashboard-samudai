@@ -102,6 +102,6 @@ export const sendEventAnalytics = async (data: EventAnalyticsPayload): Promise<v
         dao_name: daoName,
         session_id: sessionId,
 
-        ...data,
+        data,
     });
 };
