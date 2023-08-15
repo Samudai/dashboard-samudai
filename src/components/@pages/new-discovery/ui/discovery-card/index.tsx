@@ -138,12 +138,21 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                     .unwrap()
                     .then(res => {
                         if (res.data?.connections && res.data?.connections.length >= 2) {
-                            updateContributorProgress({memberId: getMemberId(), itemId: ActivityEnums.ContributorItems.CONNECT_WITH_CONTRIBUTORS})
+                            updateContributorProgress({ memberId: getMemberId(), itemId: ActivityEnums.ContributorItems.CONNECT_WITH_CONTRIBUTORS })
                                 .unwrap()
                                 .then(() => {
                                     dispatch(changeContributorProgress({
-                                        contributorProgress: {...contributorProgress, connect_with_contributors: true}
+                                        contributorProgress: { ...contributorProgress, connect_with_contributors: true }
                                     }))
+                                    mixpanel.track('contributor_connect_with_contributors', {
+                                        member_id: getMemberId(),
+                                        timestamp: new Date().toUTCString(),
+                                    });
+                                    mixpanel.track('social_connect_request', {
+                                        member_id_1: memberId,
+                                        member_id_2: id,
+                                        timestamp: new Date().toUTCString(),
+                                    });
                                 })
                                 .catch((err) => console.log(err))
                         }
@@ -316,11 +325,11 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                             onClick={(e) => {
                                 if (type === 'dao' && isMember === DaoStatus.NOT_JOINED && !joinDaoLink)
                                     e.stopPropagation();
-                                    return toast('Attention', 3000, 'DAO is currently not looking for new participants', '')();
+                                return toast('Attention', 3000, 'DAO is currently not looking for new participants', '')();
                             }}
                             style={
                                 (isMember === DaoStatus.NOT_JOINED && !!joinDaoLink) ||
-                                isMember === ContributorStatus.NOT_CONNECTED
+                                    isMember === ContributorStatus.NOT_CONNECTED
                                     ? {}
                                     : { cursor: 'default' }
                             }
@@ -330,7 +339,7 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                                 color={buttonColor}
                                 style={
                                     (isMember === DaoStatus.NOT_JOINED && !!joinDaoLink) ||
-                                    isMember === ContributorStatus.NOT_CONNECTED
+                                        isMember === ContributorStatus.NOT_CONNECTED
                                         ? {}
                                         : { cursor: 'default' }
                                 }
@@ -342,8 +351,15 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                                     else if (type === 'contributor' && isMember === ContributorStatus.NOT_CONNECTED) {
                                         connectionModal.open()
                                     }
-                                    else if (type === 'dao' && isMember === DaoStatus.NOT_JOINED && joinDaoLink) {
+
+                                    else if (type === 'dao' && isMember === DaoStatus.NOT_JOINED) {
+                                        mixpanel.track('join_dao_clicked', {
+                                            dao_id: id,
+                                            member_id: getMemberId(),
+                                            timestamp: new Date().toUTCString(),
+                                        });
                                         window.open(ensureHttpsProtocol(joinDaoLink), '_blank');
+
                                     }
                                 }}
                                 disabled={type === 'dao' && !joinDaoLink && isMember === DaoStatus.NOT_JOINED}

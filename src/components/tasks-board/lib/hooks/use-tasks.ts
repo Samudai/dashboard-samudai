@@ -23,6 +23,7 @@ import sendNotification from 'utils/notification/sendNotification';
 import { IMember } from 'utils/types/User';
 import { getMemberId } from 'utils/utils';
 import { toast } from 'utils/toast';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
 
 export interface ITaskData extends Omit<Task, 'created_by'> {
     created_by: IMember;
@@ -214,6 +215,13 @@ export const useTasks = (project_id?: string) => {
                                 from: dropResult.source?.droppableId!,
                                 to: dropResult.destination?.droppableId!,
                             },
+                        });
+                        mixpanel.track('task_completed', {
+                            project_id: projectId,
+                            task_id: newTask?.task_id!,
+                            member_id: getMemberId(),
+                            timestamp: new Date().toUTCString(),
+                            dao_id: daoid!,
                         });
                     }
 
