@@ -358,7 +358,7 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                                             member_id: getMemberId(),
                                             timestamp: new Date().toUTCString(),
                                         });
-                                        window.open(ensureHttpsProtocol(joinDaoLink), '_blank');
+                                        window.open(ensureHttpsProtocol(joinDaoLink!), '_blank');
 
                                     }
                                 }}
