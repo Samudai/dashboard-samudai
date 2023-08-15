@@ -145,11 +145,6 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links, c
                                                     <div className={css.nav_item_count}>{jobStats.applicantCount}</div>
                                                 )
                                         }
-                                        {currLink?.groupName === 'Jobs' &&
-                                                link.name === 'Applied Job' && (
-                                                    <div className={css.nav_item_count}>{jobStats.appliedJobCount}</div>
-                                                )
-                                        }
                                     </NavLink>
                                 )}
                                 {link.type === 'link' &&

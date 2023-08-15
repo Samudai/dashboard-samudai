@@ -102,6 +102,13 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal, onNextModalS
                                 );
                                 localStorage.setItem('daoId', `${res?.data?.discord_bot}`);
                                 console.log('member does not exist', res?.data?.member?.member_id);
+                                window.analytics.identify(`${res?.data?.member?.member_id}`, {
+                                    email: res?.data?.member?.email,
+                                    id: res?.data?.member?.member_id,
+                                    name: res?.data?.member?.name,
+                                    username: res?.data?.member?.username,
+                                    wallet_address: res?.data?.member?.default_wallet_address,
+                                });
                                 if (res?.data?.goTo?.step === 2) {
                                     localStorage.setItem(
                                         'signUp',
