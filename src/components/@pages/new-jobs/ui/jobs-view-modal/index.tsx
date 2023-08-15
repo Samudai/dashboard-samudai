@@ -32,6 +32,7 @@ import usePopup from 'hooks/usePopup';
 import { selectContributorProgress } from 'store/features/common/slice';
 import sendNotification from 'utils/notification/sendNotification';
 import isURL from 'validator/lib/isURL';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
 
 interface JobsViewModalProps {
     data: OpportunityResponse & BountyResponse;
@@ -99,6 +100,12 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
 
             createApplicant(payload).then(() => {
                 onClose();
+                mixpanel.track('applied_job', {
+                    job_id: data.job_id,
+                    dao_id : data.dao_id,
+                    member_id: memberId,
+                    timestamp: new Date().toUTCString(),
+                });
                 callback?.(data.job_id);
             });
         } else {
@@ -130,6 +137,12 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
 
             createSubmission(payload).then(() => {
                 onClose();
+                mixpanel.track('applied_job', {
+                    bounty_id: data.bounty_id,
+                    dao_id: data.dao_id,
+                    member_id: memberId,
+                    timestamp: new Date().toUTCString(),
+                });
                 callback?.(data.bounty_id);
             });
         }

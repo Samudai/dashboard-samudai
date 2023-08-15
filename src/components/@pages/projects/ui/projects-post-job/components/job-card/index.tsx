@@ -29,6 +29,7 @@ import { createPayoutDef, getPositions } from 'components/payout/lib';
 import { IPayout as ITaskPayout } from 'components/payout/types';
 import { PayoutBounty, PayoutMultiple } from 'components/payout';
 import { PayoutAdd } from 'components/payout/ui/payout-add';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
 
 interface JobCardProps {
     data: ITaskJob;
@@ -187,6 +188,14 @@ export const JobCard: React.FC<JobCardProps> = ({
                     .then((res) => {
                         setIdEdit(false);
                         toast('Success', 3000, 'Job created successfully', '')();
+                        mixpanel.track('task_posted_as_job', {
+                            project_id: projectId,
+                            task_id: taskData.task_id!,
+                            job_id: res?.data?.job_id!,
+                            member_id: getMemberId(),
+                            timestamp: new Date().toUTCString(),
+                            dao_id: daoid!,
+                        });
                         sendNotification({
                             to: [daoid!],
                             for: NotificationsEnums.NotificationFor.ADMIN_MEMBER,

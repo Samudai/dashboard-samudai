@@ -20,6 +20,8 @@ import { toast } from 'utils/toast';
 import usePopup from 'hooks/usePopup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import CollaborateRequest from 'components/@popups/CollaborateRequest/CollaborateRequest';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
+import { getMemberId } from 'utils/utils';
 
 
 const Dao = () => {
@@ -30,6 +32,18 @@ const Dao = () => {
     const daoProgressStatus = useTypedSelector(selectDaoProgress);
     const access =
         useTypedSelector(selectAccessList)[daoData?.dao_id!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
+
+
+    const handleClickOnJoinDao = () => {
+        mixpanel.track('join_dao_clicked', {
+            dao_id: daoData?.dao_id,
+            member_id: getMemberId(),
+            timestamp: new Date().toUTCString(),
+        });
+        if(daoData?.join_dao_link) {
+          window.open(daoData?.join_dao_link, '_blank');
+        }    
+    }
 
     const requestCollaborateModal = usePopup();
 
@@ -89,7 +103,7 @@ const Dao = () => {
                                     className={css.joinBtn}
                                     color="green"
                                     onClick={() =>
-                                        daoData?.join_dao_link ? navigate(daoData?.join_dao_link) : {}
+                                        handleClickOnJoinDao()
                                     }
                                     disabled={!daoData?.join_dao_link}
                                     data-analytics-click="join_dao_from_discovery_btn"
