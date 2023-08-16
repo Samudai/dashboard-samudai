@@ -17,7 +17,7 @@ export function getSettingRoutes(daoid: string, memberId: string): SettingsRoute
             baseURL: `/${daoid}/settings/dao`,
             links: {
                 Profile: {
-                    path: '/profile',
+                    path: '',
                     anchors: [],
                 },
                 'Access Managment': {

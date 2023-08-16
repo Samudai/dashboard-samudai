@@ -2,9 +2,9 @@ export const getSettingsRoutes = (daoid?: string, memberId?: string): SettingsRo
   {
     name: 'DAO',
     baseUrl: '/' + daoid + '/settings/dao',
-    initial: '/profile',
+    initial: '',
     paths: {
-      Profile: '/profile',
+      Profile: '',
       'Access Managment': '/access-managment',
       // 'Token Gating': '/token-gating',
       // Payments: () => '/payments',
