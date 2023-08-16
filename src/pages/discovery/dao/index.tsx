@@ -116,7 +116,7 @@ const Dao = () => {
                         {access && (
                             <button
                                 className={css.editBtn}
-                                onClick={() => navigate(`/${daoData?.dao_id}/settings/dao/profile`)}
+                                onClick={() => navigate(`/${daoData?.dao_id}/settings/dao`)}
                                 data-analytics-click="navigate_to_dao_profile_from_discovery_btn"
                             >
                                 <Sprite url="/img/sprite.svg#edit-pen" />

@@ -101,7 +101,7 @@ const Bounty: React.FC = () => {
                                     return {
                                         currency: payout.payout_currency,
                                         value: payout.payout_amount,
-                                        icon: '/img/tokens/ethereum-blue.png',
+                                        icon: payout.payout_currency.logo_uri || '/img/tokens/ethereum-blue.png',
                                     };
                                 })}
                                 tags={bounty.skills}

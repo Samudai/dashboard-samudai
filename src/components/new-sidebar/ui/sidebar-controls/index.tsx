@@ -90,7 +90,7 @@ export const SidebarControls: React.FC<SidebarControlsProps> = ({ extended, onSh
                 </div>
                 <NavLink
                     to={(!!activeDao && accessDao?.includes(AccessEnums.AccessType.MANAGE_DAO))
-                        ? '/' + activeDao + '/settings/dao/profile'
+                        ? '/' + activeDao + '/settings/dao'
                         : '/' + getMemberId() + '/settings/contributor'}
                     className={css.controls_btn}
                     onClick={onShrinkMenu}
