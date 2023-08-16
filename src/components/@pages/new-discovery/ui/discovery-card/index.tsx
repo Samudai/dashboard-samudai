@@ -148,11 +148,6 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                                         member_id: getMemberId(),
                                         timestamp: new Date().toUTCString(),
                                     });
-                                    mixpanel.track('social_connect_request', {
-                                        member_id_1: memberId,
-                                        member_id_2: id,
-                                        timestamp: new Date().toUTCString(),
-                                    });
                                 })
                                 .catch((err) => console.log(err))
                         }
