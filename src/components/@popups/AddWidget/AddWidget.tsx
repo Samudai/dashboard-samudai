@@ -12,6 +12,8 @@ import { changeDaoProgress, selectDaoProgress } from 'store/features/common/slic
 import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import { useUpdateDaoProgressMutation } from 'store/services/Dao/dao';
 import { useParams } from 'react-router-dom';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
+import { getMemberId } from 'utils/utils';
 
 interface AddWidgetProps extends PopupShowProps {
     className?: string;
@@ -38,6 +40,11 @@ const AddWidget: React.FC<AddWidgetProps> = ({ className, active, onClose }) => 
               dispatch(changeDaoProgress({
                   daoProgress: {...daoProgress, explore_dashboard: true}
               }))
+              mixpanel.track('admin_explore_dashboard', {
+                  dao_id: daoid,
+                  member_id: getMemberId(),
+                  timestamp: new Date().toUTCString(),
+              });
           })
           .catch((err) => console.log(err))
     }
