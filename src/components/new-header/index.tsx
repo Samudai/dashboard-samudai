@@ -40,6 +40,7 @@ import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import { DaoProgressBar } from './ui/progress-bar/DaoProgressBar';
 import { ContributorProgressBar } from './ui/progress-bar/ContributorProgressBar';
 import { PointAnimation } from 'ui/point-animation';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
 
 const nav = getHeaderNav();
 const profileNav = getProfileNav();
@@ -188,6 +189,11 @@ const Header: React.FC = () => {
                                 daoProgress: { ...currDaoProgress, post_a_job: true },
                             })
                         );
+                        mixpanel.track('admin_post_a_job', {
+                            dao_id: daoid!,
+                            member_id: getMemberId(),
+                            timestamp: new Date().toUTCString(),
+                        });
                     })
                     .catch((err) => console.log(err));
             }
