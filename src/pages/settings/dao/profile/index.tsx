@@ -29,6 +29,8 @@ import Switch from 'ui/Switch/Switch';
 import { toast } from 'utils/toast';
 import { IMember } from 'utils/types/User';
 import css from './profile.module.scss';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
+import { getMemberId } from 'utils/utils';
 
 const getDefaultLinks = () => ({
     twitter: '',
@@ -176,6 +178,11 @@ const Profile: React.FC = () => {
                                         daoProgress: { ...daoProgress, complete_profile: true },
                                     })
                                 );
+                                mixpanel.track('admin_complete_profile', {
+                                    dao_id: daoid!,
+                                    member_id: getMemberId(),
+                                    timestamp: new Date().toUTCString(),
+                                });
                             })
                             .catch((err) => console.log(err));
                     }

@@ -14,7 +14,7 @@ export const daoSettingRoutes: IRoute[] = [
         access: [],
     },
     {
-        path: '/:daoid/settings/dao/profile',
+        path: '/:daoid/settings/dao',
         sidebar: true,
         component: React.lazy(() => import('pages/settings/dao/profile')),
         access: [],

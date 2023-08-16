@@ -33,6 +33,7 @@ import ShowIf from 'ui/show-if';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import css from 'scss/pages/settings-profile.module.scss';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
 
 interface ProfileProps {}
 
@@ -336,6 +337,10 @@ const Profile: React.FC<ProfileProps> = (props) => {
                                 },
                             })
                         );
+                        mixpanel.track('contributor_complete_profile', {
+                            member_id: getMemberId(),
+                            timestamp: new Date().toUTCString(),
+                        });
                     })
                     .catch((err) => console.log(err));
             }

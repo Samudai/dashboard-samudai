@@ -57,6 +57,11 @@ const InviteMembersPopUp: React.FC<IProps> = ({ onClose }) => {
                     dispatch(changeDaoProgress({
                         daoProgress: {...daoProgress, invite_members: true}
                     }))
+                    mixpanel.track('admin_invite_members', {
+                        dao_id: activeDAO!,
+                        member_id: getMemberId(),
+                        timestamp: new Date().toUTCString(),
+                    });
                 })
                 .catch((err) => console.log(err))
         }

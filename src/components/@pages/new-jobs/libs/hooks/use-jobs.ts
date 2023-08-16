@@ -16,6 +16,7 @@ import sendNotification from "utils/notification/sendNotification";
 import { toast } from "utils/toast";
 import { getMemberId } from "utils/utils";
 import { JobsFilterInputs } from "../../ui/types";
+import mixpanel from 'utils/mixpanel/mixpanelInit';
 
 export const useJobs = (noFetch?: boolean) => {
   const [opportunities, setOpportunities] = useState<OpportunityResponse[]>([]);
@@ -152,6 +153,7 @@ export const useJobs = (noFetch?: boolean) => {
             },
             type: NotificationsEnums.SocketEventsToServiceJob.JOB_APPLICANT_SUBMITTED,
           });
+
           // if (!contributorProgress.apply_for_job) {
           //   updateContributorProgress({memberId: getMemberId(), itemId: ActivityEnums.ContributorItems.APPLY_FOR_JOB})
           //     .unwrap()
@@ -162,6 +164,7 @@ export const useJobs = (noFetch?: boolean) => {
           //     })
           //     .catch((err) => console.log(err))
           // }
+
         })
         .catch(() => {
           toast('Failure', 5000, 'Failed to apply', '')();

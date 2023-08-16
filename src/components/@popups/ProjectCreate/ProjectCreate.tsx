@@ -15,6 +15,7 @@ import { updateActivity } from 'utils/activity/updateActivity';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import styles from './ProjectCreate.module.scss';
+import mixpanel from 'utils/mixpanel/mixpanelInit';
 
 
 interface ProjectCreateProps {
@@ -92,6 +93,12 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ onClose }) => {
             id: res.data.project_id,
           },
         });
+        mixpanel.track('project_created', {
+          project_id: res.data.project_id!,
+          member_id: getMemberId(),
+          timestamp: new Date().toUTCString(),
+          dao_id: activeDAO,
+        });
         getProjects(payload)
         if (!daoProgress.start_new_project) {
           updateDaoProgress({daoId: activeDAO!, itemId: ActivityEnums.DAOItems.START_NEW_PROJECT})
@@ -100,6 +107,11 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ onClose }) => {
                 dispatch(changeDaoProgress({
                     daoProgress: {...daoProgress, start_new_project: true}
                 }))
+                mixpanel.track('admin_start_new_project', {
+                  dao_id: activeDAO,
+                  member_id: getMemberId(),
+                  timestamp: new Date().toUTCString(),
+                });
             })
             .catch((err) => console.log(err))
         }
