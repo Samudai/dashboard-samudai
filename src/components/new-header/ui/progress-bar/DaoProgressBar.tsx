@@ -55,7 +55,7 @@ export const DaoProgressBar: React.FC<DaoProgressBarProps> = ({
                         <button
                             className={daoCss.progress_text}
                             onClick={() =>
-                                navigate(`/${activeDao}/settings/dao/profile`)
+                                navigate(`/${activeDao}/settings/dao`)
                             }
                             disabled={(daoProgress as any) !== 1}
                             style={

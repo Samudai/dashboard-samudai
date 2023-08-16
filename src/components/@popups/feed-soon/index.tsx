@@ -16,7 +16,7 @@ const FeedSoon: React.FC<FeedSoonProps> = ({ onClose }) => {
         <Popup className={css.feed} onClose={onClose}>
             <h3 className={css.feed_title}>Feed</h3>
             <p className={css.feed_label}>
-                <span>Cooming Soon</span>
+                <span>Coming Soon</span>
                 <img src="/img/icons/stars.png" alt="stars" />
             </p>
             <div className={css.feed_box}>
