@@ -33,6 +33,11 @@ export const CollaborationPassModal: React.FC<CollaborationPassModalProps> = ({ 
                     })
                 );
                 toast('Success', 50000, 'Successfully Claimed', '')();
+                mixpanel.track('admin_collaboration_pass_claim', {
+                    dao_id: activeDAO!,
+                    member_id: getMemberId(),
+                    timestamp: new Date().toUTCString(),
+                });
                 mixpanel.track('dao_onboarding_finish', {
                     dao_id: activeDAO!,
                     member_id: getMemberId(),

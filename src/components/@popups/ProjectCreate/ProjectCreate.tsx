@@ -107,6 +107,11 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ onClose }) => {
                 dispatch(changeDaoProgress({
                     daoProgress: {...daoProgress, start_new_project: true}
                 }))
+                mixpanel.track('admin_start_new_project', {
+                  dao_id: activeDAO,
+                  member_id: getMemberId(),
+                  timestamp: new Date().toUTCString(),
+                });
             })
             .catch((err) => console.log(err))
         }
