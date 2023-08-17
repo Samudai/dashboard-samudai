@@ -174,6 +174,11 @@ const Header: React.FC = () => {
                     dispatch(changeContributorProgress({
                         contributorProgress: {...currContributorProgress, apply_for_job: true}
                     }))
+                    mixpanel.track('contributor_apply_for_job', {
+                        dao_id: daoid!,
+                        member_id: getMemberId(),
+                        timestamp: new Date().toUTCString(),
+                    });
                 })
                 .catch((err) => console.log(err))
             }
