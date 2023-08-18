@@ -32,6 +32,7 @@ import { getMemberId, getTrailDaoId } from 'utils/utils';
 import DiscordConnectButton from './DiscordConnectButton';
 import css from './onboarding.module.scss';
 import Enables from 'pages/enables';
+import { profileImages } from 'components/@popups/MessageCreate/constants';
 
 interface Inputs {
     name: string;
@@ -99,6 +100,7 @@ const Onboarding = () => {
                 value: {
                     user: member_type,
                     name: state.name,
+                    profile_picture: profileImages[Math.floor(Math.random() * profileImages.length)]
                 },
             });
 

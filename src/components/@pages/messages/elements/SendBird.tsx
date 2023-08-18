@@ -209,10 +209,14 @@ const SendBird: React.FC = () => {
     }
 
     const sendMessage = async () => {
-        const { messageToUpdate, currentlyJoinedChannel, messages } = state;
+        const { messageToUpdate, currentlyJoinedChannel, messages, messageInputValue } = state;
+        const newMessage = messageInputValue.trim();
+        if (!newMessage) {
+            return null;
+        }
         if (messageToUpdate && currentlyJoinedChannel) {
             const userMessageUpdateParams: UserMessageUpdateParams = {
-                message: state.messageInputValue,
+                message: newMessage,
             };
             const updatedMessage = await currentlyJoinedChannel.updateUserMessage(messageToUpdate.messageId, userMessageUpdateParams)
             const messageIndex = messages.findIndex((item => item.messageId === messageToUpdate.messageId));
@@ -220,7 +224,7 @@ const SendBird: React.FC = () => {
             updateState({ ...state, messages: messages, messageInputValue: "", messageToUpdate: null });
         } else if (currentlyJoinedChannel) {
             const userMessageParams: UserMessageCreateParams = {
-                message: state.messageInputValue
+                message: newMessage
             };
             currentlyJoinedChannel.sendUserMessage(userMessageParams)
                 .onSucceeded((message) => {
@@ -288,8 +292,7 @@ const SendBird: React.FC = () => {
             const memberData = channel.members.find((member: any) => member.userId !== memberId);
             return memberData?.profileUrl || `/img/icons/user-4.png`;
         }
-        const i = (index % 8) + 1;
-        return `/img/group/group${i}.png`;
+        return channel?.coverUrl;
     }, [memberId])
 
     const renderChats = useCallback(() => {

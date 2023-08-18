@@ -7,6 +7,7 @@ import Select from 'ui/@form/Select/Select';
 import Highlighter from 'ui/Highlighter/Highlighter';
 import { cutText } from 'utils/format';
 import styles from './MessageCreate.module.scss';
+import useDelayedSearch from 'hooks/useDelayedSearch';
 
 interface SearchMemberByNameProps {
     value: string;
@@ -33,23 +34,7 @@ const SearchMemberByName: React.FC<SearchMemberByNameProps> = ({ value, setValue
         }
     };
 
-    const handleChangeValue = (e: React.ChangeEvent<HTMLInputElement>) => {
-        let value = e.target.value;
-        setValue(value);
-        if (!searchResults.length) {
-            setActiveSelect(false);
-        } else if (value.trim() && !activeSelect) {
-            setActiveSelect(true);
-        }
-    };
-
-    const handleClickSkill = (member: MemberResponse) => {
-        if (!member.member_id) return;
-        setValue(member.member_id);
-        setActiveSelect(false);
-    };
-
-    const fun = async () => {
+    const handleSearch = async (value: string) => {
         try {
             const res = await searchMember(value).unwrap();
             setSearchResults(res?.data || ([] as MemberResponse[]));
@@ -58,11 +43,38 @@ const SearchMemberByName: React.FC<SearchMemberByNameProps> = ({ value, setValue
         }
     };
 
+    const delayedSearch = useDelayedSearch((search: string) => {
+        let value = search.trim().toLowerCase();
+        handleSearch(value);
+    }, 500);
+
+    const handleChangeValue = (e: React.ChangeEvent<HTMLInputElement>) => {
+        let value = e.target.value;
+        setValue(value);
+        delayedSearch(value);
+    };
+
+    const handleClickSkill = (member: MemberResponse) => {
+        if (!member.member_id) return;
+        setValue(member?.name || member.member_id);
+        setActiveSelect(false);
+    };
+
+    // useEffect(() => {
+    //     if (!!value) {
+    //         fun();
+    //     }
+    // }, [value]);
+
     useEffect(() => {
-        if (!!value) {
-            fun();
+        if (!searchResults.length) {
+            setActiveSelect(false);
+        } else {
+            setActiveSelect(true);
         }
-    }, [value]);
+    }, [searchResults])
+
+    console.log(searchResults);
 
     return (
         <div
