@@ -97,7 +97,7 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
                 //     memberId: getMemberId(),
                 //     subdomain: `${subdomain}.samudai.eth`,
                 // }).unwrap();
-                mixpanel.track('subdomain_claimed', {
+                mixpanel.track('contributor_subdomain_claimed', {
                     member_id: getMemberId(),
                     timestamp: new Date().toUTCString(),
                     subdomain: `${subdomain}.samudai.eth`,
@@ -152,6 +152,12 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
                         'You will recieve an airdrop soon if approved'
                     )();
                     dispatch(changeDaoSubdomainClaimed({ daoSubdomainClaimed: true }));
+                    mixpanel.track('admin_subdomain_claim', {
+                        dao_id: daoid!,
+                        member_id: getMemberId(),
+                        timestamp: new Date().toUTCString(),
+                        subdomain: `${subdomain}.samudai.eth`,
+                    });
                     onClose?.();
                 } else {
                     toast('Failure', 5000, 'Something went wrong', 'False')();
