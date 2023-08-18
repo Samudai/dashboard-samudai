@@ -59,7 +59,11 @@ const initialValues: ChatCreateGroupType = {
 
 const SendBirdGroupForm: React.FC<SendBirdGroupFormProps> = ({ onClose }) => {
     const [groupType, setGroupType] = useState<GroupTypeEnum>(GroupTypeEnum.PUBLIC);
-    const [members, setMembers] = useState<Array<{ memberId: string; isAdmin: boolean }>>([]);
+    const [memberNames, setMemberNames] = useState<string[]>([]);
+    const [members, setMembers] = useState<Array<{
+        memberId: string;
+        isAdmin: boolean
+    }>>([]);
     const [defaultValues, setDefaultValues] = useState<ChatCreateGroupType>();
 
     const currMode = useTypedSelector(mode);
@@ -84,8 +88,9 @@ const SendBirdGroupForm: React.FC<SendBirdGroupFormProps> = ({ onClose }) => {
                 });
                 setMembers(activeChannel.members.map(member => ({
                     memberId: member.userId,
-                    isAdmin: member.role === Role.OPERATOR
+                    isAdmin: member.role === Role.OPERATOR,
                 })));
+                setMemberNames(activeChannel.members.map(member => member.nickname))
             }
             fn();
         }
@@ -128,6 +133,14 @@ const SendBirdGroupForm: React.FC<SendBirdGroupFormProps> = ({ onClose }) => {
             const newMembers = [...members];
             newMembers[index].memberId = value;
             return newMembers;
+        });
+    };
+
+    const handleNameChange = (value: string, index: number) => {
+        setMemberNames((members) => {
+            const newMemberNames = [...members];
+            newMemberNames[index] = value;
+            return newMemberNames;
         });
     };
 
@@ -194,8 +207,9 @@ const SendBirdGroupForm: React.FC<SendBirdGroupFormProps> = ({ onClose }) => {
                 {members.map((member, index) => (
                     <div className={styles.addWallet}>
                         <SearchMemberByName
-                            value={members[index].memberId}
-                            setValue={(value) => handleChange(value, index)}
+                            value={memberNames[index]}
+                            setValue={(value) => handleNameChange(value, index)}
+                            setMemberId={(value) => handleChange(value, index)}
                         />
                         <div className={styles.switchContainer}>
                             <PopupSubtitle className={styles.isAdmin} text="Admin" />
@@ -229,7 +243,7 @@ const SendBirdGroupForm: React.FC<SendBirdGroupFormProps> = ({ onClose }) => {
                 <Button
                     color="green"
                     onClick={() =>
-                        setMembers((members) => [...members, { memberId: '', isAdmin: false }])
+                        setMembers((members) => [...members, { memberId: '', isAdmin: false, memberName: '' }])
                     }
                     className={styles.addBtn}
                     data-analytics-click="add_wallet_button"

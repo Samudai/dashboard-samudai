@@ -34,6 +34,21 @@
     margin-left: 16px;
   }
 }
+.count {
+  position: relative;
+  &::before {
+    content: '';
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: $clr-orange;
+    position: absolute;
+    top: 0;
+    right: 0;
+    transform: translate(85%, -85%);
+  }
+}
 .messages {
   flex-grow: 1;
   display: flex;
