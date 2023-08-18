@@ -6,6 +6,12 @@ const reducers = {
     addMember: (state: MemberSliceState, { payload }: PayloadAction<MemberResponse>) => {
         state.membersDetail.push({ ...payload });
     },
+    addMembers: (state: MemberSliceState, { payload }: PayloadAction<MemberResponse[]>) => {
+        state.membersDetail = [...payload];
+    },
+    addConnectedMembers: (state: MemberSliceState, { payload }: PayloadAction<MemberResponse[]>) => {
+        state.connectedMembersDetail = [...payload];
+    },
 };
 
 export default reducers;

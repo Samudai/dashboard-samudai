@@ -246,7 +246,7 @@ const router: IRoute[] = [
         children: [
             {
                 path: '',
-                component: React.lazy(() => import('components/@pages/messages/elements/Personal')),
+                component: React.lazy(() => import('components/@pages/messages/elements/SendBird')),
                 meta: {
                     name: 'Personal Messages',
                 },

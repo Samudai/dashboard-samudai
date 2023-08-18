@@ -163,6 +163,7 @@ const ConnectWalletComp: React.FC = () => {
                         return res;
                     })
                     .then((res: any) => {
+                        localStorage.setItem('isOnboarded', !res?.data?.isOnboarded ? 'false' : 'true');
                         if (!res?.data?.isOnboarded) {
                             dispatch(changeGoTo({ goTo: res?.data?.goTo?.step }));
                             navigate('/signup');

@@ -34,6 +34,7 @@ import { settingsApi } from 'store/services/Settings/settings';
 import { jobsApi } from 'store/services/jobs/totalJobs';
 import { projectApi } from 'store/services/projects/totalProjects';
 import { EventAnalyticsPayload, sendEventAnalytics } from 'utils/activity/sendTrackingAnalytics';
+import { sendbirdApi } from './services/SendBird/sendbirdApi';
 
 require('dotenv').config();
 
@@ -110,6 +111,7 @@ const store = configureStore({
         [discoveryApi.reducerPath]: discoveryApi.reducer,
         [searchApi.reducerPath]: searchApi.reducer,
         [gifApi.reducerPath]: gifApi.reducer,
+        [sendbirdApi.reducerPath]: sendbirdApi.reducer,
     },
     middleware: (getDefaultMiddleware) =>
         getDefaultMiddleware({
@@ -133,6 +135,7 @@ const store = configureStore({
             discoveryApi.middleware,
             searchApi.middleware,
             gifApi.middleware,
+            sendbirdApi.middleware,
         ]),
     devTools: process.env.NODE_ENV !== 'production',
 });
