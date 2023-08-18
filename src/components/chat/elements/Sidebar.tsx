@@ -5,6 +5,7 @@ import Magnifier from 'ui/SVG/Magnifier';
 import Item from './Item';
 import styles from '../styles/Sidebar.module.scss';
 import CollaborationItem from './CollaborationItem';
+import SendBirdItem from './SendBirdItem';
 
 interface SidebarProps {
     title: string;
@@ -71,4 +72,4 @@ const Sidebar: React.FC<SidebarProps> = ({
     );
 };
 
-export default Object.assign(Sidebar, { Item, CollaborationItem });
+export default Object.assign(Sidebar, { Item, CollaborationItem, SendBirdItem });
