@@ -18,6 +18,7 @@ import { ChatCreateGroupType } from "components/@popups/MessageCreate/SendBirdGr
 import { selectSendbird, setSendBird } from "store/features/messages/slice";
 import { useCreateUserMutation, useLazyGetUserQuery } from "store/services/SendBird/sendbirdApi";
 import { useGetMemberByIdMutation } from "store/services/userProfile/userProfile";
+import { groupImages } from "components/@popups/MessageCreate/constants";
 
 export interface ChatStatus {
     userId: string;
@@ -199,6 +200,7 @@ export const useSendBirdChat = (userId: string) => {
                 operatorUserIds: [memberId!, ...formData.admins],
                 isDistinct: false,
                 customType: CustomType.Group,
+                coverUrl: groupImages[Math.floor(Math.random() * groupImages.length)],
             };
             const groupChannel = await sb.groupChannel.createChannel(groupChannelParams);
             await groupChannel.updateChannel({

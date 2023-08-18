@@ -50,7 +50,7 @@ export const SendBirdRequest: React.FC<SendBirdRequestProps> = ({
 
   return (
     <div className={styles.root}>
-      <div className={styles.header1}>Accept Message Request from <span>{channel.inviter?.nickname}({username})</span>?</div>
+      <div className={styles.header1}>Accept Message Request from <span>{channel.inviter?.nickname}</span>?</div>
       <div className={styles.header2}>If you accept, the chat will further be moved to the main message section.</div>
       <div className={styles.btn_container}>
         <Button

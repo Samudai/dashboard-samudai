@@ -170,7 +170,7 @@ const SendBirdGroupForm: React.FC<SendBirdGroupFormProps> = ({ onClose }) => {
                     data-analytics-click="group_description_input"
                 />
             </>
-            <>
+            {/* <>
                 <PopupSubtitle className={styles.subtitle} text="Group Type" />
                 <ul className={styles.type}>
                     {Object.values(GroupTypeEnum).map((type) => (
@@ -188,7 +188,7 @@ const SendBirdGroupForm: React.FC<SendBirdGroupFormProps> = ({ onClose }) => {
                         </li>
                     ))}
                 </ul>
-            </>
+            </> */}
             <>
                 <PopupSubtitle className={styles.subtitle} text="Group Members" />
                 {members.map((member, index) => (
