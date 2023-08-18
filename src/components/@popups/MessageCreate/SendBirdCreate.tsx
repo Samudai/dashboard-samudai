@@ -29,6 +29,7 @@ interface SendBirdCreateProps {
 const SendBirdCreate: React.FC<SendBirdCreateProps> = ({ onClose }) => {
     const [currTab, setCurrTab] = useState(TabsEnum.PERSONAL);
     const [memberId, setMemberId] = useState<string>('');
+    const [memberName, setMemberName] = useState<string>('');
     const [message, setMessage] = useInput<HTMLTextAreaElement>('');
 
     const currMode = useTypedSelector(mode);
@@ -77,7 +78,7 @@ const SendBirdCreate: React.FC<SendBirdCreateProps> = ({ onClose }) => {
 
     const createForm = (
         <>
-            <SearchMemberByName value={memberId} setValue={setMemberId} />
+            <SearchMemberByName value={memberName} setValue={setMemberName} setMemberId={setMemberId} />
             <>
                 <PopupSubtitle className={styles.subtitle} text="Message" />
                 <TextArea

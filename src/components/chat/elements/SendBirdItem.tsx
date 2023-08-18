@@ -28,6 +28,9 @@ const SendBirdItem: React.FC<SendBirdItemProps> = ({
         <div className={styles.content}>
           <h4 className={styles.contentTitle}>
             <span>{name}</span>
+            {channel.unreadMessageCount !== 0 && (
+              <div className={styles.message_count}>{channel.unreadMessageCount}</div>
+            )}
             {
               // data.verified &&
               // <VerifyIcon />

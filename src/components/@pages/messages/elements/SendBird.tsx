@@ -129,6 +129,7 @@ const SendBird: React.FC = () => {
 
     const messageHandlers = {
         onMessagesAdded: (context: any, channel: GroupChannel, messages: CommonMessage[]) => {
+            stateRef.current.currentlyJoinedChannel?.markAsRead();
             const updatedMessages = [...messages, ...stateRef.current.messages];
 
             updateState({ ...stateRef.current, messages: updatedMessages });
@@ -200,6 +201,7 @@ const SendBird: React.FC = () => {
         const collection = loadMessages(channel!, messageHandlers, onCacheResult, onApiResult);
 
         updateState({ ...state, messageCollection: collection, index: index });
+        channel!.markAsRead();
         dispatch(setActiveChannel(channel!));
     }
 
@@ -295,21 +297,37 @@ const SendBird: React.FC = () => {
         return channel?.coverUrl;
     }, [memberId])
 
-    const renderChats = useCallback(() => {
+    const conversations = useMemo(() => {
+        const { channels } = state;
         const data: GroupChannel[] = [];
-        const requestData: GroupChannel[] = [];
-        const { channels, search } = state;
         channels.forEach(channel => {
             if (channel?.data) {
                 const channelData = JSON.parse(channel.data);
-                if (channelData.find((d: any) => d.userId === memberId && d.status === StatusType.Pending)) {
-                    requestData.push(channel)
-                } else if (channelData.find((d: any) => d.userId === memberId && d.status === StatusType.Accepted)) {
+                if (channelData.find((d: any) => d.userId === memberId && d.status === StatusType.Accepted)) {
                     data.push(channel);
                 }
             }
         })
-        const currData = activeTab === 'Conversations' ? data : requestData;
+        return data;
+    }, [state, memberId])
+
+    const requests = useMemo(() => {
+        const { channels } = state;
+        const data: GroupChannel[] = [];
+        channels.forEach(channel => {
+            if (channel?.data) {
+                const channelData = JSON.parse(channel.data);
+                if (channelData.find((d: any) => d.userId === memberId && d.status === StatusType.Pending)) {
+                    data.push(channel)
+                }
+            }
+        })
+        return data;
+    }, [state, memberId])
+
+    const renderChats = useCallback(() => {
+        const { search } = state;
+        const currData = activeTab === 'Conversations' ? conversations : requests;
         return currData.length ? (
             currData
                 .filter((item) => groupName(item).toLowerCase().includes(search.trim().toLowerCase()))
@@ -326,7 +344,7 @@ const SendBird: React.FC = () => {
         ) : (
             <EmptyState />
         );
-    }, [activeTab, state, memberId]);
+    }, [activeTab, state, conversations, requests]);
 
     useEffect(() => {
         if (openMessagePopup) {
@@ -339,6 +357,7 @@ const SendBird: React.FC = () => {
     const fetchChannels = async () => {
         updateState({ ...state, initialLoading: true });
         const channels: GroupChannel[] = await loadChannels(channelHandlers)
+        console.log(channels);
         updateState({...state, channels: channels, currentlyJoinedChannel: null, messages: [], initialLoading: false})
     };
 
@@ -386,7 +405,7 @@ const SendBird: React.FC = () => {
                                     key={tab}
                                     data-analytics-click={tab}
                                 >
-                                    {tab}
+                                    <p className={(tab === Tabs.Requests && requests.length) ? styles.count : ''}>{tab}</p>
                                 </button>
                             ))}
                         </div>

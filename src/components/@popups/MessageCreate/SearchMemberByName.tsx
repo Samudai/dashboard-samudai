@@ -12,9 +12,10 @@ import useDelayedSearch from 'hooks/useDelayedSearch';
 interface SearchMemberByNameProps {
     value: string;
     setValue: (value: string) => void;
+    setMemberId: (value: string) => void;
 }
 
-const SearchMemberByName: React.FC<SearchMemberByNameProps> = ({ value, setValue }) => {
+const SearchMemberByName: React.FC<SearchMemberByNameProps> = ({ value, setValue, setMemberId }) => {
     const [searchResults, setSearchResults] = useState<MemberResponse[]>([]);
     const [activeSelect, setActiveSelect] = useState<boolean>(false);
     const wrapperRef = useRef<HTMLDivElement>(null);
@@ -57,6 +58,7 @@ const SearchMemberByName: React.FC<SearchMemberByNameProps> = ({ value, setValue
     const handleClickSkill = (member: MemberResponse) => {
         if (!member.member_id) return;
         setValue(member?.name || member.member_id);
+        setMemberId(member.member_id);
         setActiveSelect(false);
     };
 
