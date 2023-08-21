@@ -4,16 +4,10 @@ import { useScrollbar } from 'hooks/useScrollbar';
 import Popup from 'components/@popups/components/Popup/Popup';
 import CloseButton from 'ui/@buttons/Close/Close';
 import css from './assignees.module.scss';
-import { Chat } from '../chat';
 import { IMember, SubTaskResponse, TaskResponse } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
 import { useLazyGetSubTaskDetailsQuery, useLazyGetTaskDetailsQuery } from 'store/services/projects/tasks';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import { ENV } from '@pushprotocol/restapi/src/lib/constants';
-import { selectAccount } from 'store/features/common/slice';
-import * as PushAPI from '@pushprotocol/restapi';
 import { getMemberId } from 'utils/utils';
-import store from 'store/store';
-import { changeChatKey, selectChatKey } from 'store/features/chats/slice';
+import { SendBirdChat } from '../sendbird-chat';
 
 interface AssigneesProps {
     subtaskData?: SubTaskResponse;
@@ -30,11 +24,6 @@ export const Assignees: React.FC<AssigneesProps> = ({ subtaskData, taskData, onC
     const [getTaskDetails] = useLazyGetTaskDetailsQuery();
     const [getSubTaskDetails] = useLazyGetSubTaskDetailsQuery();
 
-    const dispatch = useTypedDispatch();
-    const provider = store.getState().commonReducer.provider;
-    const _signer = provider?.getSigner();
-    const account = useTypedSelector(selectAccount);
-    const pgpDecryptedPvtKey = useTypedSelector(selectChatKey);
     const memberId = getMemberId();
 
     const fetchTaskDetails = async () => {
@@ -67,40 +56,10 @@ export const Assignees: React.FC<AssigneesProps> = ({ subtaskData, taskData, onC
             });
     };
 
-    const initializePush = async (wallet: string) => {
-        const user = await PushAPI.user.get({
-            account: `eip155:${wallet}`,
-            env: ENV.PROD,
-        });
-        let newUser: PushAPI.IUser = {} as PushAPI.IUser;
-        if (!user) {
-            newUser = await PushAPI.user.create({
-                account: `eip155:${wallet}`,
-                env: ENV.PROD,
-            });
-        }
-        const newPgpDecryptedPvtKey = await PushAPI.chat.decryptPGPKey({
-            encryptedPGPPrivateKey: user ? user.encryptedPrivateKey : newUser?.encryptedPrivateKey, 
-            signer: _signer
-        });
-        dispatch(changeChatKey({ chatKey: newPgpDecryptedPvtKey }));
-        setPgpDecryptedKey(newPgpDecryptedPvtKey);
-    }
-
     useEffect(() => {
         if (taskData?.task_id) fetchTaskDetails()
         else if (subtaskData?.subtask_id) fetchSubTaskDetails()
     }, [taskData, subtaskData]);
-
-    useEffect(() => {
-        if (pgpDecryptedPvtKey) {
-            setPgpDecryptedKey(pgpDecryptedPvtKey);
-        }
-        else if (account && !pgpDecryptedKey) {
-            console.log('check')
-            initializePush(account);
-        };
-    }, [subtaskData, taskData, account]);
 
 
     return (
@@ -161,10 +120,8 @@ export const Assignees: React.FC<AssigneesProps> = ({ subtaskData, taskData, onC
                 ))}
             </ul>
             {chat && (
-                <Chat
+                <SendBirdChat
                     data={chat}
-                    pgpDecryptedPvtKey={pgpDecryptedKey}
-                    account={account}
                     onClose={() => setChat(null)}
                 />
             )}

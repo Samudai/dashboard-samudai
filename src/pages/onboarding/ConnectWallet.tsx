@@ -63,6 +63,7 @@ const ConnectWallet: React.FC = () => {
                                 })
                             );
                             localStorage.setItem('account_type', res?.data?.member_type!);
+                            localStorage.setItem('isOnboarded', !res?.data?.isOnboarded ? 'false' : 'true');
                             localStorage.setItem('access_token', Date.now().toString());
                             if (!res?.data?.isOnboarded) {
                                 sessionStorage.setItem('new', JSON.stringify(res?.data?.member));

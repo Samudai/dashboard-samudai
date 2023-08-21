@@ -62,7 +62,8 @@ export const useFetchDiscovery = (filter: DiscoveryFilterInputs) => {
         return getQueryParam({
             query: filter.search,
             tags: filter.tags,
-            open_to_collaboration: filter.open_to_collaborate ? filter.open_to_collaborate : null
+            open_to_collaboration: filter.open_to_collaborate ? filter.open_to_collaborate : null,
+            sort: filter?.daoSort,
         })
     }
 
@@ -71,7 +72,8 @@ export const useFetchDiscovery = (filter: DiscoveryFilterInputs) => {
             query: filter.search,
             tags: filter.tags,
             skills: filter.skills,
-            open_for_opportunity: filter.open_for_opportunity ? filter.open_for_opportunity : null
+            open_for_opportunity: filter.open_for_opportunity ? filter.open_for_opportunity : null,
+            sort: filter?.contributorSort,
         })
     }
 

@@ -3,11 +3,11 @@
   display: flex;
 
   + .root {
-    margin-top: 35px;
+    margin-bottom: 35px;
   }
 
   &:first-child {
-    margin-top: auto;
+    // margin-top: auto;
   }
 
   &.rootMe {
@@ -141,7 +141,7 @@
 }
 .footTime {
   margin-left: 7px;
-  font: $fontMedium;
+  font: 400 12px/1.14 $lato;
   color: rgba(#868686, 0.5);
 }
 .imageText {

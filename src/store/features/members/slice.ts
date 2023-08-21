@@ -10,5 +10,6 @@ export const memberSlice = createSlice({
 });
 
 export const membersDetail = (state: RootState) => state.members.membersDetail;
-export const { addMember } = memberSlice.actions;
+export const connectedMembersDetail = (state: RootState) => state.members.connectedMembersDetail;
+export const { addMember, addMembers, addConnectedMembers } = memberSlice.actions;
 export default memberSlice.reducer;

@@ -119,6 +119,7 @@ export interface typeOfMemberReq {
   value: {
     user: 'admin' | 'contributor';
     name: string;
+    profile_picture: string;
   };
 }
 

@@ -8,7 +8,7 @@ import {
     useDiscoveryFilter,
     useFetchDiscovery,
 } from 'components/@pages/new-discovery';
-import { DiscoverySortType } from 'components/@pages/new-discovery/types';
+import { ContributorSort, DaoSort, DiscoverySortType } from 'components/@pages/new-discovery/types';
 import { DiscoverySort } from 'components/@pages/new-discovery/ui/discovery-sort';
 import Filter from 'components/@popups/components/elements/Filter';
 import Button from 'ui/@buttons/Button/Button';
@@ -51,41 +51,12 @@ const Discovery: React.FC = () => {
         [mostActive, mostViewed]
     );
 
-    const getSortedDaoData = useMemo(() => {
-        if (role === 'dao' && !!sort.value) {
-            if (sort.value === 'members')
-                return daoData
-                    .filter((dao) => !!dao.members_count)
-                    .sort((dao1, dao2) => dao1.members_count! - dao2.members_count!);
-            if (sort.value === '-members')
-                return daoData
-                    .filter((dao) => !!dao.members_count)
-                    .sort((dao1, dao2) => dao2.members_count! - dao1.members_count!);
-        }
-        return daoData;
-    }, [sort, daoData, role]);
-
-    const getSortedMemberData = useMemo(() => {
-        if (role === 'contributor' && !!sort.value) {
-            if (sort.value === 'createdAt')
-                return memberData
-                    .filter((member) => !!member.created_at)
-                    .sort((member1, member2) => {
-                        const date1 = new Date(member1.created_at!).getTime();
-                        const date2 = new Date(member2.created_at!).getTime();
-                        return date1 - date2;
-                    });
-            if (sort.value === '-createdAt')
-                return memberData
-                    .filter((member) => !!member.created_at)
-                    .sort((member1, member2) => {
-                        const date1 = new Date(member1.created_at!).getTime();
-                        const date2 = new Date(member2.created_at!).getTime();
-                        return date2 - date1;
-                    });
-        }
-        return memberData;
-    }, [sort, memberData, role]);
+    useEffect(() => {
+        const value = sort.value;
+        role === 'dao'
+            ? setFilter({...filter, daoSort: value ? value as DaoSort : undefined})
+            : setFilter({...filter, contributorSort: value ? value as ContributorSort : undefined});
+    }, [sort])
 
     useEffect(() => {
         if (role !== 'dao' && role !== 'contributor') {
@@ -154,7 +125,7 @@ const Discovery: React.FC = () => {
                 <div className="container">
                     <ul className={css.list}>
                         {role === 'dao' &&
-                            getSortedDaoData?.map((item, id) => (
+                            daoData?.map((item, id) => (
                                 <li className={css.list_item} key={item.dao_id}>
                                     <DiscoveryCard
                                         type="dao"
@@ -174,7 +145,7 @@ const Discovery: React.FC = () => {
                             ))}
 
                         {role === 'contributor' &&
-                            getSortedMemberData.map((item, id) => (
+                            memberData.map((item, id) => (
                                 <li className={css.list_item} key={item.member_id}>
                                     <DiscoveryCard
                                         type="contributor"
