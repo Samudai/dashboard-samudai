@@ -1,4 +1,5 @@
 import { IFeeds } from "@pushprotocol/restapi";
+import { GroupChannel } from "@sendbird/chat/groupChannel";
 
 export interface IFeedsNew extends IFeeds {
   name: string;
@@ -14,6 +15,8 @@ export interface MessageSliceState {
     mode: Mode,
     reloadChats: boolean,
     activeChat?: IFeedsNew,
+    activeChannel?: GroupChannel,
+    sendbird?: any,
 };
 
 export const initialState: MessageSliceState = {

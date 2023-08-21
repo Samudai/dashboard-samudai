@@ -39,6 +39,7 @@ const StartAs: React.FC<StartAsProps> = ({ state, setState, onNextModal }) => {
         value: {
           user: state.account_type!,
           name: '',
+          profile_picture: '',
         },
       });
       console.log(res);

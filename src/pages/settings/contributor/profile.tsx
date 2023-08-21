@@ -7,6 +7,8 @@ import {
     changeContributorProgress,
     changeProfilePicture,
     selectContributorProgress,
+    selectMemberConnections,
+    setMemberData,
 } from 'store/features/common/slice';
 import { useLazyCheckUserNameQuery, useUpdateProfilePicMutation } from 'store/services/Login/login';
 import { getMemberByIdResponse } from 'store/services/userProfile/model';
@@ -82,6 +84,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
     const contributorProgress = useTypedSelector(selectContributorProgress);
     const trialDashboard = useTypedSelector(selectTrialDashboard);
     const discordModal = usePopup();
+    const connections = useTypedSelector(selectMemberConnections);
 
     const [userLinks, setUserLinks] = useState(getDefaultLinks());
     const [subDomain, setSubDomain] = useState<string>('');
@@ -318,9 +321,10 @@ const Profile: React.FC<ProfileProps> = (props) => {
 
             const res = await memberUpdate(payload).unwrap();
             setLoad(true);
-            getMemberDetails({
+            const member = await getMemberDetails({
                 member: { type: 'member_id', value: memberId },
             }).unwrap();
+            dispatch(setMemberData({ member: member.data!.member, connections: connections! }));
 
             if (!contributorProgress.complete_profile) {
                 updateContributorProgress({
