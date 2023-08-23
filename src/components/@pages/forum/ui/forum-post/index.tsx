@@ -49,7 +49,7 @@ export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = f
 
     const { membersMore } = useMemo(() => {
         return {
-            membersMore: Math.max(0, data.participants.length - 4),
+            membersMore: Math.max(0, data.participants.length - 3),
         };
     }, [data]);
 
@@ -106,7 +106,7 @@ export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = f
             <p className={css.post_date}>{dateFrom}</p>
 
             <div className={css.post_members}>
-                {data.participants.map((item) => (
+                {data.participants.slice(0,3).map((item) => (
                     <img
                         src={item.profile_picture || '/img/icons/user-4.png'}
                         key={item.member_id}
