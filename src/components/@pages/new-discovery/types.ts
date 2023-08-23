@@ -27,6 +27,5 @@ export interface DiscoveryFilterInputs {
     tags: string[];
     skills: string[];
     members: DiscoveryFilterRange[];
-    daoSort?: DaoSort;
-    contributorSort?: ContributorSort;
+    sort: DiscoverySortType;
 }

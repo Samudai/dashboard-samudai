@@ -59,3 +59,11 @@
         flex-grow: 1;
     }
 }
+.loader {
+    padding: 30px;
+
+    svg {
+        width: 30px;
+        height: 30px;
+    }
+}

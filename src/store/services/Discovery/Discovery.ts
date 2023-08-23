@@ -8,7 +8,12 @@ import {
   getMostActiveResponse, 
   DiscoveryViewRequest,
   getAllSkillsResponse,
-  getAllTagsResponse
+  getAllTagsResponse,
+  getDiscoveryTagsResponse,
+  getBulkDiscoveryDaoRequest,
+  getBulkDiscoveryMemberResponse,
+  getBulkDiscoveryDaoResponse,
+  getBulkDiscoveryMemberRequest
 } from './model';
 
 
@@ -84,6 +89,23 @@ export const discoveryApi = createApi({
     getDaoTags: builder.query<getAllTagsResponse, void>({
       query: () => `/api/dao/tag/getall`,
     }),
+    getDiscoveryTags: builder.query<getDiscoveryTagsResponse, string>({
+      query: (memberId) => `/api/discovery/fetch/tags/${memberId}`,
+    }),
+    getBulkDiscoveryDao: builder.mutation<getBulkDiscoveryDaoResponse, getBulkDiscoveryDaoRequest>({
+      query: (body) => ({
+        url: `/api/dao/getbulkdao/discovery`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    getBulkDiscoveryMember: builder.mutation<getBulkDiscoveryMemberResponse, getBulkDiscoveryMemberRequest>({
+      query: (body) => ({
+        url: `/api/member/getbulkmember/discovery`,
+        method: 'POST',
+        body,
+      }),
+    }),
   }),
 });
 
@@ -103,5 +125,8 @@ export const {
   useGetDaoTagsQuery,
   useLazyGetContributorSkillsQuery,
   useLazyGetDaoTagsQuery,
-  useLazyGetContributorTagsQuery
+  useLazyGetContributorTagsQuery,
+  useLazyGetDiscoveryTagsQuery,
+  useGetBulkDiscoveryDaoMutation,
+  useGetBulkDiscoveryMemberMutation
 } = discoveryApi;

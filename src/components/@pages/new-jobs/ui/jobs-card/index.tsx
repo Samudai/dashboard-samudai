@@ -18,6 +18,7 @@ import { EditIcon, FolderIcon, SaveIcon, TrashIcon } from '../icons';
 import css from './jobs-card.module.scss';
 import { PayoutCurrency } from 'components/payout/types';
 import sendNotification from 'utils/notification/sendNotification';
+import { toast } from 'utils/toast';
 
 
 interface JobsCardProps {
@@ -202,18 +203,19 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                     onClick={() => {
                         if (trialDashboard) discordModal.open();
                         else if(!contributorProgress.complete_profile){
-                            sendNotification({
-                                to: [memberId],
-                                for: NotificationsEnums.NotificationFor.MEMBER,
-                                from: memberId,
-                                origin: '',
-                                by: NotificationsEnums.NotificationCreatedby.MEMBER,
-                                metadata: {
-                                    id: '',
-                                    redirect_link: `/${memberId}/settings/contributor`
-                                },
-                                type: NotificationsEnums.SocketEventsToServiceContributorProfile.CONTRIBUTOR_COMPlETE_PROFILE_TO_APPLY_JOB,
-                            });
+                            // sendNotification({
+                            //     to: [memberId],
+                            //     for: NotificationsEnums.NotificationFor.MEMBER,
+                            //     from: memberId,
+                            //     origin: '',
+                            //     by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                            //     metadata: {
+                            //         id: '',
+                            //         redirect_link: `/${memberId}/settings/contributor`
+                            //     },
+                            //     type: NotificationsEnums.SocketEventsToServiceContributorProfile.CONTRIBUTOR_COMPlETE_PROFILE_TO_APPLY_JOB,
+                            // });
+                            toast('Attention', 3000, 'Please complete your profile to apply for the jobs.', '')();
                         }
                         else onApply();
                     }}

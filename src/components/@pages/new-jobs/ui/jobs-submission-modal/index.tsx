@@ -18,6 +18,7 @@ import { Editor, deserialize } from 'components/editor';
 import sendNotification from 'utils/notification/sendNotification';
 import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { getMemberId } from 'utils/utils';
+import { useNavigate } from 'react-router-dom';
 
 interface JobsSubmissionModalProps {
     bountyId: string;
@@ -33,6 +34,7 @@ export const JobsSubmissionModal: React.FC<JobsSubmissionModalProps> = ({
     const [rank, setRank] = useState<number>();
     const [description, setDescription] = useState('');
     const member_id = getMemberId();
+    const navigate = useNavigate()
 
     const {acceptSubmission, rejectSubmission} = useSubmissions();
 
@@ -94,7 +96,11 @@ export const JobsSubmissionModal: React.FC<JobsSubmissionModalProps> = ({
                         <div className={css.submission_row}>
                             <div className={css.submission_col}>
                                 <h4 className={css.submission_subtitle}>Attempted By</h4>
-                                <div className={css.profile}>
+                                <div
+                                    className={css.profile}
+                                    style={{ cursor: 'pointer' }}
+                                    onClick={() => navigate(`/${data?.member_details?.member_id}/profile`)}
+                                >
                                     <div className={css.profile_image}>
                                         <img
                                             src={data?.member_details?.profile_picture || "/img/icons/user-4.png"}
