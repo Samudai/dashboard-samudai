@@ -4,6 +4,7 @@ import css from './jobs-tabs.module.scss';
 
 interface JobTab {
     name: string;
+    value?: string;
     count?: number;
     disabled?: boolean;
 }
