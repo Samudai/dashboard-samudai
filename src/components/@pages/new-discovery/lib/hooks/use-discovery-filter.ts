@@ -8,7 +8,8 @@ const defaultFilter = {
     tags: [],
     open_to_collaborate: false,
     open_for_opportunity: false,
-    skills: []
+    skills: [],
+    sort: {name: '', value: ''},
 }
 
 export const useDiscoveryFilter = () => {

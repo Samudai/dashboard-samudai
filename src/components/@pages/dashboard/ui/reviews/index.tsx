@@ -143,7 +143,11 @@ export const Reviews: React.FC<ReviewsProps> = ({ className }) => {
                                     size={17.25}
                                 />
 
-                                {access ? (
+                                <p className={styles.preview_text}>
+                                    <span>Your DAO reviews will be shown here.</span>
+                                </p>
+
+                                {/* {access ? (
                                     <p className={styles.preview_text}>
                                         <span>Your DAO reviews will be shown here.</span>
                                     </p>
@@ -162,7 +166,7 @@ export const Reviews: React.FC<ReviewsProps> = ({ className }) => {
                                             <span>Start a Project</span>
                                         </Button>
                                     </>
-                                )}
+                                )} */}
 
                                 {/* <h2 className={styles.reviewsPreviewTitle}>Reviews</h2> */}
                                 {/* {!access && (

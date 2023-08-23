@@ -8,7 +8,6 @@ import {
     useDiscoveryFilter,
     useFetchDiscovery,
 } from 'components/@pages/new-discovery';
-import { ContributorSort, DaoSort, DiscoverySortType } from 'components/@pages/new-discovery/types';
 import { DiscoverySort } from 'components/@pages/new-discovery/ui/discovery-sort';
 import Filter from 'components/@popups/components/elements/Filter';
 import Button from 'ui/@buttons/Button/Button';
@@ -17,6 +16,7 @@ import Magnifier from 'ui/SVG/Magnifier';
 import SettingsIcon from 'ui/SVG/SettingsIcon';
 import Head from 'ui/head';
 import css from './discovery.module.scss';
+import Loader from 'components/Loader/Loader';
 
 const enum Status {
     MOST_ACTIVE = 'Most Active',
@@ -25,38 +25,29 @@ const enum Status {
 }
 
 const Discovery: React.FC = () => {
-    const [sort, setSort] = useState<DiscoverySortType>({ name: '', value: '' });
-
     const { role: roleParam, daoid } = useParams<{ role: string; daoid: string }>();
     const role = useMemo(() => roleParam?.toLowerCase() || '', [roleParam]);
     const { filter, setFilter, defaultFilter } = useDiscoveryFilter();
-    const { daoData, memberData, loading, mostActive, mostViewed } = useFetchDiscovery(filter);
+    const { daoData, memberData, loading, discoveryTags, page, setPage, setLoading } = useFetchDiscovery(filter);
 
     const navigate = useNavigate();
     const filterModal = usePopup();
 
     const getDaoStatus = useCallback(
         (daoId: string) => {
-            if (mostActive.dao === daoId) return Status.MOST_ACTIVE;
-            if (mostViewed.dao === daoId) return Status.MOST_VIEWED;
+            if (discoveryTags.mostActiveDao?.dao_id === daoId) return Status.MOST_ACTIVE;
+            if (discoveryTags.mostViewedDao?.dao_id === daoId) return Status.MOST_VIEWED;
         },
-        [mostActive, mostViewed]
+        [discoveryTags]
     );
 
     const getContributorStatus = useCallback(
         (memberId: string) => {
-            if (mostActive.contributor === memberId) return Status.MOST_ACTIVE;
-            if (mostViewed.contributor === memberId) return Status.MOST_VIEWED;
+            if (discoveryTags.mostActiveMember?.member_id === memberId) return Status.MOST_ACTIVE;
+            if (discoveryTags.mostViewedMember?.member_id === memberId) return Status.MOST_VIEWED;
         },
-        [mostActive, mostViewed]
+        [discoveryTags]
     );
-
-    useEffect(() => {
-        const value = sort.value;
-        role === 'dao'
-            ? setFilter({...filter, daoSort: value ? value as DaoSort : undefined})
-            : setFilter({...filter, contributorSort: value ? value as ContributorSort : undefined});
-    }, [sort])
 
     useEffect(() => {
         if (role !== 'dao' && role !== 'contributor') {
@@ -65,15 +56,29 @@ const Discovery: React.FC = () => {
     }, [role, daoid]);
 
     useEffect(() => {
+        setLoading(true);
         setFilter(defaultFilter);
-        setSort({ name: '', value: '' });
-    }, [role]);
+        setPage(page => ({...page, number: 1, noFetch: false, isLoading: false}))
+    }, [role])
+
+    const handleScroll = () => {
+        if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight) {
+            if (!page.isLoading && !page.noFetch) {
+                setPage((page) => ({...page, number: page.number + 1, isLoading: true}))
+            }
+        }
+    };
+
+    useEffect(() => {
+        window.addEventListener('scroll', handleScroll);
+        return () => {
+            window.removeEventListener('scroll', handleScroll);
+        };
+    }, [page]);
 
     if (loading) {
         return <DiscoveryLoadState role={role} />;
     }
-
-    console.log()
 
     return (
         <div className={css.discovery} data-analytics-page={'discovery_' + role}>
@@ -92,11 +97,9 @@ const Discovery: React.FC = () => {
                      <div className={css.sort}>
                         <DiscoverySort
                             type={role}
-                            value={sort}
-                            onChange={(sort) => setSort(sort)}
-                            onClear={() =>
-                                setSort({name: '', value: ''})
-                            }
+                            value={filter.sort}
+                            onChange={(sort) => setFilter({ sort: sort })}
+                            onClear={() => setFilter({ sort: {name: '', value: ''} })}
                         />
                     </div>
 
@@ -163,6 +166,9 @@ const Discovery: React.FC = () => {
                                 </li>
                             ))}
                     </ul>
+                    {!!page.isLoading && (
+                        <Loader removeBg className={css.loader} />
+                    )}
                 </div>
             </div>
 

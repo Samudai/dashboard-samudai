@@ -66,3 +66,42 @@ export interface getAllTagsResponse {
     tags: string[];
   };
 }
+
+export interface DiscoveryTags {
+  mostViewedDAO: DAOView[];
+  mostActiveDAO: DAOView[];
+  mostViewedContributor: MemberResponse[];
+  mostActiveContributor: MemberResponse[];
+}
+
+export interface getDiscoveryTagsResponse {
+  message: string;
+  error?: any;
+  data?: DiscoveryTags;
+}
+
+export interface getBulkDiscoveryDaoRequest {
+  daoIds: string[];
+  memberId: string;
+}
+
+export interface getBulkDiscoveryDaoResponse {
+  message: string;
+  error?: any;
+  data?: {
+    data: DAOView[];
+  };
+}
+
+export interface getBulkDiscoveryMemberRequest {
+  memberIds: string[];
+  memberId: string;
+}
+
+export interface getBulkDiscoveryMemberResponse {
+  message: string;
+  error?: any;
+  data?: {
+    data: MemberResponse[];
+  };
+}

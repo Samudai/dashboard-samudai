@@ -51,6 +51,7 @@ export const SendBirdChat: React.FC<SendBirdChatProps> = ({
 
     const messageHandlers = {
         onMessagesAdded: (context: any, channel: GroupChannel, messages: CommonMessage[]) => {
+            stateRef.current.channel?.markAsRead();
             const updatedMessages = [...messages, ...stateRef.current.messages];
 
             updateState({ ...stateRef.current, messages: updatedMessages });
