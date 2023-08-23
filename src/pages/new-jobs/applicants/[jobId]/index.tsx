@@ -5,14 +5,15 @@ import {
     JobsSubmissionModal, 
     useApplicants, 
     useSubmissions,
-    JobsChat
+    JobsChat,
+    JobsTabs
 } from 'components/@pages/new-jobs';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import usePopup from 'hooks/usePopup';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import css from './applicants-job.module.scss';
-import { OpportunityResponse,Applicant, BountyResponse, Submission } from '@samudai_xyz/gateway-consumer-types';
+import { OpportunityResponse,Applicant, BountyResponse, Submission, JobsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
 import Loader from 'components/Loader/Loader';
 
@@ -21,6 +22,10 @@ interface ApplicantsJobProps {
 }
 
 const ApplicantsJob: React.FC<ApplicantsJobProps> = (props) => {
+    const [activeTab, setActiveTab] = useState<{name: string, value: string}>({
+        name: 'Pending',
+        value: JobsEnums.ApplicantStatusType.APPLIED,
+    });
     const [jobTitle, setJobTitle] = useState<string>('');
     const [jobDetails, setJobDetails] = useState<OpportunityResponse>();
     const [bountyDetails, setBountyDetails] = useState<BountyResponse>();
@@ -45,6 +50,14 @@ const ApplicantsJob: React.FC<ApplicantsJobProps> = (props) => {
     }>();
 
     const type = jobType?.toLowerCase();
+
+    const currApplicants = useMemo(() => {
+        return applicants.filter(applicant => applicant.status === activeTab.value)
+    }, [applicants, activeTab])
+    
+    const currSubmissions = useMemo(() => {
+        return submissions.filter(submission => submission.status === activeTab.value)
+    }, [submissions, activeTab])
 
     useEffect(() => {
         if(type !== 'bounty' && type !== 'tasks') {
@@ -82,11 +95,41 @@ const ApplicantsJob: React.FC<ApplicantsJobProps> = (props) => {
                 controls={{}}
             />
 
-            <div className="container">
+            <div className="container" style={{ marginTop: '35px' }}>
+                <JobsTabs
+                    activeTab={activeTab.name}
+                    tabs={[
+                        {
+                            name: 'Pending',
+                            value: JobsEnums.ApplicantStatusType.APPLIED,
+                            count: (type === 'tasks'
+                                ? applicants.filter(applicant => applicant.status === JobsEnums.ApplicantStatusType.APPLIED).length
+                                : submissions.filter(applicant => applicant.status === JobsEnums.ApplicantStatusType.APPLIED).length
+                            ),
+                        },
+                        {
+                            name: 'Accepted',
+                            value: JobsEnums.ApplicantStatusType.ACCEPTED,
+                            count: (type === 'tasks'
+                                ? applicants.filter(applicant => applicant.status === JobsEnums.ApplicantStatusType.ACCEPTED).length
+                                : submissions.filter(applicant => applicant.status === JobsEnums.ApplicantStatusType.ACCEPTED).length
+                            ),
+                        },
+                        {
+                            name: 'Rejected',
+                            value: JobsEnums.ApplicantStatusType.REJECTED,
+                            count: (type === 'tasks'
+                                ? applicants.filter(applicant => applicant.status === JobsEnums.ApplicantStatusType.REJECTED).length
+                                : submissions.filter(applicant => applicant.status === JobsEnums.ApplicantStatusType.REJECTED).length
+                            ),
+                        },
+                    ]}
+                    onChange={(tab) => setActiveTab({name: tab.name, value: tab.value!})}
+                />
                 <ul className={css.list}>
                     {type === 'tasks' ? (
                         <>
-                            {applicants?.map((applicant) => (
+                            {currApplicants?.map((applicant) => (
                                 <li className={css.list_item} key={applicant.applicant_id}>
                                     <JobsApplicant
                                         data={applicant?.member_details}
@@ -116,7 +159,7 @@ const ApplicantsJob: React.FC<ApplicantsJobProps> = (props) => {
                         </>
                     ) : (
                         <>
-                            {submissions?.map((submission) => (
+                            {currSubmissions?.map((submission) => (
                                 <li className={css.list_item} key={submission.submission_id}>
                                     <JobsApplicant
                                         data={submission?.member_details}
