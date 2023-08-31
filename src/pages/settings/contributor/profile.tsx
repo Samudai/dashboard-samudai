@@ -36,6 +36,7 @@ import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import css from 'scss/pages/settings-profile.module.scss';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
+import { useGetContributorDomainTagsQuery, useGetContributorSkillsQuery } from 'store/services/Discovery/Discovery';
 
 interface ProfileProps {}
 
@@ -74,6 +75,8 @@ const Profile: React.FC<ProfileProps> = (props) => {
     const [memberUpdate] = useUpdateMemberMutation();
     const [checkUserName] = useLazyCheckUserNameQuery();
     const [updateContributorProgress] = useUpdateContributorProgressMutation();
+    const {data: allSkills} = useGetContributorSkillsQuery();
+    const {data: allDomainTags} = useGetContributorDomainTagsQuery();
     const [isValid, setIsValid] = useState<boolean>(true);
     const [load, setLoad] = useState<boolean>(true);
     const [defaultUserName, setDefaultUserName] = useState<string>('');
@@ -88,6 +91,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
 
     const [userLinks, setUserLinks] = useState(getDefaultLinks());
     const [subDomain, setSubDomain] = useState<string>('');
+    const [btnLoading, setBtnLoading] = useState(false);
 
     interface IData {
         id: number;
@@ -235,6 +239,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
             return toast('Failure', 5000, 'Domain tags are required', '')();
         if (!!formData.hourly_rate && !+formData.hourly_rate)
             return toast('Failure', 5000, 'Please enter valid hourly rate', '')();
+        setBtnLoading(true);
         try {
             setLoad(false);
             if (formData.avatar) {
@@ -352,6 +357,8 @@ const Profile: React.FC<ProfileProps> = (props) => {
         } catch (err: any) {
             setLoad(true);
             toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+        } finally {
+            setBtnLoading(false);
         }
     };
 
@@ -494,9 +501,10 @@ const Profile: React.FC<ProfileProps> = (props) => {
                 <div className={css.item} id="skills">
                     <EditProfileSkills
                         title="Add new skills*"
+                        subtitle="Your Skills"
                         className={css.skills}
                         skills={formData.skills}
-                        hints={[]}
+                        hints={allSkills?.data?.skills || []}
                         onAddSkill={handleAddSkill}
                         onRemoveSkill={handleRemoveSkill}
                         placeholder="Development, Designing etc"
@@ -525,13 +533,14 @@ const Profile: React.FC<ProfileProps> = (props) => {
                 {formData.open_for_opportunity && (
                     <div className={css.item}>
                         <EditProfileSkills
-                            title="Open to work*"
+                            title="Domains you’re open to work*"
                             subtitle="Domains you’re open to work"
                             skills={formData.domain_tags_for_work}
-                            hints={[]}
+                            hints={allDomainTags?.data?.domainTags || []}
                             onAddSkill={handleAddJobTags}
                             onRemoveSkill={handleRemoveJobTags}
                             placeholder="Development, Designing etc"
+                            disableSubtitle
                         />
                     </div>
                 )}
@@ -566,6 +575,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
                     color="green"
                     className={css.saveBtn}
                     onClick={handleSave}
+                    isLoading={btnLoading}
                     data-analytics-click="save_button"
                 >
                     <span>Save</span>

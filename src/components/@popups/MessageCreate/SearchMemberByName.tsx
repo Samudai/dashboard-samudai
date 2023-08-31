@@ -76,8 +76,6 @@ const SearchMemberByName: React.FC<SearchMemberByNameProps> = ({ value, setValue
         }
     }, [searchResults])
 
-    console.log(searchResults);
-
     return (
         <div
             className={clsx('profile-setup__input-wrapper', styles.searchContainer)}

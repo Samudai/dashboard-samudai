@@ -17,6 +17,7 @@ interface EditProfileSkillsProps {
     placeholder?: string;
     hints?: string[];
     disableSubtitle?: boolean;
+    emptyText?: string;
     onAddSkill: (skill: string) => void;
     onRemoveSkill: (skill: string) => void;
 }
@@ -29,6 +30,7 @@ const EditProfileSkills: React.FC<EditProfileSkillsProps> = ({
     disableSubtitle,
     skills,
     hints,
+    emptyText,
     onAddSkill,
     onRemoveSkill,
 }) => {
@@ -68,7 +70,7 @@ const EditProfileSkills: React.FC<EditProfileSkillsProps> = ({
     return (
         <div className={clsx(styles.root, className)}>
             <h3 className={styles.title}>{title}</h3>
-            <Input
+            {/* <Input
                 placeholder={placeholder}
                 value={inputValue}
                 onChange={(e) => handleChange(e.target.value)}
@@ -92,35 +94,26 @@ const EditProfileSkills: React.FC<EditProfileSkillsProps> = ({
                     }
                 }}
                 data-analytics-click="add_skills_input"
-            />
-            {/* <Select
+            /> */}
+            <Select
                 value={null}
                 placeholder="Input skill"
                 inputValue={inputValue}
                 onInputChange={handleChange}
-                options={list.map(item => ({value: item, name: item}))}
+                options={list.filter(item => !skills.includes(item)).map(item => ({value: item, name: item}))}
                 onChange={(skill) => {
-                    onAddSkill(skill as string);
+                    onAddSkill(skill?.value as string);
                 }}
                 onKeyDown={(event) => {
                     if (event.key === 'Enter') {
                         event.preventDefault();
                         if (inputValue.trim() === '') return;
-                        if (validate(inputValue.trim())) {
-                            onAddSkill(inputValue);
-                        } else {
-                            toast(
-                                'Failure',
-                                5000,
-                                'Skill name cannot contain special characters',
-                                ''
-                            )();
-                        }
+                        onAddSkill(inputValue);
                         setInputvalue('');
                     }
                 }}
                 formatOptionLabel={(data) => (
-                    <div className={styles.skillOption}>{data.name}</div>
+                    <div className={styles.skillOption}>{data?.name}</div>
                 )}
                 className={styles.input}
                 styles={{
@@ -130,19 +123,36 @@ const EditProfileSkills: React.FC<EditProfileSkillsProps> = ({
                         color: colors.white,
                         gridArea: '1/1/2/3'
                     }),
+                    placeholder: (base, state) => ({
+                        ...selectStyles.placeholder?.(base, state),
+                        gridArea: '1/1/2/3',
+                        color: 'hsl(207.69deg 7.43% 34.31%)',
+                        boxSizing: 'border-box',
+                        font: '400 14px/1.25 "Lato", sans-serif',
+                    }),
+                    menu: (base, state) => ({
+                        ...selectStyles.menu?.(base, state),
+                        top: 'calc(100% + 10px)',
+                        borderRadius: '15px',
+                        padding: '0px',
+                    }),
                     dropdownIndicator: () => ({ display: 'none' }),
                 }}
-            /> */}
+            />
             {!disableSubtitle && (
                 <h3 className={clsx(styles.title, styles.titleSkill)}>{subtitle}</h3>
             )}
-            <ul className={styles.skills}>
-                {skills.map((skill) => (
-                    <li className={styles.skillItem} key={skill}>
-                        <UserSkill skill={skill} onRemove={() => onRemoveSkill(skill)} />
-                    </li>
-                ))}
-            </ul>
+            {skills.length ? (
+                <ul className={styles.skills}>
+                    {skills.map((skill) => (
+                        <li className={styles.skillItem} key={skill}>
+                            <UserSkill skill={skill} onRemove={() => onRemoveSkill(skill)} />
+                        </li>
+                    ))}
+                </ul>
+            ) : (
+                <span>{emptyText}</span>
+            )}
         </div>
     );
 };

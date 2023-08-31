@@ -20,6 +20,7 @@ import { useSendBirdChat } from 'components/@pages/messages/useSendBirdChat';
 import { Role } from '@sendbird/chat';
 import { getMemberId } from 'utils/utils';
 import SearchMemberByName from './SearchMemberByName';
+import { GroupChannel } from '@sendbird/chat/groupChannel';
 
 enum GroupTypeEnum {
     PUBLIC = 'Public',
@@ -36,6 +37,7 @@ export interface ChatCreateGroupType {
 }
 
 interface SendBirdGroupFormProps {
+    currChannel: GroupChannel | null;
     onClose?: () => void;
 }
 
@@ -57,7 +59,7 @@ const initialValues: ChatCreateGroupType = {
     isPublic: true,
 };
 
-const SendBirdGroupForm: React.FC<SendBirdGroupFormProps> = ({ onClose }) => {
+const SendBirdGroupForm: React.FC<SendBirdGroupFormProps> = ({ currChannel, onClose }) => {
     const [groupType, setGroupType] = useState<GroupTypeEnum>(GroupTypeEnum.PUBLIC);
     const [memberNames, setMemberNames] = useState<string[]>([]);
     const [members, setMembers] = useState<Array<{
@@ -70,7 +72,7 @@ const SendBirdGroupForm: React.FC<SendBirdGroupFormProps> = ({ onClose }) => {
     const activeChannel = useTypedSelector(currActiveChannel);
     const currMemberId = getMemberId();
 
-    const {createGroupChannel} = useSendBirdChat(currMemberId!);
+    const {createGroupChannel, updateGroupChannel} = useSendBirdChat(currMemberId!);
 
     useEffect(() => {
         if (currMode === Mode.EDIT && activeChannel) {
@@ -111,22 +113,31 @@ const SendBirdGroupForm: React.FC<SendBirdGroupFormProps> = ({ onClose }) => {
     });
 
     const onSubmit = async (data: ChatCreateGroupType) => {
-        try {
-            await createGroupChannel(data)
-            const message = currMode === Mode.EDIT
-                ? 'Group updated successfully'
-                : 'Group created successfully';
-            toast('Success', 5000, message, '')();
-            onClose?.()
-        } catch (err) {
-            toast('Failure', 5000, 'Something went wrong!', '')();
-            console.log(err);
+        if (currMode === Mode.EDIT && currChannel) {
+            if (!(currChannel.members.find(m => m.userId === currMemberId)?.role === Role.OPERATOR)) {
+                return toast('Attention', 5000, 'Only Admins have access to update Group info', '')();
+            }
+            try {
+                await updateGroupChannel(data, currChannel)
+                toast('Success', 5000, 'Group updated successfully', '')();
+                onClose?.()
+            } catch (err) {
+                toast('Failure', 5000, 'Something went wrong!', '')();
+                console.log(err);
+            }
+        } else {
+            try {
+                await createGroupChannel(data)
+                toast('Success', 5000, 'Group created successfully', '')();
+                onClose?.()
+            } catch (err) {
+                toast('Failure', 5000, 'Something went wrong!', '')();
+                console.log(err);
+            }
         }
     };
 
     const description = watch('groupDescription');
-
-    console.log(errors);
 
     const handleChange = (value: string, index: number) => {
         setMembers((members) => {
@@ -249,7 +260,7 @@ const SendBirdGroupForm: React.FC<SendBirdGroupFormProps> = ({ onClose }) => {
                     data-analytics-click="add_wallet_button"
                 >
                     <PlusIcon />
-                    <span>Add Wallet</span>
+                    <span>Add Member</span>
                 </Button>
             </>
             <Button

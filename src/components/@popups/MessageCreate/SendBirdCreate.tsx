@@ -16,6 +16,7 @@ import { UserMessageCreateParams } from '@sendbird/chat/message';
 import { useSendBirdChat } from 'components/@pages/messages/useSendBirdChat';
 import SendBirdGroupForm from './SendBirdGroupForm';
 import SearchMemberByName from './SearchMemberByName';
+import { GroupChannel } from '@sendbird/chat/groupChannel';
 
 enum TabsEnum {
     PERSONAL = 'Personal',
@@ -23,10 +24,11 @@ enum TabsEnum {
 }
 
 interface SendBirdCreateProps {
+    currChannel: GroupChannel | null;
     onClose?: () => void;
 }
 
-const SendBirdCreate: React.FC<SendBirdCreateProps> = ({ onClose }) => {
+const SendBirdCreate: React.FC<SendBirdCreateProps> = ({ currChannel, onClose }) => {
     const [currTab, setCurrTab] = useState(TabsEnum.PERSONAL);
     const [memberId, setMemberId] = useState<string>('');
     const [memberName, setMemberName] = useState<string>('');
@@ -109,7 +111,7 @@ const SendBirdCreate: React.FC<SendBirdCreateProps> = ({ onClose }) => {
                     className={styles.mainTitle}
                     title={<>Edit Group Info</>}
                 />
-                <SendBirdGroupForm onClose={onClose} />
+                <SendBirdGroupForm onClose={onClose} currChannel={currChannel} />
             </Popup>
         );
     }
@@ -139,7 +141,7 @@ const SendBirdCreate: React.FC<SendBirdCreateProps> = ({ onClose }) => {
                     ))}
                 </TabNavigation>
             </div>
-            {currTab === TabsEnum.PERSONAL ? createForm : <SendBirdGroupForm onClose={onClose} />}
+            {currTab === TabsEnum.PERSONAL ? createForm : <SendBirdGroupForm onClose={onClose} currChannel={currChannel} />}
         </Popup>
     );
 };

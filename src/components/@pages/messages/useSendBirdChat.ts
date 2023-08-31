@@ -6,6 +6,7 @@ import {
     GroupChannelFilter,
     GroupChannelListOrder,
     GroupChannelModule,
+    GroupChannelUpdateParams,
     MessageCollectionInitPolicy,
     MessageFilter
 } from '@sendbird/chat/groupChannel';
@@ -203,6 +204,7 @@ export const useSendBirdChat = (userId: string) => {
                 coverUrl: groupImages[Math.floor(Math.random() * groupImages.length)],
             };
             const groupChannel = await sb.groupChannel.createChannel(groupChannelParams);
+            await groupChannel
             await groupChannel.updateChannel({
                 data: JSON.stringify(data),
             })
@@ -210,6 +212,65 @@ export const useSendBirdChat = (userId: string) => {
                 description: formData.groupDescription,
             })
             return groupChannel;
+        } catch (error) {
+            console.log(error)
+        }
+    }
+
+    const updateGroupChannel = async (formData: ChatCreateGroupType, channel: GroupChannel) => {
+        if (!sb) return null;
+        const data: ChatStatus[] = [{
+            userId: memberId!,
+            status: StatusType.Accepted,
+        }];
+        formData.members.forEach(userId => {
+            if (!channel.members.map(m => m.userId).includes(userId)) {
+                const isConnect = !!connectedMembers.find(member => member.member_id === userId)
+                data.push({
+                    userId: userId,
+                    status: isConnect ? StatusType.Accepted : StatusType.Pending,
+                })
+            } else {
+                data.push({
+                    userId: userId,
+                    status: StatusType.Accepted,
+                })
+            }
+        })
+
+        const pastMembersSet = new Set(channel.members.map(m => m.userId));
+        const currentMembersSet = new Set(formData.members);
+
+        const newMembers = [];
+
+        for (const memberId of currentMembersSet) {
+            if (!pastMembersSet.has(memberId)) {
+                newMembers.push(memberId);
+            }
+        }
+
+        for (const memberId of pastMembersSet) {
+            if (!currentMembersSet.has(memberId)) {
+                await channel.removeMember(memberId);
+            }
+        }
+
+        !!newMembers.length && await channel.inviteWithUserIds(newMembers);
+
+        try {
+            const groupChannelParams: GroupChannelUpdateParams = {
+                name: formData.groupName,
+                operatorUserIds: [memberId!, ...formData.admins],
+                isDistinct: false,
+                customType: CustomType.Group,
+                coverUrl: groupImages[Math.floor(Math.random() * groupImages.length)],
+                data: JSON.stringify(data),
+            };
+            await channel.updateChannel(groupChannelParams)
+            await channel.updateMetaData({
+                description: formData.groupDescription,
+            })
+            return channel;
         } catch (error) {
             console.log(error)
         }
@@ -250,6 +311,7 @@ export const useSendBirdChat = (userId: string) => {
         createChannel,
         createUsers,
         createGroupChannel,
+        updateGroupChannel,
         fetchChannel,
         getUser,
     }

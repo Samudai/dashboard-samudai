@@ -117,6 +117,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
     const [daoList, setDaoList] = useState<SelectOption[]>([]);
     const [projectList, setProjectList] = useState<SelectOption[]>([]);
     const [taskList, setTaskList] = useState<SelectOption[]>([]);
+    const [btnLoading, setBtnLoading] = useState<boolean>(false);
 
     const memberId = getMemberId();
     const { createOpportunity, updateOpportunity } = useJobs();
@@ -317,6 +318,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
     }
 
     const onSubmit = async () => {
+        setBtnLoading(true);
         if (type === 'task') {
             if (!state.payout.length) {
                 return toast('Attention', 5000, 'Please add payout', '')();
@@ -348,7 +350,9 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                     },
                 };
 
-                updateOpportunity(payload).then(() => onClose());
+                updateOpportunity(payload)
+                    .then(() => onClose())
+                    .finally(() => setBtnLoading(false));
             } else {
                 const payload: createOpportunityRequest = {
                     opportunity: {
@@ -382,32 +386,34 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                     },
                 };
 
-                createOpportunity(payload).then(() => {
+                createOpportunity(payload)
+                    .then(() => {
 
-                    // if (!daoProgress.post_a_job) {
-                    //     updateDaoProgress({
-                    //         daoId: payload.opportunity.dao_id!,
-                    //         itemId: ActivityEnums.DAOItems.POST_A_JOB,
-                    //     })
-                    //         .unwrap()
-                    //         .then(() => {
-                    //             dispatch(
-                    //                 changeDaoProgress({
-                    //                     daoProgress: { ...daoProgress, post_a_job: true },
-                    //                 })
-                    //             );
-                    //         })
-                    //         .catch((err) => console.log(err));
-                    // }
-                  
-                    mixpanel.track('job_posted', {
-                        dao_id: payload.opportunity.dao_id!,
-                        member_id: getMemberId(),
-                        timestamp: new Date().toUTCString(),
-                    });
+                        // if (!daoProgress.post_a_job) {
+                        //     updateDaoProgress({
+                        //         daoId: payload.opportunity.dao_id!,
+                        //         itemId: ActivityEnums.DAOItems.POST_A_JOB,
+                        //     })
+                        //         .unwrap()
+                        //         .then(() => {
+                        //             dispatch(
+                        //                 changeDaoProgress({
+                        //                     daoProgress: { ...daoProgress, post_a_job: true },
+                        //                 })
+                        //             );
+                        //         })
+                        //         .catch((err) => console.log(err));
+                        // }
+                    
+                        mixpanel.track('job_posted', {
+                            dao_id: payload.opportunity.dao_id!,
+                            member_id: getMemberId(),
+                            timestamp: new Date().toUTCString(),
+                        });
 
-                    onClose();
-                });
+                        onClose();
+                    })
+                    .finally(() => setBtnLoading(false));
             }
         } else {
             if (!state.bountyPayout.length) {
@@ -443,7 +449,9 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                     },
                 };
 
-                updateBounty(payload).then(() => onClose());
+                updateBounty(payload)
+                    .then(() => onClose())
+                    .finally(() => setBtnLoading(false));
             } else {
                 const payload: createBountyRequest = {
                     bounty: {
@@ -473,14 +481,16 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                         tags: [],
                     },
                 };
-                createBounty(payload).then(() => {
-                    mixpanel.track('job_posted', {
-                        dao_id: payload.bounty.dao_id!,
-                        member_id: getMemberId(),
-                        timestamp: new Date().toUTCString(),
-                    });
-                    onClose();
-                });
+                createBounty(payload)
+                    .then(() => {
+                        mixpanel.track('job_posted', {
+                            dao_id: payload.bounty.dao_id!,
+                            member_id: getMemberId(),
+                            timestamp: new Date().toUTCString(),
+                        });
+                        onClose();
+                    })
+                    .finally(() => setBtnLoading(false));
             }
         }
     };
@@ -827,6 +837,7 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
                         data-analytics-click={jobData || bountyData ? 'Update' : 'Create'}
                         onClick={onSubmit}
                         color="green"
+                        isLoading={btnLoading}
                     >
                         <span>{jobData || bountyData ? 'Update' : 'Create'}</span>
                     </Button>
