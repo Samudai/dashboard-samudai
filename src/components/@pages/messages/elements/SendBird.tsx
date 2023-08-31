@@ -42,6 +42,7 @@ import SendBirdCreate from 'components/@popups/MessageCreate/SendBirdCreate';
 import { SendBirdRequest } from 'components/chat/elements/SendBirdRequest';
 import { getMemberId } from 'utils/utils';
 import dayjs from 'dayjs';
+import { toast } from 'utils/toast';
 
 enum Tabs {
     Conversations = 'Conversations',
@@ -219,17 +220,17 @@ const SendBird: React.FC = () => {
             return;
         }
         if (currentlyJoinedChannel) {
+            updateState({ ...stateRef.current, messageInputValue: "", messageToReply: null });
             const userMessageParams: UserMessageCreateParams = {
                 message: newMessage,
                 data: messageToReply ? messageToReply.messageId.toString() : undefined,
             };
             currentlyJoinedChannel.sendUserMessage(userMessageParams)
                 .onSucceeded((message) => {
-                    console.log(userMessageParams);
-                    updateState({ ...stateRef.current, messageInputValue: "", messageToReply: null });
                     scrollToBottom(channelRef.current, 'smooth')
                 })
                 .onFailed((error) => {
+                    toast('Failure', 5000, 'Failed to send message. Please try again', '')();
                     console.log(error)
                 });
         }
@@ -494,7 +495,7 @@ const SendBird: React.FC = () => {
                                                         replyMessage={handleReplyMessage}
                                                     />
                                                     <li className={styles.messages_day}>
-                                                        {(dayjs(message?.createdAt).date() !== dayjs(state.messages[index + 1]?.createdAt).date())
+                                                        {(dayjs(message?.createdAt).date() !== dayjs(state.messages[index + 1]?.createdAt).date() || index === state.messages.length - 1)
                                                         && dayjs(message.createdAt).format(`D[${getOrdinalIndicator(dayjs(message.createdAt).date())}] MMM, YYYY`)}
                                                     </li>
                                                 </>
