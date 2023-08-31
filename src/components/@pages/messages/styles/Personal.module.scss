@@ -35,19 +35,8 @@
   }
 }
 .count {
-  position: relative;
-  &::before {
-    content: '';
-    display: block;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: $clr-orange;
-    position: absolute;
-    top: 0;
-    right: 0;
-    transform: translate(85%, -85%);
-  }
+  color: $clr-orange;
+  border-bottom: 1px solid $clr-orange;
 }
 .messages {
   flex-grow: 1;
@@ -57,11 +46,19 @@
   height: 0;
   flex: 1 1 auto;
   overflow: auto;
-  padding-right: 20px;
+  padding-bottom: 40px;
+
+  &_day {
+    font: 400 14px/1.14 "Lato", sans-serif;
+    color: rgba(134, 134, 134, 0.5);
+    text-align: center;
+    margin: 10px;
+  }
+  // padding-right: 20px;
 }
-.panel {
-  margin-top: 37px;
-}
+// .panel {
+//   margin-top: 37px;
+// }
 .allMessagesBtn {
   display: none;
   align-items: center;

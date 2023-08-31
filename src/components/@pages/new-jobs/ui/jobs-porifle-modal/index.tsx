@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useApplicants } from '../../libs/hooks';
 import { JobsSkills } from '../jobs-skills';
 import { OpportunityResponse ,Applicant, JobsEnums } from '@samudai_xyz/gateway-consumer-types';
@@ -27,6 +27,8 @@ export const JobsProfileModal: React.FC<JobsProfileModalProps> = ({
     data,
     onChatClick,
 }) => {
+    const [btnLoading, setBtnLoading] = useState(false);
+
     const { acceptApplicant, rejectApplicant } = useApplicants();
     const navigate = useNavigate()
 
@@ -46,22 +48,26 @@ export const JobsProfileModal: React.FC<JobsProfileModalProps> = ({
         }, obj);
     }, [data]);
 
-    console.log(data);
-
     const handleSelect = () => {
+        setBtnLoading(true);
         acceptApplicant({
             jobData: jobData,
             member_id: data.member_id,
             applicant_id: data.applicant_id,
-        }).then(() => onClose());
+        })
+            .then(() => onClose())
+            .finally(() => setBtnLoading(false));
     };
 
     const handleReject = () => {
+        setBtnLoading(true);
         rejectApplicant({
             jobData: jobData,
             member_id: data.member_id,
             applicant_id: data.applicant_id,
-        }).then(() => onClose());
+        })
+            .then(() => onClose())
+            .finally(() => setBtnLoading(false));
     };
 
     return (
@@ -153,10 +159,16 @@ export const JobsProfileModal: React.FC<JobsProfileModalProps> = ({
                         className={css.controls_rejectBtn}
                         color="transparent"
                         onClick={handleReject}
+                        isLoading={btnLoading}
                     >
                         <span>Reject</span>
                     </Button>
-                    <Button className={css.controls_btn} color="green" onClick={handleSelect}>
+                    <Button
+                        className={css.controls_btn}
+                        color="green"
+                        onClick={handleSelect}
+                        isLoading={btnLoading}
+                    >
                         <span>Accept</span>
                     </Button>
                 </div>

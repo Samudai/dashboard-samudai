@@ -103,13 +103,15 @@ export const ProfileRating = () => {
         <div className={css.root}>
             <div className={css.addbtn_container}>
                 <h3 className={css.title}>Overall Rating</h3>
-                {!isMyProfile && <Button onClick={reviewAdd.open}>Add Review</Button>}
-                <button
-                    className={css.head_link}
-                    onClick={() => reviewList.length && reviewsModal.open()}
-                >
-                    <Sprite url="/img/sprite.svg#arrow-send" />
-                </button>
+                <div className={css.head_btn}>
+                    {!isMyProfile && <Button onClick={reviewAdd.open}>Add Review</Button>}
+                    <button
+                        className={css.head_link}
+                        onClick={() => reviewList.length && reviewsModal.open()}
+                    >
+                        <Sprite url="/img/sprite.svg#arrow-send" />
+                    </button>       
+                </div>
             </div>
 
             <div className={css.content}>

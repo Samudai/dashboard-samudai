@@ -55,8 +55,8 @@ export const jobsApi = createApi({
       query: (daoid) => `/api/jobs/list/${daoid}`,
       providesTags: ['Jobs'],
     }),
-    getPublicOpportunities: builder.query<getOpportunityByDaoIdResponse, void>({
-      query: () => `/api/jobs/publiclist`,
+    getPublicOpportunities: builder.query<getOpportunityByDaoIdResponse, string | undefined>({
+      query: (filter) => `/api/jobs/publiclist?${filter}`,
       providesTags: ['Jobs'],
     }),
     getBountyById: builder.query<getBountyByIdResponse, string>({

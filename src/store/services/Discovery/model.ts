@@ -59,6 +59,14 @@ export interface getAllSkillsResponse {
   };
 }
 
+export interface getAllDomainTagsResponse {
+  message: string;
+  error?: any;
+  data?: {
+    domainTags: string[];
+  };
+}
+
 export interface getAllTagsResponse {
   message: string;
   error?: any;
