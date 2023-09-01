@@ -15,6 +15,8 @@ const Highlighter: React.FC<HighlighterProps> = ({
 }) => {
   const { partials, highlight } = splitter(text || '', search);
 
+  console.log(partials, highlight);
+
   return (
     <React.Fragment>
       {highlight && partials

@@ -336,7 +336,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                 </header>
 
                 <p className={css.creator_lastupdate}>
-                    <span>Last Updated</span>{' '}
+                    <span>Last Updated</span>
                     <span data-white>{dayjs(taskData.updated_at).fromNow()}</span>
                 </p>
 

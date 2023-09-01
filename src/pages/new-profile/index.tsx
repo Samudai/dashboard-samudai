@@ -26,6 +26,7 @@ import Sprite from 'components/sprite';
 import { useNavigate } from 'react-router-dom';
 import { useProgress } from 'hooks/use-progress';
 import { PointAnimation } from 'ui/point-animation';
+import Settings from 'ui/SVG/Settings';
 
 const Profile: React.FC = () => {
     const { userData } = useProfile();
@@ -65,7 +66,8 @@ const Profile: React.FC = () => {
                                         className={css.customizeBtn}
                                         onClick={() => navigate( `/${userData?.member.member_id}/settings/contributor`)}
                                     >
-                                        <Sprite url="/img/sprite.svg#edit-pen" />
+                                        {/* <Sprite url="/img/sprite.svg#settings" /> */}
+                                        <Settings />
                                     </button>
                                     {memberType === 'contributor' && contributorProgress === 1 && !trialDashboard && (
                                         <PointAnimation className={css.point_right} />

@@ -82,9 +82,12 @@
     margin-top: 12px;
     font: $fontSmall;
     color: $clr-gray-dark;
+    display: flex;
+    align-items: center;
 
     [data-white] {
         color: $clr-white;
+        margin-left: 6px;
     }
 
     &::before {
@@ -194,4 +197,9 @@
 .subtask_header_title {
     font: $font24;
     color: $clr-white;
+}
+
+.emptyText {
+    color: #fdc087;
+    font: 600 14px/1.22 $lato;
 }

@@ -32,3 +32,14 @@
     border-radius: 0;
   }
 }
+
+.resize {
+  margin-top: auto;
+  height: 4px;
+  width: 100%;
+  cursor: ns-resize;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
+  margin-bottom: 28px;
+}
