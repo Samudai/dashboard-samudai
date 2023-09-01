@@ -217,7 +217,7 @@ const Archive: React.FC<ArchiveProps> = () => {
                                 ))}
                             </ul>
                         ) : (
-                            <JobsEmpty title="You have no archived tasks yet!" />
+                            <JobsEmpty title="You have no archived bounties yet!" />
                         )}
                     </>
                 )}

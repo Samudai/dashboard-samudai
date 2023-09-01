@@ -48,6 +48,10 @@
   display: flex;
   align-items: center;
 
+  &_disabled {
+    color: $clr-gray-dark;
+  }
+
   span {
     text-transform: lowercase;
   }
