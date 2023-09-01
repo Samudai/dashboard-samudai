@@ -130,7 +130,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                             onClick={(e) => {
                                 e.preventDefault();
                                 if (onClick) onClick?.();
-                                else setIsDropdown(true);
+                                else !isDropdown && setIsDropdown(true);
                             }}
                         >
                             {icon || (single ? <PenIcon style={{ width: '50%', height: '50%'}} /> : <PlusIcon />)}

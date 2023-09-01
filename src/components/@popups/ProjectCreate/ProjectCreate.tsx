@@ -16,6 +16,7 @@ import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import styles from './ProjectCreate.module.scss';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
+import { useState } from 'react';
 
 
 interface ProjectCreateProps {
@@ -25,6 +26,7 @@ interface ProjectCreateProps {
 
 const ProjectCreate: React.FC<ProjectCreateProps> = ({ onClose }) => {
   const [title, setTitle] = useInput('');
+  const [btnLoading, setBtnLoading] = useState(false);
   
   const dispatch = useTypedDispatch();
   const activeDAO = useTypedSelector(selectActiveDao);
@@ -51,6 +53,8 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ onClose }) => {
         },
       ],
     };
+
+    setBtnLoading(true);
       
     addProjectApi({
       project: {
@@ -120,7 +124,8 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ onClose }) => {
       .catch((err) => {
         toast('Failure', 3000, 'Failed to create project', '')();
         console.log(err);
-      });
+      })
+      .finally(() => setBtnLoading(false));
   };
 
     return (
@@ -147,6 +152,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ onClose }) => {
                 color="orange"
                 className={styles.submit}
                 onClick={handleAddProject}
+                isLoading={btnLoading}
                 data-analytics-click="create_project_button"
             >
                 <span>Create Project</span>

@@ -58,6 +58,7 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
         projectLink: '',
         description: deserialize(''),
     });
+    const [btnLoading, setBtnLoading] = useState<boolean>(false);
 
     const memberId = getMemberId();
     const { createApplicant } = useJobs();
@@ -82,6 +83,7 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
     }, [data]);
 
     const handleSubmit = () => {
+        setBtnLoading(true);
         if (type === 'task') {
             if (!getRawText(state.description)) {
                 toast('Attention', 5000, 'Please add description', '')();
@@ -98,16 +100,18 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                 type: JobsEnums.ApplicantType.MEMBER,
             };
 
-            createApplicant(payload).then(() => {
-                onClose();
-                mixpanel.track('applied_job', {
-                    job_id: data.job_id,
-                    dao_id : data.dao_id,
-                    member_id: memberId,
-                    timestamp: new Date().toUTCString(),
-                });
-                callback?.(data.job_id);
-            });
+            createApplicant(payload)
+                .then(() => {
+                    onClose();
+                    mixpanel.track('applied_job', {
+                        job_id: data.job_id,
+                        dao_id : data.dao_id,
+                        member_id: memberId,
+                        timestamp: new Date().toUTCString(),
+                    });
+                    callback?.(data.job_id);
+                })
+                .finally(() => setBtnLoading(false));
         } else {
             if (!state.projectLink) {
                 toast('Attention', 5000, 'Please add project link', '')();
@@ -135,16 +139,18 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                 type: JobsEnums.ApplicantType.MEMBER,
             };
 
-            createSubmission(payload).then(() => {
-                onClose();
-                mixpanel.track('applied_job', {
-                    bounty_id: data.bounty_id,
-                    dao_id: data.dao_id,
-                    member_id: memberId,
-                    timestamp: new Date().toUTCString(),
-                });
-                callback?.(data.bounty_id);
-            });
+            createSubmission(payload)
+                .then(() => {
+                    onClose();
+                    mixpanel.track('applied_job', {
+                        bounty_id: data.bounty_id,
+                        dao_id: data.dao_id,
+                        member_id: memberId,
+                        timestamp: new Date().toUTCString(),
+                    });
+                    callback?.(data.bounty_id);
+                })
+                .finally(() => setBtnLoading(false));
         }
     };
 
@@ -208,7 +214,7 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
 
                     <div className={css.view_item}>
                         <h4 className={css.view_subtitle}>Skills</h4>
-                        <JobsSkills values={data.skills} onChange={() => {}} readOnly />
+                        <JobsSkills values={data?.skills} onChange={() => {}} readOnly />
                     </div>
 
                     {type === 'bounty' && (
@@ -290,7 +296,7 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                     </>
                 )}
 
-                {!applicantStatus && !closed && data.status !== 'archived' && (
+                {!applicantStatus && !closed && data?.status !== 'archived' && (
                     <div className={css.foot_row}>
                         {/* <ProjectsMember
                             values={contributors}
@@ -332,6 +338,7 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                                 onClick={() => handleSubmit()}
                                 color="green"
                                 data-analytics-click="submit_button"
+                                isLoading={btnLoading}
                             >
                                 <span>Submit</span>
                             </Button>

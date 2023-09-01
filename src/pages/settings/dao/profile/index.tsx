@@ -31,6 +31,8 @@ import { IMember } from 'utils/types/User';
 import css from './profile.module.scss';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { getMemberId } from 'utils/utils';
+import EditProfileSkills from 'components/@pages/profile/popups/EditProfileSkills';
+import { useGetDaoTagsQuery } from 'store/services/Discovery/Discovery';
 
 const getDefaultLinks = () => ({
     twitter: '',
@@ -73,6 +75,7 @@ const Profile: React.FC = () => {
         profile_picture: '',
     });
     const [picUrl, setPicUrl] = useState<string>('');
+    const [btnLoading, setBtnLoading] = useState(false);
 
     const { daoid } = useParams();
     const access = useTypedSelector(selectAccessList)[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
@@ -80,6 +83,7 @@ const Profile: React.FC = () => {
     const [updateDaoDetails] = useUpdateDaoMutation();
     const [uploadProfilePic] = useUpdateDaoProfilePicMutation();
     const [updateDaoProgress] = useUpdateDaoProgressMutation();
+    const { data: allTags } = useGetDaoTagsQuery();
     const navigate = useNavigate();
     const dispatch = useTypedDispatch();
     const daoProgress = useTypedSelector(selectDaoProgress);
@@ -128,6 +132,17 @@ const Profile: React.FC = () => {
         return values.some((value) => typeof value === 'string' && value.trim() !== '');
     };
 
+    const handleAddTag = (tag: string) => {
+        setState({ ...state, works: [...state.works, tag] });
+    };
+
+    const handleRemoveTag = (tag: string) => {
+        setState({
+            ...state,
+            works: state.works.filter((t) => t !== tag),
+        });
+    };
+
     const handleSubmit = async () => {
         if (!state.bio) return toast('Failure', 5000, 'Bio is required', '')();
         if (!hasNonEmptyStringValue(state.links))
@@ -145,6 +160,7 @@ const Profile: React.FC = () => {
             updated_at,
             ...restDaoData
         } = daoData?.data?.dao!;
+        setBtnLoading(true);
         try {
             const payload = {
                 daoProfile: {
@@ -192,6 +208,8 @@ const Profile: React.FC = () => {
                 });
         } catch (err: any) {
             toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+        } finally {
+            setBtnLoading(false);
         }
     };
 
@@ -295,23 +313,24 @@ const Profile: React.FC = () => {
                         </div>
 
                         <div className={css.item}>
-                            <h3 className={css.title}>Type of work*</h3>
-
-                            <MultiSelect
-                                data={(state.works || []).map((item) => ({
-                                    value: item,
-                                    label: item,
-                                }))}
-                                onChange={(works) =>
-                                    setState({ works: works.map((item) => item.label) })
-                                }
-                                addLabel="Add Tag"
+                            <EditProfileSkills
+                                title="Type of work*"
+                                subtitle="Your Tags"
+                                className={css.skills}
+                                skills={state.works}
+                                hints={allTags?.data?.tags || []}
+                                onAddSkill={handleAddTag}
+                                onRemoveSkill={handleRemoveTag}
+                                placeholder="Add Tag"
+                                data-analytics-click="settings_edit_profile_skills_btn"
+                                disableSubtitle
                             />
                         </div>
                         <Button
                             color="green"
                             className={css.saveBtn}
                             onClick={handleSubmit}
+                            isLoading={btnLoading}
                             data-analytics-click="settings_dao_save_btn"
                         >
                             <span>Save</span>

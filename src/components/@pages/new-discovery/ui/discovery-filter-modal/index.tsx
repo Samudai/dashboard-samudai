@@ -3,6 +3,7 @@ import { useDiscoveryFilter } from '../../lib/hooks';
 import { DiscoveryFilterInputs } from '../../types';
 import { DiscoveryFilterItem } from '../discovery-filter-item';
 import {
+    useGetContributorDomainTagsQuery,
     useGetContributorSkillsQuery,
     useGetContributorTagsQuery,
     useGetDaoTagsQuery,
@@ -25,7 +26,7 @@ export const DiscoveryFilterModal: React.FC<DiscoveryFilterModalProps> = ({
     onClose,
 }) => {
     const { data: daoTagList } = useGetDaoTagsQuery();
-    const { data: contributorTagList } = useGetContributorTagsQuery();
+    const { data: contributorTagList } = useGetContributorDomainTagsQuery();
     const { data: contributorSkillList } = useGetContributorSkillsQuery();
     const { defaultFilter } = useDiscoveryFilter();
 
@@ -90,9 +91,9 @@ export const DiscoveryFilterModal: React.FC<DiscoveryFilterModalProps> = ({
             )}
 
             <DiscoveryFilterItem
-                title="Tags"
+                title="Domain Tags"
                 items={
-                    (type === 'dao' ? daoTagList?.data?.tags : contributorTagList?.data?.tags) || []
+                    (type === 'dao' ? daoTagList?.data?.tags : contributorTagList?.data?.domainTags) || []
                 }
                 maxShowItems={7}
                 selectedItems={filter.tags}

@@ -33,7 +33,7 @@ const SetupConnection: React.FC<SetupConnectionProps> = ({ data, onClose, callba
                 className={styles.reviewSubtitle}
             />
             <TextArea
-                placeholder={`hey ${data?.name}, would love to connect!`}
+                placeholder={`Hey ${data?.name}, would love to connect!`}
                 className={styles.textarea}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}

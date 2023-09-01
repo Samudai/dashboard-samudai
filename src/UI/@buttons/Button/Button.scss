@@ -72,3 +72,11 @@
 .btn-loading {
     animation: button-loading-spinner 1s ease infinite;
 }
+
+.loader {
+    padding: 0px;
+    svg {
+        width: 20px !important;
+        height: 20px !important;
+    }
+}

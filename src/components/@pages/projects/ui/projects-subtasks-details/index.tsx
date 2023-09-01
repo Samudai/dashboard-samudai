@@ -47,6 +47,7 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
     const [reviewer, setReviewer] = useState<IMember | null>();
     const [contributors, setContributors] = useState<IMember[]>();
     const [activeTab, setActiveTab] = useState<TaskTabs>('payouts');
+    const [btnLoading, setBtnLoading] = useState(false);
     const { projectData } = useFetchProject();
 
     const { subtaskDetailState } = useSubtaskState();
@@ -72,6 +73,7 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
         const payload = {
             subtask: {
                 subtask_id: subTaskData.subtask_id,
+                description: subTaskData.description,
                 project_id: subTaskData.project_id,
                 task_id: subTaskData.task_id,
                 title: subTaskData.title,
@@ -83,6 +85,8 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
                 assignee_member: contributors?.map((i) => i.member_id),
             },
         };
+
+        setBtnLoading(true);
 
         updateSubTask(payload)
             .unwrap()
@@ -120,10 +124,13 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
                 });
                 setEditMode(false);
                 fetchDetails();
-                toast('Success', 5000, 'Subtask updated successfully', res?.data?.message)();
+                toast('Success', 5000, 'Subtask updated successfully', '')();
             })
             .catch((err) => {
-                toast('Failure', 5000, 'Failed to update subtask', err?.data?.message)();
+                toast('Failure', 5000, 'Failed to update subtask', '')();
+            })
+            .finally(() => {
+                setBtnLoading(false);
             });
     };
 
@@ -173,7 +180,7 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
                 )}
                 {!editMode && <h3 className={css.subtask_header_title}>{subTaskData.title}</h3>}
                 <p className={css.subtask_lastupdate}>
-                    <span>Last Updated</span>{' '}
+                    <span>Last Updated</span>
                     <span data-white>{dayjs(subTaskData.updated_at).fromNow()}</span>
                 </p>
                 <div className={css.subtask_deadline}>
@@ -195,7 +202,7 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
                         <p className={css.subtask_deadline_date}>
                             {subTaskData.deadline
                                 ? dayjs(subTaskData.deadline).format('ddd, DD MMM,YYYY')
-                                : 'No deadline'}
+                                : <div className={css.emptyText}>No deadline</div>}
                         </p>
                     )}
                 </div>
@@ -246,44 +253,13 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
                             className={css.subtask_description_input}
                         />
                     )}
+                    {!editMode && !subTaskData.description && (
+                        <div className={clsx(css.subtask_description_editor, css.emptyText)}>No Description Added</div>
+                    )}
                     {!editMode && (
                         <p className={css.subtask_description_editor}>{subTaskData.description}</p>
                     )}
                 </div>
-
-                {!personal && (
-                    <>
-                        <div className={createrCss.creator_tabs}>
-                            {tabs.map((tab) => (
-                                <button
-                                    className={clsx(
-                                        createrCss.creator_tabs_item,
-                                        activeTab === tab && createrCss.creator_tabs_itemActive
-                                    )}
-                                    onClick={setActiveTab.bind(null, tab)}
-                                >
-                                    {tab === 'payouts' && (
-                                        <span className={createrCss.creator_tabs_name}>Payout</span>
-                                    )}
-                                </button>
-                            ))}
-                        </div>
-
-                        <div className={createrCss.creator_content}>
-                            {activeTab === 'payouts' && (
-                                <PayoutItem
-                                    link={{
-                                        type: 'subtask',
-                                        id: subTaskData?.subtask_id!,
-                                    }}
-                                    title={subTaskData.title}
-                                    access={access}
-                                />
-                            )}
-                        </div>
-                    </>
-
-                )}
 
                 {editMode && (
                     <div className={css.creator_controls}>
@@ -291,6 +267,7 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
                             className={css.creator_submitBtn}
                             color="green"
                             onClick={onSave}
+                            isLoading={btnLoading}
                             data-analytics-click="save_subtask_edits"
                         >
                             <span>Save</span>

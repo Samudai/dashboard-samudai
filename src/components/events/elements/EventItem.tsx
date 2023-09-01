@@ -20,6 +20,10 @@ const EventItem: React.FC<EventItemProps> = ({ item, showDetailEvent }) => {
   const httpRegex =
     /^https?:\/\/(?:www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b(?:[-a-zA-Z0-9()@:%_\+.~#?&\/=]*)$/;
 
+  const link = !!item.link ? openUrl(item.link)
+    : !!item?.entity_metadata?.location && httpRegex.test(item?.entity_metadata?.location)
+    ? openUrl(item?.entity_metadata?.location) : undefined;
+
   return (
     <li className={styles.root} onClick={handleShowEvent}>
       <div className={styles.wrapper}>
@@ -32,16 +36,9 @@ const EventItem: React.FC<EventItemProps> = ({ item, showDetailEvent }) => {
               </div>
               <p className={styles.infoName} style={{ marginRight: '12px' }}>
                 <a
-                  href={
-                    !!item.link
-                      ? openUrl(item.link)
-                      : !!item?.entity_metadata?.location &&
-                        httpRegex.test(item?.entity_metadata?.location)
-                      ? openUrl(item?.entity_metadata?.location)
-                      : '#'
-                  }
+                  href={link}
                   target="_blank"
-                  className="event-info__link"
+                  className={clsx("event-info__link", !link && "event-info__link_disabled")}
                   rel="noreferrer"
                 >
                   Join

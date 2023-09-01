@@ -84,6 +84,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
     const [taskData, setTaskData] = useState<TaskResponse>(data!);
     const [getDetails] = useLazyGetTaskDetailsQuery();
     const [editMode, setEditMode] = useState(isEdit);
+    const [btnLoading, setBtnLoading] = useState(false);
 
     const getInputs = (task: TaskResponse): Inputs => {
         return {
@@ -166,6 +167,8 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
         if (!state.reviewer) {
             return toast('Attention', 5000, 'Please add Reviewer', '')();
         }
+
+        setBtnLoading(true);
 
         const payload = {
             task: {
@@ -285,6 +288,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
             .finally(() => {
                 localStorage.removeItem('_taskid');
                 localStorage.removeItem('_projectid');
+                setBtnLoading(false);
             });
     };
 
@@ -332,7 +336,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                 </header>
 
                 <p className={css.creator_lastupdate}>
-                    <span>Last Updated</span>{' '}
+                    <span>Last Updated</span>
                     <span data-white>{dayjs(taskData.updated_at).fromNow()}</span>
                 </p>
 
@@ -537,7 +541,12 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
 
                 {editMode && (
                     <div className={css.creator_controls}>
-                        <Button className={css.creator_submitBtn} onClick={onSave} color="green">
+                        <Button
+                            className={css.creator_submitBtn}
+                            onClick={onSave}
+                            color="green"
+                            isLoading={btnLoading}
+                        >
                             <span>Save</span>
                         </Button>
                     </div>

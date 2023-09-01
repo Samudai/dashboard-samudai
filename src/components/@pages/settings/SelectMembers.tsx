@@ -38,39 +38,30 @@ const SelectMembers: React.FC<SelectMembersProps> = ({
   const [search, setSearch] = useState('');
   const activeDAO = useTypedSelector(selectActiveDao);
   const [members, setMembers] = useState<IMember[]>([] as IMember[]);
-  const [list, setList] = useState<IMember[]>([] as IMember[]);
   const [searchDaoMember] = useLazySearchMemberByDaoQuery();
   const { daoid } = useParams();
 
   useEffect(() => {
-    // const accessArray: any[] = [];
-    // console.log(formData);
-    // roles?.forEach((val) => {
-    //   if (formData[id].roles.includes(val.role_id)) {
-    //     accessArray.push({
-    //       label: val.role_id,
-    //       value: val.name,
-    //     });
-    //   }
-    // });
     setDefaultOptions([...formData[id].members]);
-  }, [formData, id, list, daoid, activeDAO]);
+  }, [formData, id, daoid, activeDAO]);
 
-  const searchDelay = useDelayedSearch(async (value: string) => {
-    const search = value.toLowerCase().trim();
-    if (search !== '') {
-        const v = members.filter((m) => {
-            return m.username.trim().toLowerCase().includes(search) || (m?.name && m.name.trim().toLowerCase().includes(search))
-        });
-        setList(v);
-    } else {
-        setList(members);
+  const handleSearch = async (value: string) => {
+    try {
+      const res = await searchDaoMember({ daoId: activeDAO, value: value }).unwrap();
+      setMembers(res.data || [])
+    } catch (err) {
+      console.error(err);
     }
-  }, 0);
+  }
 
-  const handleSearch = (value: string) => {
+  const delayedSearch = useDelayedSearch((search: string) => {
+    let value = search.trim().toLowerCase();
+    handleSearch(value);
+  }, 500);
+
+  const handleInputChange = (value: string) => {
     setSearch(value);
-    searchDelay(value);
+    delayedSearch(value);
   };
 
   const handleChange = (e: any) => {
@@ -87,12 +78,13 @@ const SelectMembers: React.FC<SelectMembersProps> = ({
     const fn = async () => {
         const res = await searchDaoMember({ daoId: activeDAO, value: '' }).unwrap();
         setMembers(res.data || [])
-        setList(res.data || [])
     }
     if (activeDAO) {
         fn();
     }
   }, [activeDAO])
+
+  console.log(members);
 
   return (
     <div className={styles.root}>
@@ -105,9 +97,11 @@ const SelectMembers: React.FC<SelectMembersProps> = ({
             inputValue={search}
             isClearable={true}
             isMulti={true}
-            onInputChange={handleSearch}
+            onInputChange={handleInputChange}
             onChange={handleChange}
-            options={list.map((item) => ({
+            options={members
+              .filter(item => !formData[id].members.map(m => m.member_id).includes(item.member_id))
+              .map((item) => ({
                 ...item,
                 value: item.member_id,
                 label: item.username,
@@ -124,7 +118,8 @@ const SelectMembers: React.FC<SelectMembersProps> = ({
                         />
                     </div>
                     <p className={styles.contentName} data-select-name>
-                        <Highlighter search={search} text={user.username} />
+                        {user.username}
+                        {/* <Highlighter search={search} text={user.username} /> */}
                     </p>
                 </div>
             )}

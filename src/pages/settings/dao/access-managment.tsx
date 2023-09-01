@@ -107,7 +107,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
         const fun = async () => {
             const roles = await getRoles(activeDao!);
             setRoles(roles?.data?.data?.roles || []);
-            const members = await getDaoMember({daoId: activeDao, value: ''});
+            // const members = await getDaoMember({daoId: activeDao, value: ''});
             
             const access = await getAccess(activeDao!);
             setLoad(true);
