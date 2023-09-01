@@ -1,6 +1,7 @@
 import React from 'react';
 import clsx from 'clsx';
 import './Button.scss';
+import Loader from 'components/Loader/Loader';
 
 type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
     color?:
@@ -53,7 +54,17 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
                     isError ? 'btn-error' : ''
                 )}
             >
-                {children}
+                {false ? (
+                    <lottie-player
+                        speed={2}
+                        autoplay
+                        loop
+                        src="/img/loader.json"
+                        style={{ width: '20px' }}
+                    />
+                ) : (
+                    children
+                )}
             </button>
         );
     }

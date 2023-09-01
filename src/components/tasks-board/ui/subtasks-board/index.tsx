@@ -152,7 +152,7 @@ export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns, taskData 
 
     return (
         <>
-            <Popup className={css.board} dataParentId='subtask_board_bottom'>
+            <Popup className={css.board} resizeTop dataParentId='subtask_board_bottom'>
                 <div className="container">
                     <div className={css.board_title}>Subtasks</div>
                     <div

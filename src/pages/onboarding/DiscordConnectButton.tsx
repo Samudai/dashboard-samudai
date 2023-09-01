@@ -66,7 +66,7 @@ const DiscordConnectButton: React.FC<DiscordConnectButtonProps> = ({
         return () => {
             window.removeEventListener('storage', checkUserData);
         };
-    }, [memberType, memberId]);
+    }, [memberType]);
 
     useEffect(() => {
         function checkUserData() {

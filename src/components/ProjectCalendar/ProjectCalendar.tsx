@@ -63,14 +63,7 @@ const ProjectCalendar: React.FC<ProjectCalendarProps> = ({ projects }) => {
                             month={month}
                             projects={projectsRender.length 
                                 ? projectsRender
-                                : [
-                                  {  },
-                                  {  },
-                                  {  },
-                                  {  },
-                                  {  },
-                                  {  },
-                                ] as any}
+                                : [] as any}
                             handleScroll={handleScroll}
                         />
                     </ul>

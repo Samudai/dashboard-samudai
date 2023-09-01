@@ -57,9 +57,12 @@
     margin-top: 12px;
     font: $fontSmall;
     color: $clr-gray-dark;
+    display: flex;
+    align-items: center;
 
     [data-white] {
         color: $clr-white;
+        margin-left: 6px;
     }
 
     &::before {

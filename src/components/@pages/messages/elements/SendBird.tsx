@@ -13,7 +13,7 @@ import {
 import { Mode } from 'store/features/messages/state';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Loader from 'components/Loader/Loader';
-import Message from 'components/chat/elements/SendBirdMessage';
+import Message, { getOrdinalIndicator } from 'components/chat/elements/SendBirdMessage';
 import { HatAvatar, HatTitle } from 'components/chat/elements/Components';
 import Content from 'components/chat/elements/Content';
 import Hat from 'components/chat/elements/Hat';
@@ -41,6 +41,8 @@ import { useSendBirdChat } from '../useSendBirdChat';
 import SendBirdCreate from 'components/@popups/MessageCreate/SendBirdCreate';
 import { SendBirdRequest } from 'components/chat/elements/SendBirdRequest';
 import { getMemberId } from 'utils/utils';
+import dayjs from 'dayjs';
+import { toast } from 'utils/toast';
 
 enum Tabs {
     Conversations = 'Conversations',
@@ -67,7 +69,7 @@ interface State {
     messages: CommonMessage[],
     channels: GroupChannel[],
     messageInputValue: string,
-    messageToUpdate: CommonMessage | null,
+    messageToReply: CommonMessage | null,
     messageCollection: MessageCollection | null,
     initialLoading: boolean;
     loading: boolean,
@@ -81,13 +83,14 @@ const SendBird: React.FC = () => {
         messages: [],
         channels: [],
         messageInputValue: "",
-        messageToUpdate: null,
+        messageToReply: null,
         messageCollection: null,
         initialLoading: false,
         loading: false,
     });
     const [activeTab, setActiveTab] = useState<string>(Tabs.Conversations);
     const [isAttachments, setAttachments] = useState<boolean>(false);
+    const [replyMessage, setReplyMessage] = useState<CommonMessage | null>(null);
 
     const stateRef = useRef<State>(state);
     stateRef.current = state;
@@ -174,9 +177,9 @@ const SendBird: React.FC = () => {
         scrollToBottom(channelRef.current, 'smooth')
     }, [state.currentlyJoinedChannel])
 
-    useEffect(() => {
-        scrollToBottom(channelRef.current, 'smooth')
-    }, [state.messages])
+    // useEffect(() => {
+    //     scrollToBottom(channelRef.current, 'smooth')
+    // }, [state.messages])
 
     const handleJoinChannel = async (channelUrl: string, index: number) => {
         if (state.messageCollection && state.messageCollection.dispose) {
@@ -211,31 +214,56 @@ const SendBird: React.FC = () => {
     }
 
     const sendMessage = async () => {
-        const { messageToUpdate, currentlyJoinedChannel, messages, messageInputValue } = state;
+        const { currentlyJoinedChannel, messageInputValue, messageToReply } = state;
         const newMessage = messageInputValue.trim();
         if (!newMessage) {
-            return null;
+            return;
         }
-        if (messageToUpdate && currentlyJoinedChannel) {
+        if (currentlyJoinedChannel) {
+            updateState({ ...stateRef.current, messageInputValue: "", messageToReply: null });
+            const userMessageParams: UserMessageCreateParams = {
+                message: newMessage,
+                data: messageToReply ? messageToReply.messageId.toString() : undefined,
+            };
+            currentlyJoinedChannel.sendUserMessage(userMessageParams)
+                .onSucceeded((message) => {
+                    scrollToBottom(channelRef.current, 'smooth')
+                })
+                .onFailed((error) => {
+                    toast('Failure', 5000, 'Failed to send message. Please try again', '')();
+                    console.log(error)
+                });
+        }
+    }
+
+    const handleUpdateMessage = async (messageToUpdate: CommonMessage, editMessage: string) => {
+        const { currentlyJoinedChannel, messages } = state;
+        const newMessage = editMessage.trim();
+        if (!newMessage) {
+            return;
+        }
+        if (currentlyJoinedChannel) {
             const userMessageUpdateParams: UserMessageUpdateParams = {
                 message: newMessage,
             };
             const updatedMessage = await currentlyJoinedChannel.updateUserMessage(messageToUpdate.messageId, userMessageUpdateParams)
             const messageIndex = messages.findIndex((item => item.messageId === messageToUpdate.messageId));
             messages[messageIndex] = updatedMessage;
-            updateState({ ...state, messages: messages, messageInputValue: "", messageToUpdate: null });
-        } else if (currentlyJoinedChannel) {
-            const userMessageParams: UserMessageCreateParams = {
-                message: newMessage
-            };
-            currentlyJoinedChannel.sendUserMessage(userMessageParams)
-                .onSucceeded((message) => {
+            updateState({ ...state, messages: messages, messageInputValue: "" });
+        }
+    }
 
-                    updateState({ ...stateRef.current, messageInputValue: "" });
-                })
-                .onFailed((error) => {
-                    console.log(error)
-                });
+    const handleDeleteMessage = async (messageToDelete: CommonMessage) => {
+        const { currentlyJoinedChannel } = state;
+        if (currentlyJoinedChannel) {
+            await currentlyJoinedChannel.deleteMessage(messageToDelete);
+        }
+    }
+
+    const handleReplyMessage = async (message: CommonMessage) => {
+        const { currentlyJoinedChannel } = state;
+        if (currentlyJoinedChannel) {
+            updateState({ ...state, messageToReply: message });
         }
     }
 
@@ -374,6 +402,8 @@ const SendBird: React.FC = () => {
         }
     }, [reloadChat])
 
+    console.log(state.messages);
+
 	return (
         <div
             className={clsx(styles.chat, state.currentlyJoinedChannel !== null && styles.chat_active)}
@@ -405,7 +435,7 @@ const SendBird: React.FC = () => {
                                     key={tab}
                                     data-analytics-click={tab}
                                 >
-                                    <p className={(tab === Tabs.Requests && requests.length) ? styles.count : ''}>{tab}</p>
+                                    <p className={(tab === Tabs.Requests && activeTab === Tabs.Conversations) ? styles.count : ''}>{tab} {tab === Tabs.Requests && `(${requests.length})`}</p>
                                 </button>
                             ))}
                         </div>
@@ -450,13 +480,25 @@ const SendBird: React.FC = () => {
                                     >
                                         {state.messages &&
                                             state.messages.map((message, index) => (
-                                                <Message
-                                                    showAvatar
-                                                    key={index}
-                                                    me={message.sender.userId === memberId}
-                                                    message={message}
-                                                    members={getActiveMembers}
-                                                />
+                                                <>
+                                                    <Message
+                                                        showAvatar
+                                                        key={index}
+                                                        me={message.sender.userId === memberId}
+                                                        message={message}
+                                                        members={getActiveMembers}
+                                                        parentMessage={message.data
+                                                            ? state.messages.find(m => m.messageId === Number(message.data))
+                                                            : undefined}
+                                                        updateMessage={handleUpdateMessage}
+                                                        deleteMessage={handleDeleteMessage}
+                                                        replyMessage={handleReplyMessage}
+                                                    />
+                                                    <li className={styles.messages_day}>
+                                                        {(dayjs(message?.createdAt).date() !== dayjs(state.messages[index + 1]?.createdAt).date() || index === state.messages.length - 1)
+                                                        && dayjs(message.createdAt).format(`D[${getOrdinalIndicator(dayjs(message.createdAt).date())}] MMM, YYYY`)}
+                                                    </li>
+                                                </>
                                             ))}
                                     </ul>
                                 )}
@@ -467,6 +509,8 @@ const SendBird: React.FC = () => {
                                         onChange={onMessageInputChange}
                                         onSend={sendMessage}
                                         onFileInputChange={onFileInputChange}
+                                        replyMessage={state.messageToReply}
+                                        onCloseReply={() => updateState({ ...state, messageToReply: null })}
                                     />
                                 ) : (
                                     <SendBirdRequest
@@ -485,7 +529,7 @@ const SendBird: React.FC = () => {
                 </div>
             )}
             <PopupBox active={messageCreate.active} onClose={handleCloseMessageCreate}>
-                <SendBirdCreate onClose={handleCloseMessageCreate} />
+                <SendBirdCreate onClose={handleCloseMessageCreate} currChannel={state.currentlyJoinedChannel} />
             </PopupBox>
         </div>
     );

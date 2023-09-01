@@ -44,7 +44,7 @@ const Applied: React.FC = () => {
     const [appliedBountyList, setAppliedBountyList] = useState<Submission[]>([]);
 
     const { filter, setFilter } = useJobsFilter();
-    const { data: opportunityList, isLoading } = useGetPublicOpportunitiesQuery();
+    const { data: opportunityList, isLoading } = useGetPublicOpportunitiesQuery(undefined);
     const { data: bountyList } = useGetOpenBountiesQuery();
     const memberId = getMemberId();
     const { getApplicantsForMember, isLoading: applicantLoading } = useApplicants(true);

@@ -13,7 +13,8 @@ import {
   getBulkDiscoveryDaoRequest,
   getBulkDiscoveryMemberResponse,
   getBulkDiscoveryDaoResponse,
-  getBulkDiscoveryMemberRequest
+  getBulkDiscoveryMemberRequest,
+  getAllDomainTagsResponse
 } from './model';
 
 
@@ -83,6 +84,9 @@ export const discoveryApi = createApi({
     getContributorSkills: builder.query<getAllSkillsResponse, void>({
       query: () => `/api/member/skill/getall`,
     }),
+    getContributorDomainTags: builder.query<getAllDomainTagsResponse, void>({
+      query: () => `/api/member/domaintags/getall`,
+    }),
     getContributorTags: builder.query<getAllTagsResponse, void>({
       query: () => `/api/member/tag/getall`,
     }),
@@ -128,5 +132,6 @@ export const {
   useLazyGetContributorTagsQuery,
   useLazyGetDiscoveryTagsQuery,
   useGetBulkDiscoveryDaoMutation,
-  useGetBulkDiscoveryMemberMutation
+  useGetBulkDiscoveryMemberMutation,
+  useGetContributorDomainTagsQuery
 } = discoveryApi;

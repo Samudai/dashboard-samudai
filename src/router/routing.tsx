@@ -39,7 +39,7 @@ const Routing = () => {
     const web3Modal = new Web3Modal({ cacheProvider: true });
     const urlLoad = useTypedSelector(selectUrl);
     const dispatch = useTypedDispatch();
-    const [url, setUrl] = useState<string>(urlLoad!);
+    const [URL, setURL] = useState<string>(urlLoad!);
     const { connector: activeConnector, isConnected } = useAccount();
 
     useEffect(() => {
@@ -58,18 +58,18 @@ const Routing = () => {
             console.log(activeConnector, isConnected);
             if (true) {
                 locationCheck.forEach(
-                    (val) => window.location.pathname.includes(val) && navigate(url)
+                    (val) => window.location.pathname.includes(val) && navigate(URL)
                 );
                 let url = window.location.href.replace(window.location.origin, '');
                 if (!urlLoad) {
                     if (url === '/' || url === '/login' || url === '/signup' || url === '/')
                         url = '/dashboard/1';
                     dispatch(changeUrl({ url: url }));
-                    setUrl(url);
+                    setURL(url);
                 }
                 navigate('/check');
             } else {
-                navigate(url);
+                navigate(URL);
             }
         };
 

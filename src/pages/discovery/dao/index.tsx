@@ -22,6 +22,7 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import CollaborateRequest from 'components/@popups/CollaborateRequest/CollaborateRequest';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { getMemberId } from 'utils/utils';
+import Settings from 'ui/SVG/Settings';
 
 
 const Dao = () => {
@@ -119,7 +120,7 @@ const Dao = () => {
                                 onClick={() => navigate(`/${daoData?.dao_id}/settings/dao`)}
                                 data-analytics-click="navigate_to_dao_profile_from_discovery_btn"
                             >
-                                <Sprite url="/img/sprite.svg#edit-pen" />
+                                <Settings />
                             </button>
                         )}
 
