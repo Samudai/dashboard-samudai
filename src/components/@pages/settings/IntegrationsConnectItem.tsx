@@ -9,6 +9,7 @@ import {
     useDeleteGitHubMutation,
     useDeleteNotionMutation,
     useDeleteTwitterMutation,
+    useDeleteTelegramMutation,
 } from 'store/services/Settings/settings';
 import store from 'store/store';
 import usePopup from 'hooks/usePopup';
@@ -20,7 +21,7 @@ import ConnectIcon from 'ui/SVG/ConnectIcon';
 import DisconnectIcon from 'ui/SVG/DisconnectIcon';
 import { cutText } from 'utils/format';
 import { toast } from 'utils/toast';
-import { gitHubContributor, notionAuth } from 'utils/urls';
+import { gitHubContributor, notionAuth, telegramAuth } from 'utils/urls';
 import { discordOAuth } from 'utils/urls';
 import { getMemberId } from 'utils/utils';
 import styles from './styles/IntegrationsConnectItem.module.scss';
@@ -48,6 +49,7 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
     const [deleteGitHub] = useDeleteGitHubMutation();
     const [deleteTwitter] = useDeleteTwitterMutation();
     const [deleteDiscord] = useDeleteDiscordMutation();
+    const [deleteTelegram] = useDeleteTelegramMutation();
 
     // Only used for deleting the snapshot auth
     const [snapshotAuth] = useSnapshotAuthMutation();
@@ -81,7 +83,7 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
 
     const handleConnect = async () => {
         if (!isConnectedState) {
-            if (name === 'Notion' || name === 'Github' || name === 'Safe' || name === 'Discord') {
+            if (name === 'Notion' || name === 'Github' || name === 'Safe' || name === 'Discord' || name === 'Telegram') {
                 if (name === 'Notion') {
                     const host = encodeURIComponent(window.location.origin + '/notion');
                     window.open(notionAuth(host));
@@ -102,6 +104,10 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
                         const host = encodeURIComponent(window.location.origin + '/rediscord');
                         window.open(discordOAuth(host));
                     }
+                } else if (name === 'Telegram') {     
+                    const host = encodeURIComponent(window.location.origin);
+                    const redirect_uri = encodeURIComponent(window.location.origin + '/telegram');
+                    window.open(telegramAuth(host, redirect_uri));
                 }
             } else {
                 if (!access)
@@ -191,6 +197,9 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
                     localStorage.setItem('rediscord', 'false');
                     localStorage.setItem('rediscordvalue', '');
                 }
+            } else if (name === 'Telegram') {
+                await deleteTelegram(getMemberId()).unwrap();
+                setIsConnectedState(false);
             }
         }
         getConnections();

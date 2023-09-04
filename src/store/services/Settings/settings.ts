@@ -155,7 +155,14 @@ export const settingsApi = createApi({
         method: 'DELETE',
       }),
       invalidatesTags: ['connection'],
-    })
+    }),
+    deleteTelegram: builder.mutation< any, string>({
+      query: (id) => ({
+        url: `/api/member/telegram/delete/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['connection'],
+    }),
   }),
 });
 
@@ -180,4 +187,5 @@ export const {
   useDeleteDepartmentsMutation,
   useDeleteGitHubMutation,
   useCreateDepartmentBulkMutation,
+  useDeleteTelegramMutation,
 } = settingsApi;

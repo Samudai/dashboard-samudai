@@ -17,6 +17,7 @@ import { IRoute } from './types';
 const BotsTemp = React.lazy(() => import('pages/DiscordTemp/BotsTemp'));
 const DiscordTemp = React.lazy(() => import('pages/DiscordTemp/DiscordTemp'));
 const ReDiscord = React.lazy(() => import('pages/DiscordTemp/ReDiscord'));
+const Telegram = React.lazy(() => import('pages/Telegram/TelegramTemp'));
 const GCalDao = React.lazy(() => import('pages/Gcal/GcalDao'));
 const GCalUser = React.lazy(() => import('pages/Gcal/GcalUser'));
 const GithubOrg = React.lazy(() => import('pages/GitHub/GithubOrg'));
@@ -51,6 +52,7 @@ const Routing = () => {
             '/notion',
             '/discord',
             '/rediscord',
+            '/telegram',
             '/bot',
         ];
         const check = async () => {
@@ -112,6 +114,7 @@ const Routing = () => {
             <Route path="/loading" element={<OnboardingEnables />} />
             <Route path="/discord" element={<DiscordTemp />} />
             <Route path="/rediscord" element={<ReDiscord />} />
+            <Route path="/telegram" element={<Telegram />} />
             <Route path="/bot" element={<BotsTemp />} />
             <Route path="/githubuser" element={<GithubUser />} />
             <Route path="/notion" element={<Notion />} />

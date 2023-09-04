@@ -26,6 +26,10 @@ interface connectedList {
         connected: boolean;
         value: string;
     };
+    telegram: {
+        connected: boolean;
+        value: string;
+    };
 }
 
 const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
@@ -52,6 +56,10 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
             connected: false,
             value: '',
         },
+        telegram: {
+            connected: false,
+            value: '',
+        }
     });
 
     const getConnectionsWC = () => {
@@ -91,6 +99,15 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
                             setList((prev) => ({
                                 ...prev,
                                 github: {
+                                    connected: item.connected,
+                                    value: item.connected ? item.value! : '',
+                                },
+                            }));
+                            break;
+                        case 'telegram':
+                            setList((prev) => ({
+                                ...prev,
+                                telegram: {
                                     connected: item.connected,
                                     value: item.connected ? item.value! : '',
                                 },
@@ -183,6 +200,19 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
           onChange={setCeramic}
         /> */}
             </ul>
+            <div className={styles.notification}>
+                <div>
+                    <p className={styles.heading} >Instant Notification</p>
+                    <p className={styles.text}>Have all your notification instantly on Telegram</p>
+                </div>
+                <IntegrationsConnectItem
+                    name="Telegram"
+                    icon="/img/socials/telegram.svg"
+                    isConnected={list.telegram.connected}
+                    value={list.telegram.value}
+                    getConnections={getConnectionsWC}
+                />
+            </div>
         </div>
     ) : (
         <Loader />

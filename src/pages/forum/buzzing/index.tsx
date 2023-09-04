@@ -125,7 +125,7 @@ const Buzzing: React.FC = () => {
                                 <ForumPostInfo
                                     views={discussion.views!}
                                     comments={messages.length}
-                                    author={discussion.created_by}
+                                    author={discussion.messages[discussion.messages.length-1].sender!}
                                     lastUpdated={discussion.updated_at}
                                 />
                                 <h3 className={css.post_buzzing_title}>Buzzing</h3>
