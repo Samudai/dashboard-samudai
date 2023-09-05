@@ -22,7 +22,11 @@ function TelegramTemp() {
 
 
         console.log('data', chat_id, username, first_name, last_name);
-        
+
+
+        window.opener = null;
+        window.open('', '_self');
+
         if (!!chat_id) {
             const payload = {
                 member_id: getMemberId,
