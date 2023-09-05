@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { useLazyGetConnectedContributorQuery } from 'store/services/Settings/settings';
 import GcalIntegration from 'components/@pages/settings/GcalIntegration';
+import TelegramInegration from 'components/@pages/settings/TelegramIntegration';
 import IntegrationsCeramic from 'components/@pages/settings/IntegrationsCeramic';
+import { TelegramUser } from 'components/@pages/settings/TelegramIntegration';
 import IntegrationsConnectItem from 'components/@pages/settings/IntegrationsConnectItem';
 import Loader from 'components/Loader/Loader';
 import { getMemberId } from 'utils/utils';
@@ -205,13 +207,19 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
                     <p className={styles.heading} >Instant Notification</p>
                     <p className={styles.text}>Have all your notification instantly on Telegram</p>
                 </div>
-                <IntegrationsConnectItem
+                {/* <IntegrationsConnectItem
                     name="Telegram"
                     icon="/img/socials/telegram.svg"
                     isConnected={list.telegram.connected}
                     value={list.telegram.value}
                     getConnections={getConnectionsWC}
+                /> */}
+
+                <TelegramInegration 
+                    botName = 'samudai_bot'
+                    dataOnauth={(user: TelegramUser) => console.log(user)}
                 />
+                
             </div>
         </div>
     ) : (
