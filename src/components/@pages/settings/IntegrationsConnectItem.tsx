@@ -105,8 +105,10 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
                         window.open(discordOAuth(host));
                     }
                 } else if (name === 'Telegram') {     
-                    const host = encodeURIComponent(window.location.origin);
-                    const redirect_uri = encodeURIComponent(window.location.origin + '/telegram');
+                    const host = (window.location.origin);
+                    const redirect_uri = (window.location.origin + '/telegram');
+                    console.log(host, redirect_uri);
+                    
                     window.open(telegramAuth(host, redirect_uri));
                 }
             } else {

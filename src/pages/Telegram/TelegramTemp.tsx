@@ -14,15 +14,12 @@ function TelegramTemp() {
     const [telegramAuth] = useAddTelegramMutation();
 
     useEffect(() => {
-
         const chat_id = searchParams.get('id');
         const first_name = searchParams.get('first_name');
         const last_name = searchParams.get('last_name');
         const username = searchParams.get('username')
 
-
         console.log('data', chat_id, username, first_name, last_name);
-
 
         window.opener = null;
         window.open('', '_self');
