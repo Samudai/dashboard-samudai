@@ -19,4 +19,4 @@ export const notionAuth = (host) =>
   `https://api.notion.com/v1/oauth/authorize?owner=user&client_id=${process.env.REACT_APP_NOTION_CLIENT_ID}&redirect_uri=${host}&state=test&response_type=code`;
 
 export const telegramAuth = (host, redirect_uri) =>
-  `https://oauth.telegram.org/auth?bot_id=6471626555&origin=${host}&embed=1&request_access=write&return_to=${redirect_uri}`
+  `https://oauth.telegram.org/auth?bot_id=6317544950&origin=${host}&embed=1&request_access=write&return_to=${redirect_uri}`
