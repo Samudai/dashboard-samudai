@@ -9,8 +9,9 @@ import {
   getDepartmentsRes,
   getRolesResponse,
   getTokenTesponse,
+  Telegram
 } from './model';
-import { discordRequest } from '../Login/model';
+import { discordRequest} from '../Login/model';
 
 require('dotenv').config();
 const jwt = localStorage.getItem('jwt');
@@ -156,6 +157,13 @@ export const settingsApi = createApi({
       }),
       invalidatesTags: ['connection'],
     }),
+    addTelegram: builder.mutation<any, Telegram>({
+      query: (body) => ({
+        url: `/api/member/telegram/add`,
+        method: 'POST',
+        body,
+      }),
+    }),
     deleteTelegram: builder.mutation< any, string>({
       query: (id) => ({
         url: `/api/member/telegram/delete/${id}`,
@@ -187,5 +195,6 @@ export const {
   useDeleteDepartmentsMutation,
   useDeleteGitHubMutation,
   useCreateDepartmentBulkMutation,
+  useAddTelegramMutation,
   useDeleteTelegramMutation,
 } = settingsApi;
