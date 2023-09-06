@@ -207,13 +207,13 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
                     <p className={styles.heading} >Instant Notification</p>
                     <p className={styles.text}>Have all your notification instantly on Telegram</p>
                 </div>
-                {/* <IntegrationsConnectItem
+                <IntegrationsConnectItem
                     name="Telegram"
                     icon="/img/socials/telegram.svg"
                     isConnected={list.telegram.connected}
                     value={list.telegram.value}
                     getConnections={getConnectionsWC}
-                /> */}
+                />
 
                 <TelegramInegration 
                     botName = 'samudai_bot'
