@@ -156,6 +156,7 @@ export const ForumPostCard: React.FC<ForumPostCardProps> = ({
                             category: data.category,
                             closed: data.closed,
                             discussion_id: data.discussion_id,
+                            visibility: data.visibility || 'public',
                         }}
                         refetchDiscussions={fetchDiscussions}
                         onClose={createModal.close}

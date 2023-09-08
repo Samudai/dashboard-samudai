@@ -7,6 +7,7 @@ import UpdateIcon from 'ui/SVG/UpdateIcon';
 import css from './forum-post-info.module.scss';
 import Switch from 'ui/Switch/Switch';
 import clsx from 'clsx';
+import { toast } from 'utils/toast';
 
 interface ForumPostInfoProps {
     views: number;
@@ -14,6 +15,7 @@ interface ForumPostInfoProps {
     author: DiscussionResponse['created_by'];
     lastUpdated: string | undefined;
     isPrivate: boolean;
+    access: boolean;
     onChange: (isPrivate: boolean) => Promise<void>;
 }
 
@@ -23,6 +25,7 @@ export const ForumPostInfo: React.FC<ForumPostInfoProps> = ({
     author,
     lastUpdated,
     isPrivate,
+    access,
     onChange
 }) => {
 
@@ -34,7 +37,13 @@ export const ForumPostInfo: React.FC<ForumPostInfoProps> = ({
                         <div>Private Forum</div>
                         <Switch
                             className={css.list_block_radio}
-                            onClick={() => onChange(!isPrivate)}
+                            onClick={() => {
+                                if (!access) {
+                                    toast('Attention', 5000, `You don't have access for this action`, '')();
+                                } else {
+                                    onChange(!isPrivate)
+                                }
+                            }}
                             active={isPrivate}
                         />
                     </div>
