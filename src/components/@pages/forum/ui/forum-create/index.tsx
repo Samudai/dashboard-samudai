@@ -34,6 +34,7 @@ interface InputsEdit {
     category?: string;
     closed?: boolean;
     discussion_id?: string;
+    visibility: string;
 }
 
 interface Inputs {
@@ -44,6 +45,7 @@ interface Inputs {
     category?: string;
     closed?: boolean;
     discussion_id?: string;
+    visibility: string;
 }
 
 export const ForumCreate: React.FC<ForumCreateProps> = ({ edit, onClose, refetchDiscussions }) => {
@@ -64,12 +66,14 @@ export const ForumCreate: React.FC<ForumCreateProps> = ({ edit, onClose, refetch
                   category: edit.category,
                   closed: edit.closed,
                   discussion_id: edit.discussion_id,
+                  visibility: edit.visibility,
               }
             : {
                   title: '',
                   description: deserialize(''),
                   participants: [],
                   tags: [DiscussionType.Community],
+                  visibility: 'public',
               }
     );
 
@@ -93,11 +97,11 @@ export const ForumCreate: React.FC<ForumCreateProps> = ({ edit, onClose, refetch
                     title={
                         edit ? (
                             <>
-                                Post <strong>Editing</strong>
+                                <strong>Edit</strong> Forum
                             </>
                         ) : (
                             <>
-                                Create <strong>New</strong> Forums
+                                Create <strong>New</strong> Forum
                             </>
                         )
                     }

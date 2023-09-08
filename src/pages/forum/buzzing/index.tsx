@@ -88,7 +88,7 @@ const Buzzing: React.FC = () => {
                     >
                         <div className={css.post_head}>
                             <Head.Title title={discussion.topic} />
-                            {access && (
+                            {(
                                 <Button
                                     className={css.post_head_addBtn}
                                     onClick={inviteModal.open}
@@ -122,6 +122,7 @@ const Buzzing: React.FC = () => {
                                     author={discussion.created_by}
                                     lastUpdated={discussion.updated_at}
                                     isPrivate={discussion.visibility === ForumType.PRIVATE}
+                                    access={access}
                                     onChange={handlePrivateForum}
                                 />
                                 <h3 className={css.post_buzzing_title}>Buzzing</h3>
@@ -151,6 +152,7 @@ const Buzzing: React.FC = () => {
                 onClose={inviteModal.close}
                 children={
                     <ForumInvite
+                        disabled={!access}
                         members={participants}
                         onClose={inviteModal.close}
                         onMemberChange={(participants) => setParticipants(participants)}

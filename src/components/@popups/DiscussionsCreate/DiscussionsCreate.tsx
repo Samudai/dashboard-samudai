@@ -169,6 +169,7 @@ const DiscussionsCreate: React.FC<DiscussionsCreateProps> = ({
           category: associated,
           category_id: !!selected ? selected?.project_id : undefined,
           closed: false,
+          visibility: 'public',
         },
         participants: asigneeUsers,
       })

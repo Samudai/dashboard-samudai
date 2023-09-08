@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { MessageResponse } from '@samudai_xyz/gateway-consumer-types';
+import { AccessEnums, MessageResponse } from '@samudai_xyz/gateway-consumer-types';
 import dayjs from 'dayjs';
 import LikeIcon from 'ui/SVG/LikeIcon';
 import { previewFile } from 'utils/fileupload/fileupload';
@@ -16,10 +16,13 @@ import { CloseIcon } from 'components/@pages/forum/ui/icons/close-icon';
 import { useCreateMessage } from '../../lib/hooks';
 import { toast } from 'utils/toast';
 import TextArea from 'ui/@form/TextArea/TextArea';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import usePopup from 'hooks/usePopup';
 import { ConfirmationModal } from '../forum-comment-delete';
+import { useTypedSelector } from 'hooks/useStore';
+import { discussions } from 'store/features/discussion/slice';
+import { selectAccessList } from 'store/features/common/slice';
 
 interface ForumCommentsItemProps {
     data: MessageResponse;
@@ -31,10 +34,18 @@ export const ForumCommentsItem: React.FC<ForumCommentsItemProps> = ({ data, onRe
     const [isEdit, setIsEdit] = useState(false);
     const [editMessage, setEditMessage] = useState('');
 
+    const { daoid } = useParams<{ daoid: string; discussionId: string }>();
     const navigate = useNavigate();
     const deleteModal = usePopup();
+    const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
+    const discussionItems = useTypedSelector(discussions);
 
     const { handleEditMessage: updateMessage, handleDeleteMessage: deleteMessage } = useCreateMessage(data.discussion_id);
+
+    const access = useMemo(() => (
+        daoAccess?.includes(AccessEnums.AccessType.MANAGE_DAO) ||
+        discussionItems.find(d => d.discussion_id === data.discussion_id)?.created_by?.member_id === getMemberId()
+    ), [daoAccess, discussionItems])
 
     useEffect(() => {
         if (!!data.attachment_link) {
@@ -170,9 +181,9 @@ export const ForumCommentsItem: React.FC<ForumCommentsItemProps> = ({ data, onRe
                                 onClick={onReply}
                             />
                         </Tooltip>
-                        {me && (
+                        {(me || access) && (
                             <SettingsDropdown className={css.settings} button={<ChatMenuIcon />}>
-                                {data.type === 'text' && (
+                                {data.type === 'text' && me && (
                                     <SettingsDropdown.Item
                                         className={css.settings_option}
                                         onClick={(e) => {
