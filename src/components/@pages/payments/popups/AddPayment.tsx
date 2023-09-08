@@ -41,12 +41,6 @@ interface AddPaymentProps {
     onSubmit: (data: addPaymentsRequest) => void;
 }
 
-interface IMember {
-    member_id: string;
-    profile_picture: string | null;
-    username: string;
-}
-
 const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
     const { daoid } = useParams();
     const providerEth = useTypedSelector(selectProvider);

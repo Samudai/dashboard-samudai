@@ -5,12 +5,16 @@ import CommentsIcon from 'ui/SVG/CommentsIcon';
 import EyeIcon from 'ui/SVG/EyeIcon';
 import UpdateIcon from 'ui/SVG/UpdateIcon';
 import css from './forum-post-info.module.scss';
+import Switch from 'ui/Switch/Switch';
+import clsx from 'clsx';
 
 interface ForumPostInfoProps {
     views: number;
     comments: number;
     author: DiscussionResponse['created_by'];
     lastUpdated: string | undefined;
+    isPrivate: boolean;
+    onChange: (isPrivate: boolean) => Promise<void>;
 }
 
 export const ForumPostInfo: React.FC<ForumPostInfoProps> = ({
@@ -18,10 +22,23 @@ export const ForumPostInfo: React.FC<ForumPostInfoProps> = ({
     comments,
     author,
     lastUpdated,
+    isPrivate,
+    onChange
 }) => {
+
     return (
         <div className={css.info}>
             <ul className={css.info_list}>
+                <li className={css.list_block_full}>
+                    <div className={clsx(css.list_block_box, css.list_block_box_full)}>
+                        <div>Private Forum</div>
+                        <Switch
+                            className={css.list_block_radio}
+                            onClick={() => onChange(!isPrivate)}
+                            active={isPrivate}
+                        />
+                    </div>
+                </li>
                 <li className={css.list_block}>
                     <div className={css.list_block_box}>
                         <EyeIcon className={css.list_block_icon} />

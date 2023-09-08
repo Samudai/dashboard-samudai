@@ -16,6 +16,7 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import usePopup from 'hooks/usePopup';
 import { ConfirmationModal } from './DeleteChatModal';
 import { getMemberId } from 'utils/utils';
+import Tooltip from 'ui/@form/Tooltip/Tooltip';
 
 type CommonMessage = FileMessage | UserMessage;
 
@@ -105,9 +106,12 @@ const SendBirdMessageComp: React.FC<SendBirdMessageProps> = ({
 
   const menu = useMemo(() => (
     <div className={styles.menu}>
-      <ReplyIcon
-        onClick={() => replyMessage?.(message)}
-      />
+      <Tooltip content='Reply'>
+        <ReplyIcon
+          id='chat-reply'
+          onClick={() => replyMessage?.(message)}
+        />
+      </Tooltip>
       {me && (
         <SettingsDropdown className={styles.settings} button={<ChatMenuIcon />}>
           {message.messageType === MessageType.USER && (
