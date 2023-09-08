@@ -63,10 +63,6 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
             roles: [],
             members: [],
         },
-        task: {
-            roles: [],
-            members: [],
-        },
         view: {
             roles: [],
             members: [],
@@ -81,7 +77,6 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
 
     const disabled =
         formData.project.roles.length === 0 ||
-        formData.task.roles.length === 0 ||
         formData.view.roles.length === 0;
 
     const handleSave = () => {
@@ -97,12 +92,6 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
                     access: AccessEnums.AccessType.MANAGE_PROJECT,
                     members: formData.project.members.map((member) => member.member_id),
                     roles: formData.project.roles,
-                    project_id: project.project_id!,
-                },
-                {
-                    access: AccessEnums.AccessType.CREATE_TASK,
-                    members: formData.task.members.map((member) => member.member_id),
-                    roles: formData.task.roles,
                     project_id: project.project_id!,
                 },
                 {
@@ -199,16 +188,6 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
                                 (res) => res.access === AccessEnums.AccessType.MANAGE_PROJECT
                             )?.members || [],
                     },
-                    task: {
-                        roles:
-                            access?.data?.data?.find(
-                                (res) => res.access === AccessEnums.AccessType.CREATE_TASK
-                            )?.roles || [],
-                        members:
-                            access?.data?.data?.find(
-                                (res) => res.access === AccessEnums.AccessType.CREATE_TASK
-                            )?.members || [],
-                    },
                     view: {
                         roles:
                             access?.data?.data?.find(
@@ -243,15 +222,6 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
                     roles={roles}
                     setFormData={setFormData}
                     id="project"
-                    formData={formData}
-                />
-            </AccessManagmentItem>
-            <AccessManagmentItem title="Create Task">
-                <SelectRole roles={roles} setFormData={setFormData} id="task" formData={formData} />
-                <SelectMembers
-                    roles={roles}
-                    setFormData={setFormData}
-                    id="task"
                     formData={formData}
                 />
             </AccessManagmentItem>

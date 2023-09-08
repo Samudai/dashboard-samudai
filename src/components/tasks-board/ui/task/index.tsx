@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { ProjectOption } from 'components/@pages/projects/types';
@@ -15,6 +15,12 @@ import { selectAccessList } from 'store/features/common/slice';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import usePopup from 'hooks/usePopup';
 import { ConfirmationModal } from '../confirmation-modals/ConfirmationModal';
+import { IMember } from 'utils/types/User';
+import { useTaskUpdateMutation } from 'store/services/projects/totalProjects';
+import { toast } from 'utils/toast';
+import { getMemberId } from 'utils/utils';
+import { useAssignTaskMutation } from 'store/services/projects/tasks';
+import { assignTask as assignTaskType } from 'store/services/projects/model';
 
 interface TaskProps {
     data: TaskResponse;
@@ -26,12 +32,47 @@ interface TaskProps {
 }
 
 export const Task: React.FC<TaskProps> = ({
-    data, fields, shaking, deleteTask, cancelShaking, personal = false
+    data: taskData, fields, shaking, deleteTask, cancelShaking, personal = false
 }) => {
+    const [data, setData] = useState(taskData);
     const { subtaskState, detailState, assigneesState, payoutState, postJobState } =
         useSubtaskState();
 
     const taskDeleteModal = usePopup();
+
+    const [assignTask] = useAssignTaskMutation();
+
+    const onMemberChange = (members: IMember[]) => {
+
+        const payload: assignTaskType = {
+            taskAssign: {
+                type: 'member',
+                task_id: data.task_id!,
+                updated_by: getMemberId(),
+                assignee_member: members.map((m) => m.member_id),
+                assignee_clan: [],
+                project_id: data.project_id!,
+            },
+        };
+
+        const oldData = {...data};
+
+        setData(data => ({
+            ...data,
+            assignee_member: members.map((m) => m.member_id),
+            assignees: members,
+        }))
+
+        assignTask(payload)
+            .unwrap()
+            .then(() => {
+                toast('Success', 3000, 'Contributor updated successfully', '')();
+            })
+            .catch(() => {
+                setData(oldData);
+                toast('Failure', 3000, 'Failed to update contributor', '')();
+            });
+    };
 
     const handleOpen = (ev: React.MouseEvent<HTMLDivElement>) => {
         let target = ev.target as HTMLDivElement;
@@ -48,6 +89,10 @@ export const Task: React.FC<TaskProps> = ({
             cancelShaking?.();
         }
     };
+
+    useEffect(() => {
+        setData(taskData);
+    }, [taskData])
 
     return (
         <>
@@ -75,13 +120,13 @@ export const Task: React.FC<TaskProps> = ({
                         </div>
                         {fields.includes('person') && !personal && (
                             <div className={css.card_person}>
-                                {(data.assignees || []).length > 0 && (
-                                    <Members maxShow={4} members={data.assignees || []} size={30} />
-                                )}
-
-                                {(data.assignees || []).length === 0 && (
-                                    <ProjectsMember values={[]} size={30} disabled />
-                                )}
+                                <ProjectsMember
+                                    maxShow={4}
+                                    values={data.assignees || []}
+                                    size={30}
+                                    onChange={onMemberChange}
+                                    closeOnClick
+                                />
                             </div>
                         )}
                     </div>

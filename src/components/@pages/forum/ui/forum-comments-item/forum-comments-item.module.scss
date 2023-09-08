@@ -1,5 +1,5 @@
 .comment {
-    padding-block: 32px;
+    padding-block: 24px;
     border-bottom: 1px solid $clr-gray-dark;
 
     &:last-child {
@@ -13,17 +13,18 @@
 .comment_author {
     display: flex;
     align-items: center;
+    cursor: pointer;
 
     img {
-        width: 44px;
-        height: 44px;
+        width: 32px;
+        height: 32px;
         flex-shrink: 0;
         border-radius: 50%;
     }
 
     span {
         white-space: nowrap;
-        margin-left: 16px;
+        margin-left: 8px;
         font: $fontMedium;
         color: $clr-white;
     }
@@ -49,6 +50,7 @@
     margin-top: 24px;
     display: flex;
     align-items: center;
+    justify-content: flex-end;
 }
 .comment_likeBtn {
     display: flex;
@@ -75,4 +77,127 @@
     width: 250px;
     height: auto;
     margin-top: 9px;
+}
+
+.comment_menu {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+        cursor: pointer;
+
+        [data-fill] {
+            fill: $clr-gray-dark;
+        }
+
+        [data-stroke] {
+            stroke: $clr-gray-dark;
+        }
+    }
+}
+
+.settings {
+    &_option {
+        span {
+            margin-left: 10px;
+        }
+    }
+
+    // &_option + &_option {
+    //     margin-top: 12px;
+    // }
+}
+
+.reply_box {
+    border-left: 2px solid #52585E;
+    padding: 12px 14px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+
+    &__text {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
+    svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+        cursor: pointer;
+        justify-content: flex-end;
+
+        [data-fill] {
+            fill: $clr-gray-dark;
+        }
+
+        [data-stroke] {
+            stroke: $clr-gray-dark;
+        }
+    }
+}
+
+.msgText {
+    font: $fontMedium;
+    color: #52585E;
+    white-space: nowrap;
+    background: transparent;
+    border: none;
+
+    &_show {
+        color: #52585E;
+        margin-left: 4px;
+        width: 650px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    +.attachments {
+        margin-top: 15px;
+    }
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+        cursor: pointer;
+
+        [data-fill] {
+            fill: $clr-gray-dark;
+        }
+
+        [data-stroke] {
+            stroke: $clr-gray-dark;
+        }
+    }
+}
+
+.edit {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+    background: $clr-black-main;
+    gap: 8px;
+
+    &_text {
+        padding: 8px 0;
+        font: $fontMedium;
+        color: $clr-white;
+        background: transparent;
+        border: none;
+    }
 }

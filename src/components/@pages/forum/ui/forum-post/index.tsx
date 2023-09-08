@@ -30,7 +30,7 @@ export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = f
     const { optedIn, handleOptIn } = useOptIn(data);
     const navigate = useNavigate();
     const { updateForum } = useFetchDiscussion(data.discussion_id);
-     const [updateView] = useLazyUpdateViewQuery();
+    const [updateView] = useLazyUpdateViewQuery();
 
     const linkHref = `/${daoid}/forum/${data.discussion_id}`;
     const access =

@@ -35,12 +35,10 @@ export const ForumInvite: React.FC<ForumInviteProps> = ({
 
     const searchDelay = useDelayedSearch(async (input: string) => {
         let value = input.toLowerCase().trim();
-        if (value !== '') {
-            const res = await searchDaoMember({ daoId: activeDAO, value }).unwrap();
-            setList(res?.data || []);
-        } else {
-            setList([]);
-        }
+        const res = await searchDaoMember({ daoId: activeDAO, value }).unwrap();
+        const otherMembers = res?.data?.filter(item => !members.map(m => m.member_id).includes(item.member_id)) || [];
+        const currMembers = members.filter(item => item.name?.toLowerCase()?.includes(value) || item.username?.toLowerCase()?.includes(value))
+        setList([...currMembers, ...otherMembers]);
     }, 250);
 
     const isMember = (member: IMember) =>
@@ -56,12 +54,12 @@ export const ForumInvite: React.FC<ForumInviteProps> = ({
     };
 
     const onChange = ({ target }: React.ChangeEvent<HTMLInputElement>) => {
-        setSearchValue(target.value || "a");
-        searchDelay(target.value || "a");
+        setSearchValue(target.value);
+        searchDelay(target.value);
     };
 
     useEffect(() => {
-        searchDelay('a');
+        searchDelay('');
     }, []);
 
     return (

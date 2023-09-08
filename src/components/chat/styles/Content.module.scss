@@ -3,12 +3,9 @@
   max-width: calc(100% - 445px);
   display: flex;
   flex-direction: column;
-  margin-right: 90px;
 }
 .inner {
   background: #111212;
-  // min-height: 500px;
-  min-width: fullwidth();
   background: #111212;
   border-radius: 10px;
 
