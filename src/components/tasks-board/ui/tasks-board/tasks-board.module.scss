@@ -30,6 +30,7 @@
     // display: flex;
 }
 .board_box {
+    height: 100%;
     + .board_box {
         margin-top: 32px;
     }

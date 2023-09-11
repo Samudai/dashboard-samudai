@@ -81,7 +81,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
     const style = { width: `${size}px`, height: `${size}px` };
 
     return (
-        <div className={clsx(css.members, css[`members_` + edgeSide], className)}>
+        <div className={clsx(css.members, css[`members_` + edgeSide], className)} ref={ref} onClick={e => e.stopPropagation()}>
             {title && <h3 className={css.members_title}>{title}</h3>}
             <ul className={css.members_list} data-class="list">
                 {renderValues.map((member) => {
@@ -91,7 +91,9 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                                 className={css.members_item}
                                 data-class="item"
                                 style={{ ...style, cursor: 'pointer' }}
-                                onClick={() => window.open(`/${member.member_id}/profile`)}
+                                onClick={(e) => {
+                                    window.open(`/${member.member_id}/profile`);
+                                }}
                                 key={member.member_id}
                                 data-analytics-click={'member_connection_' + member.member_id}
                             >
@@ -130,7 +132,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                             onClick={(e) => {
                                 e.preventDefault();
                                 if (onClick) onClick?.();
-                                else !isDropdown && setIsDropdown(true);
+                                else setIsDropdown(!isDropdown);
                             }}
                         >
                             {icon || (single ? <PenIcon style={{ width: '50%', height: '50%'}} /> : <PlusIcon />)}
@@ -145,7 +147,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                 unmountOnExit
                 mountOnEnter
             >
-                <div className={css.members_dropdown} data-class="dropdown" ref={ref}>
+                <div className={css.members_dropdown} data-class="dropdown">
                     <Input
                         className={css.members_search}
                         value={inputValue}
@@ -171,7 +173,9 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                                             css.members_dropdown_item,
                                             isActive && css.members_dropdown_itemMember
                                         )}
-                                        onClick={() => handleMember(member)}
+                                        onClick={(e) => {
+                                            handleMember(member);
+                                        }}
                                         key={member.member_id}
                                         data-analytics-click="add_contributor_item"
                                     >

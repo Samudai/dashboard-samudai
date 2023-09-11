@@ -224,7 +224,7 @@ const Profile: React.FC = () => {
                 bio: dao.about || '',
                 poc: dao.poc_member || null,
                 open_to_collaborate: dao.open_to_collaboration,
-                works: dao.tags,
+                works: dao.tags || [],
                 links: socials,
                 member_application: dao.join_dao_link || '',
             });

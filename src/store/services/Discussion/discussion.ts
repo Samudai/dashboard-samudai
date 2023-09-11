@@ -8,6 +8,7 @@ import {
   creatDiscussionRequest, 
   createMessageReq, 
   discussionByProposalRes,
+  editMessageReq,
   getDiscussionByMemberIdResponse, 
   getDiscussionResponse, 
   getMessageResponse,
@@ -54,6 +55,20 @@ export const discussionApi = createApi({
       //   }, 3000);
       // },
       invalidatesTags: ['message','discussion']
+    }),
+    editMessage: builder.mutation<any, editMessageReq>({
+      query: (body) => ({
+        url: `/api/discussion/message/update/content`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['message','discussion']
+    }),
+    deleteMessage: builder.mutation<any, string>({
+      query: (id) => ({
+        url: `/api/discussion/message/delete/${id}`,
+        method: 'DELETE',
+      }),
     }),
     getDiscussions: builder.query<getDiscussionResponse, string>({
       query: (id) => ({
@@ -160,4 +175,6 @@ export const {
   useLazyGetTagsQuery,
   useAddParticipantBulkMutation,
   useLazyUpdateViewQuery,
+  useEditMessageMutation,
+  useDeleteMessageMutation,
 } = discussionApi;

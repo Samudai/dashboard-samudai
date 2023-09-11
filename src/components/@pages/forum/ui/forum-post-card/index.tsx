@@ -14,6 +14,7 @@ import MarkIcon from 'ui/SVG/MarkIcon';
 import PenIcon from 'ui/SVG/PenIcon';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import css from './forum-post-card.module.scss';
+import { useNavigate } from 'react-router-dom';
 
 interface ForumPostCardProps {
     data: DiscussionResponse;
@@ -32,6 +33,7 @@ export const ForumPostCard: React.FC<ForumPostCardProps> = ({
 
     const createModal = usePopup();
     const { fetchDiscussions } = useForum();
+    const navigate = useNavigate();
     const { handleOptIn, handleOptOut, closeForum } = useFetchDiscussion(discussionId);
 
     const displayTags = (tags: string[]) => {
@@ -47,7 +49,7 @@ export const ForumPostCard: React.FC<ForumPostCardProps> = ({
     return (
         <div className={css.card} data-analytics-parent="forum_post_card">
             <header className={css.card_head}>
-                <div className={css.card_author}>
+                <div className={css.card_author} onClick={() => navigate(`/${data?.created_by.member_id}/profile`)}>
                     <img
                         src={data.created_by.profile_picture || '/img/icons/user-4.png'}
                         alt="author"
@@ -154,6 +156,7 @@ export const ForumPostCard: React.FC<ForumPostCardProps> = ({
                             category: data.category,
                             closed: data.closed,
                             discussion_id: data.discussion_id,
+                            visibility: data.visibility || 'public',
                         }}
                         refetchDiscussions={fetchDiscussions}
                         onClose={createModal.close}

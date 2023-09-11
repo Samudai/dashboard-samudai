@@ -5,6 +5,15 @@
     flex-wrap: wrap;
     margin: -11px -5.5px 0;
 }
+.list_block_full {
+    width: 100%;
+    flex: 0 0 100%;
+    padding: 11px 5.5px 0;
+    display: flex;
+    flex-direction: column;
+    font: 500 14px/1.2 $lato;
+    color: $clr-white;
+}
 .list_block {
     width: 50%;
     flex: 0 0 50%;
@@ -23,6 +32,12 @@
     flex-grow: 1;
     display: flex;
     flex-direction: column;
+
+    &_full {
+        flex-direction: row !important;
+        justify-content: space-between;
+        align-items: center;
+    }
 }
 .list_block_icon {
     width: 24px;
@@ -76,4 +91,7 @@
     margin-top: auto;
     font: $fontSmall;
     color: $clr-gray-dark;
+}
+.list_block_radio {
+    font-size: 12px;
 }

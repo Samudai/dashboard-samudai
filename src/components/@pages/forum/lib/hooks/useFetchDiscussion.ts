@@ -1,6 +1,7 @@
 import { useEffect, useState, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import {
+    DiscussionResponse,
     MessageResponse,
     NotificationsEnums,
 } from '@samudai_xyz/gateway-consumer-types';
@@ -12,14 +13,30 @@ import {
     useArchiveForumMutation,
     useBookmarkForumMutation,
     useAddParticipantBulkMutation,
+    useUpdateDiscussionMutation,
 } from 'store/services/Discussion/discussion';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
 import sendNotification from 'utils/notification/sendNotification';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
-import { bookmarkCount, bookmarkedDiscussions, changeOptIn, discussions, updateBookmarkCount, updateBookmarkedDiscussions, updateComments } from 'store/features/discussion/slice';
+import {
+    bookmarkCount,
+    bookmarkedDiscussions,
+    changeOptIn,
+    discussions,
+    updateBookmarkCount,
+    updateBookmarkedDiscussions,
+    updateComments,
+    updateDiscussions
+} from 'store/features/discussion/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { selectActiveDao } from 'store/features/common/slice';
+import { creatDiscussionRequest } from 'store/services/Discussion/model';
+
+export enum ForumType {
+    PRIVATE = 'private',
+    PUBLIC = 'public',
+}
 
 interface IMember {
     member_id: string;
@@ -38,6 +55,7 @@ export const useFetchDiscussion = (postId?: string) => {
     const [archiveForum] = useArchiveForumMutation();
     const [bookmarkForum] = useBookmarkForumMutation();
     const [check] = useLazyCheckIsParticipantQuery();
+    const [updateDiscussion] = useUpdateDiscussionMutation();
     const pinnedCount = useTypedSelector(bookmarkCount);
     const pinnedDiscussions = useTypedSelector(bookmarkedDiscussions);
     const dispatch = useTypedDispatch();
@@ -208,6 +226,46 @@ export const useFetchDiscussion = (postId?: string) => {
         }
     };
 
+    const handlePrivateForum = async (isPrivate: boolean) => {
+        const visibility = isPrivate ? ForumType.PRIVATE : ForumType.PUBLIC;
+        const payload = {
+            discussion: {
+                dao_id: discussion.dao_id,
+                discussion_id: discussion.discussion_id,
+                topic: discussion.topic,
+                description: discussion.description || '',
+                description_raw: discussion.description_raw,
+                updated_by: getMemberId(),
+                category: discussion.category!,
+                closed: discussion.closed!,
+                tags: discussion.tags,
+                visibility: visibility,
+            },
+            participants: discussion.participants?.map((m) => m.member_id!),
+        }
+
+        const oldDiscussions = {...discussionItems};
+
+        dispatch(updateDiscussions(
+            discussionItems.map(item => {
+                if (item.discussion_id === postId) {
+                    return {...item, visibility: visibility}
+                } else {
+                    return item;
+                }
+            })
+        ))
+
+        await updateDiscussion(payload)
+            .then(() => {
+                toast('Success', 5000, `Forum changed to ${visibility}`, '')();
+            })
+            .catch(() => {
+                toast('Success', 5000, `Failed to update Forum`, '')();
+                dispatch(updateDiscussions(oldDiscussions))
+            })
+    }
+
     useEffect(() => {
         checkOptIn();
     }, [postId]);
@@ -221,5 +279,6 @@ export const useFetchDiscussion = (postId?: string) => {
         closeForum,
         updateForum,
         addParticipants,
+        handlePrivateForum,
     };
 };

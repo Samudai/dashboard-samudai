@@ -32,6 +32,7 @@ export const Proposals: React.FC = () => {
 
     const [data, setData] = useState<any[]>([]);
     const [loading1, setLoading1] = useState(true);
+    const [isConnected, setIsConnected] = useState(false);
 
     const fetchData = async function () {
         setLoading1(true);
@@ -42,6 +43,9 @@ export const Proposals: React.FC = () => {
         // const member_id = !!parsedData && parsedData.member_id;
         const response = await getDao(daoid!).unwrap();
         const daoData = response?.data?.dao;
+        if (!!daoData?.snapshot) {
+            setIsConnected(true);
+        }
         const snap = new Snapshot(daoData?.snapshot || '');
         localStorage.setItem('daoData', daoData?.snapshot!);
         const recentVal = await snap.getRecentProposals();
@@ -109,27 +113,37 @@ export const Proposals: React.FC = () => {
                     <div className="prop-empty">
                         <img className="prop-empty__img" src="/img/poll.svg" alt="snapshot" />
 
-                        <p className="prop-empty__text">
-                            <span>You have no recent proposals.</span>
-                            <span>Connect your Snapshot.</span>
-                        </p>
+                        {isConnected ? (
+                            <p className="prop-empty__text">
+                                <span>You have no recent proposals.</span>
+                            </p>
+                        ) : (
+                            <>
+                                <p className="prop-empty__text">
+                                    <span>Connect your Snapshot.</span>
+                                </p>
 
-                        <Button
-                            className="prop-empty__connectBtn"
-                            data-analytics-click="connect_snapshot"
-                            color="orange-outlined"
-                            onClick={connectSnapshot.open}
-                        >
-                            <span>Connect Snapshot</span>
-                        </Button>
+                                <Button
+                                    className="prop-empty__connectBtn"
+                                    data-analytics-click="connect_snapshot"
+                                    color="orange-outlined"
+                                    onClick={connectSnapshot.open}
+                                >
+                                    <span>Connect Snapshot</span>
+                                </Button>
+                            </>
+                        )}
                     </div>
                 ) : (
                     <div className="prop-empty">
                         <img className="prop-empty__img" src="/img/poll.svg" alt="snapshot" />
 
                         <p className="prop-empty__text">
-                            <span>You have no recent proposals.</span>
-                            <span>Ask your Admin to Connect Snapshot.</span>
+                            {isConnected ? (
+                                <span>You have no recent proposals.</span>
+                            ) : (
+                                <span>Ask your Admin to Connect Snapshot.</span>
+                            )}
                         </p>
                     </div>
                 )}
