@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { DiscussionEnums, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
-import { useCreateMessageMutation } from 'store/services/Discussion/discussion';
+import { useCreateMessageMutation, useDeleteMessageMutation, useEditMessageMutation } from 'store/services/Discussion/discussion';
 import { uploadFile } from 'utils/fileupload/fileupload';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
@@ -8,11 +8,13 @@ import { FileUploadType, StorageType } from 'utils/types/FileUpload';
 import { useFetchDiscussion } from './useFetchDiscussion';
 import sendNotification from 'utils/notification/sendNotification';
 import { getMemberId } from 'utils/utils';
-import { useTypedSelector } from 'hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { discussions } from 'store/features/discussion/slice';
 
 export const useCreateMessage = (dicussionId: string) => {
     const [createMessage] = useCreateMessageMutation();
+    const [editMessage] = useEditMessageMutation();
+    const [deleteMessage] = useDeleteMessageMutation();
     const { fetchComments } = useFetchDiscussion(dicussionId);
     const locaData = localStorage.getItem('signUp');
     const [load, setLoad] = React.useState(false);
@@ -25,7 +27,7 @@ export const useCreateMessage = (dicussionId: string) => {
         return discussionItems.filter((item) => item.discussion_id === dicussionId)[0];
     }, [dicussionId, discussionItems]);
 
-    const handleSend = async () => {
+    const handleSend = async (replyMessageId?: string) => {
         const payload = {
             message: {
                 discussion_id: dicussionId!,
@@ -34,6 +36,7 @@ export const useCreateMessage = (dicussionId: string) => {
                 sender_id: member_id,
                 attachment_link: null,
                 metadata: {},
+                parent_id: replyMessageId,
             },
         };
 
@@ -79,6 +82,34 @@ export const useCreateMessage = (dicussionId: string) => {
         }
     };
 
+    const handleEditMessage = async (messageId: string, editText: string) => {
+        const newText = editText.trim();
+        const payload = {
+            messageId: messageId,
+            content: newText,
+        }
+
+        try {
+            if (newText === '') {
+                toast('Failure', 5000, "You can't send an empty message", '')();
+                return;
+            }
+            await editMessage(payload).unwrap();
+            await fetchComments();
+        } catch (err: any) {
+            toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+        }
+    }
+
+    const handleDeleteMessage = async (messageId: string) => {
+        try {
+            await deleteMessage(messageId).unwrap();
+            await fetchComments();
+        } catch (err: any) {
+            toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+        }
+    }
+
     const handleFileLoad = async (file: File | null) => {
         try {
             const ext = file?.name.split('.').pop();
@@ -102,7 +133,9 @@ export const useCreateMessage = (dicussionId: string) => {
         text,
         setText,
         handleSend,
-        handleFileLoad
+        handleFileLoad,
+        handleEditMessage,
+        handleDeleteMessage
     }
 };
 

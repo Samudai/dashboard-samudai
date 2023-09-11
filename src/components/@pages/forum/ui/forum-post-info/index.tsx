@@ -5,12 +5,18 @@ import CommentsIcon from 'ui/SVG/CommentsIcon';
 import EyeIcon from 'ui/SVG/EyeIcon';
 import UpdateIcon from 'ui/SVG/UpdateIcon';
 import css from './forum-post-info.module.scss';
+import Switch from 'ui/Switch/Switch';
+import clsx from 'clsx';
+import { toast } from 'utils/toast';
 
 interface ForumPostInfoProps {
     views: number;
     comments: number;
     author: DiscussionResponse['created_by'];
     lastUpdated: string | undefined;
+    isPrivate: boolean;
+    access: boolean;
+    onChange: (isPrivate: boolean) => Promise<void>;
 }
 
 export const ForumPostInfo: React.FC<ForumPostInfoProps> = ({
@@ -18,10 +24,30 @@ export const ForumPostInfo: React.FC<ForumPostInfoProps> = ({
     comments,
     author,
     lastUpdated,
+    isPrivate,
+    access,
+    onChange
 }) => {
+
     return (
         <div className={css.info}>
             <ul className={css.info_list}>
+                <li className={css.list_block_full}>
+                    <div className={clsx(css.list_block_box, css.list_block_box_full)}>
+                        <div>Private Forum</div>
+                        <Switch
+                            className={css.list_block_radio}
+                            onClick={() => {
+                                if (!access) {
+                                    toast('Attention', 5000, `You don't have access for this action`, '')();
+                                } else {
+                                    onChange(!isPrivate)
+                                }
+                            }}
+                            active={isPrivate}
+                        />
+                    </div>
+                </li>
                 <li className={css.list_block}>
                     <div className={css.list_block_box}>
                         <EyeIcon className={css.list_block_icon} />

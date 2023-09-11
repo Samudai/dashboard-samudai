@@ -18,11 +18,13 @@ interface ForumInviteProps {
     members: IMember[];
     onClose: () => void;
     onSubmit?: () => void;
+    disabled?: boolean;
     onMemberChange: (members: IMember[]) => void;
 }
 
 export const ForumInvite: React.FC<ForumInviteProps> = ({
     members,
+    disabled,
     onMemberChange,
     onClose,
     onSubmit,
@@ -35,11 +37,14 @@ export const ForumInvite: React.FC<ForumInviteProps> = ({
 
     const searchDelay = useDelayedSearch(async (input: string) => {
         let value = input.toLowerCase().trim();
-        if (value !== '') {
-            const res = await searchDaoMember({ daoId: activeDAO, value }).unwrap();
-            setList(res?.data || []);
+        if (disabled) {
+            const currMembers = members.filter(item => item.name?.toLowerCase()?.includes(value) || item.username?.toLowerCase()?.includes(value))
+            setList([...currMembers]);
         } else {
-            setList([]);
+            const res = await searchDaoMember({ daoId: activeDAO, value }).unwrap();
+            const otherMembers = res?.data?.filter(item => !members.map(m => m.member_id).includes(item.member_id)) || [];
+            const currMembers = members.filter(item => item.name?.toLowerCase()?.includes(value) || item.username?.toLowerCase()?.includes(value))
+            setList([...currMembers, ...otherMembers]);
         }
     }, 250);
 
@@ -56,12 +61,12 @@ export const ForumInvite: React.FC<ForumInviteProps> = ({
     };
 
     const onChange = ({ target }: React.ChangeEvent<HTMLInputElement>) => {
-        setSearchValue(target.value || "a");
-        searchDelay(target.value || "a");
+        setSearchValue(target.value);
+        searchDelay(target.value);
     };
 
     useEffect(() => {
-        searchDelay('a');
+        searchDelay('');
     }, []);
 
     return (
@@ -113,24 +118,28 @@ export const ForumInvite: React.FC<ForumInviteProps> = ({
                                     </div>
                                 </div>
 
-                                <Checkbox
-                                    className={css.invite_checkbox}
-                                    active={isMember(member)}
-                                />
+                                {!disabled && (
+                                    <Checkbox
+                                        className={css.invite_checkbox}
+                                        active={isMember(member)}
+                                    />
+                                )}
                             </button>
                         </li>
                     ))}
                 </ul>
             )}
-            <Button
-                onClick={onSubmit}
-                className={css.invite_addBtn}
-                color="orange"
-                type="button"
-                data-analytics-click="add_participants_button"
-            >
-                <span>Add</span>
-            </Button>
+            {!disabled && (
+                <Button
+                    onClick={onSubmit}
+                    className={css.invite_addBtn}
+                    color="orange"
+                    type="button"
+                    data-analytics-click="add_participants_button"
+                >
+                    <span>Add</span>
+                </Button>
+            )}
         </Popup>
     );
 };

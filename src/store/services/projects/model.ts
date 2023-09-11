@@ -38,7 +38,7 @@ export interface getCurrencyResp {
 export interface IMember {
   member_id: string;
   username: string;
-  profile_picture: string | null;
+  profile_picture: string;
   name?: string;
 }
 export interface addProjectsByMemberResponse {
@@ -356,7 +356,7 @@ export interface taskUpdateReq {
     poc_member_id?: string;
     github_issue?: number;
     tags: string[];
-    deadline: string;
+    deadline?: string;
     assignee_member: string[];
     assignee_clan?: string[];
     feedback?: string;
@@ -383,6 +383,7 @@ export interface assignTask {
   taskAssign: {
     type: 'member' | 'clan';
     task_id: string;
+    project_id: string;
     assignee_member: string[];
     assignee_clan: string[];
     updated_by: string;

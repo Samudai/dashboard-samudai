@@ -25,10 +25,11 @@ import Head from 'ui/head';
 import { IMember } from 'utils/types/User';
 import css from './buzzing.module.scss';
 import { getMemberId } from 'utils/utils';
+import { ForumType } from 'components/@pages/forum/lib/hooks/useFetchDiscussion';
 
 const Buzzing: React.FC = () => {
     const { daoid, discussionId } = useParams<{ daoid: string; discussionId: string }>();
-    const { loading, fetchComments, addParticipants } = useFetchDiscussion(discussionId);
+    const { loading, fetchComments, addParticipants, handlePrivateForum } = useFetchDiscussion(discussionId);
     const { loaded, fetchDiscussions } = useForum();
     const [participants, setParticipants] = useState<IMember[]>([]);
     const inviteModal = usePopup();
@@ -87,14 +88,14 @@ const Buzzing: React.FC = () => {
                     >
                         <div className={css.post_head}>
                             <Head.Title title={discussion.topic} />
-                            {access && (
+                            {(
                                 <Button
                                     className={css.post_head_addBtn}
                                     onClick={inviteModal.open}
                                     data-analytics-click="add_participants_button"
                                 >
                                     <UserAddIcon />
-                                    <span>Add</span>
+                                    <span>Forum Members</span>
                                 </Button>
                             )}
                         </div>
@@ -110,14 +111,7 @@ const Buzzing: React.FC = () => {
                                     access={access}
                                 />
                                 <div className={css.post_comments}>
-                                    <ForumComments comments={messages} />
-                                    {showControl && (
-                                        <div className={css.post_comments_panel}>
-                                            <ForumCommentsPanel
-                                                discussionId={discussion.discussion_id}
-                                            />
-                                        </div>
-                                    )}
+                                    <ForumComments comments={messages} discussion={discussion} />
                                 </div>
                             </div>
 
@@ -127,6 +121,9 @@ const Buzzing: React.FC = () => {
                                     comments={messages.length}
                                     author={discussion.created_by}
                                     lastUpdated={discussion.updated_at}
+                                    isPrivate={discussion.visibility === ForumType.PRIVATE}
+                                    access={access}
+                                    onChange={handlePrivateForum}
                                 />
                                 <h3 className={css.post_buzzing_title}>Buzzing</h3>
                                 <ul
@@ -155,6 +152,7 @@ const Buzzing: React.FC = () => {
                 onClose={inviteModal.close}
                 children={
                     <ForumInvite
+                        disabled={!access}
                         members={participants}
                         onClose={inviteModal.close}
                         onMemberChange={(participants) => setParticipants(participants)}
