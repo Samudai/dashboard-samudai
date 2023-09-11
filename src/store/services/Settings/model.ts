@@ -86,3 +86,12 @@ export interface department {
   name: string;
   created_at: string;
 }
+
+export interface Telegram {
+  generated_telegram_id: string;
+  member_id: string;
+  chat_id: string;
+  username: string;
+  first_name: string;
+  last_name: string;
+}
