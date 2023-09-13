@@ -95,3 +95,21 @@ export interface Telegram {
   first_name: string;
   last_name: string;
 }
+
+export interface getOtpResponse { 
+  message: string;
+  error: any;
+  data : {
+    telegram_id :string,
+    generatedOtp : string
+  }
+}
+
+export interface getTelegramExistResponse { 
+  message: string;
+  error: any;
+  data : {
+    exist: boolean,
+    username: string 
+  }
+}
