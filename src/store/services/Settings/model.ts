@@ -86,3 +86,30 @@ export interface department {
   name: string;
   created_at: string;
 }
+
+export interface Telegram {
+  generated_telegram_id: string;
+  member_id: string;
+  chat_id: string;
+  username: string;
+  first_name: string;
+  last_name: string;
+}
+
+export interface getOtpResponse { 
+  message: string;
+  error: any;
+  data : {
+    telegram_id :string,
+    generatedOtp : string
+  }
+}
+
+export interface getTelegramExistResponse { 
+  message: string;
+  error: any;
+  data : {
+    exist: boolean,
+    username: string 
+  }
+}
