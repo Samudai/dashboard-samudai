@@ -138,7 +138,7 @@ const Buzzing: React.FC = () => {
                                                 'forum_item_' + post.discussion_id
                                             }
                                         >
-                                            <ForumPost data={post} small />
+                                            <ForumPost data={post} small noFetch />
                                         </li>
                                     ))}
                                 </ul>

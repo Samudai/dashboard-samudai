@@ -4,19 +4,21 @@ import styles from "./forum-comment-delete.module.scss";
 import css from '../forum-comments-item/forum-comments-item.module.scss';
 import Button from "ui/@buttons/Button/Button";
 import { getMemberId } from "utils/utils";
-import { MessageResponse } from "@samudai_xyz/gateway-consumer-types";
+import { IMember, MessageResponse } from "@samudai_xyz/gateway-consumer-types";
 import dayjs from "dayjs";
 import { useNavigate } from 'react-router-dom';
 import clsx from 'clsx';
 
 interface ConfirmationModalProps {
     data: MessageResponse;
+    btnLoading?: boolean;
+    participants: IMember[];
     onConfirm: () => void;
     onClose?: () => void;
 }
 
 export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
-    data, onConfirm, onClose
+    data, btnLoading, participants, onConfirm, onClose
 }) => {
   const [imageUrl, setImageUrl] = useState('');
 
@@ -28,12 +30,40 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
       }
   }, [data]);
 
+  const replaceParentMentionsId = (text: string) => {
+      let modifiedText = text;
+
+      participants.forEach((member) => {
+          const mentionRegex = new RegExp(`<@${member.member_id}>`, 'g');
+          modifiedText = modifiedText.replace(
+              mentionRegex,
+              `@${member.name}`
+          );
+      });
+
+      return modifiedText;
+  };
+
+  const replaceMentionsId = (text: string) => {
+      let modifiedText = text;
+
+      participants.forEach((member) => {
+          const mentionRegex = new RegExp(`<@${member.member_id}>`, 'g');
+          modifiedText = modifiedText.replace(
+              mentionRegex,
+              `<span style="color: #FDC087;">@${member.name}</span>`
+          );
+      });
+
+      return modifiedText;
+  };
+
   return (
     <Popup className={styles.root} onClose={onClose}>
       <div className={styles.title} >Delete this Comment?</div>
         <div className={styles.wrapper}>
           {!!data.parent_message?.discussion_id && (
-              <div className={css.reply_box}>
+              <div className={css.reply_box} style={{ width: '396px' }}>
                   <p
                     className={css.msgText}
                     style={{ fontWeight: '700' }}
@@ -48,7 +78,7 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
                       {' - '}
                   </p>
                   <div className={css.reply_box__text}>
-                      <p className={clsx(css.msgText, css.msgText_show)}>{data.parent_message.content}</p>
+                      <div className={clsx(css.msgText, css.msgText_show)} dangerouslySetInnerHTML={{ __html: replaceParentMentionsId(data.parent_message.content || '') }} />
                   </div>
               </div>
           )}
@@ -67,7 +97,9 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
                 <p className={css.comment_date}>{dayjs(data.created_at).fromNow()}</p>
             )}
           </div>
-          {data.type === 'text' && <p className={css.comment_content}>{data.content}</p>}  
+          {data.type === 'text' && (
+            <div className={css.comment_content} dangerouslySetInnerHTML={{ __html: replaceMentionsId(data.content || '') }} />
+          )}  
           {data.type === 'file' && !!data.content && (
               <>
                   <a href={imageUrl} download={data.content} className={clsx(
@@ -90,6 +122,7 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
                 className={styles.button}
                 color='green'
                 onClick={onConfirm}
+                disabled={btnLoading}
             >
                 Delete
             </Button>

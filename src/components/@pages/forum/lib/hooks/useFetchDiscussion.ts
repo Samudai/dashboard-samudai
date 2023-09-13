@@ -45,7 +45,7 @@ interface IMember {
     name: string;
 }
 
-export const useFetchDiscussion = (postId?: string) => {
+export const useFetchDiscussion = (postId?: string, noFetch?: boolean) => {
     const [leads, setLeads] = useState<IMember[]>([]);
     const [loading, setLoading] = useState<boolean>(false);
     const [fetchMessages] = useLazyGetMessagesQuery();
@@ -267,8 +267,10 @@ export const useFetchDiscussion = (postId?: string) => {
     }
 
     useEffect(() => {
-        checkOptIn();
-    }, [postId]);
+        if (!noFetch) {
+            checkOptIn();
+        }
+    }, [postId, noFetch]);
 
     return {
         loading,

@@ -18,3 +18,53 @@
     color: $clr-gray-dark;
   }
 }
+
+.mention {
+  &_container {
+    position: absolute;
+    left: 0;
+    background: #1f2123;
+    padding: 10px;
+    width: 100%;
+    bottom: 50px;
+    border-radius: 15px 15px 0 0;
+    height: 160px;
+    overflow-y: scroll;
+  }
+
+  &_list {
+    display: flex;
+    align-items: center;
+    padding: 6px;
+    font: 400 14px/1.25 $lato;
+    cursor: pointer;
+    outline: none;
+
+    &.focused {
+      background-color: $clr-black;
+      border-radius: 6px;
+    }
+  }
+
+  &_img {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+  }
+
+  &_info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-left: 8px;
+    width: 100%;
+
+    &_name {
+      color: $clr-white;
+    }
+
+    &_username {
+      color: $clr-gray-dark;
+    }
+  }
+}
