@@ -27,6 +27,7 @@ interface Inputs {
     category?: string;
     closed?: boolean;
     discussion_id?: string;
+    visibility: string;
 }
 
 export const useDiscussionCreate = (callback?: () => void, postId?: string) => {
@@ -52,6 +53,7 @@ export const useDiscussionCreate = (callback?: () => void, postId?: string) => {
             category: formData.category!,
             closed: formData.closed!,
             tags: formData.tags,
+            visibility: formData.visibility,
         } : {
             dao_id: activeDao,
             topic: formData.title.trim(),
@@ -61,6 +63,7 @@ export const useDiscussionCreate = (callback?: () => void, postId?: string) => {
             category: DiscussionType.Community,
             closed: false,
             tags: formData.tags,
+            visibility: 'public',
         };
         if (data.topic === '') {
             toast('Failure', 5000, 'Title Field cannot be empty', '')();

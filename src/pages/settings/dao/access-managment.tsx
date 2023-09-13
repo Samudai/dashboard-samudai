@@ -46,10 +46,6 @@ export interface FormDataType {
         roles: string[];
         members: IMember[];
     };
-    task: {
-        roles: string[];
-        members: IMember[];
-    };
     view: {
         roles: string[];
         members: IMember[];
@@ -83,10 +79,6 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
             members: [],
         },
         job: {
-            roles: [],
-            members: [],
-        },
-        task: {
             roles: [],
             members: [],
         },
@@ -153,16 +145,6 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
                             (res) => res.access === AccessEnums.AccessType.MANAGE_JOB
                         )?.members || [],
                 },
-                task: {
-                    roles:
-                        access?.data?.data?.find(
-                            (res) => res.access === AccessEnums.AccessType.CREATE_TASK
-                        )?.roles || [],
-                    members:
-                        access?.data?.data?.find(
-                            (res) => res.access === AccessEnums.AccessType.CREATE_TASK
-                        )?.members || [],
-                },
                 view: {
                     roles:
                         access?.data?.data?.find(
@@ -186,12 +168,6 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
                     roles: formData.view.roles,
                     members: formData.view.members.map((member) => member.member_id),
                     access: AccessEnums.AccessType.VIEW,
-                },
-                {
-                    dao_id: activeDao!,
-                    roles: formData.task.roles,
-                    members: formData.task.members.map((res) => res.member_id),
-                    access: AccessEnums.AccessType.CREATE_TASK,
                 },
                 {
                     dao_id: activeDao!,

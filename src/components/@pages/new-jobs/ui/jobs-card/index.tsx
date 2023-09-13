@@ -3,7 +3,7 @@ import { NavLink } from 'react-router-dom';
 import { JobsCardPayout } from '../jobs-card-payout';
 import { JobsTags } from '../jobs-tags';
 import { AccessEnums, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
-import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/jobs/types';
+import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
 import clsx from 'clsx';
 import { selectTrialDashboard } from 'store/features/Onboarding/slice';
 import { selectAccessList, selectContributorProgress } from 'store/features/common/slice';

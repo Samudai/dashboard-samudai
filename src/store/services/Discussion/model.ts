@@ -17,6 +17,7 @@ export interface creatDiscussionRequest {
     category_id?: string;
     closed: boolean;
     proposal_id?: string;
+    visibility?: string;
   };
   participants: string[];
 }
@@ -75,7 +76,13 @@ export interface createMessageReq {
     sender_id: string;
     attachment_link: any;
     metadata: any;
+    parent_id?: string;
   };
+}
+
+export interface editMessageReq {
+  messageId: string;
+  content: string;
 }
 
 export interface addParticipantReq {

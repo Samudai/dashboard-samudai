@@ -95,6 +95,7 @@
   white-space: pre-line;
   background: transparent;
   border: none;
+  max-width: -webkit-fill-available;
 
   + .attachments {
     margin-top: 15px;

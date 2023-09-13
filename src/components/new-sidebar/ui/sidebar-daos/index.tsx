@@ -19,7 +19,7 @@ export const SidebarDaos: React.FC<SidebarDaosProps> = ({ extended, className, o
 
     const AddButton = useCallback(
         ({ addDao }: { addDao: () => void }) => (
-            <button className={clsx(css.daos_item, css.daos_itemAdd)} onClick={addDao}>
+            <button className={clsx(css.daos_item, css.daos_itemAdd)} onClick={addDao} data-analytics-click="add_dao_button">
                 <span className={css.daos_addBtn}>
                     <PlusIcon />
                 </span>

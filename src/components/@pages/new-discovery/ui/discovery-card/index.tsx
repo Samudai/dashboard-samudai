@@ -48,7 +48,7 @@ interface DiscoveryCardProps {
     pictures: string[];
     totalPictures?: number;
     isMember?: string;
-    profilePicture?: string | null;
+    profilePicture?: string;
     joinDaoLink?: string;
 }
 
