@@ -55,7 +55,7 @@ export const useCreateMessage = (dicussionId: string) => {
         const taggedArray = getTaggedMemberIds(text);
         const index = taggedArray.indexOf('all');
         const all_tagged = index !== -1;
-        const tagged = index !== -1 ? taggedArray.splice(index, 1) : taggedArray;
+        if (all_tagged) taggedArray.splice(index, 1);
 
         const payload: createMessageReq = {
             message: {
@@ -67,7 +67,7 @@ export const useCreateMessage = (dicussionId: string) => {
                 metadata: {},
                 parent_id: replyMessageId,
                 all_tagged: all_tagged,
-                tagged: tagged,
+                tagged: taggedArray,
             },
         };
 
@@ -91,9 +91,9 @@ export const useCreateMessage = (dicussionId: string) => {
                     type: NotificationsEnums.SocketEventsToServiceForum.ALL_TAGGED_IN_COMMENT,
                 });
             }
-            if (tagged.length) {
+            if (taggedArray.length) {
                 sendNotification({
-                    to: tagged,
+                    to: taggedArray.filter(item => item !== getMemberId()),
                     for: NotificationsEnums.NotificationFor.MEMBER,
                     from: getMemberId(),
                     by: NotificationsEnums.NotificationCreatedby.MEMBER,

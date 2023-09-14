@@ -33,7 +33,7 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
   const replaceParentMentionsId = (text: string) => {
       let modifiedText = text;
 
-      participants.forEach((member) => {
+      [...participants, {name: 'all', member_id: 'all'}].forEach((member) => {
           const mentionRegex = new RegExp(`<@${member.member_id}>`, 'g');
           modifiedText = modifiedText.replace(
               mentionRegex,
@@ -47,7 +47,7 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
   const replaceMentionsId = (text: string) => {
       let modifiedText = text;
 
-      participants.forEach((member) => {
+      [...participants, {name: 'all', member_id: 'all'}].forEach((member) => {
           const mentionRegex = new RegExp(`<@${member.member_id}>`, 'g');
           modifiedText = modifiedText.replace(
               mentionRegex,
