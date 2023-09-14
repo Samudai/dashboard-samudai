@@ -9,6 +9,9 @@ import {
   getDepartmentsRes,
   getRolesResponse,
   getTokenTesponse,
+  Telegram,
+  getOtpResponse,
+  getTelegramExistResponse
 } from './model';
 import { discordRequest } from '../Login/model';
 
@@ -155,7 +158,31 @@ export const settingsApi = createApi({
         method: 'DELETE',
       }),
       invalidatesTags: ['connection'],
-    })
+    }),
+    addTelegram: builder.mutation<any, Telegram>({
+      query: (body) => ({
+        url: `/api/member/telegram/add`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    generateOtp: builder.mutation<getOtpResponse, { memberId: string }>({
+      query: (body) => ({
+        url: `/api/member/telegram/generateOtp`,
+        method: 'POST',
+        body,
+      }),
+    }),
+    deleteTelegram: builder.mutation<any, string>({
+      query: (id) => ({
+        url: `/api/member/telegram/delete/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['connection'],
+    }),
+    getTelegramExists: builder.query<getTelegramExistResponse, string>({
+      query: (id) => `/api/member/telegram/exists/${id}`,
+    }),
   }),
 });
 
@@ -180,4 +207,8 @@ export const {
   useDeleteDepartmentsMutation,
   useDeleteGitHubMutation,
   useCreateDepartmentBulkMutation,
+  useAddTelegramMutation,
+  useGenerateOtpMutation,
+  useDeleteTelegramMutation,
+  useLazyGetTelegramExistsQuery
 } = settingsApi;

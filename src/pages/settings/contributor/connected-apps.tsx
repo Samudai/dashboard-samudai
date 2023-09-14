@@ -3,6 +3,7 @@ import { useLazyGetConnectedContributorQuery } from 'store/services/Settings/set
 import GcalIntegration from 'components/@pages/settings/GcalIntegration';
 import IntegrationsCeramic from 'components/@pages/settings/IntegrationsCeramic';
 import IntegrationsConnectItem from 'components/@pages/settings/IntegrationsConnectItem';
+import TelegramIntegration from 'components/@pages/settings/TelegramIntegration';
 import Loader from 'components/Loader/Loader';
 import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/settings-connected-apps.module.scss';
@@ -23,6 +24,10 @@ interface connectedList {
         value: string;
     };
     notion: {
+        connected: boolean;
+        value: string;
+    };
+    telegram: {
         connected: boolean;
         value: string;
     };
@@ -49,6 +54,10 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
             value: '',
         },
         github: {
+            connected: false,
+            value: '',
+        },
+        telegram: {
             connected: false,
             value: '',
         },
@@ -91,6 +100,15 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
                             setList((prev) => ({
                                 ...prev,
                                 github: {
+                                    connected: item.connected,
+                                    value: item.connected ? item.value! : '',
+                                },
+                            }));
+                            break;
+                        case 'telegram':
+                            setList((prev) => ({
+                                ...prev,
+                                telegram: {
                                     connected: item.connected,
                                     value: item.connected ? item.value! : '',
                                 },
@@ -183,6 +201,27 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
           onChange={setCeramic}
         /> */}
             </ul>
+
+            <div className={styles.notification}>
+                <div>
+                    <p className={styles.heading} >Instant Notification</p>
+                    <p className={styles.text}>Have all your notification instantly on Telegram</p>
+                </div>
+                {/* <IntegrationsConnectItem
+                    name="Telegram"
+                    icon="/img/socials/telegram.svg"
+                    isConnected={list.telegram.connected}
+                    value={list.telegram.value}
+                    getConnections={getConnectionsWC}
+                /> */}
+
+                <TelegramIntegration
+                    name="Telegram"
+                    icon="/img/icons/telegram.svg"
+                    isConnected={list.telegram.connected}
+                    value={list.telegram.value}
+                />
+            </div>
         </div>
     ) : (
         <Loader />
