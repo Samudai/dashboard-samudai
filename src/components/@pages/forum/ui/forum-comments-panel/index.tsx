@@ -127,7 +127,7 @@ export const ForumCommentsPanel: React.FC<ForumCommentsPanelProps> = ({ discussi
             return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         };
 
-        participants.forEach((member) => {
+        [...participants, {name: 'all', member_id: 'all'}].forEach((member) => {
             const escapedName = escapeRegexCharacters(member?.name || '');
             const mentionRegex = new RegExp(`@\\[${escapedName}\\]\\(${member.member_id}\\)`, 'g');
             modifiedText = modifiedText.replace(

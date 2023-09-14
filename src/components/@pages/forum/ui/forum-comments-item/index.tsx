@@ -155,7 +155,7 @@ export const ForumCommentsItem: React.FC<ForumCommentsItemProps> = ({ data, onRe
     const replaceParentMentionsId = (text: string) => {
         let modifiedText = text;
 
-        participants.forEach((member) => {
+        [...participants, {name: 'all', member_id: 'all'}].forEach((member) => {
             const mentionRegex = new RegExp(`<@${member.member_id}>`, 'g');
             modifiedText = modifiedText.replace(
                 mentionRegex,
@@ -169,7 +169,7 @@ export const ForumCommentsItem: React.FC<ForumCommentsItemProps> = ({ data, onRe
     const replaceMentionsId = (text: string) => {
         let modifiedText = text;
 
-        participants.forEach((member) => {
+        [...participants, {name: 'all', member_id: 'all'}].forEach((member) => {
             const mentionRegex = new RegExp(`<@${member.member_id}>`, 'g');
             modifiedText = modifiedText.replace(
                 mentionRegex,
@@ -183,7 +183,7 @@ export const ForumCommentsItem: React.FC<ForumCommentsItemProps> = ({ data, onRe
     const replaceMentionsReverse = (text: string) => {
         let modifiedText = text;
 
-        participants.forEach((member) => {
+        [...participants, {name: 'all', member_id: 'all'}].forEach((member) => {
             const mentionRegex = new RegExp(`<@${member.member_id}>`, 'g');
             modifiedText = modifiedText.replace(
                 mentionRegex,
@@ -201,7 +201,7 @@ export const ForumCommentsItem: React.FC<ForumCommentsItemProps> = ({ data, onRe
             return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         };
 
-        participants.forEach((member) => {
+        [...participants, {name: 'all', member_id: 'all'}].forEach((member) => {
             const escapedName = escapeRegexCharacters(member?.name || '');
             const mentionRegex = new RegExp(`@\\[${escapedName}\\]\\(${member.member_id}\\)`, 'g');
             modifiedText = modifiedText.replace(

@@ -77,6 +77,8 @@ export interface createMessageReq {
     attachment_link: any;
     metadata: any;
     parent_id?: string;
+    tagged?: string[];
+    all_tagged?: boolean;
   };
 }
 

@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { AccessEnums, DiscussionEnums } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { selectAccessList } from 'store/features/common/slice';
 import { comments, discussions, optIn } from 'store/features/discussion/slice';
@@ -25,7 +25,6 @@ import Head from 'ui/head';
 import { IMember } from 'utils/types/User';
 import css from './buzzing.module.scss';
 import { getMemberId } from 'utils/utils';
-import { ForumType } from 'components/@pages/forum/lib/hooks/useFetchDiscussion';
 
 const Buzzing: React.FC = () => {
     const { daoid, discussionId } = useParams<{ daoid: string; discussionId: string }>();
@@ -121,7 +120,7 @@ const Buzzing: React.FC = () => {
                                     comments={messages.length}
                                     author={discussion.created_by}
                                     lastUpdated={discussion.updated_at}
-                                    isPrivate={discussion.visibility === ForumType.PRIVATE}
+                                    isPrivate={discussion.visibility === DiscussionEnums.Visibility.PRIVATE}
                                     access={access}
                                     onChange={handlePrivateForum}
                                 />

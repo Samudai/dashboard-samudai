@@ -1,6 +1,7 @@
 import { useEffect, useState, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import {
+    DiscussionEnums,
     DiscussionResponse,
     MessageResponse,
     NotificationsEnums,
@@ -32,11 +33,6 @@ import {
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { selectActiveDao } from 'store/features/common/slice';
 import { creatDiscussionRequest } from 'store/services/Discussion/model';
-
-export enum ForumType {
-    PRIVATE = 'private',
-    PUBLIC = 'public',
-}
 
 interface IMember {
     member_id: string;
@@ -227,7 +223,7 @@ export const useFetchDiscussion = (postId?: string, noFetch?: boolean) => {
     };
 
     const handlePrivateForum = async (isPrivate: boolean) => {
-        const visibility = isPrivate ? ForumType.PRIVATE : ForumType.PUBLIC;
+        const visibility = isPrivate ? DiscussionEnums.Visibility.PRIVATE : DiscussionEnums.Visibility.PUBLIC;
         const payload = {
             discussion: {
                 dao_id: discussion.dao_id,
