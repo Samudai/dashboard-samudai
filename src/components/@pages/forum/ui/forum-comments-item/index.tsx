@@ -173,7 +173,17 @@ export const ForumCommentsItem: React.FC<ForumCommentsItemProps> = ({ data, onRe
             const mentionRegex = new RegExp(`<@${member.member_id}>`, 'g');
             modifiedText = modifiedText.replace(
                 mentionRegex,
-                `<span style="color: #FDC087;">@${member.name}</span>`
+                (match, id) => {
+                    if (member.member_id === 'all') {
+                        return `<span style="color: #FDC087;">@${member.name}</span>`;
+                    } else {
+                        return `
+                            <a href="/${member.member_id}/profile" target="blank" style="display: unset">
+                                <span style="color: #FDC087; cursor: pointer;">@${member.name}</span>
+                            </a>
+                        `;
+                    }
+                }
             );
         });
 

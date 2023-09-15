@@ -44,19 +44,29 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
       return modifiedText;
   };
 
-  const replaceMentionsId = (text: string) => {
-      let modifiedText = text;
+    const replaceMentionsId = (text: string) => {
+        let modifiedText = text;
 
-      [...participants, {name: 'all', member_id: 'all'}].forEach((member) => {
-          const mentionRegex = new RegExp(`<@${member.member_id}>`, 'g');
-          modifiedText = modifiedText.replace(
-              mentionRegex,
-              `<span style="color: #FDC087;">@${member.name}</span>`
-          );
-      });
+        [...participants, {name: 'all', member_id: 'all'}].forEach((member) => {
+            const mentionRegex = new RegExp(`<@${member.member_id}>`, 'g');
+            modifiedText = modifiedText.replace(
+                mentionRegex,
+                (match, id) => {
+                    if (member.member_id === 'all') {
+                        return `<span style="color: #FDC087;">@${member.name}</span>`;
+                    } else {
+                        return `
+                            <a href="/${member.member_id}/profile" target="blank" style="display: unset">
+                                <span style="color: #FDC087; cursor: pointer;">@${member.name}</span>
+                            </a>
+                        `;
+                    }
+                }
+            );
+        });
 
-      return modifiedText;
-  };
+        return modifiedText;
+    };
 
   return (
     <Popup className={styles.root} onClose={onClose}>
