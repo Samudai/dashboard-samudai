@@ -29,7 +29,7 @@ interface ProjectsMemberProps {
     icon?: React.ReactNode;
     edgeSide?: 'left' | 'right';
     onClick?: () => void;
-    onChange?: (value: IMember[]) => void;
+    onChange?: (members: IMember[], member?: IMember) => void;
 }
 
 export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
@@ -63,7 +63,7 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                 onChange?.(values.filter((m) => m.member_id !== member.member_id));
             }
         } else {
-            onChange?.(single ? [member] : [...values, member]);
+            onChange?.(single ? [member] : [...values, member], member);
         }
 
         if (closeOnClick) {
