@@ -1,9 +1,9 @@
-import { DiscussionResponse, Message } from "@samudai_xyz/gateway-consumer-types";
+import { DiscussionResponse, Message, MessageResponse } from "@samudai_xyz/gateway-consumer-types";
 
 export interface DiscussionSliceState {
   bookmarkCount: number;
   bookmarkedDiscussions: string[];
-  comments: Message[];
+  comments: MessageResponse[];
   tags: string[];
   discussions: DiscussionResponse[];
   optIn: boolean;
