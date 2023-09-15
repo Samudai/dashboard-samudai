@@ -3,10 +3,12 @@ import Button from "ui/@buttons/Button/Button";
 import styles from '../styles/ChatRequest.module.scss';
 import { useTypedDispatch } from "hooks/useStore";
 import { useMemo } from "react";
-import { StatusType } from "components/@pages/messages/elements/SendBird";
+import { CustomType, StatusType } from "components/@pages/messages/elements/SendBird";
 import { toast } from "utils/toast";
 import { setReloadChats } from "store/features/messages/slice";
 import { getMemberId } from "utils/utils";
+import sendNotification from 'utils/notification/sendNotification';
+import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 
 interface SendBirdRequestProps {
   channel: GroupChannel;
@@ -40,6 +42,19 @@ export const SendBirdRequest: React.FC<SendBirdRequestProps> = ({
       .then(() => {
         toast('Success', 5000, `Message Request ${type}`, '')();
         type === StatusType.Accepted ? onAccept?.() : onReject?.();
+        if (type === StatusType.Accepted && channel.customType === CustomType.Personal) {
+          sendNotification({
+              to: [memberId],
+              for: NotificationsEnums.NotificationFor.MEMBER,
+              from: getMemberId(),
+              by: NotificationsEnums.NotificationCreatedby.MEMBER,
+              metadata: {
+                  id: channel.url,
+                  redirect_link: `/messages`,
+              },
+              type: NotificationsEnums.SocketEventsToServiceChat.CHAT_REQUEST_ACCEPT_NOTIFICATION,
+          });
+        }
         dispatch(setReloadChats(true));
       })
       .catch((err) => {

@@ -1,6 +1,6 @@
 import React from 'react';
 import { MemberResponse } from '@samudai_xyz/gateway-consumer-types';
-import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
+import { IMember } from '@samudai_xyz/gateway-consumer-types';
 import usePopup from 'hooks/usePopup';
 import { DaoTags, IconsList, getDiscoveryStatus } from 'components/@pages/new-discovery';
 import { JobsChat } from 'components/@pages/new-jobs';

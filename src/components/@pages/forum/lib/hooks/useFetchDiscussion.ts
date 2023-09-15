@@ -1,6 +1,7 @@
 import { useEffect, useState, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import {
+    DiscussionEnums,
     DiscussionResponse,
     MessageResponse,
     NotificationsEnums,
@@ -33,11 +34,6 @@ import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { selectActiveDao } from 'store/features/common/slice';
 import { creatDiscussionRequest } from 'store/services/Discussion/model';
 
-export enum ForumType {
-    PRIVATE = 'private',
-    PUBLIC = 'public',
-}
-
 interface IMember {
     member_id: string;
     profile_picture: string | null;
@@ -45,7 +41,7 @@ interface IMember {
     name: string;
 }
 
-export const useFetchDiscussion = (postId?: string) => {
+export const useFetchDiscussion = (postId?: string, noFetch?: boolean) => {
     const [leads, setLeads] = useState<IMember[]>([]);
     const [loading, setLoading] = useState<boolean>(false);
     const [fetchMessages] = useLazyGetMessagesQuery();
@@ -227,7 +223,7 @@ export const useFetchDiscussion = (postId?: string) => {
     };
 
     const handlePrivateForum = async (isPrivate: boolean) => {
-        const visibility = isPrivate ? ForumType.PRIVATE : ForumType.PUBLIC;
+        const visibility = isPrivate ? DiscussionEnums.Visibility.PRIVATE : DiscussionEnums.Visibility.PUBLIC;
         const payload = {
             discussion: {
                 dao_id: discussion.dao_id,
@@ -267,8 +263,10 @@ export const useFetchDiscussion = (postId?: string) => {
     }
 
     useEffect(() => {
-        checkOptIn();
-    }, [postId]);
+        if (!noFetch) {
+            checkOptIn();
+        }
+    }, [postId, noFetch]);
 
     return {
         loading,

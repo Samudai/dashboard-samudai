@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { getSettingsRoutes } from '../utils/settings-routes';
 import { AccessEnums, ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import { DAO } from '@samudai_xyz/gateway-consumer-types/dist/types';
-import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
+import { IMember } from '@samudai_xyz/gateway-consumer-types';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
 import { selectAccess, selectAccessList, selectActiveDao } from 'store/features/common/slice';
 import { roles } from 'store/services/Settings/model';

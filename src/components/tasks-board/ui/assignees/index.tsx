@@ -4,7 +4,7 @@ import { useScrollbar } from 'hooks/useScrollbar';
 import Popup from 'components/@popups/components/Popup/Popup';
 import CloseButton from 'ui/@buttons/Close/Close';
 import css from './assignees.module.scss';
-import { IMember, SubTaskResponse, TaskResponse } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
+import { IMember, SubTaskResponse, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import { useLazyGetSubTaskDetailsQuery, useLazyGetTaskDetailsQuery } from 'store/services/projects/tasks';
 import { getMemberId } from 'utils/utils';
 import { SendBirdChat } from '../sendbird-chat';

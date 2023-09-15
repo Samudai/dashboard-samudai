@@ -10,7 +10,7 @@ import {
     ProjectEnums,
     ProjectResponse,
 } from '@samudai_xyz/gateway-consumer-types';
-import { IMember as ProjectMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
+import { IMember as ProjectMember } from '@samudai_xyz/gateway-consumer-types';
 import dayjs, { Dayjs } from 'dayjs';
 import { selectActiveDao } from 'store/features/common/slice';
 import { updateProject as updateExistingProject } from 'store/features/projects/projectSlice';

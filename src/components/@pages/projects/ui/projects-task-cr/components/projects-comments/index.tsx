@@ -8,7 +8,7 @@ import { toast } from 'utils/toast';
 import css from './projects-comments.module.scss';
 import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
 import { getMemberId } from 'utils/utils';
-import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
+import { IMember } from '@samudai_xyz/gateway-consumer-types';
 import { useTypedSelector } from 'hooks/useStore';
 import { selectMemberData } from 'store/features/common/slice';
 import sendNotification from 'utils/notification/sendNotification';

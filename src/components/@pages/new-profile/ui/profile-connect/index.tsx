@@ -8,7 +8,7 @@ import { MemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import usePopup from 'hooks/usePopup';
 import { SetupConnection } from 'components/@signup/ProfileSetup/steps';
 import { JobsChat } from 'components/@pages/new-jobs';
-import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
+import { IMember } from '@samudai_xyz/gateway-consumer-types';
 
 interface ProfileConnectProps {
     subdomain: string | null;

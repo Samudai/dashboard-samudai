@@ -1,5 +1,5 @@
 import { OpportunityOpenTo } from '@samudai_xyz/gateway-consumer-types/dist/types/jobs/enums';
-import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
+import { IMember } from '@samudai_xyz/gateway-consumer-types';
 import dayjs, { Dayjs } from 'dayjs';
 import { JobRole } from 'utils/types/Jobs';
 import { ISkill, IUser } from 'utils/types/User';

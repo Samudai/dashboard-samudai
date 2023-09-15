@@ -3,7 +3,7 @@ import { toast } from "utils/toast";
 import { IPayoutRequest } from "store/services/projects/model";
 import { useLazyGetSubTaskDetailsQuery, useLazyGetTaskDetailsQuery } from "store/services/projects/tasks";
 import { useEffect, useState } from "react";
-import { IMember } from "@samudai_xyz/gateway-consumer-types/dist/types/project/types";
+import { IMember } from "@samudai_xyz/gateway-consumer-types";
 import { NotificationsEnums } from "@samudai_xyz/gateway-consumer-types"
 import { useTypedDispatch } from "hooks/useStore";
 import { updatePayoutList } from "store/features/projects/projectSlice";
