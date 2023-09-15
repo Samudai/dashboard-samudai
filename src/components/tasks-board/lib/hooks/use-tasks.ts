@@ -127,7 +127,10 @@ export const useTasks = (project_id?: string) => {
                             by: NotificationsEnums.NotificationCreatedby.MEMBER,
                             metadata: {
                                 id: newTask?.task_id!,
-                                redirect_link: `/${daoid}/projects/${newTask.project_id}/board`
+                                redirect_link: `/${daoid}/projects/${newTask.project_id}/board`,
+                                extra : {
+                                    taskTitle : newTask?.title
+                                }
                             },
                             type: NotificationsEnums.SocketEventsToServiceProject.REVIEW_NUDGE_DAO,
                         });
@@ -295,6 +298,7 @@ export const useTasks = (project_id?: string) => {
     const deleteTask = async (task_id: string, callback?: () => void) => {
         const oldTasks = [...tasks];
         setTasks(tasks.filter(task => task.task_id !== task_id))
+        const deletingTask : Task = tasks.filter(task => task.task_id === task_id)[0];
         await removeTask(task_id)
             .unwrap()
             .then(() => {
@@ -308,6 +312,12 @@ export const useTasks = (project_id?: string) => {
                     metadata: {
                         id: task_id!,
                         redirect_link: `/${daoid}/projects/${project_id || projectId}/board`,
+                        extra : { 
+                            task_id: task_id,
+                            project_id: deletingTask.project_id,
+                            task_title: deletingTask.title,
+                            taskPoc: deletingTask.poc_member_id as string,
+                        }
                     },
                     type: NotificationsEnums.SocketEventsToServiceProject.TASK_DELETED,
                 });
