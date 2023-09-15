@@ -13,7 +13,7 @@ import {
   TaskResponse,
   Token 
 } from '@samudai_xyz/gateway-consumer-types';
-import { IMember as ProjectIMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
+import { IMember as ProjectIMember } from '@samudai_xyz/gateway-consumer-types';
 
 export interface getTokenRes {
   message: string;

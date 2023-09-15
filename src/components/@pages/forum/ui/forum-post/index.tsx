@@ -21,15 +21,16 @@ interface ForumPostProps {
     small?: boolean;
     className?: string;
     data: DiscussionResponse;
+    noFetch?: boolean;
 }
 
-export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = false }) => {
+export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = false, noFetch }) => {
     const [isPinned, setIsPinned] = useState(data.pinned!);
 
     const { daoid } = useParams<{ daoid: string }>();
     const { optedIn, handleOptIn } = useOptIn(data);
     const navigate = useNavigate();
-    const { updateForum } = useFetchDiscussion(data.discussion_id);
+    const { updateForum } = useFetchDiscussion(data.discussion_id, noFetch);
     const [updateView] = useLazyUpdateViewQuery();
 
     const linkHref = `/${daoid}/forum/${data.discussion_id}`;

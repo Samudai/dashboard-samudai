@@ -37,7 +37,7 @@ import { Creator } from '../creator';
 import { Head } from '../head';
 import { Task } from '../task';
 import css from './tasks-board.module.scss';
-import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
+import { IMember } from '@samudai_xyz/gateway-consumer-types';
 import { useBounty, useJobs } from 'components/@pages/new-jobs';
 
 interface TasksBoardProps {
