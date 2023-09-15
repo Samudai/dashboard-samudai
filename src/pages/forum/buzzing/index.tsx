@@ -71,6 +71,8 @@ const Buzzing: React.FC = () => {
         };
     }, [discussionItems]);
 
+    console.log(messages);
+
     return (
         <div className={css.post} data-analytics-page="forum_details">
             {(loading || loaded) && <Loader />}
@@ -118,7 +120,7 @@ const Buzzing: React.FC = () => {
                                 <ForumPostInfo
                                     views={discussion.views!}
                                     comments={messages.length}
-                                    author={discussion.created_by}
+                                    lastUpdatedBy={messages[messages.length - 1]?.sender}
                                     lastUpdated={discussion.updated_at}
                                     isPrivate={discussion.visibility === DiscussionEnums.Visibility.PRIVATE}
                                     access={access}
