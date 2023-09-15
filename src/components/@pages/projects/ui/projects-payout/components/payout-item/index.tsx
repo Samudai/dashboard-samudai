@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ProjectsAccordeon } from '../../../projects-accordeon';
 import { PayoutAddContributor } from '../payout-add-contributor';
 import { PayoutMember } from '../payout-member';
-import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
+import { IMember } from '@samudai_xyz/gateway-consumer-types';
 import { payoutsList } from 'store/features/projects/projectSlice';
 import { useTypedSelector } from 'hooks/useStore';
 import { ArrowDownIcon } from 'components/editor/ui/icons';

@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import Select from 'react-select';
 import data from '../../EventCreate/data';
 import { addPeopleStyles } from '../utils/addPeopleStyles';
-import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
+import { IMember } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { members } from 'root/members';
 import { mockup_users } from 'root/mockup/users';

@@ -29,7 +29,8 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
 
     const currNotifications = useMemo(() => {
         const currIndex = tabs.find(item => item.name === tab)?.value;
-        return notifications.filter(notification => notification.scope === currIndex).reverse()
+        const sortedList = [...notifications].sort((a, b) => b.timestamp - a.timestamp);
+        return sortedList.filter((notification) => notification.scope === currIndex);
     }, [notifications, tab])
 
     useEffect(() => {

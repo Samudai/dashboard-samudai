@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { TaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import { NotificationsEnums, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { ProjectOption } from 'components/@pages/projects/types';
 import { ProjectsMember } from 'components/@pages/projects/ui/projects-member';
@@ -21,6 +21,8 @@ import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import { useAssignTaskMutation } from 'store/services/projects/tasks';
 import { assignTask as assignTaskType } from 'store/services/projects/model';
+import sendNotification from 'utils/notification/sendNotification';
+import { useParams } from 'react-router-dom';
 
 interface TaskProps {
     data: TaskResponse;
@@ -37,12 +39,13 @@ export const Task: React.FC<TaskProps> = ({
     const [data, setData] = useState(taskData);
     const { subtaskState, detailState, assigneesState, payoutState, postJobState } =
         useSubtaskState();
+    const { daoid } = useParams<{ daoid: string }>();
 
     const taskDeleteModal = usePopup();
 
     const [assignTask] = useAssignTaskMutation();
 
-    const onMemberChange = (members: IMember[]) => {
+    const onMemberChange = (members: IMember[], member?: IMember) => {
 
         const payload: assignTaskType = {
             taskAssign: {
@@ -67,6 +70,19 @@ export const Task: React.FC<TaskProps> = ({
             .unwrap()
             .then(() => {
                 toast('Success', 3000, 'Contributor updated successfully', '')();
+                if (member && member !== getMemberId()) {
+                    sendNotification({
+                        to: [member.member_id],
+                        for: NotificationsEnums.NotificationFor.MEMBER,
+                        from: getMemberId(),
+                        by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                        metadata: {
+                            id: data?.task_id!,
+                            redirect_link: `/${daoid}/projects/${data.project_id}/board`,
+                        },
+                        type: NotificationsEnums.SocketEventsToServiceProject.TASK_ASSIGNED_TO_CONTRIBUTOR,
+                    });
+                }
             })
             .catch(() => {
                 setData(oldData);

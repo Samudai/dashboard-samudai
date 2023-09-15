@@ -88,12 +88,14 @@
     background: $clr-black;
     display: flex;
     align-items: center;
+    width: 880px;
 
     &__text {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        width: 100%;
+        width: 10%;
+        flex: 9;
     }
 
     svg {
@@ -123,7 +125,6 @@
     &_show{
         color: #52585E;
         margin-left: 6px;
-        width: 650px;
         overflow: hidden;
         text-overflow: ellipsis;
     }
@@ -137,4 +138,76 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
+}
+
+.mention {
+    &_input {
+        width: 100%;
+
+        ::placeholder {
+            color: $clr-gray-dark;
+        }
+    }
+
+    &_container {
+        position: absolute;
+        left: 0;
+        background: #1f2123;
+        padding: 10px;
+        width: 100%;
+        bottom: 50px;
+        border-radius: 15px 15px 0 0;
+        height: 160px;
+        overflow-y: scroll;
+    }
+
+    &_list {
+        display: flex;
+        width: 100%;
+    }
+
+    &_img {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        margin-right: 8px;
+    }
+
+    &_horizontal_line {
+        width: 100%;
+        height: 1px;
+        background-color: $clr-gray-dark;
+        margin: 6px 0;
+    }
+
+    &_info {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+
+        &_name {
+            color: $clr-white;
+        }
+
+        &_username {
+            color: $clr-gray-dark;
+        }
+    }
+
+    &_focused {
+        background-color: #2b2e31;
+        border-radius: 6px;
+    }
+
+    &_item {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        padding: 6px;
+        font: 400 14px/1.25 lato;
+        cursor: pointer;
+        outline: none;
+        height: 36px;
+    }
 }

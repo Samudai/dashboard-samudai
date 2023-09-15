@@ -1,8 +1,10 @@
-import { TextareaHTMLAttributes, useEffect } from 'react';
+import { TextareaHTMLAttributes, useEffect, useRef, useState } from 'react';
 import React from 'react';
 import clsx from 'clsx';
 import { useResize } from 'hooks/useResize';
 import './TextArea.scss';
+import { IMember } from '@samudai_xyz/gateway-consumer-types';
+import { CSSTransition } from 'react-transition-group';
 
 type TextAreaType = TextareaHTMLAttributes<HTMLTextAreaElement> & {
     cancelAutoHeight?: boolean;

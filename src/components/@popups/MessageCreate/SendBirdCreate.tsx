@@ -17,6 +17,8 @@ import { useSendBirdChat } from 'components/@pages/messages/useSendBirdChat';
 import SendBirdGroupForm from './SendBirdGroupForm';
 import SearchMemberByName from './SearchMemberByName';
 import { GroupChannel } from '@sendbird/chat/groupChannel';
+import sendNotification from 'utils/notification/sendNotification';
+import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 
 enum TabsEnum {
     PERSONAL = 'Personal',
@@ -47,6 +49,17 @@ const SendBirdCreate: React.FC<SendBirdCreateProps> = ({ currChannel, onClose })
             };
             await groupChannel.sendUserMessage(userMessageParams);
             toast('Success', 5000, 'Message Request Sent', '')();
+            sendNotification({
+                to: [memberId],
+                for: NotificationsEnums.NotificationFor.MEMBER,
+                from: getMemberId(),
+                by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                metadata: {
+                    id: groupChannel?.url,
+                    redirect_link: `/messages`,
+                },
+                type: NotificationsEnums.SocketEventsToServiceChat.CHAT_REQUESTED_NOTIFICATION,
+            });
             onClose?.()
         } catch (err: any) {
             toast('Failure', 5000, 'Error sending message', '')();

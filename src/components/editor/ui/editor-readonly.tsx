@@ -14,8 +14,6 @@ export const EditorReadonly: React.FC<ReadonlyEditorProps> = ({ value, className
   // }, [value]);
   editor.children = value;
 
-  console.log('CHECK2', value);
-
   return (
     <Slate editor={editor as ReactEditor} value={value}>
       <Editable

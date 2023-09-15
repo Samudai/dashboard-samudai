@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { selectAccess, selectActiveDao } from 'store/features/common/slice';
 import { useGenerateOtpMutation, useDeleteTelegramMutation, useLazyGetTelegramExistsQuery } from 'store/services/Settings/settings';
 import usePopup from 'hooks/usePopup';
@@ -73,6 +73,7 @@ const TelegramIntegration: React.FC<IntegrationsConnectItemProps> = ({
                 setIsConnectedState(false);
             });
         } else {
+            setPage(PopupPage.GENERATE_LINK);
             connectModal.open();
         }
     }
@@ -141,11 +142,11 @@ const TelegramIntegration: React.FC<IntegrationsConnectItemProps> = ({
                                     <QRCode value={telegram_link} className={css.qr} />
                                 </div>
                                 <div className={css.text_container}>
-                                    <span>or try this</span>
+                                    <span>or try this link</span>
                                     <div className={css.copy_text}>
-                                        <span>{telegram_link}</span>
-                                        <div className={css.copy_text_seperate} />
-                                        <CopyIcon onClick={() => handleCopy(telegram_link, 'link')} />
+                                        <span onClick={() => window.open(telegram_link, '_blank')}>{telegram_link}</span>
+                                        {/* <div className={css.copy_text_seperate} />
+                                        <CopyIcon onClick={() => handleCopy(telegram_link, 'link')} /> */}
                                     </div>
                                 </div>
                                 <Button

@@ -14,7 +14,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import css from './applicants-job.module.scss';
 import { OpportunityResponse, Applicant, BountyResponse, Submission, JobsEnums } from '@samudai_xyz/gateway-consumer-types';
-import { IMember } from '@samudai_xyz/gateway-consumer-types/dist/types/project/types';
+import { IMember } from '@samudai_xyz/gateway-consumer-types';
 import Loader from 'components/Loader/Loader';
 
 interface ApplicantsJobProps {
