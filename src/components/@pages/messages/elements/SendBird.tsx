@@ -43,6 +43,8 @@ import { SendBirdRequest } from 'components/chat/elements/SendBirdRequest';
 import { getMemberId } from 'utils/utils';
 import dayjs from 'dayjs';
 import { toast } from 'utils/toast';
+import sendNotification from 'utils/notification/sendNotification';
+import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 
 enum Tabs {
     Conversations = 'Conversations',
@@ -90,7 +92,6 @@ const SendBird: React.FC = () => {
     });
     const [activeTab, setActiveTab] = useState<string>(Tabs.Conversations);
     const [isAttachments, setAttachments] = useState<boolean>(false);
-    const [replyMessage, setReplyMessage] = useState<CommonMessage | null>(null);
 
     const stateRef = useRef<State>(state);
     stateRef.current = state;
@@ -233,6 +234,19 @@ const SendBird: React.FC = () => {
                     toast('Failure', 5000, 'Failed to send message. Please try again', '')();
                     console.log(error)
                 });
+            if (currentlyJoinedChannel.customType === CustomType.Personal) {
+                sendNotification({
+                    to: currentlyJoinedChannel.members.filter(m => m.userId !== getMemberId()).map(m => m.userId),
+                    for: NotificationsEnums.NotificationFor.MEMBER,
+                    from: getMemberId(),
+                    by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                    metadata: {
+                        id: currentlyJoinedChannel.url,
+                        redirect_link: `/messages`,
+                    },
+                    type: NotificationsEnums.SocketEventsToServiceChat.MESSAGE_RECIEVED_NOTIFICATION,
+                });
+            }
         }
     }
 
