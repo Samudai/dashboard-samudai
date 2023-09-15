@@ -90,8 +90,7 @@ export const useCreateMessage = (dicussionId: string) => {
                     },
                     type: NotificationsEnums.SocketEventsToServiceForum.ALL_TAGGED_IN_COMMENT,
                 });
-            }
-            if (taggedArray.length) {
+            } else if (taggedArray.length) {
                 sendNotification({
                     to: taggedArray.filter(item => item !== getMemberId()),
                     for: NotificationsEnums.NotificationFor.MEMBER,
