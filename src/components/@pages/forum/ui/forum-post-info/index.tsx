@@ -1,5 +1,5 @@
 import React from 'react';
-import { DiscussionResponse } from '@samudai_xyz/gateway-consumer-types';
+import { DiscussionResponse, IMember } from '@samudai_xyz/gateway-consumer-types';
 import dayjs from 'dayjs';
 import CommentsIcon from 'ui/SVG/CommentsIcon';
 import EyeIcon from 'ui/SVG/EyeIcon';
@@ -12,7 +12,7 @@ import { toast } from 'utils/toast';
 interface ForumPostInfoProps {
     views: number;
     comments: number;
-    author: DiscussionResponse['created_by'];
+    lastUpdatedBy?: IMember;
     lastUpdated: string | undefined;
     isPrivate: boolean;
     access: boolean;
@@ -22,7 +22,7 @@ interface ForumPostInfoProps {
 export const ForumPostInfo: React.FC<ForumPostInfoProps> = ({
     views,
     comments,
-    author,
+    lastUpdatedBy,
     lastUpdated,
     isPrivate,
     access,
@@ -67,12 +67,12 @@ export const ForumPostInfo: React.FC<ForumPostInfoProps> = ({
                 <li className={css.list_block}>
                     <div className={css.list_block_box}>
                         <img
-                            src={author.profile_picture || '/img/icons/user-5.png'}
+                            src={lastUpdatedBy?.profile_picture || '/img/icons/user-5.png'}
                             className={css.list_block_picture}
                             alt="user"
                         />
                         <p className={css.list_block_name}>
-                            <strong>By</strong> {author.name || '???'}
+                            <strong>By</strong> {lastUpdatedBy?.name || '???'}
                         </p>
                         <p className={css.list_block_description}>Last comment</p>
                     </div>
