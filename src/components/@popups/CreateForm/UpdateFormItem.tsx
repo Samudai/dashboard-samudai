@@ -56,9 +56,9 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
     setAnswerType(data.type || AnswerType.TEXT);
   }, [data]);
 
-  const validExtensions = ['pdf', 'doc', 'csv', 'xlsx', 'docx', 'jpg', 'jpeg', 'png'];
   const handleFileLoad = async (file: File | null) => {
     try {
+      const validExtensions = ['pdf', 'doc', 'csv', 'xlsx', 'docx', 'jpg', 'jpeg', 'png'];
       const ext = file?.name.split('.').pop();
       if (ext && !validExtensions.includes(ext)) {
         toast(
@@ -79,6 +79,43 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
         StorageType.SPACES,
         data?.id.toString()
       );
+      onDataChange({ ...data, attachment: res, text: file?.name });
+      setFileName(file?.name);
+      setLoad(false);
+      toast('Success', 5000, 'File uploaded', '')();
+    } catch (err: any) {
+      toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+    }
+  };
+
+  const handleVideoFileLoad = async (file: File | null) => {
+    try {
+      const validExtensions = ['pdf', 'doc', 'csv', 'xlsx', 'docx', 'jpg', 'jpeg', 'png', 
+      'mp4', 'gif', 'mov', 'avi', 'flv', 'wmv'];
+      const ext = file?.name.split('.').pop();
+
+      if (ext && !validExtensions.includes(ext)) {
+        toast(
+          'Attention',
+          5000,
+          'File format not supported',
+          'Upload a different file'
+        )();
+        return;
+      }
+      setLoad(true);
+      if (!file) return toast('Failure', 5000, 'Upload a file', '')();
+      if (file?.size > 5e7) return toast('Failure', 5000, 'Upload a smaller file', '')();
+      toast('Attention', 3000, 'Uploading File', '')();
+      const res = await uploadFile(
+        file,
+        FileUploadType.RESPONSE,
+        StorageType.SPACES,
+        data?.id.toString()
+      );
+
+      console.log("urlll : ",res);
+      
       onDataChange({ ...data, attachment: res, text: file?.name });
       setFileName(file?.name);
       setLoad(false);
@@ -259,7 +296,31 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
           </p>
         </FileInput>
       )}
-      {answerType === AnswerType.ATTACHMENT && !isResponse && (
+      {answerType === AnswerType.ATTACHMENT_WITH_VIDEO && isResponse && (
+        <FileInput className={styles.attachment} onChange={handleVideoFileLoad}>
+          <p className={styles.attachmentBtn}>
+            <AttachmentIcon />
+            <span style={{ display: 'block' }}>Upload</span>
+            {!!fileName && (
+              <>
+                <span className={styles.attachmentName} style={{ color: 'white' }}>
+                  {cutText(fileName, 20)}
+                </span>
+                <div
+                  onClick={(e: any) => {
+                    e.stopPropagation();
+                    onDataChange({ ...data, attachment: '' });
+                    setFileName('');
+                  }}
+                >
+                  <CloseButton className={styles.headRemoveBtn} />
+                </div>
+              </>
+            )}
+          </p>
+        </FileInput>
+      )}
+      {(answerType === AnswerType.ATTACHMENT || answerType === AnswerType.ATTACHMENT_WITH_VIDEO) && !isResponse && (
         <div className={styles.attachment}>
           <p className={styles.attachmentBtn}>
             <AttachmentIcon />
