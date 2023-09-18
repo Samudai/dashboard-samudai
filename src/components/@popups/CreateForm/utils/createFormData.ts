@@ -3,6 +3,7 @@ export enum AnswerType {
   SINGLE_SELECT = 'Single-Select',
   MULTI_SELECT = 'Multi-Select',
   ATTACHMENT = 'Attachment',
+  ATTACHMENT_WITH_VIDEO = 'Attachment-With-Video',
 }
 
 export interface FormDataType {
