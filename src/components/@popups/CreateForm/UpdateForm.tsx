@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Form, useNavigate } from 'react-router-dom';
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import { AnswerType, GetFormDataItemType, getFormDataItem } from './utils/createFormData';
@@ -168,10 +168,12 @@ const UpdateForm: React.FC<CreateFormProps> = ({
             ? FormEnums.QuestionType.SELECT
             : item.type === AnswerType.MULTI_SELECT
             ? FormEnums.QuestionType.MULTISELECT
-            : FormEnums.QuestionType.ATTACHMENT,
+            : item.type === AnswerType.ATTACHMENT
+            ? FormEnums.QuestionType.ATTACHMENT
+            : FormEnums.QuestionType.ATTACHMENT_WITH_VIDEO,
         select: (item.options || [])?.map((item) => item.value),
         answer:
-          item.type === AnswerType.TEXT || item.type === AnswerType.ATTACHMENT
+          item.type === AnswerType.TEXT || item.type === AnswerType.ATTACHMENT || item.type === AnswerType.ATTACHMENT_WITH_VIDEO
             ? [item.text]
             : (item.options || [])
                 ?.filter((item) => item.selected)

@@ -45,7 +45,9 @@ const PipelineFormPage: React.FC<PipelineFormProps> = (props) => {
                             ? 'Single-Select'
                             : item.type === 'multi_select'
                             ? 'Multi-Select'
-                            : 'Attachment',
+                            : item.type === 'attachment'
+                            ? 'Attachment'
+                            : 'Attachment-With-Video',
                     text: '',
                     options: item.select.map((item, index) => ({
                         id: index + 1,
