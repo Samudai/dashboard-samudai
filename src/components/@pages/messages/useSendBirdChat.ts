@@ -20,6 +20,8 @@ import { selectSendbird, setSendBird } from "store/features/messages/slice";
 import { useCreateUserMutation, useLazyGetUserQuery } from "store/services/SendBird/sendbirdApi";
 import { useGetMemberByIdMutation } from "store/services/userProfile/userProfile";
 import { groupImages } from "components/@popups/MessageCreate/constants";
+import sendNotification from 'utils/notification/sendNotification';
+import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 
 export interface ChatStatus {
     userId: string;
@@ -211,6 +213,20 @@ export const useSendBirdChat = (userId: string) => {
             await groupChannel.createMetaData({
                 description: formData.groupDescription,
             })
+            sendNotification({
+                to: data.map(m => m.userId).filter(m => m !== memberId),
+                for: NotificationsEnums.NotificationFor.MEMBER,
+                from: getMemberId(),
+                by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                metadata: {
+                    id: groupChannel?.url,
+                    redirect_link: `/messages`,
+                    extra: {
+                        chatRoom: groupChannel.name,
+                    }
+                },
+                type: NotificationsEnums.SocketEventsToServiceChat.GROUP_JOINING_REQUEST_NOTIFICATION,
+            });
             return groupChannel;
         } catch (error) {
             console.log(error)
@@ -270,6 +286,22 @@ export const useSendBirdChat = (userId: string) => {
             await channel.updateMetaData({
                 description: formData.groupDescription,
             })
+            if (newMembers.length) {
+                sendNotification({
+                    to: newMembers.filter(m => m !== memberId),
+                    for: NotificationsEnums.NotificationFor.MEMBER,
+                    from: getMemberId(),
+                    by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                    metadata: {
+                        id: channel?.url,
+                        redirect_link: `/messages`,
+                        extra: {
+                            chatRoom: channel.name,
+                        }
+                    },
+                    type: NotificationsEnums.SocketEventsToServiceChat.GROUP_JOINING_REQUEST_NOTIFICATION,
+                });
+            }
             return channel;
         } catch (error) {
             console.log(error)

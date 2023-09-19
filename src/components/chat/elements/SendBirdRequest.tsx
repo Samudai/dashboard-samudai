@@ -2,7 +2,6 @@ import { GroupChannel } from "@sendbird/chat/groupChannel";
 import Button from "ui/@buttons/Button/Button";
 import styles from '../styles/ChatRequest.module.scss';
 import { useTypedDispatch } from "hooks/useStore";
-import { useMemo } from "react";
 import { CustomType, StatusType } from "components/@pages/messages/elements/SendBird";
 import { toast } from "utils/toast";
 import { setReloadChats } from "store/features/messages/slice";
@@ -21,10 +20,6 @@ export const SendBirdRequest: React.FC<SendBirdRequestProps> = ({
 }) => {
   const memberId = getMemberId()
   const dispatch = useTypedDispatch();
-  
-  const username = useMemo(() => {
-    return channel.inviter?.nickname;
-  }, [channel])
 
   const handleSubmit = async (type: StatusType) => {
     const metadata = JSON.parse(channel.data);
@@ -42,18 +37,35 @@ export const SendBirdRequest: React.FC<SendBirdRequestProps> = ({
       .then(() => {
         toast('Success', 5000, `Message Request ${type}`, '')();
         type === StatusType.Accepted ? onAccept?.() : onReject?.();
-        if (type === StatusType.Accepted && channel.customType === CustomType.Personal) {
-          sendNotification({
-              to: [memberId],
-              for: NotificationsEnums.NotificationFor.MEMBER,
-              from: getMemberId(),
-              by: NotificationsEnums.NotificationCreatedby.MEMBER,
-              metadata: {
-                  id: channel.url,
-                  redirect_link: `/messages`,
-              },
-              type: NotificationsEnums.SocketEventsToServiceChat.CHAT_REQUEST_ACCEPT_NOTIFICATION,
-          });
+        if (type === StatusType.Accepted) {
+          if (channel.customType === CustomType.Personal) {
+            sendNotification({
+                to: channel.inviter?.userId ? [channel.inviter.userId] : [],
+                for: NotificationsEnums.NotificationFor.MEMBER,
+                from: memberId,
+                by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                metadata: {
+                    id: channel.url,
+                    redirect_link: `/messages`,
+                },
+                type: NotificationsEnums.SocketEventsToServiceChat.CHAT_REQUEST_ACCEPT_NOTIFICATION,
+            });
+          } else {
+            sendNotification({
+                to: channel.inviter?.userId ? [channel.inviter.userId] : [],
+                for: NotificationsEnums.NotificationFor.MEMBER,
+                from: memberId,
+                by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                metadata: {
+                    id: channel.url,
+                    redirect_link: `/messages`,
+                    extra: {
+                      chatRoom: channel.name,
+                    }
+                },
+                type: NotificationsEnums.SocketEventsToServiceChat.GROUP_JOINING_ACCEPTED_NOTIFICATION,
+            });
+          }
         }
         dispatch(setReloadChats(true));
       })

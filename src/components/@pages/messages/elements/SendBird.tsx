@@ -236,15 +236,30 @@ const SendBird: React.FC = () => {
                 });
             if (currentlyJoinedChannel.customType === CustomType.Personal) {
                 sendNotification({
-                    to: currentlyJoinedChannel.members.filter(m => m.userId !== getMemberId()).map(m => m.userId),
+                    to: currentlyJoinedChannel.members.map(m => m.userId).filter(m => m !== memberId),
                     for: NotificationsEnums.NotificationFor.MEMBER,
-                    from: getMemberId(),
+                    from: memberId,
                     by: NotificationsEnums.NotificationCreatedby.MEMBER,
                     metadata: {
                         id: currentlyJoinedChannel.url,
                         redirect_link: `/messages`,
                     },
                     type: NotificationsEnums.SocketEventsToServiceChat.MESSAGE_RECIEVED_NOTIFICATION,
+                });
+            } else {
+                sendNotification({
+                    to: currentlyJoinedChannel.members.map(m => m.userId).filter(m => m !== memberId),
+                    for: NotificationsEnums.NotificationFor.MEMBER,
+                    from: memberId,
+                    by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                    metadata: {
+                        id: currentlyJoinedChannel.url,
+                        redirect_link: `/messages`,
+                        extra: {
+                            chatRoom: currentlyJoinedChannel.name,
+                        }
+                    },
+                    type: NotificationsEnums.SocketEventsToServiceChat.GROUP_MESSAGE_RECIEVED_NOTIFICATION,
                 });
             }
         }
