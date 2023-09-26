@@ -45,16 +45,28 @@ export const ProfileSkills = () => {
                     <div className={css.skel}>
                         <ul className={css.skel_list}>
                             <li className={css.skel_item}>
-                                <Skeleton fixed styles={{ borderRadius: 20, height: 30, width: 143 }} />
+                                <Skeleton
+                                    fixed
+                                    styles={{ borderRadius: 20, height: 30, width: 143 }}
+                                />
                             </li>
                             <li className={css.skel_item}>
-                                <Skeleton fixed styles={{ borderRadius: 20, height: 30, width: 143 }} />
+                                <Skeleton
+                                    fixed
+                                    styles={{ borderRadius: 20, height: 30, width: 143 }}
+                                />
                             </li>
                             <li className={css.skel_item}>
-                                <Skeleton fixed styles={{ borderRadius: 20, height: 30, width: 89 }} />
+                                <Skeleton
+                                    fixed
+                                    styles={{ borderRadius: 20, height: 30, width: 89 }}
+                                />
                             </li>
                             <li className={css.skel_item}>
-                                <Skeleton fixed styles={{ borderRadius: 20, height: 30, width: 140 }} />
+                                <Skeleton
+                                    fixed
+                                    styles={{ borderRadius: 20, height: 30, width: 140 }}
+                                />
                             </li>
                         </ul>
                         {!isMyProfile && (
@@ -62,15 +74,13 @@ export const ProfileSkills = () => {
                         )}
                         {isMyProfile && (
                             <>
-                                <p className={css.skel_text}>
-                                    Skills/Tech Stack Not Added.
-                                </p>
+                                <p className={css.skel_text}>Skills/Tech Stack Not Added.</p>
                                 <Button
                                     className={css.skel_btn}
-                                    color='orange-outlined'
+                                    color="orange-outlined"
                                     data-analytics-click="add_skills_button"
                                     onClick={() => {
-                                        trialDashboard ? discordModal.open() : skillsModal.open()
+                                        trialDashboard ? discordModal.open() : skillsModal.open();
                                     }}
                                 >
                                     Add Your Skills
@@ -114,7 +124,7 @@ export const ProfileSkills = () => {
             />
 
             <PopupBox active={discordModal.active} onClose={discordModal.toggle}>
-                <ConnectDiscordModal onClose={discordModal.close}/>
+                <ConnectDiscordModal onClose={discordModal.close} />
             </PopupBox>
         </div>
     );

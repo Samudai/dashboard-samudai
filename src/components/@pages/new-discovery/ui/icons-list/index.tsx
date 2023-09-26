@@ -22,11 +22,12 @@ export const IconsList: React.FC<IconsListProps> = ({
     maxShow,
 }) => {
     const renderValues = useMemo(() => {
-        const totalValues = !!length && length > values.length
-            ? [...values, ...Array(length - values.length).fill('')]
-            : values;
-        return maxShow ? totalValues.slice(0, maxShow) : totalValues
-    }, [maxShow, values, length])
+        const totalValues =
+            !!length && length > values.length
+                ? [...values, ...Array(length - values.length).fill('')]
+                : values;
+        return maxShow ? totalValues.slice(0, maxShow) : totalValues;
+    }, [maxShow, values, length]);
 
     const restValuesLength = maxShow ? (length ? length - maxShow : values.length - maxShow) : 0;
 
@@ -37,11 +38,7 @@ export const IconsList: React.FC<IconsListProps> = ({
             {title && <h3 className={css.members_title}>{title}</h3>}
             <ul className={css.members_list} data-class="list">
                 {renderValues.map((picture, index) => (
-                    <li
-                        className={css.members_item}
-                        style={{ ...style }}
-                        key={index}
-                    >
+                    <li className={css.members_item} style={{ ...style }} key={index}>
                         <img
                             className={css.members_img}
                             src={picture || '/img/icons/user-4.png'}

@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useFetchProject } from '../../lib/hooks/use-fetch-project';
 import { ProjectsMember } from '../projects-member';
-import { PayoutItem } from '../projects-payout/components';
 import { ActivityEnums, SubTask } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
@@ -24,7 +23,6 @@ import { updateActivity } from 'utils/activity/updateActivity';
 import { toast } from 'utils/toast';
 import { IMember } from 'utils/types/User';
 import { getMemberId } from 'utils/utils';
-import createrCss from '../projects-task-cr/projects-task-details.module.scss';
 import css from './projects-subtasks-details.module.scss';
 import { useTypedSelector } from 'hooks/useStore';
 import { selectProjectid } from 'store/features/common/slice';
@@ -39,7 +37,7 @@ type TaskTabs = 'payouts';
 
 export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = ({
     data,
-    access, 
+    access,
     personal,
 }) => {
     const [editMode, setEditMode] = useState(false);
@@ -60,13 +58,15 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
     const tabs: TaskTabs[] = ['payouts'];
 
     const fetchDetails = async () => {
-        getDetails(data?.subtask_id!)
-            .unwrap()
-            .then((res) => {
-                setSubTaskData(res.data!);
-                setReviewer(res.data?.poc_member);
-                setContributors(res.data?.assignees);
-            });
+        if (data?.subtask_id) {
+            getDetails(data.subtask_id)
+                .unwrap()
+                .then((res) => {
+                    setSubTaskData(res.data!);
+                    setReviewer(res.data?.poc_member);
+                    setContributors(res.data?.assignees);
+                });
+        }
     };
 
     const onSave = () => {
@@ -98,7 +98,8 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
                     task_id: subTaskData.task_id,
                     subtask_id: subTaskData.subtask_id!,
                     action_type: ActivityEnums.ActionType.SUBTASK_UPDATED,
-                    visibility: projectData?.project.visibility!,
+                    // eslint-disable-next-line @typescript-eslint/no-non-null-asserted-optional-chain
+                    visibility: projectData?.project?.visibility!,
                     member: {
                         username: store.getState().commonReducer?.member?.data.username || '',
                         profile_picture:
@@ -109,7 +110,7 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
                         profile_picture: store.getState().commonReducer?.profilePicture || '',
                     },
                     project: {
-                        project_name: projectData?.project.title!,
+                        project_name: projectData?.project.title || '',
                     },
                     subtask: {
                         subtask_name: subTaskData.title,
@@ -200,9 +201,11 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
                     )}
                     {!editMode && (
                         <p className={css.subtask_deadline_date}>
-                            {subTaskData.deadline
-                                ? dayjs(subTaskData.deadline).format('ddd, DD MMM,YYYY')
-                                : <div className={css.emptyText}>No deadline</div>}
+                            {subTaskData.deadline ? (
+                                dayjs(subTaskData.deadline).format('ddd, DD MMM,YYYY')
+                            ) : (
+                                <div className={css.emptyText}>No deadline</div>
+                            )}
                         </p>
                     )}
                 </div>
@@ -254,7 +257,9 @@ export const ProjectsSubtasksDetails: React.FC<ProjectsSubtasksDetailsProps> = (
                         />
                     )}
                     {!editMode && !subTaskData.description && (
-                        <div className={clsx(css.subtask_description_editor, css.emptyText)}>No Description Added</div>
+                        <div className={clsx(css.subtask_description_editor, css.emptyText)}>
+                            No Description Added
+                        </div>
                     )}
                     {!editMode && (
                         <p className={css.subtask_description_editor}>{subTaskData.description}</p>

@@ -81,10 +81,8 @@ export const ActivityPopup: React.FC<ActivityPopupProps> = ({
                     setActive(projectsData![0]);
                     setActivity(activityData.data);
                     setLoad(true);
-                } else {
-                    const projectActivity = await getPActivity(
-                        projectsData[0]?.project_id!
-                    ).unwrap();
+                } else if (projectsData[0]?.project_id) {
+                    const projectActivity = await getPActivity(projectsData[0].project_id).unwrap();
                     console.log('projectActivity', projectActivity);
                     setActive(projectsData![0]);
                     setActivity(projectActivity.data);

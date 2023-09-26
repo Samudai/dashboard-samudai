@@ -26,17 +26,13 @@ import {
 
 require('dotenv').config();
 
-const jwt = localStorage.getItem('jwt');
-
 export const userProfileApi = createApi({
     reducerPath: 'userProfileApi',
     baseQuery: fetchBaseQuery({
         baseUrl: process.env.REACT_APP_GATEWAY,
-        prepareHeaders: (headers, { getState }) => {
-            if (true) {
-                headers.set('authorization', `Bearer ${localStorage.getItem('jwt')}`);
-                headers.set('daoId', store.getState().commonReducer.activeDao);
-            }
+        prepareHeaders: (headers) => {
+            headers.set('authorization', `Bearer ${localStorage.getItem('jwt')}`);
+            headers.set('daoId', store.getState().commonReducer.activeDao);
             return headers;
         },
     }),

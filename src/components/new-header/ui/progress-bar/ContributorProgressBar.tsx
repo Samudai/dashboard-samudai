@@ -1,3 +1,4 @@
+import React from 'react';
 import { DaoProgressbar } from 'components/@pages/discovery-dao';
 import { useTypedSelector } from 'hooks/useStore';
 import daoCss from 'pages/discovery/dao/dao.module.scss';
@@ -7,15 +8,15 @@ import { PointAnimation } from 'ui/point-animation';
 import { getMemberId } from 'utils/utils';
 
 interface ContributorProgressBarProps {
-    contributorProgress: number,
-    subdomainOnClick: () => void,
-    nftOnClick: () => void,
+    contributorProgress: number;
+    subdomainOnClick: () => void;
+    nftOnClick: () => void;
 }
 
 export const ContributorProgressBar: React.FC<ContributorProgressBarProps> = ({
     contributorProgress,
     subdomainOnClick,
-    nftOnClick
+    nftOnClick,
 }) => {
     const accountData = useTypedSelector(selectMember);
     const navigate = useNavigate();
@@ -27,6 +28,7 @@ export const ContributorProgressBar: React.FC<ContributorProgressBarProps> = ({
                 progress={contributorProgress}
                 steps={[
                     <div
+                        key="discord-connect"
                         className={daoCss.progress_item}
                         data-active={(contributorProgress as any) === 0}
                     >
@@ -42,6 +44,7 @@ export const ContributorProgressBar: React.FC<ContributorProgressBarProps> = ({
                     </div>,
 
                     <div
+                        key="complete-profile"
                         className={daoCss.progress_item}
                         data-active={(contributorProgress as any) === 1}
                     >
@@ -55,21 +58,16 @@ export const ContributorProgressBar: React.FC<ContributorProgressBarProps> = ({
 
                         <button
                             className={daoCss.progress_text}
-                            onClick={() =>
-                                navigate(`/${getMemberId()}/settings/contributor`)
-                            }
+                            onClick={() => navigate(`/${getMemberId()}/settings/contributor`)}
                             disabled={(contributorProgress as any) !== 1}
-                            style={
-                                (contributorProgress as any) !== 1
-                                    ? { cursor: 'default' }
-                                    : {}
-                            }
+                            style={(contributorProgress as any) !== 1 ? { cursor: 'default' } : {}}
                         >
                             COMPLETE PROFILE
                         </button>
                     </div>,
 
                     <div
+                        key="invite-friend"
                         className={daoCss.progress_item}
                         data-active={(contributorProgress as any) === 2}
                     >
@@ -88,11 +86,7 @@ export const ContributorProgressBar: React.FC<ContributorProgressBarProps> = ({
                             className={daoCss.progress_text}
                             onClick={() => {}}
                             disabled={(contributorProgress as any) !== 2}
-                            style={
-                                (contributorProgress as any) !== 2
-                                    ? { cursor: 'default' }
-                                    : {}
-                            }
+                            style={(contributorProgress as any) !== 2 ? { cursor: 'default' } : {}}
                         >
                             INVITE A FRIEND
                         </button>
@@ -110,6 +104,7 @@ export const ContributorProgressBar: React.FC<ContributorProgressBarProps> = ({
                     </div>,
 
                     <div
+                        key="connect-contributor"
                         className={daoCss.progress_item}
                         data-active={(contributorProgress as any) === 3}
                     >
@@ -125,17 +120,14 @@ export const ContributorProgressBar: React.FC<ContributorProgressBarProps> = ({
                             className={daoCss.progress_text}
                             onClick={() => navigate(`/discovery/contributor`)}
                             disabled={(contributorProgress as any) !== 3}
-                            style={
-                                (contributorProgress as any) !== 3
-                                    ? { cursor: 'default' }
-                                    : {}
-                            }
+                            style={(contributorProgress as any) !== 3 ? { cursor: 'default' } : {}}
                         >
                             CONNECT WITH 2 CONTRIBUTORS
                         </button>
                     </div>,
 
                     <div
+                        key="explore-jobs"
                         className={daoCss.progress_item}
                         data-active={(contributorProgress as any) === 4}
                     >
@@ -151,17 +143,14 @@ export const ContributorProgressBar: React.FC<ContributorProgressBarProps> = ({
                             className={daoCss.progress_text}
                             onClick={() => navigate(`/jobs/tasks`)}
                             disabled={(contributorProgress as any) !== 3}
-                            style={
-                                (contributorProgress as any) !== 3
-                                    ? { cursor: 'default' }
-                                    : {}
-                            }
+                            style={(contributorProgress as any) !== 3 ? { cursor: 'default' } : {}}
                         >
                             EXPLORE JOBS
                         </button>
                     </div>,
 
                     <div
+                        key="nft-claim"
                         className={daoCss.progress_item}
                         data-active={(contributorProgress as any) === 5}
                     >
@@ -172,10 +161,16 @@ export const ContributorProgressBar: React.FC<ContributorProgressBarProps> = ({
                                     onClick={nftOnClick}
                                     disabled={!((contributorProgress as any) === 5)}
                                     style={
-                                        (contributorProgress as any) < 5 ? { cursor: 'default' } : {}
+                                        (contributorProgress as any) < 5
+                                            ? { cursor: 'default' }
+                                            : {}
                                     }
                                 >
-                                    <img src="/img/icons/contributor-nft.png" alt="mark" style={{ maxWidth: '90px' }} />
+                                    <img
+                                        src="/img/icons/contributor-nft.png"
+                                        alt="mark"
+                                        style={{ maxWidth: '90px' }}
+                                    />
                                 </button>
                             )}
                             {contributorProgress >= 6 && (
@@ -196,4 +191,4 @@ export const ContributorProgressBar: React.FC<ContributorProgressBarProps> = ({
             />
         </div>
     );
-}
+};

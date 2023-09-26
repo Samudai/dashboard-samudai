@@ -2,10 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { getSettingsRoutes } from '../utils/settings-routes';
 import { AccessEnums, ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
-import { DAO } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import { IMember } from '@samudai_xyz/gateway-consumer-types';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
-import { selectAccess, selectAccessList, selectActiveDao } from 'store/features/common/slice';
+import { selectAccessList, selectActiveDao } from 'store/features/common/slice';
 import { roles } from 'store/services/Settings/model';
 import {
     useCreateAccessMutation,
@@ -16,7 +15,6 @@ import {
 } from 'store/services/Settings/settings';
 import store from 'store/store';
 import { useTypedSelector } from 'hooks/useStore';
-import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem';
 import SelectMembers from 'components/@pages/settings/SelectMembers';
 import SelectRole from 'components/@pages/settings/SelectRole';
 import { SettingsItem } from 'components/@pages/settings/settings-item';
@@ -64,7 +62,9 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
     const [members, setMembers] = useState<IMember[]>([]);
     const [load, setLoad] = useState(false);
     const { daoid } = useParams();
-    const access = useTypedSelector(selectAccessList)[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
+    const access = useTypedSelector(selectAccessList)[daoid!]?.includes(
+        AccessEnums.AccessType.MANAGE_DAO
+    );
     const [formData, setFormData] = useState<FormDataType>({
         dao: {
             roles: [],
@@ -100,7 +100,7 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
             const roles = await getRoles(activeDao!);
             setRoles(roles?.data?.data?.roles || []);
             // const members = await getDaoMember({daoId: activeDao, value: ''});
-            
+
             const access = await getAccess(activeDao!);
             setLoad(true);
             setFormData((prev) => ({
@@ -309,21 +309,21 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
                             children={
                                 <>
                                     <div className={styles.item}>
-                                            <SelectRole
-                                                roles={roles || []}
-                                                setFormData={setFormData}
-                                                id="payment"
-                                                formData={formData}
-                                            />
-                                        </div>
-                                        <div className={styles.item}>
-                                            <SelectMembers
-                                                roles={roles || []}
-                                                setFormData={setFormData}
-                                                id="payment"
-                                                formData={formData}
-                                            />
-                                        </div>
+                                        <SelectRole
+                                            roles={roles || []}
+                                            setFormData={setFormData}
+                                            id="payment"
+                                            formData={formData}
+                                        />
+                                    </div>
+                                    <div className={styles.item}>
+                                        <SelectMembers
+                                            roles={roles || []}
+                                            setFormData={setFormData}
+                                            id="payment"
+                                            formData={formData}
+                                        />
+                                    </div>
                                 </>
                             }
                         />

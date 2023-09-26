@@ -8,8 +8,8 @@ import { getMemberId } from 'utils/utils';
 import { selectActiveDao } from 'store/features/common/slice';
 import { providerList } from 'store/features/payments/paymentsSlice';
 import { useAddProviderMutation } from 'store/services/payments/payments';
-import sendNotification from "utils/notification/sendNotification";
-import { NotificationsEnums} from '@samudai_xyz/gateway-consumer-types';
+import sendNotification from 'utils/notification/sendNotification';
+import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { useTypedSelector } from 'hooks/useStore';
 
 const SetupWallet: React.FC = () => {
@@ -17,7 +17,7 @@ const SetupWallet: React.FC = () => {
     const activeDao = useTypedSelector(selectActiveDao);
     const providers = useTypedSelector(providerList);
 
-    const [ addProviderApi ] = useAddProviderMutation();
+    const [addProviderApi] = useAddProviderMutation();
 
     const handleAddProvider = (provider: {
         provider_type: string;
@@ -32,25 +32,25 @@ const SetupWallet: React.FC = () => {
             is_default: providers.length === 0,
         };
         addProviderApi({ provider: payload })
-        .unwrap()
-        .then((res) => {
-            console.log(res);
-
-            sendNotification({
-                to: [activeDao!],
-                for: NotificationsEnums.NotificationFor.ADMIN,
-                from: getMemberId(),
-                by: NotificationsEnums.NotificationCreatedby.MEMBER,
-                metadata: {
-                    id: res?.data?.provider_id!,
-                    redirect_link: `/${activeDao!}/payments`
-                },
-                type: NotificationsEnums.SocketEventsToServicePayment.PROVIDER_ADDED,
+            .unwrap()
+            .then((res) => {
+                if (res?.data?.provider_id) {
+                    sendNotification({
+                        to: [activeDao!],
+                        for: NotificationsEnums.NotificationFor.ADMIN,
+                        from: getMemberId(),
+                        by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                        metadata: {
+                            id: res.data.provider_id,
+                            redirect_link: `/${activeDao!}/payments`,
+                        },
+                        type: NotificationsEnums.SocketEventsToServicePayment.PROVIDER_ADDED,
+                    });
+                }
+            })
+            .catch((err) => {
+                console.log(err);
             });
-        })
-        .catch((err) => {
-            console.log(err);
-        });
     };
 
     return (
@@ -64,6 +64,6 @@ const SetupWallet: React.FC = () => {
             </PopupBox>
         </>
     );
-}
+};
 
-export default SetupWallet
+export default SetupWallet;

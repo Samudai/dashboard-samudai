@@ -1,12 +1,10 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import axios from 'axios';
+import React, { useEffect, useState } from 'react';
 import { useLazyFetchGifsQuery } from 'store/services/Gif/gif';
 import useInput from 'hooks/useInput';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Loader from 'components/Loader/Loader';
 import Input from 'ui/@form/Input/Input';
-import Magnifier from 'ui/SVG/Magnifier';
 import styles from '../styles/GifPicker.module.scss';
 
 interface GifPickerProps {

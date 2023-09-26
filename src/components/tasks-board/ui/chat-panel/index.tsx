@@ -1,7 +1,6 @@
 import { GifIcon } from 'components/@pages/forum/ui/icons/gif-icon';
 import { SmileIcon } from 'components/@pages/forum/ui/icons/smile-icon';
 import React, { useState } from 'react';
-import Input from 'ui/@form/Input/Input';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import SendIcon from 'ui/SVG/SendIcon';
 import css from './chat-panel.module.scss';
@@ -14,11 +13,11 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ onSubmit }) => {
     const [inputValue, setInputValue] = useState('');
     return (
         <div className={css.panel}>
-            <TextArea 
+            <TextArea
                 className={css.panel_input}
-                placeholder='Type message...'
+                placeholder="Type message..."
                 value={inputValue}
-                onChange={ev => setInputValue(ev.target.value)}
+                onChange={(ev) => setInputValue(ev.target.value)}
             />
             <div className={css.panel_controls}>
                 <button className={css.panel_gifBtn}>
@@ -33,4 +32,4 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ onSubmit }) => {
             </div>
         </div>
     );
-}
+};

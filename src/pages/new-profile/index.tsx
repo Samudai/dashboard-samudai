@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo } from 'react';
+import React from 'react';
 import ProfileLayout from 'root/layouts/profile-layout';
 import {
     ProfileBadges,
@@ -6,7 +6,6 @@ import {
     ProfileEvents,
     ProfileFeatured,
     ProfilePrevDaos,
-    ProfileProgress,
     ProfileProjects,
     ProfileRating,
     ProfileSkills,
@@ -21,8 +20,6 @@ import css from './profile.module.scss';
 import usePopup from 'hooks/usePopup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Invite from 'components/UserProfile/InvitePopUp';
-import Button from 'ui/@buttons/Button/Button';
-import Sprite from 'components/sprite';
 import { useNavigate } from 'react-router-dom';
 import { useProgress } from 'hooks/use-progress';
 import { PointAnimation } from 'ui/point-animation';
@@ -52,26 +49,35 @@ const Profile: React.FC = () => {
                         },
                     ]}
                     breadcrumbsComp={
-                        <div className={css.contributor_btn_container }>
+                        <div className={css.contributor_btn_container}>
                             {memberType === 'contributor' && contributorProgress === 2 && (
-                               <PointAnimation className={css.point_left} />
+                                <PointAnimation className={css.point_left} />
                             )}
-                            <button className={css.contributor_inviteBtn} onClick={inviteModal.open}>
+                            <button
+                                className={css.contributor_inviteBtn}
+                                onClick={inviteModal.open}
+                            >
                                 <PersonAddIcon />
                                 <span>Invite</span>
                             </button>
                             {isMyProfile && (
                                 <>
-                                    <button 
+                                    <button
                                         className={css.customizeBtn}
-                                        onClick={() => navigate( `/${userData?.member.member_id}/settings/contributor`)}
+                                        onClick={() =>
+                                            navigate(
+                                                `/${userData?.member.member_id}/settings/contributor`
+                                            )
+                                        }
                                     >
                                         {/* <Sprite url="/img/sprite.svg#settings" /> */}
                                         <Settings />
                                     </button>
-                                    {memberType === 'contributor' && contributorProgress === 1 && !trialDashboard && (
-                                        <PointAnimation className={css.point_right} />
-                                    )}
+                                    {memberType === 'contributor' &&
+                                        contributorProgress === 1 &&
+                                        !trialDashboard && (
+                                            <PointAnimation className={css.point_right} />
+                                        )}
                                 </>
                             )}
                         </div>
@@ -87,7 +93,7 @@ const Profile: React.FC = () => {
                 <>
                     <div className={css.row}>
                         <div className={css.col}>
-                           {!!memberData?.open_for_opportunity && (
+                            {!!memberData?.open_for_opportunity && (
                                 <div className={css.col_item}>
                                     <ProfileWorks />
                                 </div>

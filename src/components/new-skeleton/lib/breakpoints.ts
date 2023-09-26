@@ -1,21 +1,18 @@
-import { CSSProperties } from "react";
-import { SkeletonBreakpoints } from "../types";
+import { CSSProperties } from 'react';
+import { SkeletonBreakpoints } from '../types';
 
-export const getBreakpoint = (
-    breakpoints: SkeletonBreakpoints,
-    defaultStyles?: CSSProperties
-) => {
-    for(let [width, styles] of Object.entries(breakpoints)) {
-        if(window.innerWidth <= +width) {
+export const getBreakpoint = (breakpoints: SkeletonBreakpoints, defaultStyles?: CSSProperties) => {
+    for (const [width, styles] of Object.entries(breakpoints)) {
+        if (window.innerWidth <= +width) {
             return {
                 size: +width,
-                styles: styles as CSSProperties
+                styles: styles as CSSProperties,
             };
         }
     }
 
     return {
         size: 0,
-        styles: defaultStyles
-    }
+        styles: defaultStyles,
+    };
 };

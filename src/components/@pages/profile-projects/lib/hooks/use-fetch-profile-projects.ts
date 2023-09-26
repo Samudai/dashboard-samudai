@@ -1,20 +1,18 @@
-import { TaskResponse } from "@samudai_xyz/gateway-consumer-types";
-import { useTypedDispatch } from "hooks/useStore";
-import { useEffect, useState } from "react";
-import { DropResult } from "react-beautiful-dnd";
-import { changeProjectid } from "store/features/common/slice";
-import { updateItem } from "store/features/jobs/slice";
+import { TaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import { useTypedDispatch } from 'hooks/useStore';
+import { useEffect, useState } from 'react';
+import { DropResult } from 'react-beautiful-dnd';
+import { changeProjectid } from 'store/features/common/slice';
+import { updateItem } from 'store/features/jobs/slice';
 import {
-    useLazyGetAssignedTaskQuery,
-    useLazyGetPersonalTasksQuery,
     useGetProjectByLinkIdQuery,
     useUpdateColumnsMutation,
     useUpdateRowMutation,
     useGetPersonalTasksQuery,
     useGetAssignedTaskQuery,
-} from "store/services/projects/totalProjects";
-import { MemberWorkProgress } from "store/services/userProfile/model";
-import { useLazyGetMemberWorkProgressQuery } from "store/services/userProfile/userProfile";
+} from 'store/services/projects/totalProjects';
+import { MemberWorkProgress } from 'store/services/userProfile/model';
+import { useLazyGetMemberWorkProgressQuery } from 'store/services/userProfile/userProfile';
 import { getMemberId } from 'utils/utils';
 
 export const useFetchProfileProjects = () => {
@@ -24,14 +22,20 @@ export const useFetchProfileProjects = () => {
 
     const memberId = getMemberId();
     const dispatch = useTypedDispatch();
-    
-    const { data: projectData } = useGetProjectByLinkIdQuery(memberId, {skip: !memberId});
-    const { data: personalTasksData, isLoading: secondLoading } = useGetPersonalTasksQuery(memberId, {skip: !memberId});
-    const { data: assignedTasksData, isLoading: firstLoading } = useGetAssignedTaskQuery(memberId, {skip: !memberId});
-    const [ getMemberWorkProgress, {isLoading: thirdLoading} ] = useLazyGetMemberWorkProgressQuery();
+
+    const { data: projectData } = useGetProjectByLinkIdQuery(memberId, { skip: !memberId });
+    const { data: personalTasksData, isLoading: secondLoading } = useGetPersonalTasksQuery(
+        memberId,
+        { skip: !memberId }
+    );
+    const { data: assignedTasksData, isLoading: firstLoading } = useGetAssignedTaskQuery(memberId, {
+        skip: !memberId,
+    });
+    const [getMemberWorkProgress, { isLoading: thirdLoading }] =
+        useLazyGetMemberWorkProgressQuery();
     const [updateColumn] = useUpdateColumnsMutation();
     const [updateRow] = useUpdateRowMutation();
-    
+
     useEffect(() => {
         if (memberId) {
             // getAssignedTasks(memberId)
@@ -44,17 +48,21 @@ export const useFetchProfileProjects = () => {
             //     .catch((err) => console.log(err))
             getMemberWorkProgress(memberId)
                 .unwrap()
-                .then((res) => setWorkProgress(res.data?.member_work_progress || {} as MemberWorkProgress))
-                .catch((err) => console.log(err)) 
+                .then((res) =>
+                    setWorkProgress(res.data?.member_work_progress || ({} as MemberWorkProgress))
+                )
+                .catch((err) => console.log(err));
         }
-    }, [memberId])
+    }, [memberId]);
 
     useEffect(() => {
-        projectData?.data?.projects[0].project_id && 
-            dispatch(changeProjectid({
-                projectid: projectData?.data?.projects[0].project_id
-            }))
-    }, [projectData])
+        projectData?.data?.projects[0].project_id &&
+            dispatch(
+                changeProjectid({
+                    projectid: projectData?.data?.projects[0].project_id,
+                })
+            );
+    }, [projectData]);
 
     const updateAssignedTaskColumn = (taskId: string, col: number) => {
         return updateColumn({
@@ -64,18 +72,20 @@ export const useFetchProfileProjects = () => {
         })
             .unwrap()
             .then(() => {
-                setAssignedTasks(assignedTasks.map(task => {
-                    if (task?.task_id === taskId) {
-                        return {...task, col}
-                    }
-                    return task
-                }))
-            })
-    }
+                setAssignedTasks(
+                    assignedTasks.map((task) => {
+                        if (task?.task_id === taskId) {
+                            return { ...task, col };
+                        }
+                        return task;
+                    })
+                );
+            });
+    };
 
     const updateTask = (newTask: TaskResponse, dropResult: DropResult) => {
         const oldTasks = personalTasks.slice();
-        const oldTask = oldTasks.find(task => task.task_id === newTask.task_id);
+        const oldTask = oldTasks.find((task) => task.task_id === newTask.task_id);
         const project = projectData?.data?.projects[0];
         if (!project) return;
         const columns = project.columns || [];
@@ -89,9 +99,9 @@ export const useFetchProfileProjects = () => {
         const checkCol = oldTask?.col === newTask.col;
         const checkPos = oldTask?.position === newTask.position;
 
-        if (!checkCol) {
+        if (!checkCol && newTask?.task_id) {
             updateColumn({
-                task_id: newTask?.task_id!,
+                task_id: newTask.task_id,
                 col: colNew?.column_id,
                 updated_by: memberId,
             })
@@ -107,10 +117,10 @@ export const useFetchProfileProjects = () => {
                 .catch(() => {
                     setPersonalTasks(oldTasks);
                 });
-        };
-        if (!checkPos) {
+        }
+        if (!checkPos && newTask?.task_id) {
             updateRow({
-                task_id: newTask?.task_id!,
+                task_id: newTask.task_id,
                 updated_by: memberId,
                 position: newTask.position,
                 project_id: project.project_id!,
@@ -127,20 +137,20 @@ export const useFetchProfileProjects = () => {
                 .catch((err) => {
                     setPersonalTasks(oldTasks);
                 });
-        };
+        }
     };
 
     useEffect(() => {
         if (personalTasksData?.data?.tasks) {
-            setPersonalTasks(personalTasksData.data.tasks || [])
+            setPersonalTasks(personalTasksData.data.tasks || []);
         }
-    }, [personalTasksData])
+    }, [personalTasksData]);
 
     useEffect(() => {
         if (assignedTasksData?.data?.tasks) {
-            setAssignedTasks(assignedTasksData.data.tasks || [])
+            setAssignedTasks(assignedTasksData.data.tasks || []);
         }
-    }, [assignedTasksData])
+    }, [assignedTasksData]);
 
     return {
         loading: firstLoading || secondLoading || thirdLoading,
@@ -149,6 +159,6 @@ export const useFetchProfileProjects = () => {
         personalTasks,
         personalProject: projectData?.data?.projects[0],
         updateTask,
-        updateAssignedTaskColumn
-    }
-}
+        updateAssignedTaskColumn,
+    };
+};

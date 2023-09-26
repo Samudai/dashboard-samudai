@@ -3,10 +3,7 @@ import Select from 'react-select';
 import clsx from 'clsx';
 import colors from 'root/constants/colors';
 import { selectStyles } from 'root/constants/selectStyles';
-import useDelayedSearch from 'hooks/useDelayedSearch';
-import Input from 'ui/@form/Input/Input';
 import UserSkill from 'ui/UserSkill/UserSkill';
-import { toast } from 'utils/toast';
 import styles from '../styles/EditProfileSkills.module.scss';
 
 interface EditProfileSkillsProps {
@@ -51,7 +48,7 @@ const EditProfileSkills: React.FC<EditProfileSkillsProps> = ({
 
     const handleChange = (value: string) => {
         setInputvalue(value);
-        let newValue = value.toLowerCase().trim();
+        const newValue = value.toLowerCase().trim();
         if (newValue.length === 0) {
             setList(hints || []);
             return;
@@ -63,7 +60,7 @@ const EditProfileSkills: React.FC<EditProfileSkillsProps> = ({
     };
 
     const validate = (text: string) => {
-        let reg = /^[A-Za-z- ]+$/; // valid alphabet with space
+        const reg = /^[A-Za-z- ]+$/; // valid alphabet with space
         return reg.test(text);
     };
 
@@ -100,7 +97,9 @@ const EditProfileSkills: React.FC<EditProfileSkillsProps> = ({
                 placeholder="Input skill"
                 inputValue={inputValue}
                 onInputChange={handleChange}
-                options={list.filter(item => !skills.includes(item)).map(item => ({value: item, name: item}))}
+                options={list
+                    .filter((item) => !skills.includes(item))
+                    .map((item) => ({ value: item, name: item }))}
                 onChange={(skill) => {
                     onAddSkill(skill?.value as string);
                 }}
@@ -112,16 +111,14 @@ const EditProfileSkills: React.FC<EditProfileSkillsProps> = ({
                         setInputvalue('');
                     }
                 }}
-                formatOptionLabel={(data) => (
-                    <div className={styles.skillOption}>{data?.name}</div>
-                )}
+                formatOptionLabel={(data) => <div className={styles.skillOption}>{data?.name}</div>}
                 className={styles.input}
                 styles={{
                     ...selectStyles,
                     input: (base, state) => ({
                         ...selectStyles.input?.(base, state),
                         color: colors.white,
-                        gridArea: '1/1/2/3'
+                        gridArea: '1/1/2/3',
                     }),
                     placeholder: (base, state) => ({
                         ...selectStyles.placeholder?.(base, state),

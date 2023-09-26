@@ -69,7 +69,7 @@ export const Calendar: React.FC = () => {
                     data-analytics-click="calender_widget_expand_link"
                 />
             </Block.Header>
-            {!!data.length ? (
+            {data.length ? (
                 <MeetingCalendar
                     data={data}
                     month={currentMonth}

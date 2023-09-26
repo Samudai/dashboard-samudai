@@ -110,7 +110,7 @@ export const ProfileRating = () => {
                         onClick={() => reviewList.length && reviewsModal.open()}
                     >
                         <Sprite url="/img/sprite.svg#arrow-send" />
-                    </button>       
+                    </button>
                 </div>
             </div>
 

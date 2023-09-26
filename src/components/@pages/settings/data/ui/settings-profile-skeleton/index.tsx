@@ -1,4 +1,3 @@
-import React from 'react';
 import { Skeleton } from 'components/new-skeleton';
 import css from './settings-profile-skeleton.module.scss';
 
@@ -6,8 +5,8 @@ export const SettingsProfileSkeleton = () => {
     return (
         <div className={css.root}>
             <div className={css.links}>
-                {[1,2,3,4].map((index) => (
-                    <Skeleton 
+                {[1, 2, 3, 4].map((index) => (
+                    <Skeleton
                         styles={{
                             marginTop: index === 1 ? 0 : 48,
                             height: 33,
@@ -17,9 +16,9 @@ export const SettingsProfileSkeleton = () => {
                     />
                 ))}
             </div>
-            
+
             <div className={css.content}>
-                <Skeleton 
+                <Skeleton
                     styles={{
                         maxWidth: 155,
                         height: 33,
@@ -27,8 +26,8 @@ export const SettingsProfileSkeleton = () => {
                     }}
                 />
 
-                {[1,2,3].map((index) => (
-                    <Skeleton 
+                {[1, 2, 3].map((index) => (
+                    <Skeleton
                         styles={{
                             marginTop: 32,
                             maxWidth: 302,
@@ -39,7 +38,7 @@ export const SettingsProfileSkeleton = () => {
                     />
                 ))}
 
-                <Skeleton 
+                <Skeleton
                     styles={{
                         marginTop: 32,
                         maxWidth: 302,
@@ -47,8 +46,8 @@ export const SettingsProfileSkeleton = () => {
                         borderRadius: 15,
                     }}
                 />
-                
-                <Skeleton 
+
+                <Skeleton
                     styles={{
                         marginTop: 32,
                         maxWidth: 398,
@@ -57,7 +56,7 @@ export const SettingsProfileSkeleton = () => {
                     }}
                 />
 
-                <Skeleton 
+                <Skeleton
                     styles={{
                         marginTop: 32,
                         maxWidth: 155,
@@ -67,9 +66,9 @@ export const SettingsProfileSkeleton = () => {
                 />
 
                 <ul className={css.linkList}>
-                    {[1,2,3,4].map((index) => (
+                    {[1, 2, 3, 4].map((index) => (
                         <li className={css.linkList_item} key={index}>
-                            <Skeleton 
+                            <Skeleton
                                 styles={{
                                     width: 39,
                                     height: 39,
@@ -77,7 +76,7 @@ export const SettingsProfileSkeleton = () => {
                                 }}
                             />
 
-                            <Skeleton 
+                            <Skeleton
                                 styles={{
                                     marginLeft: 16,
                                     height: 54,
@@ -89,9 +88,9 @@ export const SettingsProfileSkeleton = () => {
                     ))}
                 </ul>
 
-                {[1,2].map((index) => (
+                {[1, 2].map((index) => (
                     <div key={index}>
-                        <Skeleton 
+                        <Skeleton
                             styles={{
                                 marginTop: 32,
                                 maxWidth: 155,
@@ -99,8 +98,8 @@ export const SettingsProfileSkeleton = () => {
                                 borderRadius: 5,
                             }}
                         />
-                            
-                        <Skeleton 
+
+                        <Skeleton
                             styles={{
                                 marginTop: 16,
                                 maxWidth: 464,
@@ -109,7 +108,7 @@ export const SettingsProfileSkeleton = () => {
                             }}
                         />
 
-                        <Skeleton 
+                        <Skeleton
                             styles={{
                                 marginTop: 32,
                                 maxWidth: 155,
@@ -120,9 +119,9 @@ export const SettingsProfileSkeleton = () => {
 
                         <div className={css.margin}>
                             <ul className={css.skills}>
-                                {[1,2,3,4,5,6].map((idx) => (
+                                {[1, 2, 3, 4, 5, 6].map((idx) => (
                                     <li className={css.skills_item} key={idx}>
-                                        <Skeleton 
+                                        <Skeleton
                                             styles={{
                                                 borderRadius: 20,
                                                 height: 30,
@@ -138,4 +137,4 @@ export const SettingsProfileSkeleton = () => {
             </div>
         </div>
     );
-}
+};

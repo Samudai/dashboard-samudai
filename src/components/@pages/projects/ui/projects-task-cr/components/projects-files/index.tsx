@@ -12,7 +12,6 @@ import { FileUploadType, StorageType } from 'utils/types/FileUpload';
 import { getMemberId } from 'utils/utils';
 import css from './projects-files.module.scss';
 
-
 interface ProjectsFilesProps {
     taskId: string;
     files: TaskFile[];
@@ -46,12 +45,7 @@ export const ProjectsFiles: React.FC<ProjectsFilesProps> = ({
         if (!file) return toast('Failure', 5000, 'Invalid file type', '')();
         if (file?.size > 1e7) return toast('Failure', 5000, 'File size too large', '')();
         toast('Attention', 5000, 'Uploading file...', '')();
-        await uploadFile(
-            file, 
-            FileUploadType.TASK, 
-            StorageType.SPACES, 
-            taskId
-        )
+        await uploadFile(file, FileUploadType.TASK, StorageType.SPACES, taskId)
             .then(() => {
                 toast('Success', 5000, 'File uploaded successfully', '')();
                 updateDetails();
@@ -62,7 +56,7 @@ export const ProjectsFiles: React.FC<ProjectsFilesProps> = ({
                     by: NotificationsEnums.NotificationCreatedby.MEMBER,
                     metadata: {
                         id: taskId,
-                        redirect_link: `/${daoid}/projects/${projectId}/board`
+                        redirect_link: `/${daoid}/projects/${projectId}/board`,
                     },
                     type: NotificationsEnums.SocketEventsToServiceProject.ATTACHMENT_ADDED_TO_TASK,
                 });

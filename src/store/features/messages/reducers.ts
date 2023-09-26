@@ -20,7 +20,7 @@ const reducers = {
     },
     setSendBird: (state: MessageSliceState, { payload }: PayloadAction<any>) => {
         state.sendbird = payload;
-    }, 
+    },
 };
 
 export default reducers;

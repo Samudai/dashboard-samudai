@@ -11,8 +11,6 @@ import { useTypedSelector } from 'hooks/useStore';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
-import { Snapchat } from 'ui/SVG/socials';
-import { RequestType } from 'utils/activity/sendActivityUpdate';
 import { updateActivity } from 'utils/activity/updateActivity';
 import { getMemberId } from 'utils/utils';
 import styles from './styles/ConnectSnapshot.module.scss';

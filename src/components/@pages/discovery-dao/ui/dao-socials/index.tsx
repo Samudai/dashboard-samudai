@@ -7,10 +7,10 @@ interface DaoSocialsProps {
     socials: DAOSocial[];
 }
 
-export const DaoSocials: React.FC<DaoSocialsProps> = ({socials}) => {
-    const website = socials.find(social => social.type === 'website')
-    const twitter = socials.find(social => social.type === 'twitter')
-    const discord = socials.find(social => social.type === 'discord')
+export const DaoSocials: React.FC<DaoSocialsProps> = ({ socials }) => {
+    const website = socials.find((social) => social.type === 'website');
+    const twitter = socials.find((social) => social.type === 'twitter');
+    const discord = socials.find((social) => social.type === 'discord');
 
     return (
         <div className={css.socials}>

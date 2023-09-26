@@ -11,24 +11,17 @@ interface TeamFilterProps {
     onChange: (val: string[]) => void;
 }
 
-export const TeamFilter: React.FC<TeamFilterProps> = ({
-    departments,
-    selected,
-    onChange,
-}) => {
+export const TeamFilter: React.FC<TeamFilterProps> = ({ departments, selected, onChange }) => {
     const [activeDropdown, setActiveDropdown] = useState(false);
     const ref = useClickOutside<HTMLDivElement>(() => setActiveDropdown(false));
 
     const isSelected = (item: string) => {
-        return selected.findIndex(i => i.toLowerCase() === item.toLowerCase()) !== -1; 
-    }
+        return selected.findIndex((i) => i.toLowerCase() === item.toLowerCase()) !== -1;
+    };
 
     return (
-        <div 
-            className={css.root} 
-            ref={ref}
-        >
-            <button 
+        <div className={css.root} ref={ref}>
+            <button
                 className={css.filterBtn}
                 onClick={setActiveDropdown.bind(null, !activeDropdown)}
             >
@@ -38,30 +31,23 @@ export const TeamFilter: React.FC<TeamFilterProps> = ({
             {activeDropdown && (
                 <ul className={clsx('orange-scrollbar', css.dropdown)}>
                     {departments.map((item) => (
-                        <li 
-                            className={css.dropdown_item} 
-                            key={item}
-                        >
-                            <Checkbox 
-                                className={css.checkbox} 
-                                active={isSelected(item)} 
+                        <li className={css.dropdown_item} key={item}>
+                            <Checkbox
+                                className={css.checkbox}
+                                active={isSelected(item)}
                                 onClick={() => {
                                     if (selected.includes(item)) {
-                                        onChange(selected.filter(skill => skill !== item))
+                                        onChange(selected.filter((skill) => skill !== item));
                                     } else {
-                                        onChange([...selected, item])
+                                        onChange([...selected, item]);
                                     }
                                 }}
                             />
-                            <span
-                                className={css.name}
-                            >
-                                {item}
-                            </span>
+                            <span className={css.name}>{item}</span>
                         </li>
                     ))}
                 </ul>
             )}
         </div>
     );
-}
+};

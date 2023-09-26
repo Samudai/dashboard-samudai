@@ -17,7 +17,13 @@ import {
     Tooltip,
 } from 'chart.js';
 import clsx from 'clsx';
-import { useGetActiveForumsQuery, useGetActiveProjectTasksQuery, useGetJobApplicantsQuery, useGetPageVisitsQuery, useGetPendingProposalsQuery, useLazyGetPageVisitsQuery } from 'store/services/DaoAnalytics/daoAnalytics';
+import {
+    useGetActiveForumsQuery,
+    useGetActiveProjectTasksQuery,
+    useGetJobApplicantsQuery,
+    useGetPageVisitsQuery,
+    useGetPendingProposalsQuery,
+} from 'store/services/DaoAnalytics/daoAnalytics';
 import useRequest from 'hooks/useRequest';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
@@ -35,11 +41,11 @@ const Chart: React.FC = () => {
     const [activePeriod, setActivePeriod] = useState<ChartPeriodType>(chartPeriod[0]);
     const { daoid } = useParams();
 
-    const {data: pageVisitData} = useGetPageVisitsQuery(daoid!, {skip: !daoid});
-    const {data: jobApplicantData} = useGetJobApplicantsQuery(daoid!, {skip: !daoid});
-    const {data: activeTaskData} = useGetActiveProjectTasksQuery(daoid!, {skip: !daoid});
-    const {data: activeForumData} = useGetActiveForumsQuery(daoid!, {skip: !daoid});
-    const {data: pendingProposalsData} = useGetPendingProposalsQuery(daoid!, {skip: !daoid});
+    const { data: pageVisitData } = useGetPageVisitsQuery(daoid!, { skip: !daoid });
+    const { data: jobApplicantData } = useGetJobApplicantsQuery(daoid!, { skip: !daoid });
+    const { data: activeTaskData } = useGetActiveProjectTasksQuery(daoid!, { skip: !daoid });
+    const { data: activeForumData } = useGetActiveForumsQuery(daoid!, { skip: !daoid });
+    const { data: pendingProposalsData } = useGetPendingProposalsQuery(daoid!, { skip: !daoid });
     // const [pageVisitData, setPageVisitData] = useState<any[]>([]);
     const [fetchData, loading] = useRequest(async function (period: number) {
         const { data } = await axios.get<any[]>('/mockup/chart.json');
@@ -65,7 +71,7 @@ const Chart: React.FC = () => {
             default:
                 return null;
         }
-    }
+    };
 
     // const AfterPageVisit = (data: any) => {
     //     console.log('analytics data', data.data.analytics);
@@ -135,7 +141,11 @@ const Chart: React.FC = () => {
                     </Block.Header>
                     <div className="chart__container">
                         <div className="chart__container_line">
-                            <Line values={currData(activeTab.type) || []} period={activePeriod} tab={activeTab} />
+                            <Line
+                                values={currData(activeTab.type) || []}
+                                period={activePeriod}
+                                tab={activeTab}
+                            />
                         </div>
                     </div>
                 </Skeleton>

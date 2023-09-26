@@ -16,7 +16,7 @@ export const ProfileEventItem: React.FC<ProfileEventItemProps> = ({ data }) => {
         /^https?:\/\/(?:www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b(?:[-a-zA-Z0-9()@:%_\+.~#?&\/=]*)$/;
 
     const handleClick = () => {
-        const href = !!data.link
+        const href = data.link
             ? openUrl(data.link)
             : !!data?.entity_metadata?.location && httpRegex.test(data?.entity_metadata?.location)
             ? openUrl(data?.entity_metadata?.location)
@@ -32,7 +32,7 @@ export const ProfileEventItem: React.FC<ProfileEventItemProps> = ({ data }) => {
                 {dayjs(data.scheduled_start_timestamp).format('MMM DD | H:mm')}
             </p>
             <div className={css.row}>
-                <ProjectsMember 
+                <ProjectsMember
                     className={css.members}
                     values={[
                         { member_id: '1', username: '1', profile_picture: '/img/icons/user-1.png' },

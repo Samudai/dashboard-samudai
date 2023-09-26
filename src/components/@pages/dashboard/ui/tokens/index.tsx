@@ -17,8 +17,9 @@ export const Tokens: React.FC = () => {
     const [loading, setLoading] = useState<boolean>(false);
     const { daoid } = useParams();
     const navigate = useNavigate();
-    const access =
-        useTypedSelector(selectAccessList)?.[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
+    const access = useTypedSelector(selectAccessList)?.[daoid!]?.includes(
+        AccessEnums.AccessType.MANAGE_DAO
+    );
 
     const [data, setData] = useState<any[]>([]);
 
@@ -27,12 +28,13 @@ export const Tokens: React.FC = () => {
             try {
                 const res = await defaultProvider(daoid!, true).unwrap();
                 setLoading(true);
-                const gnosis = new GnosisFetch(res.data?.address!, res.data?.chain_id!);
+                if (!res?.data) return;
+                const gnosis = new GnosisFetch(res.data.address, res.data.chain_id);
                 const bal = await gnosis.getSafeBalance();
                 console.log(bal);
                 const balance = bal as GnosisTypes.SafeBalanceUsdResponse[];
                 console.log('token', balance);
-                if (!!bal) {
+                if (bal) {
                     console.log('balance', balance);
                     balance.sort(
                         ({ fiatBalance: a }, { fiatBalance: b }) => parseFloat(b) - parseFloat(a)

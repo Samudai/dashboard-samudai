@@ -33,11 +33,11 @@ const TriviaNotification = () => {
             queue.current = queue.current.filter((id) => id !== queueId);
         }, delay);
     };
-    
+
     const clearDelays = () => {
-        queue.current.forEach(i => clearTimeout(i));
+        queue.current.forEach((i) => clearTimeout(i));
         queue.current = [];
-    }
+    };
 
     useEffect(() => {
         addNotification(
@@ -88,11 +88,11 @@ const TriviaNotification = () => {
         <ul className={css.list}>
             <TransitionGroup>
                 {notifications.map((item) => (
-                    <CSSTransition 
+                    <CSSTransition
                         timeout={200}
                         classNames={css}
                         key={item.title + item.text}
-                        in={!!notifications.find(i => i.id === item.id)}
+                        in={!!notifications.find((i) => i.id === item.id)}
                         mountOnEnter
                         unmountOnExit
                     >

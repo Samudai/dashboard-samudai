@@ -6,39 +6,39 @@ import { AdminDraggableExtraProps } from 'components/@pages/dashboard/elements/A
 import { IWidget } from 'utils/types/DAO';
 
 type AdminWidgetProps = AdminDraggableExtraProps & {
-  widget: IWidget;
+    widget: IWidget;
 };
 
 const AdminWidget: React.FC<AdminWidgetProps> = ({
-  widget,
-  currentWidget,
-  isDraggable,
-  setDraggable,
-  setCurrentWidget,
-  onDrop,
+    widget,
+    currentWidget,
+    isDraggable,
+    setDraggable,
+    setCurrentWidget,
+    onDrop,
 }) => {
-  const Widget = getWidgetComponent(widget.id);
+    const Widget = getWidgetComponent(widget.id);
 
-  return Widget ? (
-    <CSSTransition
-      in={widget.active}
-      timeout={350}
-      classNames="widget"
-      unmountOnExit
-      mountOnEnter
-    >
-      <AdminDraggable
-        widget={widget}
-        currentWidget={currentWidget}
-        setCurrentWidget={setCurrentWidget}
-        isDraggable={isDraggable}
-        setDraggable={setDraggable}
-        onDrop={onDrop}
-      >
-        <Widget />
-      </AdminDraggable>
-    </CSSTransition>
-  ) : null;
+    return Widget ? (
+        <CSSTransition
+            in={widget.active}
+            timeout={350}
+            classNames="widget"
+            unmountOnExit
+            mountOnEnter
+        >
+            <AdminDraggable
+                widget={widget}
+                currentWidget={currentWidget}
+                setCurrentWidget={setCurrentWidget}
+                isDraggable={isDraggable}
+                setDraggable={setDraggable}
+                onDrop={onDrop}
+            >
+                <Widget />
+            </AdminDraggable>
+        </CSSTransition>
+    ) : null;
 };
 
 export default AdminWidget;

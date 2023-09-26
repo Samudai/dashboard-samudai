@@ -27,7 +27,7 @@ export const useConnect = () => {
     const [status, setStatus] = useState<string>('');
 
     const handleConnect = async (message: string) => {
-        if(status === 'pending' || status === 'accepted') return;
+        if (status === 'pending' || status === 'accepted') return;
 
         try {
             const payload = {
@@ -66,13 +66,13 @@ export const useConnect = () => {
             const res = await connectionStatus(`${getMemberId()}/${memberid}`).unwrap();
             if (res?.data === null) {
                 setStatus('Connect');
-            } else {
-                setStatus(res?.data?.status!);
+            } else if (res?.data?.status) {
+                setStatus(res.data.status);
             }
         }
     };
 
-     useEffect(() => {
+    useEffect(() => {
         try {
             fun();
         } catch (err) {
@@ -88,5 +88,5 @@ export const useConnect = () => {
         connections,
         showClaim,
         showConnect,
-    }
+    };
 };

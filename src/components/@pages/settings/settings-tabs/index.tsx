@@ -32,27 +32,27 @@ export const SettingsTabs: React.FC<SettingsTabsProps> = () => {
     const scrollActiveAnchor = () => {
         let active = '';
 
-        for(let anchor of (route?.routeData.anchors || [])) {
-            let element = document.getElementById(anchor.hash.slice(1));
-            
-            if(!active) active = anchor.hash;
-            
-            if(!element) continue;
+        for (const anchor of route?.routeData.anchors || []) {
+            const element = document.getElementById(anchor.hash.slice(1));
+
+            if (!active) active = anchor.hash;
+
+            if (!element) continue;
 
             const elementBottom = element.getBoundingClientRect().bottom;
 
-            if(elementBottom <= window.innerHeight && elementBottom > 0) {
+            if (elementBottom <= window.innerHeight && elementBottom > 0) {
                 active = anchor.hash;
             }
         }
-        if(active !== activeAnchor) {
+        if (active !== activeAnchor) {
             setActiveAnchor(active);
         }
-    }
+    };
 
     useEffect(() => {
-        window.addEventListener("scroll", scrollActiveAnchor);
-        return () => window.removeEventListener("scroll", scrollActiveAnchor);
+        window.addEventListener('scroll', scrollActiveAnchor);
+        return () => window.removeEventListener('scroll', scrollActiveAnchor);
     });
 
     useEffect(() => {
@@ -85,8 +85,7 @@ export const SettingsTabs: React.FC<SettingsTabsProps> = () => {
                                         href={anchorLink}
                                         className={clsx(
                                             css.anchors_item,
-                                            anch.hash === activeAnchor &&
-                                                css.anchors_itemActive
+                                            anch.hash === activeAnchor && css.anchors_itemActive
                                         )}
                                         key={anch.hash}
                                     >

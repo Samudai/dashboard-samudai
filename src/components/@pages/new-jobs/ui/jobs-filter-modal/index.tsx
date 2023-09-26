@@ -43,7 +43,7 @@ export const JobsFilterModal: React.FC<JobsFilterModalProps> = ({
                 title="DAO Names"
                 items={daoList || []}
                 isSearch
-                placeholder='Search DAOs'
+                placeholder="Search DAOs"
                 maxShowItems={5}
                 selectedItems={filter.dao_names}
                 renderItem={(item) => <>{item}</>}

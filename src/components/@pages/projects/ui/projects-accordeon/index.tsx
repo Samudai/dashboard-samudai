@@ -21,7 +21,7 @@ export const ProjectsAccordeon: React.FC<ProjectsAccordeonProps> = ({
     content,
     onClose,
     dataAnalyticsId,
-    active: isActive
+    active: isActive,
 }) => {
     const [active, setActive] = useState(isActive);
     const contentRef = useRef<HTMLDivElement>(null);

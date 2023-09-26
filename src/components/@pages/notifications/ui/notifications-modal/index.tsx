@@ -17,10 +17,7 @@ interface NotificationsModalProps {
     onClose: () => void;
 }
 
-export const NotificationsModal: React.FC<NotificationsModalProps> = ({
-    openLink,
-    onClose,
-}) => {
+export const NotificationsModal: React.FC<NotificationsModalProps> = ({ openLink, onClose }) => {
     const [tab, setTab] = useState(tabs[0].name);
     const [notifications, setNotifications] = useState<WebNotification[]>([]);
 
@@ -28,36 +25,35 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
     const navigate = useNavigate();
 
     const currNotifications = useMemo(() => {
-        const currIndex = tabs.find(item => item.name === tab)?.value;
+        const currIndex = tabs.find((item) => item.name === tab)?.value;
         const sortedList = [...notifications].sort((a, b) => b.timestamp - a.timestamp);
         return sortedList.filter((notification) => notification.scope === currIndex);
-    }, [notifications, tab])
+    }, [notifications, tab]);
 
     useEffect(() => {
         getNotifications(getMemberId())
             .unwrap()
             .then((res) => {
-                setNotifications(res.data || [])
-            })
-    }, [])
+                setNotifications(res.data || []);
+            });
+    }, []);
 
     const tabsList = useMemo(() => {
-
-        const items: { 
+        const items: {
             name: string;
             value: NotificationScope;
-            count?: number; 
-        }[] = [...tabs.map(tab => ({...tab, count: 0}))];
+            count?: number;
+        }[] = [...tabs.map((tab) => ({ ...tab, count: 0 }))];
 
-        return items.map(item => {
-            for(let not of notifications) {
-                item.count = (item.count || 0) + (not.scope === item.value ? 1 : 0)
+        return items.map((item) => {
+            for (const not of notifications) {
+                item.count = (item.count || 0) + (not.scope === item.value ? 1 : 0);
             }
             return item;
-        })
+        });
     }, [notifications, tabs]);
 
-    console.log(currNotifications)
+    console.log(currNotifications);
 
     return (
         <div className={css.root}>
@@ -65,29 +61,22 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
                 <h3 className={css.head_title}>Notifications</h3>
 
                 <div className={css.head_controls}>
-                    <NavLink 
-                        to={openLink} 
-                        className={css.head_btn}
-                        onClick={onClose}
-                    >
+                    <NavLink to={openLink} className={css.head_btn} onClick={onClose}>
                         <Sprite url="/img/sprite.svg#maximize" />
                     </NavLink>
 
-                    <button 
-                        className={css.head_btn}
-                        onClick={onClose}
-                    >
+                    <button className={css.head_btn} onClick={onClose}>
                         <Sprite url="/img/sprite.svg#cross-box" />
                     </button>
                 </div>
             </div>
 
             <div className={css.row}>
-                <Tabs 
+                <Tabs
                     className={css.tabs}
                     activeTab={tab}
                     tabs={tabsList}
-                    onChange={tab => setTab(tab.name)}
+                    onChange={(tab) => setTab(tab.name)}
                 />
 
                 {/* <button className={css.settingsBtn}>
@@ -97,15 +86,15 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
 
             <ul className={css.list}>
                 {[...currNotifications].map((notification, index) => (
-                    <li 
+                    <li
                         className={css.list_item}
                         key={index}
-                        onClick={() => 
-                            !!notification.notificationContent.metaData?.redirect_link
-                            && navigate(notification.notificationContent.metaData?.redirect_link)
+                        onClick={() =>
+                            !!notification.notificationContent.metaData?.redirect_link &&
+                            navigate(notification.notificationContent.metaData?.redirect_link)
                         }
                     >
-                        <NotificationsItemMini 
+                        <NotificationsItemMini
                             type="not-9"
                             date={new Date(notification.timestamp).toISOString()}
                             title={notification.notificationContent.notificationBody}
@@ -117,4 +106,4 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
             </ul>
         </div>
     );
-}
+};

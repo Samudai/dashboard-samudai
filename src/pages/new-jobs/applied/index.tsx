@@ -13,7 +13,6 @@ import {
 import usePopup from 'hooks/usePopup';
 import {
     JobsCard,
-    JobsEmpty,
     JobsHeader,
     JobsTabs,
     useApplicants,
@@ -64,23 +63,28 @@ const Applied: React.FC = () => {
 
     const getFilteredJobsList = useCallback(
         (filter: JobsFilterInputs) => {
-            let list = [...appliedOpportunityList]
+            let list = [...appliedOpportunityList];
             if (!list?.length) {
                 return [];
             }
             if (filter.search) {
-                list = list.filter(item => item?.job_details?.title.toLowerCase().includes(filter.search.toLowerCase()));
+                list = list.filter(
+                    (item) =>
+                        item?.job_details?.title.toLowerCase().includes(filter.search.toLowerCase())
+                );
             }
             if (filter.dao_names.length) {
-                list = list.filter(item => filter.dao_names.includes(item?.job_details?.dao_name || ''));
+                list = list.filter((item) =>
+                    filter.dao_names.includes(item?.job_details?.dao_name || '')
+                );
             }
             if (filter.tags.length) {
                 let check = false;
-                list = list.filter(item => {
-                    if (!item?.job_details?.skills?.length) return false
-                        item?.job_details?.skills.forEach((skill: string) => {
-                            if (filter.tags.includes(skill)) check = true;
-                        })
+                list = list.filter((item) => {
+                    if (!item?.job_details?.skills?.length) return false;
+                    item?.job_details?.skills.forEach((skill: string) => {
+                        if (filter.tags.includes(skill)) check = true;
+                    });
                     return check;
                 });
             }
@@ -91,23 +95,30 @@ const Applied: React.FC = () => {
 
     const getFilteredBountyList = useCallback(
         (filter: JobsFilterInputs) => {
-            let list = [...appliedBountyList]
+            let list = [...appliedBountyList];
             if (!list?.length) {
                 return [];
             }
             if (filter.search) {
-                list = list.filter(item => item?.bounty_details?.title.toLowerCase().includes(filter.search.toLowerCase()));
+                list = list.filter(
+                    (item) =>
+                        item?.bounty_details?.title
+                            .toLowerCase()
+                            .includes(filter.search.toLowerCase())
+                );
             }
             if (filter.dao_names.length) {
-                list = list.filter(item => filter.dao_names.includes(item?.bounty_details?.dao_name || ''));
+                list = list.filter((item) =>
+                    filter.dao_names.includes(item?.bounty_details?.dao_name || '')
+                );
             }
             if (filter.tags.length) {
                 let check = false;
-                list = list.filter(item => {
-                    if (!item?.bounty_details?.skills?.length) return false
-                        item?.bounty_details?.skills.forEach((skill: string) => {
-                            if (filter.tags.includes(skill)) check = true;
-                        })
+                list = list.filter((item) => {
+                    if (!item?.bounty_details?.skills?.length) return false;
+                    item?.bounty_details?.skills.forEach((skill: string) => {
+                        if (filter.tags.includes(skill)) check = true;
+                    });
                     return check;
                 });
             }
@@ -165,7 +176,6 @@ const Applied: React.FC = () => {
     const taskListRender = getFilteredJobsList(filter);
     const bountyListRender = getFilteredBountyList(filter);
     const favoriteListRender = getFilteredFavouriteList(filter);
-
 
     return (
         <div className={css.applied} data-analytics-page="jobs_applied">
@@ -334,20 +344,22 @@ const Applied: React.FC = () => {
                     </ul>
                 )}
             </div>
-            <PopupBox
-                active={viewModal.active}
-                onClose={viewModal.close}
-                effect="side"
-                children={
-                    <JobsViewModal
-                        type={viewModal.payload?.type!}
-                        apply_tab={viewModal.payload?.apply_tab!}
-                        data={viewModal.payload?.data!}
-                        onClose={viewModal.close}
-                        applicantStatus={viewModal.payload?.status}
-                    />
-                }
-            />
+            {viewModal.payload && (
+                <PopupBox
+                    active={viewModal.active}
+                    onClose={viewModal.close}
+                    effect="side"
+                    children={
+                        <JobsViewModal
+                            type={viewModal.payload.type}
+                            apply_tab={viewModal.payload.apply_tab}
+                            data={viewModal.payload.data}
+                            onClose={viewModal.close}
+                            applicantStatus={viewModal.payload?.status}
+                        />
+                    }
+                />
+            )}
         </div>
     );
 };

@@ -54,13 +54,13 @@ export const ProfileSwitch = () => {
         <div className={css.openJobs}>
             <p className={css.openJobs_title}>Open for Jobs</p>
             <Switch
-              active={memberData.open_for_opportunity}
-              className={css.openJobs_switch}
-              data-analytics-click="open_for_jobs_toggle"
-              onClick={() => trialDashboard ? discordModal.open() : handleUpdate()}
+                active={memberData.open_for_opportunity}
+                className={css.openJobs_switch}
+                data-analytics-click="open_for_jobs_toggle"
+                onClick={() => (trialDashboard ? discordModal.open() : handleUpdate())}
             />
             <PopupBox active={discordModal.active} onClose={discordModal.toggle}>
-                <ConnectDiscordModal onClose={discordModal.close}/>
+                <ConnectDiscordModal onClose={discordModal.close} />
             </PopupBox>
         </div>
     );

@@ -12,18 +12,15 @@ import MarkIcon from 'ui/SVG/MarkIcon';
 import { ArrowDownIcon } from 'components/editor/ui/icons/arrow-down-icon';
 import ProviderField from './ProviderField';
 import CurrencyField from './CurrencyField';
-import { Provider } from "@samudai_xyz/gateway-consumer-types";
+import { Provider } from '@samudai_xyz/gateway-consumer-types';
 import { useGetProviderQuery } from 'store/services/payments/payments';
-import { useParams } from 'react-router-dom';
-import { useTypedSelector } from 'hooks/useStore';
 import { toast } from 'utils/toast';
-import { selectActiveDao } from 'store/features/common/slice';
 
 interface PayoutFieldProps {
     controllers?: {
         onPrev?: () => void;
         onNext?: () => void;
-    }
+    };
     controllersVoid?: boolean;
     payout: IPayout;
     disabled?: boolean;
@@ -58,13 +55,13 @@ export const PayoutField: React.FC<PayoutFieldProps> = ({
     onRemove,
     disabled,
     controllersVoid,
-    daoId
+    daoId,
 }) => {
     const [editMode, setEditMode] = useState(!!controllers || !payout.provider);
     const [localData, setLocalData] = useState(payout);
     const [activeProvider, setActiveProvider] = useState({} as Provider);
 
-    const { data: providerData } = useGetProviderQuery(daoId!, {skip: !daoId});
+    const { data: providerData } = useGetProviderQuery(daoId!, { skip: !daoId });
 
     const onSubmit = () => {
         if (!localData.provider) {
@@ -81,26 +78,28 @@ export const PayoutField: React.FC<PayoutFieldProps> = ({
         }
         onChange({ ...localData, completed: true });
         setEditMode(false);
-    }
+    };
 
     const onCancel = () => {
         setLocalData({ ...payout, completed: true });
         setEditMode(false);
-    }
+    };
 
     const onEdit = () => {
         onChange({ ...payout, completed: false });
         setEditMode(true);
-    }
+    };
 
-    const data = !!controllers ? payout : localData;
-    const setData = !!controllers ? onChange : setLocalData;
+    const data = controllers ? payout : localData;
+    const setData = controllers ? onChange : setLocalData;
 
     useEffect(() => {
         if (payout.provider) {
             const data = providerData?.data?.data;
             if (data && data.length) {
-                setActiveProvider(data.find(item => item.provider_id === payout.provider) || {} as Provider);
+                setActiveProvider(
+                    data.find((item) => item.provider_id === payout.provider) || ({} as Provider)
+                );
             }
         }
     }, [payout]);
@@ -114,7 +113,7 @@ export const PayoutField: React.FC<PayoutFieldProps> = ({
                 onChange={(provider_id) => setData({ ...data, provider: provider_id })}
                 onProviderChange={(provider) => setActiveProvider(provider)}
                 disabled={!editMode || disabled}
-                placeholder='Provider'
+                placeholder="Provider"
             />
             <CurrencyField
                 className={css.payout_currency}
@@ -123,7 +122,7 @@ export const PayoutField: React.FC<PayoutFieldProps> = ({
                 provider={activeProvider}
                 onChange={(currency) => setData({ ...data, currency })}
                 disabled={!editMode || disabled}
-                placeholder='Currency'
+                placeholder="Currency"
             />
             {/* <ReactSelect 
                 className={css.payout_provider}
@@ -151,10 +150,10 @@ export const PayoutField: React.FC<PayoutFieldProps> = ({
                 )}
             /> */}
 
-            <Input 
+            <Input
                 className={css.payout_input}
                 value={data.amount}
-                onChange={ev => setData({ ...data, amount: ev.target.value })}
+                onChange={(ev) => setData({ ...data, amount: ev.target.value })}
                 disabled={!editMode || disabled}
                 placeholder="Value"
             />
@@ -162,18 +161,13 @@ export const PayoutField: React.FC<PayoutFieldProps> = ({
             {!controllers && !controllersVoid && (
                 <div className={css.controls}>
                     {!editMode && !disabled && (
-                        <SettingsDropdown 
-                            className={css.dropdown}
-                        >
-                            <SettingsDropdown.Item 
-                                className={css.dropdown_item} 
-                                onClick={onEdit}
-                            >
+                        <SettingsDropdown className={css.dropdown}>
+                            <SettingsDropdown.Item className={css.dropdown_item} onClick={onEdit}>
                                 <PenIcon />
                                 <span>Edit Payout</span>
                             </SettingsDropdown.Item>
-                            <SettingsDropdown.Item 
-                                className={css.dropdown_item} 
+                            <SettingsDropdown.Item
+                                className={css.dropdown_item}
                                 onClick={() => onRemove(payout)}
                             >
                                 <TrashIcon />
@@ -183,14 +177,8 @@ export const PayoutField: React.FC<PayoutFieldProps> = ({
                     )}
                     {editMode && (
                         <>
-                            <CloseButton 
-                                className={css.cancelBtn} 
-                                onClick={onCancel} 
-                            />
-                            <button 
-                                className={css.submitBtn}
-                                onClick={onSubmit}
-                            >
+                            <CloseButton className={css.cancelBtn} onClick={onCancel} />
+                            <button className={css.submitBtn} onClick={onSubmit}>
                                 <MarkIcon />
                             </button>
                         </>
@@ -218,6 +206,6 @@ export const PayoutField: React.FC<PayoutFieldProps> = ({
                     </div>
                 </div>
             )}
-        </div> 
+        </div>
     );
-}
+};

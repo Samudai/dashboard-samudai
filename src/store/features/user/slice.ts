@@ -4,39 +4,39 @@ import { IUser } from 'utils/types/User';
 import { fetchUser } from './async';
 
 export type UserSliceState = {
-  data: IUser | null;
-}
+    data: IUser | null;
+};
 
 const initialState = {
-  data: null,
+    data: null,
 } as UserSliceState;
 
 export const userSlice = createSlice({
-  name: 'user',
-  initialState,
-  reducers: {
-    userLogout(state) {
-      state.data = null;
+    name: 'user',
+    initialState,
+    reducers: {
+        userLogout(state) {
+            state.data = null;
+        },
+        userToggleJobs(state) {
+            if (state.data) {
+                state.data.open_for_jobs = !state.data.open_for_jobs;
+            }
+        },
+        userTogglePrivate(state) {
+            if (state.data) {
+                state.data.private = !state.data.private;
+            }
+        },
     },
-    userToggleJobs(state) {
-      if (state.data) {
-        state.data.open_for_jobs = !state.data.open_for_jobs;
-      }
+    extraReducers: (builder) => {
+        builder.addCase(fetchUser.fulfilled, (state, { payload }: PayloadAction<IUser>) => {
+            state.data = payload;
+        });
+        builder.addCase(fetchUser.rejected, (state) => {
+            state.data = null;
+        });
     },
-    userTogglePrivate(state) {
-      if (state.data) {
-        state.data.private = !state.data.private;
-      }
-    },
-  },
-  extraReducers: (builder) => {
-    builder.addCase(fetchUser.fulfilled, (state, { payload }: PayloadAction<IUser>) => {
-      state.data = payload;
-    });
-    builder.addCase(fetchUser.rejected, (state) => {
-      state.data = null;
-    });
-  },
 });
 
 export const selectUser = (state: RootState) => state.user;

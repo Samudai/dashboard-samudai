@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { TaskFile } from '@samudai_xyz/gateway-consumer-types';
 import DownloadIcon from 'ui/SVG/DownloadIcon';
 import TrashIcon from 'ui/SVG/TrashIcon';
-import { downloadFile, previewFile } from 'utils/fileupload/fileupload';
+import { downloadFile } from 'utils/fileupload/fileupload';
 import { FileHelper } from 'utils/helpers/FileHelper';
 import css from './projects-file-preview.module.scss';
 import { StorageType } from 'utils/types/FileUpload';
@@ -26,7 +26,9 @@ export const ProjectsFilePreview: React.FC<ProjectsFilePreviewProps> = ({ file }
             <p className={css.files_size}>999 KB</p>
             <a
                 download={file.url}
-                onClick={() => {downloadFile(file.url, StorageType.SPACES, file.name)}}
+                onClick={() => {
+                    downloadFile(file.url, StorageType.SPACES, file.name);
+                }}
                 className={css.files_download}
                 data-analytics-click="download_file"
             >

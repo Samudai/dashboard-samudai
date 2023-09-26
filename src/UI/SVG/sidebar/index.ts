@@ -7,13 +7,13 @@ import Sms from './SmsIcon';
 import Team from './TeamIcon';
 
 const SidebarIcons = Object.assign(() => null, {
-  Dashboard,
-  JobsBoard,
-  ProjectBoard,
-  Team,
-  Rewards,
-  Sms,
-  Discussions,
+    Dashboard,
+    JobsBoard,
+    ProjectBoard,
+    Team,
+    Rewards,
+    Sms,
+    Discussions,
 });
 
 export default SidebarIcons;

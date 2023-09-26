@@ -2,15 +2,19 @@ import { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { selectMemberConnections } from 'store/features/common/slice';
 import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
-import { 
+import {
     useLazyGetConnectionsByMemberIdQuery,
     useLazyGetConnectionsByReceiverIdQuery,
-    useUpdateConnectionMutation} from 'store/services/userProfile/userProfile';
+    useUpdateConnectionMutation,
+} from 'store/services/userProfile/userProfile';
 import { useTypedSelector } from 'hooks/useStore';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import { MemberResponse, MembersEnums } from '@samudai_xyz/gateway-consumer-types';
-import { useLazyGetMostActiveContributorQuery, useLazyGetMostViewedContributorQuery } from 'store/services/Discovery/Discovery';
+import {
+    useLazyGetMostActiveContributorQuery,
+    useLazyGetMostViewedContributorQuery,
+} from 'store/services/Discovery/Discovery';
 
 export const useFetchProfileDaos = () => {
     const [daos, setDaos] = useState<any[]>([]);
@@ -18,10 +22,10 @@ export const useFetchProfileDaos = () => {
     const [memberRequests, setMemberRequests] = useState<MemberResponse[]>([]);
     const [mostActive, setMostActive] = useState<string>('');
     const [mostViewed, setMostViewed] = useState<string>('');
-    
+
     const [getDao] = useLazyGetDaoQuery();
     const { memberid } = useParams();
-    const [getConnections, {isLoading}] = useLazyGetConnectionsByMemberIdQuery();
+    const [getConnections, { isLoading }] = useLazyGetConnectionsByMemberIdQuery();
     const [getRequests] = useLazyGetConnectionsByReceiverIdQuery();
     const [updateConnection] = useUpdateConnectionMutation();
     const [getMostActiveContributor] = useLazyGetMostActiveContributorQuery();
@@ -30,7 +34,7 @@ export const useFetchProfileDaos = () => {
     const connections = useTypedSelector(selectMemberConnections);
 
     const fetchDao = async () => {
-        if (!!memberid) {
+        if (memberid) {
             try {
                 const response = await getDao(memberid!).unwrap();
                 setDaos(response?.data || []);
@@ -46,13 +50,13 @@ export const useFetchProfileDaos = () => {
     };
 
     const fetchStatusDetails = async () => {
-        await getMostActiveContributor().unwrap().then((res) => 
-            setMostActive(res.data?.link_id || '')
-        )
-        await getMostViewedContributor().unwrap().then((res) => 
-            setMostViewed(res.data?.link_id || '')
-        )
-    }
+        await getMostActiveContributor()
+            .unwrap()
+            .then((res) => setMostActive(res.data?.link_id || ''));
+        await getMostViewedContributor()
+            .unwrap()
+            .then((res) => setMostViewed(res.data?.link_id || ''));
+    };
 
     const rearrangedConnectionData = useMemo(() => {
         const checkList = [mostActive, mostViewed];
@@ -71,8 +75,8 @@ export const useFetchProfileDaos = () => {
                 return 1;
             }
             return 0;
-        })
-    }, [connections, mostActive, mostViewed])
+        });
+    }, [connections, mostActive, mostViewed]);
 
     const rearrangedRequestData = useMemo(() => {
         const checkList = [mostActive, mostViewed];
@@ -91,17 +95,17 @@ export const useFetchProfileDaos = () => {
                 return 1;
             }
             return 0;
-        })
-    }, [memberRequests, mostActive, mostViewed])
+        });
+    }, [memberRequests, mostActive, mostViewed]);
 
     const acceptConnection = async (id: string) => {
         const payload = {
             connection: {
                 sender_id: id,
                 receiver_id: getMemberId(),
-                status: MembersEnums.InviteStatus.ACCEPTED
-            }
-        }
+                status: MembersEnums.InviteStatus.ACCEPTED,
+            },
+        };
 
         await updateConnection(payload)
             .unwrap()
@@ -114,10 +118,10 @@ export const useFetchProfileDaos = () => {
                 //         connections: [...connections?.connections || [], memberRequests.find(member => member.member_id === id)]
                 //     } }));
             })
-            .catch(err => {
+            .catch((err) => {
                 toast('Failure', 5000, 'Failed to accept request', '')();
             });
-    }
+    };
 
     useEffect(() => {
         fetchDao();
@@ -125,7 +129,6 @@ export const useFetchProfileDaos = () => {
             getRequests(memberid)
                 .unwrap()
                 .then((res) => setMemberRequests(res.data?.connections || []));
-            
         }
         if (!sameMember) {
             getConnections(memberid!, true)
@@ -148,6 +151,6 @@ export const useFetchProfileDaos = () => {
         daos,
         acceptConnection,
         mostActive,
-        mostViewed
+        mostViewed,
     };
 };

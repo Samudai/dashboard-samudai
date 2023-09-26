@@ -7,25 +7,25 @@ interface OnboardingLayoutProps {
     children?: React.ReactNode;
 }
 
-export const OnboardingLayout: React.FC<OnboardingLayoutProps> = ({
-    progress,
-    children,
-}) => {
+export const OnboardingLayout: React.FC<OnboardingLayoutProps> = ({ progress, children }) => {
     const [value, setValue] = useState(0);
 
     useEffect(() => {
-        const interval = setInterval(() => {
-        setValue((prevValue) => {
-            if (prevValue < 100) {
-            return prevValue + 1;
-            }
-            clearInterval(interval);
-            return prevValue;
-        });
-        }, (progress * 1000) / 100); // Increment value every 1/100th of the total duration
+        const interval = setInterval(
+            () => {
+                setValue((prevValue) => {
+                    if (prevValue < 100) {
+                        return prevValue + 1;
+                    }
+                    clearInterval(interval);
+                    return prevValue;
+                });
+            },
+            (progress * 1000) / 100
+        ); // Increment value every 1/100th of the total duration
 
         return () => {
-        clearInterval(interval); // Clear the interval when the component unmounts
+            clearInterval(interval); // Clear the interval when the component unmounts
         };
     }, [progress]);
 
@@ -42,20 +42,14 @@ export const OnboardingLayout: React.FC<OnboardingLayoutProps> = ({
                     <Sprite url="/img/sprite.svg#samudai" />
                 </a>
 
-                <div 
-                    className={css.content} 
-                    data-analytics-parent="introduction"
-                >
+                <div className={css.content} data-analytics-parent="introduction">
                     {children}
                 </div>
             </div>
 
             <div className={css.progress}>
-                <span 
-                    className={css.progress_line} 
-                    style={{ width: `${value}%` }}
-                />
+                <span className={css.progress_line} style={{ width: `${value}%` }} />
             </div>
         </div>
     );
-}
+};

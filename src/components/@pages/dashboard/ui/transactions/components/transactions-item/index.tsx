@@ -18,7 +18,7 @@ export const TransactionsItem: React.FC<any> = ({
                             window.open(`https://etherscan.io/tx/${transactionHash}`, '_blank')
                         }
                     >
-                        {!!transactionHash
+                        {transactionHash
                             ? transactionHash.slice(0, 4) + '...' + transactionHash.slice(63)
                             : ''}
                     </span>

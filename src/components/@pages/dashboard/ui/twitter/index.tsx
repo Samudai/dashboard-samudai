@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Navigate, useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
-import axios from 'axios';
-import { selectAccess, selectAccessList, selectActiveDao } from 'store/features/common/slice';
-import { useGetTweetQuery, useLazyGetTweetQuery } from 'store/services/Dashboard/dashboard';
+import { selectAccessList, selectActiveDao } from 'store/features/common/slice';
+import { useLazyGetTweetQuery } from 'store/services/Dashboard/dashboard';
 import usePopup from 'hooks/usePopup';
 import useRequest from 'hooks/useRequest';
 import { useTypedSelector } from 'hooks/useStore';
@@ -11,13 +10,7 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
 import Button from 'ui/@buttons/Button/Button';
-import {
-    TwitterConnectPopup,
-    TwitterItem,
-    TwitterPreview,
-    TwitterSkeleton,
-    TwitterTweetPopup,
-} from './components';
+import { TwitterConnectPopup, TwitterItem, TwitterSkeleton, TwitterTweetPopup } from './components';
 import styles from './twitter.module.scss';
 
 export const Twitter: React.FC = () => {
@@ -34,8 +27,9 @@ export const Twitter: React.FC = () => {
     });
 
     const media = { '< 400': 'small' };
-    const access =
-        useTypedSelector(selectAccessList)?.[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
+    const access = useTypedSelector(selectAccessList)?.[daoid!]?.includes(
+        AccessEnums.AccessType.MANAGE_DAO
+    );
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -76,9 +70,9 @@ export const Twitter: React.FC = () => {
                             />
 
                             <p className={styles.empty_text}>
-                                {access 
-                                    ? "Your Twitter Activity will appear here, connect Twitter now!"
-                                    : "Ask your Admin to Connect Twitter"}
+                                {access
+                                    ? 'Your Twitter Activity will appear here, connect Twitter now!'
+                                    : 'Ask your Admin to Connect Twitter'}
                             </p>
 
                             {access && (

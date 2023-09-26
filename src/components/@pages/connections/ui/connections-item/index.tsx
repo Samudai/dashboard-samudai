@@ -8,7 +8,6 @@ import { useFetchProfileDaos } from 'components/@pages/new-profile';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Sprite from 'components/sprite';
 import Button from 'ui/@buttons/Button/Button';
-import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import discoveryCss from '../../../new-discovery/ui/discovery-card/discovery-card.module.scss';
 import css from './connections-item.module.scss';
 import { useNavigate } from 'react-router-dom';
@@ -73,9 +72,7 @@ export const ConnectionsItem: React.FC<ConnectionsItemProps> = ({
                                 </p>
                             )}
                         </div>
-                        <div className={css.head_name}>
-                            {data.name || ''}
-                        </div>
+                        <div className={css.head_name}>{data.name || ''}</div>
                         {data.open_for_opportunity && (
                             <button
                                 className={css.head_btn}
@@ -127,16 +124,16 @@ export const ConnectionsItem: React.FC<ConnectionsItemProps> = ({
                         <div className={css.footer_right}>
                             <button
                                 className={css.footer_msgBtn}
-                                onClick={(e) =>{
+                                onClick={(e) => {
                                     assigneesState.open({
                                         member: {
-                                            member_id: data?.member_id!,
-                                            username: data?.username!,
+                                            member_id: data?.member_id || '',
+                                            username: data?.username || '',
                                             profile_picture: data?.profile_picture,
                                             name: data?.name,
                                         },
                                     });
-                                    e.stopPropagation()
+                                    e.stopPropagation();
                                 }}
                             >
                                 <Sprite url="/img/sprite.svg#message" />
@@ -159,17 +156,19 @@ export const ConnectionsItem: React.FC<ConnectionsItemProps> = ({
                     )}
                 </div>
             </div>
-            <PopupBox
-                active={assigneesState.active}
-                onClose={assigneesState.close}
-                effect="side"
-                children={
-                    <JobsChat
-                        member={assigneesState.payload?.member!}
-                        onClose={assigneesState.close}
-                    />
-                }
-            />
+            {assigneesState.payload && (
+                <PopupBox
+                    active={assigneesState.active}
+                    onClose={assigneesState.close}
+                    effect="side"
+                    children={
+                        <JobsChat
+                            member={assigneesState.payload.member}
+                            onClose={assigneesState.close}
+                        />
+                    }
+                />
+            )}
         </div>
     );
 };

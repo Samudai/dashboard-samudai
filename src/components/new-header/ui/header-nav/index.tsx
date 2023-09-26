@@ -44,8 +44,11 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links, c
     const [getJobStats] = useTotalApplicantAndAppliedCountMutation();
 
     useEffect(() => {
-        const job_dao_ids = Object.keys(accessList).filter(daoid => accessList[daoid]?.includes(AccessEnums.AccessType.MANAGE_DAO) ||
-             accessList[daoid]?.includes(AccessEnums.AccessType.MANAGE_JOB));
+        const job_dao_ids = Object.keys(accessList).filter(
+            (daoid) =>
+                accessList[daoid]?.includes(AccessEnums.AccessType.MANAGE_DAO) ||
+                accessList[daoid]?.includes(AccessEnums.AccessType.MANAGE_JOB)
+        );
         const fn = async () => {
             await getJobStats({
                 memberId: getMemberId(),
@@ -53,11 +56,11 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links, c
             })
                 .unwrap()
                 .then((res) => {
-                    !!res?.data && setJobStats(res.data)
-                })
-        }
-        if (!!memberId) fn();
-    }, [memberId, accessList])
+                    !!res?.data && setJobStats(res.data);
+                });
+        };
+        if (memberId) fn();
+    }, [memberId, accessList]);
 
     const { daoProgress, contributorProgress, memberType, manageDaoAccess } = useProgress();
 
@@ -70,18 +73,21 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links, c
                     {links.map((link) => {
                         const path = link.getHref({ daoId, accountId, currentDaoId }).split('/');
                         const checkDaoSettings = path[2] === 'settings' && path[3] === 'dao';
-                        if (link.daoType && link.daoType !== daoType){
-                            if(!link.subType){
+                        if (link.daoType && link.daoType !== daoType) {
+                            if (!link.subType) {
                                 return null;
-                            }
-                            else{
-                                if(link.subType === 'Payments'){
-                                    if(!currentAccess?.includes(AccessEnums.AccessType.MANAGE_PAYMENT)){
+                            } else {
+                                if (link.subType === 'Payments') {
+                                    if (
+                                        !currentAccess?.includes(
+                                            AccessEnums.AccessType.MANAGE_PAYMENT
+                                        )
+                                    ) {
                                         return null;
                                     }
                                 }
                             }
-                        }    
+                        }
                         if (currLink?.groupName === 'Workspace' && !daoId) {
                             return (
                                 <React.Fragment key={link.name}>
@@ -102,11 +108,10 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links, c
                                             daoProgress === 4 &&
                                             link.name === 'Projects' && (
                                                 <PointAnimation className={css.point} />
-                                            )
-                                        }
+                                            )}
                                     </NavLink>
                                 </React.Fragment>
-                            )
+                            );
                         }
                         return (
                             <React.Fragment key={link.name}>
@@ -129,22 +134,21 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links, c
                                             memberType === 'admin' &&
                                             manageDaoAccess &&
                                             daoProgress === 4 &&
-                                                link.name === 'Projects' && (
-                                                    <PointAnimation className={css.point} />
-                                                )
-                                        }
+                                            link.name === 'Projects' && (
+                                                <PointAnimation className={css.point} />
+                                            )}
                                         {currLink?.groupName === 'Discovery' &&
                                             memberType === 'contributor' &&
                                             contributorProgress === 3 &&
-                                                link.name === 'Contributor' && (
-                                                    <PointAnimation className={css.point} />
-                                                )
-                                        }
+                                            link.name === 'Contributor' && (
+                                                <PointAnimation className={css.point} />
+                                            )}
                                         {currLink?.groupName === 'Jobs' &&
-                                                link.name === 'Applicants' && (
-                                                    <div className={css.nav_item_count}>{jobStats.applicantCount}</div>
-                                                )
-                                        }
+                                            link.name === 'Applicants' && (
+                                                <div className={css.nav_item_count}>
+                                                    {jobStats.applicantCount}
+                                                </div>
+                                            )}
                                     </NavLink>
                                 )}
                                 {link.type === 'link' &&
@@ -163,9 +167,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ daoId, accountId, links, c
                         );
                     })}
                 </div>
-                {trialDashboard && (
-                    <DiscordConnectButton type='new' />
-                )}
+                {trialDashboard && <DiscordConnectButton type="new" />}
                 <PopupBox active={joinDaoModal.active} onClose={joinDaoModal.toggle}>
                     <JoinDaoModal onClose={joinDaoModal.close} />
                 </PopupBox>

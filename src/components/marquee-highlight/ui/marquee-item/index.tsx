@@ -1,14 +1,11 @@
-import { createHighlight } from 'components/marquee-highlight/lib/highlight';
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import css from './marquee-item.module.scss';
 
 interface MarqueeItemProps {
     text: string;
 }
 
-export const MarqueeItem: React.FC<MarqueeItemProps> = ({
-    text
-}) => {
+export const MarqueeItem: React.FC<MarqueeItemProps> = ({ text }) => {
     const ref = useRef<HTMLParagraphElement>(null);
 
     // useEffect(() => {
@@ -19,11 +16,8 @@ export const MarqueeItem: React.FC<MarqueeItemProps> = ({
     // }, []);
 
     return (
-        <p 
-            className={css.root}
-            ref={ref}
-        >
+        <p className={css.root} ref={ref}>
             {text}
         </p>
     );
-}
+};

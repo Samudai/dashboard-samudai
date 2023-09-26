@@ -20,19 +20,14 @@ export const ForumFilterAccordeon: React.FC<ForumFilterAccordeonProps> = ({
     const contentRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        if(contentRef.current) {
-            contentRef.current.style.height = 
-                `${active ? contentRef.current.scrollHeight : 0}px`
+        if (contentRef.current) {
+            contentRef.current.style.height = `${active ? contentRef.current.scrollHeight : 0}px`;
         }
     }, [active]);
-    
+
     return (
-        <div className={clsx(
-            className,
-            css.accordeon,
-            active && css.accordeonActive 
-        )}>
-            <button 
+        <div className={clsx(className, css.accordeon, active && css.accordeonActive)}>
+            <button
                 className={css.accordeon_button}
                 onClick={setActive.bind(null, !active)}
                 data-analytics-click={dataClickId}
@@ -45,4 +40,4 @@ export const ForumFilterAccordeon: React.FC<ForumFilterAccordeonProps> = ({
             </div>
         </div>
     );
-}
+};

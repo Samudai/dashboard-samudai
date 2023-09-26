@@ -1,30 +1,21 @@
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
-import clsx from 'clsx';
-import { IProject } from 'utils/types/Project';
 import usePopup from 'hooks/usePopup';
 import ProjectInvite from 'components/@popups/ProjectInvite/ProjectInvite';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import Button from 'ui/@buttons/Button/Button';
-import Members from 'ui/Members/Members';
-import Progress from 'ui/Progress/Progress';
-import CopySuccess from 'ui/SVG/CopySuccess';
-import PlusIcon from 'ui/SVG/PlusIcon';
-import ChartIcons from 'ui/SVG/chart';
-import { ProjectHelper } from 'utils/helpers/ProjectHelper';
 import styles from '../styles/ProjectInfo.module.scss';
 
 interface ProjectInfoProps {
-  project: ProjectResponse;
+    project: ProjectResponse;
 }
 
 const ProjectInfo: React.FC<ProjectInfoProps> = ({ project }) => {
-  const projectInvite = usePopup();
-  // const contributors = ProjectHelper.getContributorsAll(project);
-  // const { progress, hours, status } = ProjectHelper.getStatistics(project);
+    const projectInvite = usePopup();
+    // const contributors = ProjectHelper.getContributorsAll(project);
+    // const { progress, hours, status } = ProjectHelper.getStatistics(project);
 
-  return (
-    <ul className={styles.root}>
-      {/* <li className={styles.cards}>
+    return (
+        <ul className={styles.root}>
+            {/* <li className={styles.cards}>
         <div className={styles.card}>
           <div className={styles.cardInner}>
             <ChartIcons.FavoriteChart
@@ -58,11 +49,11 @@ const ProjectInfo: React.FC<ProjectInfoProps> = ({ project }) => {
         <p className={styles.infoTitle}>Team Members</p>
         <p className={styles.hours}>{hours} H</p>
       </li> */}
-      <PopupBox active={projectInvite.active} onClose={projectInvite.close}>
-        <ProjectInvite />
-      </PopupBox>
-    </ul>
-  );
+            <PopupBox active={projectInvite.active} onClose={projectInvite.close}>
+                <ProjectInvite />
+            </PopupBox>
+        </ul>
+    );
 };
 
 export default ProjectInfo;

@@ -49,8 +49,8 @@ export const useDAO = (callback?: () => void) => {
     const [DAOList, setDAOList] = useState<DAOType[]>([]);
 
     useEffect(() => {
-        dispatch(changeDaoList({list: DAOList}))
-    }, [DAOList])
+        dispatch(changeDaoList({ list: DAOList }));
+    }, [DAOList]);
 
     const routesFun = (bool?: true) => {
         const path = window.location.pathname.split('/');
@@ -66,7 +66,11 @@ export const useDAO = (callback?: () => void) => {
                 let newPath: string;
                 if (path[2] === 'dashboard') newPath = path.slice(0, 4).join('/');
                 else if (path[2] === 'settings') {
-                    if (path[3] === 'dao' && !!activeDAO.id && accessDao?.includes(AccessEnums.AccessType.MANAGE_DAO)) {
+                    if (
+                        path[3] === 'dao' &&
+                        !!activeDAO.id &&
+                        accessDao?.includes(AccessEnums.AccessType.MANAGE_DAO)
+                    ) {
                         path[1] = activeDAO.id;
                         path[3] = 'dao/profile';
                         newPath = path.slice(0, 4).join('/');
@@ -75,12 +79,10 @@ export const useDAO = (callback?: () => void) => {
                         path[3] = 'contributor';
                         newPath = path.slice(0, 4).join('/');
                     }
-                }
-                else if (path[2] === 'projects') {
-                    if (activeDAO.id === daoid) newPath = path.slice(0, 8).join('/')
-                    else newPath = path.slice(0, 3).join('/')
-                }
-                else newPath = path.join('/');
+                } else if (path[2] === 'projects') {
+                    if (activeDAO.id === daoid) newPath = path.slice(0, 8).join('/');
+                    else newPath = path.slice(0, 3).join('/');
+                } else newPath = path.join('/');
                 // else newPath = path.slice(0, 3).join('/');
                 navigate(`${newPath}`);
             }
@@ -105,7 +107,7 @@ export const useDAO = (callback?: () => void) => {
         const localData = localStorage.getItem('signUp');
         const parsedData = !!localData && JSON.parse(localData);
         const member_id = !!parsedData && parsedData.member_id;
-        if (!!member_id) {
+        if (member_id) {
             try {
                 const response = await getDao(member_id).unwrap();
                 console.log('response:', response);
@@ -139,12 +141,18 @@ export const useDAO = (callback?: () => void) => {
                     })
                 );
                 setInitial(getInitial(activeDaoName));
-                dispatch(changeTokenGating({ token_gating: response?.data?.[0].token_gating! }));
+                response?.data?.[0].token_gating &&
+                    dispatch(changeTokenGating({ token_gating: response.data[0].token_gating }));
                 setDAOList(dao! || []);
                 setActiveDAO(dao?.find((val) => val.id === daoid) || dao![0] || ({} as DAOType));
-                if (!!dao![0].id) {
-                    if (!!loadUrl) {
-                        if (loadUrl === '/' || '/signup' || '/check' || '/login')
+                if (dao![0].id) {
+                    if (loadUrl) {
+                        if (
+                            loadUrl === '/' ||
+                            loadUrl === '/signup' ||
+                            loadUrl === '/check' ||
+                            loadUrl === '/login'
+                        )
                             navigate(`/${dao![0].id}/dashboard/1`);
                         loadUrl !== ('/check' || '/' || '/signup' || '/jobs' || '/login')
                             ? navigate(loadUrl)
@@ -161,7 +169,7 @@ export const useDAO = (callback?: () => void) => {
         const localData = localStorage.getItem('signUp');
         const parsedData = !!localData && JSON.parse(localData);
         const member_id = !!parsedData && parsedData.member_id;
-        if (!!member_id) {
+        if (member_id) {
             try {
                 const response = await getDao(member_id).unwrap();
                 console.log('response:', response);
@@ -195,23 +203,27 @@ export const useDAO = (callback?: () => void) => {
         try {
             const response = await getTrialDao(trialDao).unwrap();
             console.log('response:', response);
-            const dao = response.data?.dao!;
-            dispatch(changeAccessList({ accessList: {trialDao: [AccessEnums.AccessType.VIEW]} }));
-            dispatch(changeActiveDao({ activeDao: dao.dao_id }));
-            dispatch(changeActiveDaoName({ activeDaoName: dao.name }));
-            setInitial(getInitial(dao.name));
-            dispatch(changeTokenGating({ token_gating: false }));
-            dispatch(changeGuildId({ guildId: dao.guild_id }));
+            if (response.data?.dao) {
+                const dao = response.data.dao;
+                dispatch(
+                    changeAccessList({ accessList: { trialDao: [AccessEnums.AccessType.VIEW] } })
+                );
+                dispatch(changeActiveDao({ activeDao: dao.dao_id }));
+                dispatch(changeActiveDaoName({ activeDaoName: dao.name }));
+                setInitial(getInitial(dao.name));
+                dispatch(changeTokenGating({ token_gating: false }));
+                dispatch(changeGuildId({ guildId: dao.guild_id }));
 
-            const daoDetails = {
-                id: dao.dao_id,
-                name: dao.name,
-                token_gating: false,
-                guildId: dao.guild_id,
+                const daoDetails = {
+                    id: dao.dao_id,
+                    name: dao.name,
+                    token_gating: false,
+                    guildId: dao.guild_id,
+                };
+                setDAOList([daoDetails]);
+                setActiveDAO(daoDetails);
+                navigate(`/${dao.dao_id}/dashboard/1`);
             }
-            setDAOList([daoDetails]);
-            setActiveDAO(daoDetails);
-            navigate(`/${dao.dao_id}/dashboard/1`);
         } catch (err) {
             console.error(err);
         }
@@ -248,11 +260,12 @@ export const useDAO = (callback?: () => void) => {
                         roles: roles,
                     })
                 );
-                dispatch(
-                    changeActiveDao({
-                        activeDao: '' + activeDAO.id || res?.data?.[0]?.dao_id!,
-                    })
-                );
+                res?.data?.[0]?.dao_id &&
+                    dispatch(
+                        changeActiveDao({
+                            activeDao: '' + activeDAO.id || res.data[0].dao_id,
+                        })
+                    );
                 dispatch(
                     changeActiveDaoName({
                         activeDaoName: activeDAO.name,
@@ -273,7 +286,7 @@ export const useDAO = (callback?: () => void) => {
         dispatch(changeTokenGating({ token_gating: activeDAO.token_gating }));
         setInitial(getInitial(activeDaoName));
 
-        if (!!activeDAO.id) routesFun(true);
+        if (activeDAO.id) routesFun(true);
     }, [activeDAO.id, activeDAO]);
 
     const handleChangeDao = (dao: DAOType) => {

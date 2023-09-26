@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Outlet } from 'react-router-dom';
-import { NotificationsEnums, WebNotification } from '@samudai_xyz/gateway-consumer-types';
+import { WebNotification } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { changePaymentsData, changeReviewsData } from 'store/features/common/slice';
 import { useLazyFetchNotificationsQuery } from 'store/services/Notifications/Notifications';
@@ -61,6 +61,7 @@ const Notifications = () => {
                         {Object.values(Tabs).map((tab) => (
                             <TabNavigation.Button
                                 className={styles.navigationTab}
+                                key={tab}
                                 active={tab === activeTab}
                                 onClick={() => navigate(tab)}
                                 data-analytics-click={`navigate_to_notifications_tab_${tab}`}

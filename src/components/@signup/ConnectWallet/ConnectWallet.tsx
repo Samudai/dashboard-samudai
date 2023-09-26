@@ -1,11 +1,8 @@
-import { useEffect, useState } from 'react';
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import Modal from '../Modal/Modal';
-import { Siwe } from '@samudai_xyz/web3-sdk';
-import axios from 'axios';
 import { ethers } from 'ethers';
 import Web3Modal from 'web3modal';
-import { changeDiscordData, changeSlectedDiscord } from 'store/features/Onboarding/slice';
+import { changeDiscordData } from 'store/features/Onboarding/slice';
 import {
     changeAccount,
     changeJwt,
@@ -15,12 +12,12 @@ import {
 } from 'store/features/common/slice';
 import { useLoginMutation } from 'store/services/Login/login';
 import { useTypedDispatch } from 'hooks/useStore';
-import { SignUpModals, SignUpState } from 'pages/sign-up/types';
+import { SignUpModals } from 'pages/sign-up/types';
 import { ceramicInit } from 'utils/ceramic/ceramic';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
-import { ConnectList, ControlButton, ModalTitle } from '../elements';
+import { ConnectList, ModalTitle } from '../elements';
 import { ConnectWalletProps } from '../types';
 import './ConnectWallet.scss';
 
@@ -72,7 +69,7 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal, onNextModalS
                         member: {
                             did: did!,
                         },
-                        inviteCode: !!inviteCode ? inviteCode : undefined,
+                        inviteCode: inviteCode ? inviteCode : undefined,
                     })
                         .unwrap()
                         .then((res) => {
@@ -117,30 +114,35 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal, onNextModalS
                                     username: res?.data?.member?.username,
                                     wallet_address: res?.data?.member?.default_wallet_address,
                                 });
-                                if (res?.data?.goTo?.step === 2) {
-                                    localStorage.setItem(
-                                        'signUp',
-                                        JSON.stringify({
-                                            walletAddress: accounts,
-                                            member_id: res?.data?.member?.member_id || 'test',
-                                        })
-                                    );
-                                    onNextModal?.();
-                                } else if (res?.data?.goTo?.step! > 2) {
-                                    const step = res?.data?.goTo?.step;
-                                    localStorage.setItem(
-                                        'signUp',
-                                        JSON.stringify({
-                                            walletAddress: accounts,
-                                            member_id: res?.data?.member?.member_id || 'test',
-                                            account_type: res?.data?.member_type!,
-                                        })
-                                    );
-                                    localStorage.setItem('account_type', res?.data?.member_type!);
+                                if (res?.data?.goTo?.step) {
+                                    if (res.data.goTo.step === 2) {
+                                        localStorage.setItem(
+                                            'signUp',
+                                            JSON.stringify({
+                                                walletAddress: accounts,
+                                                member_id: res?.data?.member?.member_id || 'test',
+                                            })
+                                        );
+                                        onNextModal?.();
+                                    } else if (res.data.goTo.step > 2) {
+                                        const step = res?.data?.goTo?.step;
+                                        localStorage.setItem(
+                                            'signUp',
+                                            JSON.stringify({
+                                                walletAddress: accounts,
+                                                member_id: res?.data?.member?.member_id || 'test',
+                                                account_type: res?.data?.member_type,
+                                            })
+                                        );
+                                        localStorage.setItem(
+                                            'account_type',
+                                            res?.data?.member_type || 'contributor'
+                                        );
 
-                                    step === 3 && onNextModalSkip?.(SignUpModals.ConnectApps);
-                                    step === 4 && onNextModalSkip?.(SignUpModals.ProfileSetup);
-                                    step === 5 && onNextModalSkip?.(SignUpModals.ProfileSetup);
+                                        step === 3 && onNextModalSkip?.(SignUpModals.ConnectApps);
+                                        step === 4 && onNextModalSkip?.(SignUpModals.ProfileSetup);
+                                        step === 5 && onNextModalSkip?.(SignUpModals.ProfileSetup);
+                                    }
                                 }
                             } else {
                                 localStorage.setItem(

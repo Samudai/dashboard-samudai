@@ -38,9 +38,8 @@ export const useFetchBadges = () => {
     }, [memberid]);
 
     return {
-        data, 
+        data,
         loading,
-        isMyProfile: memberid === getMemberId()
-    }
+        isMyProfile: memberid === getMemberId(),
+    };
 };
-

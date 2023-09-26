@@ -33,14 +33,16 @@ export const Balance: React.FC = (props = {}) => {
     const [data, setData] = useState<string>('');
     const [token, setToken] = useState<string>('');
     const [fiatBalance, setFiatBalance] = useState<number>(0);
-    const access =
-        useTypedSelector(selectAccessList)?.[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
+    const access = useTypedSelector(selectAccessList)?.[daoid!]?.includes(
+        AccessEnums.AccessType.MANAGE_DAO
+    );
     const dispatch = useTypedDispatch();
     useEffect(() => {
         const fun = async () => {
             try {
                 const res = await defaultProvider(daoid!, true).unwrap();
-                const gnosis = new GnosisFetch(res.data?.address!, res.data?.chain_id!);
+                if (!res?.data) return;
+                const gnosis = new GnosisFetch(res.data.address, res.data.chain_id);
                 const bal = await gnosis.getSafeBalance();
                 const balance = bal as GnosisTypes.SafeBalanceUsdResponse[];
                 dispatch(changeTokenCurrency({ tokenCurrency: res?.data?.chain_id || 0 }));
@@ -67,7 +69,7 @@ export const Balance: React.FC = (props = {}) => {
             <Block.Header>
                 <Block.Title type="h4">Total Wallet Balance</Block.Title>
             </Block.Header>
-            {!!data ? (
+            {data ? (
                 <Block.Scrollable>
                     <Skeleton
                         className="total-balance__content"

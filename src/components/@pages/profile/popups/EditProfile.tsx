@@ -1,14 +1,13 @@
 import React from 'react';
 
-
 // import styles from './EditProfile.module.scss';
 
 interface EditProfileProps {
-  onClose?: () => void;
+    onClose?: () => void;
 }
 
 const EditProfile: React.FC<EditProfileProps> = (props) => {
-  return <div>EditProfile Component</div>;
+    return <div>EditProfile Component</div>;
 };
 
 export default EditProfile;

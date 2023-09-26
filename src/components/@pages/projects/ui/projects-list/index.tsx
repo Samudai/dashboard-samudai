@@ -6,7 +6,6 @@ import clsx from 'clsx';
 import { useObjectState } from 'hooks/use-object-state';
 import LayoutGridIcon from 'ui/SVG/LayoutGridIcon';
 import LayoutRowIcon from 'ui/SVG/LayoutRowIcon';
-import SettingsIcon from 'ui/SVG/SettingsIcon';
 import css from './projects-list.module.scss';
 
 interface ProjectsListProps {
@@ -61,7 +60,6 @@ export const ProjectsList: React.FC<ProjectsListProps> = ({
                     </div>
 
                     <div className={css.projects_right}>
-
                         <button
                             className={clsx(
                                 css.projects_allBtn,

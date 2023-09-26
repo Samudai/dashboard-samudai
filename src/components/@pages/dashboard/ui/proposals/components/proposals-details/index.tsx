@@ -5,7 +5,6 @@ import { selectProvider } from 'store/features/common/slice';
 import { useLazyGetDiscussionsByProposalQuery } from 'store/services/Discussion/discussion';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
-import data from 'components/@popups/EventCreate/data';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import CreateDiscussionPopUp from 'components/UserProfile/CreateDiscussionPopUp';
@@ -37,7 +36,7 @@ export const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
     console.log('proposalData', data);
     const getENS = async () => {
         const name = await providerEth!.lookupAddress(data.author);
-        var address = await providerEth!.resolveName('alice.eth');
+        const address = await providerEth!.resolveName('alice.eth');
         if (address === data.author) setAuthor(name);
         console.log(name);
         console.log(address, data.author);
@@ -47,7 +46,7 @@ export const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
     const goToDiscussion = async () => {
         const response = await getDiscussionId(data.id).unwrap();
 
-        !!response?.data?.discussion_id
+        response?.data?.discussion_id
             ? navigate(`/${response?.data?.dao_id}/forum/${response?.data?.discussion_id}`)
             : createPopUp.open();
     };

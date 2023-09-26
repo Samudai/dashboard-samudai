@@ -14,11 +14,10 @@ export const EditorFont: React.FC = () => {
         Editor.addMark(editor, 'fontSize', `${size}px`);
     };
 
-
     useEffect(() => {
         const marks = Editor.marks(editor);
-        const fontSize = parseInt(marks?.fontSize || "");
-        if(fontSize) {
+        const fontSize = parseInt(marks?.fontSize || '');
+        if (fontSize) {
             setFontSize(fontSize);
         }
     });

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useObjectState } from 'hooks/use-object-state';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
@@ -9,7 +9,7 @@ import css from './task-completed-modal.module.scss';
 
 interface Props {}
 
-export const TaskCompletedModal: React.FC<Props> = ({}) => {
+export const TaskCompletedModal: React.FC<Props> = () => {
     const [progress, setProgress] = useObjectState({
         payment: false,
         rate: false,
@@ -92,26 +92,17 @@ export const TaskCompletedModal: React.FC<Props> = ({}) => {
 
                         <ul className={css.tokens}>
                             <li className={css.tokens_item}>
-                                <img 
-                                    src="/img/temp/token-1.png" 
-                                    alt="" 
-                                />
+                                <img src="/img/temp/token-1.png" alt="" />
 
                                 <span>Gnosis Safe</span>
                             </li>
                             <li className={css.tokens_item}>
-                                <img 
-                                    src="/img/temp/token-2.png" 
-                                    alt="" 
-                                />
+                                <img src="/img/temp/token-2.png" alt="" />
 
                                 <span>ETH 1</span>
                             </li>
                             <li className={css.tokens_item}>
-                                <img 
-                                    src="/img/temp/token-3.png" 
-                                    alt="" 
-                                />
+                                <img src="/img/temp/token-3.png" alt="" />
 
                                 <span>USDT 200</span>
                             </li>

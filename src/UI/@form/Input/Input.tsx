@@ -59,7 +59,7 @@ const Input = React.forwardRef<HTMLDivElement, InputProps>(
                         className="ui-input__input"
                         placeholder={placeholder}
                         data-role="input"
-                        style={{ minHeight: !!inputHeight ? inputHeight : '' }}
+                        style={{ minHeight: inputHeight ? inputHeight : '' }}
                         {...props}
                     />
                     {controls}
@@ -73,5 +73,7 @@ const Input = React.forwardRef<HTMLDivElement, InputProps>(
         );
     }
 );
+
+Input.displayName = 'Input';
 
 export default Input;

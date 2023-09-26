@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import clsx from 'clsx';
 import Input from 'ui/@form/Input/Input';
 import PenIcon from 'ui/SVG/PenIcon';

@@ -7,11 +7,7 @@ interface JobsStatProps {
     title: string;
 }
 
-export const JobsStat: React.FC<JobsStatProps> = ({
-    icon,
-    title,
-    value
-}) => {
+export const JobsStat: React.FC<JobsStatProps> = ({ icon, title, value }) => {
     return (
         <div className={css.stat}>
             <div className={css.stat_icon}>{icon}</div>
@@ -19,4 +15,4 @@ export const JobsStat: React.FC<JobsStatProps> = ({
             <h4 className={css.stat_title}>{title}</h4>
         </div>
     );
-}
+};

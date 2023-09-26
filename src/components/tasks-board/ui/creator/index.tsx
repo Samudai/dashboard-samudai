@@ -1,9 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import Button from 'ui/@buttons/Button/Button';
 import CloseButton from 'ui/@buttons/Close/Close';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import css from './creator.module.scss';
 
 interface CreatorProps {
@@ -33,7 +32,7 @@ export const Creator: React.FC<CreatorProps> = ({ columnId, onSubmit, dataClickI
         const oldInputValue = inputValue;
         setIsCreate(false);
         setInputValue('');
-        let title = inputValue.trim();
+        const title = inputValue.trim();
         if (columnId !== undefined && onSubmit !== undefined && title.length > 0) {
             onSubmit(title, columnId).catch(() => {
                 setIsCreate(true);

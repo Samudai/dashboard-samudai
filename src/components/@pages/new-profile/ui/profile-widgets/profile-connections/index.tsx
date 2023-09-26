@@ -30,10 +30,8 @@ export const ProfileConnections = () => {
     return (
         <div className={css.root}>
             <h3 className={css.title}>
-                <span className={css.title_text}>
-                    Recent Connections
-                </span>
-                
+                <span className={css.title_text}>Recent Connections</span>
+
                 <button
                     className={css.title_btn}
                     onClick={() => connections.length && connectionModal.open()}
@@ -53,8 +51,8 @@ export const ProfileConnections = () => {
                                     onChatClick={() =>
                                         assigneesState.open({
                                             member: {
-                                                member_id: item?.member_id!,
-                                                username: item?.username!,
+                                                member_id: item.member_id,
+                                                username: item.username,
                                                 profile_picture: item?.profile_picture,
                                                 name: item?.name,
                                             },
@@ -68,11 +66,7 @@ export const ProfileConnections = () => {
 
                 {connections.length === 0 && (
                     <div className={css.empty}>
-                        <img
-                            className={css.empty_img} 
-                            src="/img/add-friend.svg"
-                            alt=""
-                        />
+                        <img className={css.empty_img} src="/img/add-friend.svg" alt="" />
 
                         <p className={css.empty_text}>
                             <span>No Recent Connections.</span>
@@ -90,17 +84,20 @@ export const ProfileConnections = () => {
                 )}
             </div>
 
-            <PopupBox
-                active={assigneesState.active}
-                onClose={assigneesState.close}
-                effect="side"
-                children={
-                    <JobsChat
-                        member={assigneesState.payload?.member!}
-                        onClose={assigneesState.close}
-                    />
-                }
-            />
+            {assigneesState.payload?.member && (
+                <PopupBox
+                    active={assigneesState.active}
+                    onClose={assigneesState.close}
+                    effect="side"
+                    children={
+                        <JobsChat
+                            member={assigneesState.payload.member}
+                            onClose={assigneesState.close}
+                        />
+                    }
+                />
+            )}
+
             <PopupBox active={connectionModal.active} onClose={connectionModal.toggle}>
                 <Popup className={css.popup_root} dataParentId="recent_chats_modal">
                     <PopupTitle
@@ -116,8 +113,8 @@ export const ProfileConnections = () => {
                                     onChatClick={() =>
                                         assigneesState.open({
                                             member: {
-                                                member_id: item?.member_id!,
-                                                username: item?.username!,
+                                                member_id: item.member_id,
+                                                username: item.username,
                                                 profile_picture: item?.profile_picture,
                                                 name: item?.name,
                                             },

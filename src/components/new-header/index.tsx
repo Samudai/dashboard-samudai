@@ -21,8 +21,16 @@ import {
     selectMember,
     selectMemberSubdomainClaimed,
 } from 'store/features/common/slice';
-import { useGetDaoProgressQuery, useLazyFetchSubdomainInfoQuery, useUpdateDaoProgressMutation } from 'store/services/Dao/dao';
-import { useGetContributorProgressQuery, useLazyFetchSubdomainInfoForMemberQuery, useUpdateContributorProgressMutation } from 'store/services/userProfile/userProfile';
+import {
+    useGetDaoProgressQuery,
+    useLazyFetchSubdomainInfoQuery,
+    useUpdateDaoProgressMutation,
+} from 'store/services/Dao/dao';
+import {
+    useGetContributorProgressQuery,
+    useLazyFetchSubdomainInfoForMemberQuery,
+    useUpdateContributorProgressMutation,
+} from 'store/services/userProfile/userProfile';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { ClaimSubdomainModal } from 'components/@pages/new-onboarding';
@@ -144,14 +152,16 @@ const Header: React.FC = () => {
             }
             dispatch(changeContributorProgress({ contributorProgress: contributorProgressData }));
             for (const key in ActivityEnums.ContributorItems) {
-                const value = ActivityEnums.ContributorItems[key as keyof typeof ActivityEnums.ContributorItems];
+                const value =
+                    ActivityEnums.ContributorItems[
+                        key as keyof typeof ActivityEnums.ContributorItems
+                    ];
                 if (contributorProgressData[value]) {
                     level = level + 1;
                 } else break;
             }
         }
         if (level < Object.keys(ActivityEnums.ContributorItems).length || !memberSubdomainClaimed) {
-
             setShowContributorProgress(true);
         } else {
             setShowContributorProgress(false);
@@ -161,26 +171,31 @@ const Header: React.FC = () => {
 
     const handleNavClick = (item: HeaderNavItem) => {
         if (item.name === 'Workspace' && !activeDao) {
-            return joinDaoModal.open()
+            return joinDaoModal.open();
         }
         if (item.name === 'Jobs') {
             if (!currContributorProgress.apply_for_job) {
                 updateContributorProgress({
                     memberId: getMemberId(),
-                    itemId: ActivityEnums.ContributorItems.APPLY_FOR_JOB
+                    itemId: ActivityEnums.ContributorItems.APPLY_FOR_JOB,
                 })
-                .unwrap()
-                .then(() => {
-                    dispatch(changeContributorProgress({
-                        contributorProgress: {...currContributorProgress, apply_for_job: true}
-                    }))
-                    mixpanel.track('contributor_apply_for_job', {
-                        dao_id: daoid!,
-                        member_id: getMemberId(),
-                        timestamp: new Date().toUTCString(),
-                    });
-                })
-                .catch((err) => console.log(err))
+                    .unwrap()
+                    .then(() => {
+                        dispatch(
+                            changeContributorProgress({
+                                contributorProgress: {
+                                    ...currContributorProgress,
+                                    apply_for_job: true,
+                                },
+                            })
+                        );
+                        mixpanel.track('contributor_apply_for_job', {
+                            dao_id: daoid!,
+                            member_id: getMemberId(),
+                            timestamp: new Date().toUTCString(),
+                        });
+                    })
+                    .catch((err) => console.log(err));
             }
             if (!currDaoProgress.post_a_job) {
                 updateDaoProgress({
@@ -214,7 +229,7 @@ const Header: React.FC = () => {
                 currentDaoId: activeDao,
             })
         );
-    }
+    };
 
     useEffect(() => {
         const fn = async () => {
@@ -296,27 +311,28 @@ const Header: React.FC = () => {
                                 >
                                     {item.icon && <item.icon />}
                                     <span>{item.name}</span>
-                                    {item.name === 'Workspace'
-                                        && !trialDashboard
-                                        && memberType === 'admin'
-                                        && (daoProgress === 1 || daoProgress === 2 || daoProgress === 3)
-                                        && currLink?.groupName !== 'Workspace'
-                                        && (
+                                    {item.name === 'Workspace' &&
+                                        !trialDashboard &&
+                                        memberType === 'admin' &&
+                                        (daoProgress === 1 ||
+                                            daoProgress === 2 ||
+                                            daoProgress === 3) &&
+                                        currLink?.groupName !== 'Workspace' && (
                                             <PointAnimation className={css.point} />
-                                    )}
-                                    {item.name === 'Discovery'
-                                        && memberType === 'contributor'
-                                        && contributorProgress === 3 
-                                        && currLink?.groupName !== 'Discovery'
-                                        && (
-                                        <PointAnimation className={css.point} />
-                                    )}
-                                    {item.name === 'Jobs' && (
-                                        (memberType === 'contributor' && contributorProgress === 4) 
-                                        || (memberType === 'admin' && daoProgress === 5))
-                                        && currLink?.groupName !== 'Jobs' && (
-                                        <PointAnimation className={css.point} />
-                                    )}
+                                        )}
+                                    {item.name === 'Discovery' &&
+                                        memberType === 'contributor' &&
+                                        contributorProgress === 3 &&
+                                        currLink?.groupName !== 'Discovery' && (
+                                            <PointAnimation className={css.point} />
+                                        )}
+                                    {item.name === 'Jobs' &&
+                                        ((memberType === 'contributor' &&
+                                            contributorProgress === 4) ||
+                                            (memberType === 'admin' && daoProgress === 5)) &&
+                                        currLink?.groupName !== 'Jobs' && (
+                                            <PointAnimation className={css.point} />
+                                        )}
                                 </button>
                             ))}
                     </nav>
@@ -374,13 +390,10 @@ const Header: React.FC = () => {
                         }}
                     >
                         <HeaderUser />
-                        {memberType === 'contributor' 
-                        && activeLink?.groupName !== 'Account'
-                        && (contributorProgress === 1 || contributorProgress === 2)
-                        && !trialDashboard
-                        && (
-                               <PointAnimation className={css.point_right} />
-                        )}
+                        {memberType === 'contributor' &&
+                            activeLink?.groupName !== 'Account' &&
+                            (contributorProgress === 1 || contributorProgress === 2) &&
+                            !trialDashboard && <PointAnimation className={css.point_right} />}
                     </div>
                 </div>
             </div>
@@ -390,9 +403,7 @@ const Header: React.FC = () => {
                 accountId={accountData?.data?.member_id || ''}
                 links={currLink.links}
             />
-            {memberType === 'contributor' && 
-                showContributorProgress &&
-                !trialDashboard && (
+            {memberType === 'contributor' && showContributorProgress && !trialDashboard && (
                 <ContributorProgressBar
                     contributorProgress={contributorProgress}
                     subdomainOnClick={() => subdomainModal.open({ type: 'contributor' })}

@@ -1,7 +1,6 @@
 import React, { useRef } from 'react';
 import clsx from 'clsx';
 import useInput from 'hooks/useInput';
-import { SmileIcon } from 'components/@pages/forum/ui/icons/smile-icon';
 import Input from 'ui/@form/Input/Input';
 import SendIcon from 'ui/SVG/SendIcon';
 import css from './message-panel.module.scss';

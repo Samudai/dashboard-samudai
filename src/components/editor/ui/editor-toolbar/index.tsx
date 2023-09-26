@@ -32,9 +32,21 @@ export const EditorToolbar: React.FC = () => {
 
                 <EditorToolbarGroup>
                     <EditorButton isElement format={EditorAlignFormats.LEFT} icon={LeftAlignIcon} />
-                    <EditorButton isElement format={EditorAlignFormats.CENTER} icon={CenterAlignIcon} />
-                    <EditorButton isElement format={EditorAlignFormats.RIGHT} icon={RightAlignIcon} />
-                    <EditorButton isElement format={EditorAlignFormats.JUSTIFY} icon={JustifycenterAlignIcon} />
+                    <EditorButton
+                        isElement
+                        format={EditorAlignFormats.CENTER}
+                        icon={CenterAlignIcon}
+                    />
+                    <EditorButton
+                        isElement
+                        format={EditorAlignFormats.RIGHT}
+                        icon={RightAlignIcon}
+                    />
+                    <EditorButton
+                        isElement
+                        format={EditorAlignFormats.JUSTIFY}
+                        icon={JustifycenterAlignIcon}
+                    />
                 </EditorToolbarGroup>
 
                 <EditorToolbarGroup>

@@ -1,9 +1,7 @@
 import React from 'react';
 import Popup from '../components/Popup/Popup';
-import { FeedSkeleton } from './ui/feed-skeleton';
 import { getFeedData } from './lib';
 import css from './feed-soon.module.scss';
-import MarkIcon from 'ui/SVG/MarkIcon';
 
 interface FeedSoonProps {
     onClose: () => void;
@@ -28,7 +26,11 @@ const FeedSoon: React.FC<FeedSoonProps> = ({ onClose }) => {
                     <li className={css.feed_item} key={id}>
                         <div className={css.feed_item_content}>
                             {/* <MarkIcon className={css.feed_item_markIcon} /> */}
-                            <img src={`/img/icons/${item.icon}`} alt="stars" className={css.feed_item_markIcon} />
+                            <img
+                                src={`/img/icons/${item.icon}`}
+                                alt="stars"
+                                className={css.feed_item_markIcon}
+                            />
                             <p className={css.feed_item_text}>{item.text}</p>
                         </div>
                     </li>

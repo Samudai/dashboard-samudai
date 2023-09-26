@@ -35,8 +35,9 @@ export const Reviews: React.FC<ReviewsProps> = ({ className }) => {
     const [loading, setLoading] = useState(false);
     const [getReview] = useLazyGetReviewQuery();
     const [totalRatings, setTotalRatings] = useState(0);
-    const access =
-        useTypedSelector(selectAccessList)?.[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
+    const access = useTypedSelector(selectAccessList)?.[daoid!]?.includes(
+        AccessEnums.AccessType.MANAGE_DAO
+    );
     const discordModal = usePopup();
     const trialDashboard = useTypedSelector(selectTrialDashboard);
 

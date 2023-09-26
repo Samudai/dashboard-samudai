@@ -1,11 +1,6 @@
 import { useEffect, useState } from 'react';
 import clsx from 'clsx';
-import { selectUserData } from 'store/features/user/slice';
-import {
-    useLazyGetDaoSocialsQuery,
-    useUpdateDaoSocialsMutation,
-} from 'store/services/Dashboard/dashboard';
-import { useTypedSelector } from 'hooks/useStore';
+import { useUpdateDaoSocialsMutation } from 'store/services/Dashboard/dashboard';
 import * as SocialIcons from 'ui/SVG/socials';
 import SocialsItem from './SocialsItem';
 import './DAOSocials.scss';

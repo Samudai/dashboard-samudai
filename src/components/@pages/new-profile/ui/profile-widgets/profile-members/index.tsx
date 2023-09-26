@@ -22,7 +22,9 @@ export const ProfileMembers = () => {
                 <p className={css.rate_text}>Connections</p>
                 <ProjectsMember
                     values={connections}
-                    onClick={() => trialDashboard ? discordModal.open() : navigate('/discovery/contributor')}
+                    onClick={() =>
+                        trialDashboard ? discordModal.open() : navigate('/discovery/contributor')
+                    }
                     maxShow={4}
                     disabled
                 />
@@ -31,13 +33,17 @@ export const ProfileMembers = () => {
                 <Button
                     color="orange-outlined"
                     data-analytics-click="pending_request_button"
-                    onClick={() => trialDashboard ? discordModal.open() : navigate(`/${memberid}/connections/requests`)}
+                    onClick={() =>
+                        trialDashboard
+                            ? discordModal.open()
+                            : navigate(`/${memberid}/connections/requests`)
+                    }
                 >
                     <span>{`Pending Requests (${memberRequests.length})`}</span>
                 </Button>
             </div>
             <PopupBox active={discordModal.active} onClose={discordModal.toggle}>
-                <ConnectDiscordModal onClose={discordModal.close}/>
+                <ConnectDiscordModal onClose={discordModal.close} />
             </PopupBox>
         </div>
     );

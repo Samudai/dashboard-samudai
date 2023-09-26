@@ -17,13 +17,8 @@ interface ProfileConnectProps {
     data: MemberResponse;
 }
 
-export const ProfileConnect: React.FC<ProfileConnectProps> = ({data}) => {
-    const { 
-        showConnect, 
-        connect, 
-        status,
-        handleConnect, 
-    } = useConnect();
+export const ProfileConnect: React.FC<ProfileConnectProps> = ({ data }) => {
+    const { showConnect, connect, status, handleConnect } = useConnect();
     const connectionModal = usePopup();
     const assigneesState = usePopup<{
         member: IMember;
@@ -38,12 +33,12 @@ export const ProfileConnect: React.FC<ProfileConnectProps> = ({data}) => {
                     onClick={() => {
                         assigneesState.open({
                             member: {
-                                member_id: data?.member_id!,
-                                username: data?.username!,
+                                member_id: data.member_id,
+                                username: data.username,
                                 profile_picture: data?.profile_picture,
                                 name: data?.name,
                             },
-                        })
+                        });
                     }}
                     className={css.connect_btn}
                     color="green"
@@ -77,8 +72,8 @@ export const ProfileConnect: React.FC<ProfileConnectProps> = ({data}) => {
                 </Button>
             )}
             {showConnect && connect && (
-                <Button 
-                    className={css.sent_btn} 
+                <Button
+                    className={css.sent_btn}
                     color="transparent"
                     style={{
                         cursor: 'default',
@@ -88,8 +83,8 @@ export const ProfileConnect: React.FC<ProfileConnectProps> = ({data}) => {
                     <Sprite url="/img/sprite.svg#profile-add" />
                     <span>Pending</span>
                 </Button>
-               // <Button 
-                //     className={css.sent_btn} 
+                // <Button
+                //     className={css.sent_btn}
                 //     color="transparent"
                 //     style={{
                 //         cursor: 'default',
@@ -111,17 +106,19 @@ export const ProfileConnect: React.FC<ProfileConnectProps> = ({data}) => {
                     />
                 }
             />
-            <PopupBox
-                active={assigneesState.active}
-                onClose={assigneesState.close}
-                effect="side"
-                children={
-                    <JobsChat
-                        member={assigneesState.payload?.member!}
-                        onClose={assigneesState.close}
-                    />
-                }
-            />
+            {assigneesState.payload?.member && (
+                <PopupBox
+                    active={assigneesState.active}
+                    onClose={assigneesState.close}
+                    effect="side"
+                    children={
+                        <JobsChat
+                            member={assigneesState.payload.member}
+                            onClose={assigneesState.close}
+                        />
+                    }
+                />
+            )}
         </>
     );
 };

@@ -29,7 +29,7 @@ export const HeaderUser: React.FC<{ className?: string }> = ({ className }) => {
                 setUserName(res.data?.member?.name || '');
                 setProfilePicture(res.data?.member?.profile_picture || '');
                 console.log(res);
-                localStorage.setItem('memberSubdomain', res.data?.member.subdomain || '' );
+                localStorage.setItem('memberSubdomain', res.data?.member.subdomain || '');
                 dispatch(
                     changeProfilePicture({
                         profilePicture: res.data?.member?.profile_picture || '',
@@ -58,10 +58,7 @@ export const HeaderUser: React.FC<{ className?: string }> = ({ className }) => {
             data-analytics-click="header_profile_click"
         >
             <span className={css.user_img}>
-                <img
-                    src={!!profilePicture ? profilePicture : '/img/icons/user-5.png'}
-                    alt="avatar"
-                />
+                <img src={profilePicture ? profilePicture : '/img/icons/user-5.png'} alt="avatar" />
             </span>
             <span className={css.user_name}>{userName}</span>
         </NavLink>

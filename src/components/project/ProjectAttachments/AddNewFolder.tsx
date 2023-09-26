@@ -6,12 +6,9 @@ import useInput from 'hooks/useInput';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';
-import FileInput from 'ui/@form/FileInput/FileInput';
 import Input from 'ui/@form/Input/Input';
 import { File } from 'ui/Attachment';
-import AttachmentIcon from 'ui/SVG/AttachmentIcon';
 import FolderIcon from 'ui/SVG/FolderIcon';
-import UploadIcon from 'ui/SVG/UploadIcon';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import styles from './styles/AddNewFolder.module.scss';
@@ -49,25 +46,27 @@ const AddNewFolder: React.FC<AddNewFolderProps> = ({ onClose, setFolders, projec
             const res = await createFolder({
                 fileFolder: {
                     folder_id: '',
-                    project_id: project?.project_id!,
+                    project_id: project.project_id!,
                     name: folderName,
                     description: '',
                     created_by: getMemberId(),
                 },
             }).unwrap();
-            setFolders((prev) => {
-                return [
-                    ...prev,
-                    {
-                        folder_id: res?.data?.folder_id!,
-                        project_id: project?.project_id!,
-                        name: folderName,
-                        description: '',
-                        created_by: getMemberId(),
-                        files: [],
-                    },
-                ];
-            });
+            if (res?.data?.folder_id) {
+                setFolders((prev) => {
+                    return [
+                        ...prev,
+                        {
+                            folder_id: res.data?.folder_id || '',
+                            project_id: project.project_id!,
+                            name: folderName,
+                            description: '',
+                            created_by: getMemberId(),
+                            files: [],
+                        },
+                    ];
+                });
+            }
             toast('Success', 5000, ' Folder created', '')();
             onClose?.();
         } catch (err) {

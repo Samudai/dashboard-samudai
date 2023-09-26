@@ -1,13 +1,10 @@
-import React from 'react';
-import { Navigate, Outlet, useParams } from 'react-router-dom';
+import { Outlet, useParams } from 'react-router-dom';
 import { Web3Provider } from '@ethersproject/providers';
 import '@samudai_xyz/gateway-consumer-types';
-import { selectJwt, selectProvider } from 'store/features/common/slice';
-import store from 'store/store';
+import { selectProvider } from 'store/features/common/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import Login from 'pages/onboarding/ConnectWallet';
 import { IRoute } from './types';
-
 
 const useAuth = (providerEth: Web3Provider | null) => {
     const jwt = localStorage.getItem('jwt');
@@ -28,9 +25,9 @@ const handleRouteEnter = (route: IRoute, daoid: string) => {
 };
 
 const ProtectedRoutes = () => {
-  const providerEth: Web3Provider | null = useTypedSelector(selectProvider);
-  const isAuth = useAuth(providerEth);
-  return isAuth ? <Outlet /> : <Login />;
+    const providerEth: Web3Provider | null = useTypedSelector(selectProvider);
+    const isAuth = useAuth(providerEth);
+    return isAuth ? <Outlet /> : <Login />;
 };
 
 export const RoutesWithEnter = ({ route }: { route: IRoute }) => {

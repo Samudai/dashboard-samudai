@@ -10,16 +10,16 @@ import UserReasearch from './UserReasearchIcon';
 import AdobeXd from './XdIcon';
 
 const StackIcons = Object.assign(() => null, {
-  Figma,
-  Idea,
-  Illustrator,
-  Photoshop,
-  Product,
-  Sketch,
-  System,
-  UserFlow,
-  UserReasearch,
-  AdobeXd,
+    Figma,
+    Idea,
+    Illustrator,
+    Photoshop,
+    Product,
+    Sketch,
+    System,
+    UserFlow,
+    UserReasearch,
+    AdobeXd,
 });
 
 export default StackIcons;

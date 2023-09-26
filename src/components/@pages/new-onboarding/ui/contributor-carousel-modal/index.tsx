@@ -19,11 +19,10 @@ export const ContributorCarouselModal: React.FC<ContributorCarouselModalProps> =
 
     useEffect(() => {
         const timer = setTimeout(() => {
-        setIsDisabled(false);
+            setIsDisabled(false);
         }, 8000);
 
         return () => clearTimeout(timer);
-
     }, []);
 
     return (
@@ -40,10 +39,10 @@ export const ContributorCarouselModal: React.FC<ContributorCarouselModalProps> =
                 <div className={css.carousel}>
                     <OnboardingCarousel
                         items={[
-                            <ContributorScreens screen={0} />,
-                            <ContributorScreens screen={1} />,
-                            <ContributorScreens screen={2} />,
-                            <ContributorScreens screen={3} />,
+                            <ContributorScreens key="screen-0" screen={0} />,
+                            <ContributorScreens key="screen-1" screen={1} />,
+                            <ContributorScreens key="screen-2" screen={2} />,
+                            <ContributorScreens key="screen-3" screen={3} />,
                         ]}
                     />
                 </div>

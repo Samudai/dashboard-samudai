@@ -1,9 +1,9 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { trackCustomWallet } from '@intract/attribution';
 import { ConnectButton } from '@rainbow-me/rainbowkit';
 import { providers } from 'ethers';
 import { useAccount, useConnect } from 'wagmi';
-import { type WalletClient, useWalletClient } from 'wagmi';
+import { type WalletClient } from 'wagmi';
 import { mainnet } from 'wagmi/chains';
 import css from './onboarding.module.scss';
 
@@ -74,7 +74,11 @@ export const LoginComp = () => {
                                             onClick={openConnectModal}
                                             data-analytics-click="connect_web3_button"
                                         >
-                                            <img className={css.connect_btn_img} src="/img/onboarding/wallet-connect.png" alt="icon" />
+                                            <img
+                                                className={css.connect_btn_img}
+                                                src="/img/onboarding/wallet-connect.png"
+                                                alt="icon"
+                                            />
                                         </button>
                                     );
                                 }

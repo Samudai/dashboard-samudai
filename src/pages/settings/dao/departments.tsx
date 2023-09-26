@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
-import { selectAccess, selectAccessList, selectActiveDao } from 'store/features/common/slice';
+import { selectAccessList, selectActiveDao } from 'store/features/common/slice';
 import {
     useCreateDepartmentMutation,
     useDeleteDepartmentsMutation,
@@ -15,7 +15,6 @@ import Sprite from 'components/sprite';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import { toast } from 'utils/toast';
-import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/settings-departments.module.scss';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
 import { getSettingsRoutes } from '../utils/settings-routes';
@@ -31,7 +30,9 @@ const AccessManagment: React.FC<AccessManagmentProps> = () => {
     const [load, setLoad] = useState(false);
     const [formData, setFormData] = useState<{ name: string; department_id: string }[]>([]);
     const { daoid } = useParams();
-    const access = useTypedSelector(selectAccessList)[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
+    const access = useTypedSelector(selectAccessList)[daoid!]?.includes(
+        AccessEnums.AccessType.MANAGE_DAO
+    );
 
     const navigate = useNavigate();
 

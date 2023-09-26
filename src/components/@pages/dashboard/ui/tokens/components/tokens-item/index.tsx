@@ -2,7 +2,7 @@ import clsx from 'clsx';
 import { BigNumber, ethers } from 'ethers';
 import { cutText } from 'utils/format';
 import { numFormatter } from 'utils/utils';
-import './tokens-item.scss'
+import './tokens-item.scss';
 
 export const TokensItem: React.FC<any> = ({
     title,
@@ -34,7 +34,7 @@ export const TokensItem: React.FC<any> = ({
                         ? parseFloat(
                               ethers.utils.formatUnits(
                                   BigNumber.from(balance),
-                                  !!token ? token.decimals : 18
+                                  token ? token.decimals : 18
                               )
                           ).toFixed(2) || ''
                         : 'Balance'}

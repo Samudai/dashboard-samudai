@@ -35,7 +35,7 @@ const SearchMember: React.FC<SearchMemberProps> = ({ value, setValue, setMemberI
     };
 
     const handleChangeValue = (e: React.ChangeEvent<HTMLInputElement>) => {
-        let value = e.target.value;
+        const value = e.target.value;
         setValue(value);
         setMemberId?.('');
         if (!searchResults.length) {
@@ -62,7 +62,7 @@ const SearchMember: React.FC<SearchMemberProps> = ({ value, setValue, setMemberI
     };
 
     useEffect(() => {
-        if (!!value) {
+        if (value) {
             fun();
         }
     }, [value]);

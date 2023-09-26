@@ -1,1 +1,1 @@
-export { JobCard } from './job-card'
+export { JobCard } from './job-card';

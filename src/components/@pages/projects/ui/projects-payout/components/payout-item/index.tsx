@@ -7,11 +7,9 @@ import { payoutsList } from 'store/features/projects/projectSlice';
 import { useTypedSelector } from 'hooks/useStore';
 import { ArrowDownIcon } from 'components/editor/ui/icons';
 import { usePayouts } from 'components/tasks-board/lib/hooks/use-payouts';
-import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import css from './payout-item.module.scss';
 import clsx from 'clsx';
-import Sprite from 'components/sprite';
 import SetupWallet from 'components/@pages/payments/SetupWallet';
 import { selectAccess } from 'store/features/common/slice';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
@@ -20,13 +18,13 @@ import { toast } from 'utils/toast';
 
 interface PayoutItemProps {
     link: {
-        type: 'task' | 'subtask',
-        id: string
-    },
+        type: 'task' | 'subtask';
+        id: string;
+    };
     className?: string;
-    title?: string,
-    access?: boolean,
-    submit?: boolean,
+    title?: string;
+    access?: boolean;
+    submit?: boolean;
 }
 
 export const PayoutItem: React.FC<PayoutItemProps> = ({
@@ -34,7 +32,7 @@ export const PayoutItem: React.FC<PayoutItemProps> = ({
     title,
     access,
     className,
-    submit = false
+    submit = false,
 }) => {
     const [selectedContributors, setSelectedContributors] = useState<IMember[]>([]);
     const payoutList = useTypedSelector(payoutsList);
@@ -49,7 +47,9 @@ export const PayoutItem: React.FC<PayoutItemProps> = ({
         const existing: IMember[] = [];
         payoutList.forEach((payout) => {
             if (!existing.map((payout) => payout.member_id).includes(payout.member_id)) {
-                const item = data.assignees.find((contributor) => contributor.member_id === payout.member_id);
+                const item = data.assignees.find(
+                    (contributor) => contributor.member_id === payout.member_id
+                );
                 if (item) existing.push(item);
             }
         });
@@ -67,7 +67,7 @@ export const PayoutItem: React.FC<PayoutItemProps> = ({
     const stats = useMemo(() => {
         let count = 0;
         let done = 0;
-        for (let payout of payoutList) {
+        for (const payout of payoutList) {
             count++;
             if (payout.completed) done++;
         }
@@ -83,16 +83,16 @@ export const PayoutItem: React.FC<PayoutItemProps> = ({
     }, [data.assignees, selectedContributors]);
 
     const handleSubmit = async () => {
-        const newPayoutList = [...payoutList.filter(payout => !payout.payout_id)]
+        const newPayoutList = [...payoutList.filter((payout) => !payout.payout_id)];
         if (!newPayoutList.length) {
             return toast('Attention', 5000, 'Please add payouts', '')();
         }
-        await addBulkPayout(payoutList.filter(payout => !payout.payout_id))
-    }
+        await addBulkPayout(payoutList.filter((payout) => !payout.payout_id));
+    };
 
     useEffect(() => {
-        fetchData()
-    }, [])
+        fetchData();
+    }, []);
 
     return (
         <ProjectsAccordeon
@@ -106,7 +106,9 @@ export const PayoutItem: React.FC<PayoutItemProps> = ({
                         className={css.item_checkbox}
                         active={(stats && stats.count === stats.done) || false}
                     /> */}
-                    <h4 className={css.item_title} data-class="title">{title || data.title}</h4>
+                    <h4 className={css.item_title} data-class="title">
+                        {title || data.title}
+                    </h4>
                     {stats === null && access && (
                         <button className={css.item_addPayoutBtn}>
                             <PlusIcon />
@@ -121,10 +123,10 @@ export const PayoutItem: React.FC<PayoutItemProps> = ({
                     {submit && (
                         <Button
                             style={{ marginLeft: 'auto' }}
-                            disabled={!payoutList.filter(payout => !payout.payout_id).length}
+                            disabled={!payoutList.filter((payout) => !payout.payout_id).length}
                             onClick={(e) => {
                                 handleSubmit();
-                                e.stopPropagation()
+                                e.stopPropagation();
                             }}
                         >
                             <span>Confirm Payout</span>
@@ -152,7 +154,7 @@ export const PayoutItem: React.FC<PayoutItemProps> = ({
                             />
                         ))}
                     </div>
-                    {daoAccess && (<SetupWallet />)}
+                    {daoAccess && <SetupWallet />}
                 </div>
             }
         />

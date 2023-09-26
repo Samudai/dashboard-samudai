@@ -70,7 +70,9 @@ export const ProfileFeatured: React.FC = () => {
                                     color="orange-outlined"
                                     data-analytics-click="add_featured_project_button"
                                     onClick={() => {
-                                        trialDashboard ? discordModal.open() : featuredProjectsModal.open()
+                                        trialDashboard
+                                            ? discordModal.open()
+                                            : featuredProjectsModal.open();
                                     }}
                                 >
                                     <span>Add Featured Project</span>
@@ -95,7 +97,7 @@ export const ProfileFeatured: React.FC = () => {
                     }
                 />
                 <PopupBox active={discordModal.active} onClose={discordModal.toggle}>
-                    <ConnectDiscordModal onClose={discordModal.close}/>
+                    <ConnectDiscordModal onClose={discordModal.close} />
                 </PopupBox>
             </div>
         );
@@ -106,12 +108,12 @@ export const ProfileFeatured: React.FC = () => {
             <div className={css.head}>
                 <h3 className={css.title}>Featured Projects</h3>
                 {isMyProfile && (
-                    <Button 
+                    <Button
                         className={css.addBtn}
                         color="transparent"
                         data-analytics-click="add_featured_project_button"
                         onClick={() => {
-                            trialDashboard ? discordModal.open() : featuredProjectsModal.open()
+                            trialDashboard ? discordModal.open() : featuredProjectsModal.open();
                         }}
                     >
                         <Sprite url="/img/sprite.svg#plus" />
@@ -144,7 +146,12 @@ export const ProfileFeatured: React.FC = () => {
 
                                     <h3 className={css.item_title}>{item.about}</h3>
 
-                                    <a href={item.url} target='_blank' rel="noreferrer" className={css.item_link}>
+                                    <a
+                                        href={item.url}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className={css.item_link}
+                                    >
                                         {item.url}
                                     </a>
                                 </div>

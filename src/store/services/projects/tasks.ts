@@ -5,7 +5,6 @@ import {
     createSubTaskReq,
     getSubTaskByIdResponse,
     getTaskByTaskIdResponse,
-    getTasksByProjectIdResponse,
     getTasksFormByProjectIdResponse,
     taskUpdateReq,
     updatePayout,
@@ -17,17 +16,14 @@ export const tasksApi = createApi({
     tagTypes: ['Task', 'Project', 'Subtask'],
     baseQuery: fetchBaseQuery({
         baseUrl: process.env.REACT_APP_GATEWAY,
-        prepareHeaders: (headers, { getState }) => {
-            if (true) {
-                const taskid =
-                    localStorage.getItem('_taskid') || store.getState().commonReducer.taskid;
-                const projectid =
-                    localStorage.getItem('_projectid') || store.getState().commonReducer.projectid;
-                headers.set('authorization', `Bearer ${localStorage.getItem('jwt')}`);
-                headers.set('daoId', store.getState().commonReducer.activeDao);
-                headers.set('projectid', projectid);
-                headers.set('taskid', taskid);
-            }
+        prepareHeaders: (headers) => {
+            const taskid = localStorage.getItem('_taskid') || store.getState().commonReducer.taskid;
+            const projectid =
+                localStorage.getItem('_projectid') || store.getState().commonReducer.projectid;
+            headers.set('authorization', `Bearer ${localStorage.getItem('jwt')}`);
+            headers.set('daoId', store.getState().commonReducer.activeDao);
+            headers.set('projectid', projectid);
+            headers.set('taskid', taskid);
             return headers;
         },
     }),
@@ -117,5 +113,5 @@ export const {
     useDeleteTaskMutation,
     useUpdatePayoutMutation,
     useLazyGetSubTaskDetailsQuery,
-    useUpdateTaskMutation
+    useUpdateTaskMutation,
 } = tasksApi;

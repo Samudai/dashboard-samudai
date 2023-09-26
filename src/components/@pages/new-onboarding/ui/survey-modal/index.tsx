@@ -70,6 +70,7 @@ export const SurveyModal: React.FC<SurveyModalProps> = ({ type, onClose, callbac
                     <Select.List className={css.select_list}>
                         {feedbackOptions.map((option) => (
                             <Select.Item
+                                key={option}
                                 className={css.select_item}
                                 onClick={() => setSelectedFeedback(option)}
                                 data-analytics-click={option}

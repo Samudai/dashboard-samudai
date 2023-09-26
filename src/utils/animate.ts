@@ -1,18 +1,18 @@
 interface AnimateProps {
-  duration: number;
-  timingFunction: (progress: number) => number;
-  draw: (progress: number) => void;
+    duration: number;
+    timingFunction: (progress: number) => number;
+    draw: (progress: number) => void;
 }
 
 export function animate({ duration, timingFunction, draw }: AnimateProps) {
-  let time = performance.now();
-  requestAnimationFrame(function play(timestamp) {
-    let fraction = (timestamp - time) / duration;
-    if (fraction > 1) fraction = 1;
+    const time = performance.now();
+    requestAnimationFrame(function play(timestamp) {
+        let fraction = (timestamp - time) / duration;
+        if (fraction > 1) fraction = 1;
 
-    let progress = timingFunction(fraction);
-    draw(progress);
+        const progress = timingFunction(fraction);
+        draw(progress);
 
-    if (fraction < 1) requestAnimationFrame(play);
-  });
+        if (fraction < 1) requestAnimationFrame(play);
+    });
 }

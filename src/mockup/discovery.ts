@@ -2,8 +2,7 @@ import { DiscoveryUser } from 'utils/types/Discovery';
 import { mockup_users } from './users';
 import { getRandomArrayElement, getRandomInt } from './utils';
 
-export const mockup_discovery: DiscoveryUser[] = Array.from({ length: 12 }).map(
-  (_, id) => ({
+export const mockup_discovery: DiscoveryUser[] = Array.from({ length: 12 }).map((_, id) => ({
     id: id.toString(),
     dao_id: '1',
     user: getRandomArrayElement(mockup_users),
@@ -11,5 +10,4 @@ export const mockup_discovery: DiscoveryUser[] = Array.from({ length: 12 }).map(
     open_bounties: getRandomInt(0, 100),
     projects_ongoing: getRandomInt(0, 20),
     team_size: getRandomInt(5, 100),
-  })
-);
+}));

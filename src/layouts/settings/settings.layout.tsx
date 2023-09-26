@@ -1,17 +1,11 @@
-import { NavLink, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
-import {
-    selectAccessList,
-    selectActiveDao,
-    selectActiveDaoName,
-} from 'store/features/common/slice';
+import { selectAccessList, selectActiveDao } from 'store/features/common/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import { SettingsRoute } from 'pages/settings/utils/settings-routes';
 import { SettingsTabs } from 'components/@pages/settings/settings-tabs';
-import TabNavigation from 'ui/TabNavigation/TabNavigation';
 import Head from 'ui/head';
-import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import styles from './settings.layout.module.scss';
 
@@ -32,8 +26,9 @@ const SettingsLayout: React.FC<SettingsLayoutProps> = ({
     const location = useLocation();
     const router = routes(daoid, getMemberId());
     const activeDao = useTypedSelector(selectActiveDao);
-    const access =
-        useTypedSelector(selectAccessList)?.[activeDao!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
+    const access = useTypedSelector(selectAccessList)?.[activeDao!]?.includes(
+        AccessEnums.AccessType.MANAGE_DAO
+    );
     const currentRoute = router.find((route) =>
         new RegExp(route.baseUrl, 'i').test(location.pathname)
     );
