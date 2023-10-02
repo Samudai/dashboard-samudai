@@ -109,6 +109,14 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal, onNextModalS
                                     username: res?.data?.member?.username,
                                     wallet_address: res?.data?.member?.default_wallet_address,
                                 });
+                                mixpanel.identify(`${res?.data?.member?.member_id}`);
+                                mixpanel.people.set({
+                                    $email: res?.data?.member?.email,
+                                    $name: res?.data?.member?.name,
+                                    id: res?.data?.member?.member_id,
+                                    username: res?.data?.member?.username,
+                                    wallet_address: res?.data?.member?.default_wallet_address,
+                                });
                                 if (res?.data?.goTo?.step === 2) {
                                     localStorage.setItem(
                                         'signUp',
@@ -151,6 +159,14 @@ const ConnectWallet: React.FC<ConnectWalletProps> = ({ onNextModal, onNextModalS
                                     name: res?.data.member?.name,
                                     username: res?.data.member?.username,
                                     wallet_address: res?.data.member?.default_wallet_address,
+                                });
+                                mixpanel.identify(`${res?.data?.member?.member_id}`);
+                                mixpanel.people.set({
+                                    $email: res?.data?.member?.email,
+                                    $name: res?.data?.member?.name,
+                                    id: res?.data?.member?.member_id,
+                                    username: res?.data?.member?.username,
+                                    wallet_address: res?.data?.member?.default_wallet_address,
                                 });
                                 dispatch(
                                     changeUrl({
