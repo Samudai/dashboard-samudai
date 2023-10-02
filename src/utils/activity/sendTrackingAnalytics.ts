@@ -1,4 +1,5 @@
 import { Activity, ActivityEnums } from '@samudai_xyz/gateway-consumer-types/';
+import mixpanel from 'mixpanel-browser';
 import store from 'store/store';
 import { getMemberId } from 'utils/utils';
 
@@ -61,6 +62,31 @@ export const sendTrackingAnalytics = async ({
 
     console.log('sendTrackingAnalytics', action, type, data, extras);
     window.analytics.track(type, {
+        action: action, // The specific action performed by the user (e.g., click, submit, view)
+        page_id: data?.page_id || '', // ID of the page where action occurred
+        parent_id: data?.parent_id || '', // ID of the parent element of the clicked/interacted element
+        element_id: data.element_id, // ID of the clicked/interacted element
+
+        dao_id: daoId,
+        member_id: memberId,
+        member_username: memberUsername,
+        member_default_wallet: memberWalletAddress,
+        dao_name: daoName,
+        session_id: sessionId,
+
+        project_id: data?.project_id || '',
+        task_id: data?.task_id || '',
+        subtask_id: data?.subtask_id || '',
+        discussion_id: data?.discussion_id || '',
+        job_id: data?.job_id || '',
+        payment_id: data?.payment_id || '',
+        bounty_id: data?.bounty_id || '',
+        metadata: {
+            payload: extras?.payload || '',
+        },
+    });
+
+    mixpanel.track(data.element_id!, {
         action: action, // The specific action performed by the user (e.g., click, submit, view)
         page_id: data?.page_id || '', // ID of the page where action occurred
         parent_id: data?.parent_id || '', // ID of the parent element of the clicked/interacted element

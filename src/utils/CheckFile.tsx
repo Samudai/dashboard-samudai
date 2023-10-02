@@ -154,7 +154,15 @@ const ConnectWalletComp: React.FC = () => {
                         window.analytics.identify(`${res?.data?.member?.member_id}`, {
                             email: res?.data?.member?.email,
                             id: res?.data?.member?.member_id,
-                            name: res?.data?.member?.data?.name,
+                            name: res?.data?.member?.name,
+                            username: res?.data?.member?.username,
+                            wallet_address: res?.data?.member?.default_wallet_address,
+                        });                        
+                        mixpanel.identify(`${res?.data?.member?.member_id}`);
+                        mixpanel.people.set({
+                            $email: res?.data?.member?.email,
+                            $name: res?.data?.member?.name,
+                            id: res?.data?.member?.member_id,
                             username: res?.data?.member?.username,
                             wallet_address: res?.data?.member?.default_wallet_address,
                         });
