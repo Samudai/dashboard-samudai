@@ -39,6 +39,7 @@ const CreateDiscussion: React.FC<IProps> = ({ onClose, data }) => {
                 category_id: undefined,
                 closed: false,
                 proposal_id: data?.id,
+                visibility: 'public',
             },
             participants: [],
         })
