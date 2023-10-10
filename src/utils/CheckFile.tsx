@@ -151,7 +151,7 @@ const ConnectWalletComp: React.FC = () => {
                             name: res?.data?.member?.name,
                             username: res?.data?.member?.username,
                             wallet_address: res?.data?.member?.default_wallet_address,
-                        });                        
+                        });
                         mixpanel.identify(`${res?.data?.member?.member_id}`);
                         mixpanel.people.set({
                             $email: res?.data?.member?.email,
