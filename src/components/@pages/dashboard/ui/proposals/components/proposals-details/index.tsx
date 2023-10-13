@@ -71,6 +71,7 @@ export const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
                 providerEth!,
                 'Voted on Samudai'
             );
+            console.log(result);
 
             if(result){
                 toast('Success', 2000, 'Successfully Voted On the Proposal', '')();
