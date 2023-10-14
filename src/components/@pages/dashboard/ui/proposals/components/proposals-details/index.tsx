@@ -74,12 +74,10 @@ export const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
             if (result) {
                 toast('Success', 2000, 'Successfully Voted On the Proposal', '')();
             }
-        }
-        catch (err: any) {
+        }catch (err: any) {
             toast('Failure', 5000, err.message, '')();
             console.log(err);
-        };
-
+        }
     };
 
     useEffect(() => {
