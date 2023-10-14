@@ -17,6 +17,8 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import WorldIcon from 'ui/SVG/WorldIcon';
 import { numFormatter, walletFormatter } from 'utils/utils';
 import styles from './proposals-details.module.scss';
+import { Snapshot } from '@samudai_xyz/web3-sdk';
+import { toast } from 'utils/toast';
 
 interface ProposalsDetailsProps {
     createAvailable?: boolean;
@@ -50,25 +52,34 @@ export const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
             ? navigate(`/${response?.data?.dao_id}/forum/${response?.data?.discussion_id}`)
             : createPopUp.open();
     };
-    const handleClick = async () => {
-        window.open(
-            `https://snapshot.org/#/${data.space.id}/proposal/${data.id}`,
-            '_blank' // <- This is what makes it open in a new window.
-        );
+    const handleClick = async (item: number) => {
+        try {
+            // window.open(
+            //     `https://snapshot.org/#/${data.space.id}/proposal/${data.id}`,
+            //     '_blank' // <- This is what makes it open in a new window.
+            // );
+            const snap = new Snapshot(data.space.id || '');
 
-        // const signer = providerEth!.getSigner();
-        // const address = await signer.getAddress();
+            const signer = providerEth!.getSigner();
+            const address = await signer.getAddress();
 
-        // const result = await castVote(
-        //   data.space.id,
-        //   providerEth!,
-        //   address,
-        //   data.id,
-        //   data.type,
-        //   1,
-        //   'Voted on Samudai'
-        // );
-        // console.log('proposal response', result);
+            const result = await snap.castVote(
+                data.id,
+                item,
+                address,
+                providerEth!,
+                'Voted on Samudai'
+            );
+
+            if (result) {
+                toast('Success', 2000, 'Successfully Voted On the Proposal', '')();
+            }
+        }
+        catch (err: any) {
+            toast('Failure', 5000, err.message, '')();
+            console.log(err);
+        };
+
     };
 
     useEffect(() => {
@@ -210,7 +221,9 @@ export const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
                             {data.state === 'active' ? (
                                 <Button
                                     className={styles.voteBtn}
-                                    onClick={handleClick}
+                                    onClick={() => {
+                                        handleClick(id + 1);
+                                    }}
                                     data-analytics-click="vote_on_proposal_button"
                                     style={{
                                         minWidth: '100px',
