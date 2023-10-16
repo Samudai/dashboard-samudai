@@ -54,28 +54,28 @@ export const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
     };
     const handleClick = async (item: number) => {
         try {
-            // window.open(
-            //     `https://snapshot.org/#/${data.space.id}/proposal/${data.id}`,
-            //     '_blank' // <- This is what makes it open in a new window.
-            // );
-            const snap = new Snapshot(data.space.id || '');
-
-            const signer = providerEth!.getSigner();
-            const address = await signer.getAddress();
-
-            const result = await snap.castVote(
-                data.id,
-                item,
-                address,
-                providerEth!,
-                'Voted on Samudai'
+            window.open(
+                `https://snapshot.org/#/${data.space.id}/proposal/${data.id}`,
+                '_blank' // <- This is what makes it open in a new window.
             );
+            // const snap = new Snapshot(data.space.id || '');
 
-            if (result) {
-                toast('Success', 2000, 'Successfully Voted On the Proposal', '')();
-            }
+            // const signer = providerEth!.getSigner();
+            // const address = await signer.getAddress();
+
+            // const result = await snap.castVote(
+            //     data.id,
+            //     item,
+            //     address,
+            //     providerEth!,
+            //     'Voted on Samudai'
+            // );
+
+            // if (result) {
+            //     toast('Success', 2000, 'Successfully Voted On the Proposal', '')();
+            // }
         } catch (err: any) {
-            toast('Failure', 5000, err.message, '')();
+            // toast('Failure', 5000, err.message, '')();
             console.log(err);
         }
     };
