@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import Modal from '../Modal/Modal';
 import BackButton from '../elements/BackButton/BackButton';
 import SetupOpensea from './steps/SetupOpensea/SetupOpensea';
-import { changeProfilePicture, selectProfilePicture } from 'store/features/common/slice';
+import { selectProfilePicture } from 'store/features/common/slice';
 import {
     useLazyCheckUserNameQuery,
     useOnboardingUpdateAdminMutation,
@@ -15,10 +15,9 @@ import { useTypedDispatch } from 'hooks/useStore';
 import { useTypedSelector } from 'hooks/useStore';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
-import { getMemberId } from 'utils/utils';
 import { ControlButton, ModalTitle } from '../elements';
 import { ProfileSetupProps } from '../types';
-import { SetupBiography, SetupImgName, SetupSkills, SetupSocials } from './steps';
+import { SetupImgName, SetupSkills, SetupSocials } from './steps';
 import './ProfileSetup.scss';
 
 const step_titles1 = ['Profile Set-up', 'Add Portfolio Links'];
@@ -59,35 +58,35 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({
             const member_id = parsedData.member_id;
             const account_type = localStorage.getItem('account_type');
             const discord = parsedData.discord;
-            const twitterSocial = !!state.twitter
+            const twitterSocial = state.twitter
                 ? {
                       member_id: member_id,
                       type: 'twitter',
                       url: state.twitter,
                   }
                 : null;
-            const dribbleSocial = !!state.dribbble
+            const dribbleSocial = state.dribbble
                 ? {
                       member_id: member_id,
                       type: 'dribbble',
                       url: state.dribbble,
                   }
                 : null;
-            const behanceSocial = !!state.behance
+            const behanceSocial = state.behance
                 ? {
                       member_id: member_id,
                       type: 'behance',
                       url: state.behance,
                   }
                 : null;
-            const mirrorSocial = !!state.mirror
+            const mirrorSocial = state.mirror
                 ? {
                       member_id: member_id,
                       type: 'mirror',
                       url: state.mirror,
                   }
                 : null;
-            const fiverrSocial = !!state.fiverr
+            const fiverrSocial = state.fiverr
                 ? {
                       member_id: member_id,
                       type: 'fiverr',
@@ -116,11 +115,11 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({
                     skills: [],
                 },
                 socials: [
-                    !!twitterSocial ? twitterSocial : null,
-                    !!dribbleSocial ? dribbleSocial : null,
-                    !!behanceSocial ? behanceSocial : null,
-                    !!mirrorSocial ? mirrorSocial : null,
-                    !!fiverrSocial ? fiverrSocial : null,
+                    twitterSocial ? twitterSocial : null,
+                    dribbleSocial ? dribbleSocial : null,
+                    behanceSocial ? behanceSocial : null,
+                    mirrorSocial ? mirrorSocial : null,
+                    fiverrSocial ? fiverrSocial : null,
                 ].filter((social) => !!social),
                 onBoarding: {
                     member_id: member_id,
@@ -278,11 +277,11 @@ const ProfileSetup: React.FC<ProfileSetupProps> = ({
                         console.log(res);
                         mixpanel.track('profile_setup_contributor', {
                             member_id: member_id,
-                            twitterSocial: !!twitterSocial ? twitterSocial : null,
-                            dribbleSocial: !!dribbleSocial ? dribbleSocial : null,
-                            behanceSocial: !!behanceSocial ? behanceSocial : null,
-                            mirrorSocial: !!mirrorSocial ? mirrorSocial : null,
-                            fiverrSocial: !!fiverrSocial ? fiverrSocial : null,
+                            twitterSocial: twitterSocial ? twitterSocial : null,
+                            dribbleSocial: dribbleSocial ? dribbleSocial : null,
+                            behanceSocial: behanceSocial ? behanceSocial : null,
+                            mirrorSocial: mirrorSocial ? mirrorSocial : null,
+                            fiverrSocial: fiverrSocial ? fiverrSocial : null,
                         });
                         mixpanel.track('connected_apps_contributor', {
                             member_id: member_id,

@@ -2,7 +2,7 @@ export interface IPayout {
     id: string;
     provider: string;
     currency: PayoutCurrency;
-    amount: string | number; 
+    amount: string | number;
     completed?: boolean;
 }
 

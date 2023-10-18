@@ -1,18 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import Select from 'react-select';
-import clsx from 'clsx';
 import { changeDaoProgress, selectActiveDao, selectDaoProgress } from 'store/features/common/slice';
 import { useCreateInviteMutation, useUpdateDaoProgressMutation } from 'store/services/Dao/dao';
-import { useLazyGetProjectAccessQuery } from 'store/services/projects/totalProjects';
-import useInput from 'hooks/useInput';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem';
-import styles from 'components/@pages/settings/styles/SelectRole.module.scss';
-import { selectRoleStyles1 } from 'components/@pages/settings/utils/select-role.styles';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';
-import Input from 'ui/@form/Input/Input';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
@@ -51,19 +43,21 @@ const InviteMembersPopUp: React.FC<IProps> = ({ onClose }) => {
         navigator.clipboard.writeText(link);
         toast('Success', 2000, 'Invite Link Copied', '')();
         if (!daoProgress.invite_members) {
-            updateDaoProgress({daoId: activeDAO!, itemId: ActivityEnums.DAOItems.INVITE_MEMBERS})
+            updateDaoProgress({ daoId: activeDAO!, itemId: ActivityEnums.DAOItems.INVITE_MEMBERS })
                 .unwrap()
                 .then(() => {
-                    dispatch(changeDaoProgress({
-                        daoProgress: {...daoProgress, invite_members: true}
-                    }))
+                    dispatch(
+                        changeDaoProgress({
+                            daoProgress: { ...daoProgress, invite_members: true },
+                        })
+                    );
                     mixpanel.track('admin_invite_members', {
                         dao_id: activeDAO!,
                         member_id: getMemberId(),
                         timestamp: new Date().toUTCString(),
                     });
                 })
-                .catch((err) => console.log(err))
+                .catch((err) => console.log(err));
         }
         mixpanel.track('dao_invite', {
             member_id: getMemberId(),

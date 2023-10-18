@@ -7,7 +7,7 @@ interface EventsSkeletonProps {}
 export const EventsSkeleton: React.FC<EventsSkeletonProps> = (props) => {
     return (
         <div className={css.root}>
-            <Skeleton 
+            <Skeleton
                 styles={{
                     maxWidth: 248,
                     height: 44,

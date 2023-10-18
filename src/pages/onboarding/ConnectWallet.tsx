@@ -1,18 +1,10 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { isActiveMark } from '../../components/editor/lib/utils/mark';
 import { ethers } from 'ethers';
-import { check } from 'prettier';
 import { useAccount, useWalletClient } from 'wagmi';
 import Web3Modal from 'web3modal';
 import { changeDiscordData, changeGoTo } from 'store/features/Onboarding/slice';
-import {
-    changeAccount,
-    changeJwt,
-    changeProvider,
-    changeUrl,
-    changeWeb3ModalProvider,
-} from 'store/features/common/slice';
+import { changeAccount, changeJwt, changeProvider, changeUrl } from 'store/features/common/slice';
 import { useLoginMutation } from 'store/services/Login/login';
 import { useTypedDispatch } from 'hooks/useStore';
 import Sprite from 'components/sprite';
@@ -51,7 +43,7 @@ const ConnectWallet: React.FC = () => {
                         member: {
                             did: did!,
                         },
-                        inviteCode: !!inviteCode ? inviteCode : undefined,
+                        inviteCode: inviteCode ? inviteCode : undefined,
                     })
                         .unwrap()
                         .then((res) => {
@@ -62,8 +54,11 @@ const ConnectWallet: React.FC = () => {
                                     member_id: res?.data?.member?.member_id,
                                 })
                             );
-                            localStorage.setItem('account_type', res?.data?.member_type!);
-                            localStorage.setItem('isOnboarded', !res?.data?.isOnboarded ? 'false' : 'true');
+                            localStorage.setItem('account_type', res?.data?.member_type || '');
+                            localStorage.setItem(
+                                'isOnboarded',
+                                !res?.data?.isOnboarded ? 'false' : 'true'
+                            );
                             localStorage.setItem('access_token', Date.now().toString());
                             if (!res?.data?.isOnboarded) {
                                 sessionStorage.setItem('new', JSON.stringify(res?.data?.member));
@@ -89,7 +84,7 @@ const ConnectWallet: React.FC = () => {
                                     'memberInfo',
                                     JSON.stringify(res?.data?.member)
                                 );
-                                if (res?.data?.goTo?.step! >= 2) {
+                                if (res?.data?.goTo?.step && res.data.goTo.step >= 2) {
                                     dispatch(changeGoTo({ goTo: res?.data?.goTo?.step }));
                                     navigate('/signup');
                                 }

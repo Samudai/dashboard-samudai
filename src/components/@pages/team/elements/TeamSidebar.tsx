@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import clsx from 'clsx';
 import useInput from 'hooks/useInput';
 import Input from 'ui/@form/Input/Input';
-import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import Magnifier from 'ui/SVG/Magnifier';
 import TeamMember from './TeamMember';
 import styles from '../styles/TeamSidebar.module.scss';
@@ -28,14 +27,14 @@ const TeamSidebar: React.FC<TeamSidebarProps> = ({ active, changeActiveUser, use
         if (!selectedSkills.length) {
             return data;
         }
-        return data.filter(item => item.skills?.some(skill => selectedSkills.includes(skill)));
-    }, [data, selectedSkills])
+        return data.filter((item) => item.skills?.some((skill) => selectedSkills.includes(skill)));
+    }, [data, selectedSkills]);
 
     useEffect(() => {
         if (search === '') setdata(users);
         else {
-            const result = users.filter((u) =>
-                u?.name?.toLowerCase().includes(search.toLowerCase())
+            const result = users.filter(
+                (u) => u?.name?.toLowerCase().includes(search.toLowerCase())
             );
             setdata(result);
         }
@@ -46,13 +45,17 @@ const TeamSidebar: React.FC<TeamSidebarProps> = ({ active, changeActiveUser, use
     }, []);
 
     return (
-        <div className={clsx(styles.root, showUsers && styles.root_users)} data-role="sidebar" data-analytics-parent="team_members_sidebar">
+        <div
+            className={clsx(styles.root, showUsers && styles.root_users)}
+            data-role="sidebar"
+            data-analytics-parent="team_members_sidebar"
+        >
             <header className={styles.head}>
                 <h3 className={styles.headTitle}>Team Members</h3>
                 {/* <button className={styles.headMore} onClick={() => setShowUsers(!showUsers)}>
                     <ArrowLeftIcon />
                 </button> */}
-                <TeamFilter 
+                <TeamFilter
                     onChange={(skills) => setSelectedSkills(skills)}
                     selected={selectedSkills}
                     departments={contributorSkillList?.data?.skills || []}
@@ -64,8 +67,8 @@ const TeamSidebar: React.FC<TeamSidebarProps> = ({ active, changeActiveUser, use
                 onChange={setSearch}
                 className={styles.input}
                 icon={<Magnifier className={styles.inputMagnifier} />}
-              data-analytics-click="members_search_bar"
-      />
+                data-analytics-click="members_search_bar"
+            />
             <ul className={styles.userList}>
                 {filteredData.map((u) => (
                     <TeamMember

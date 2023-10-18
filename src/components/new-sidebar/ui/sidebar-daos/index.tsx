@@ -19,7 +19,11 @@ export const SidebarDaos: React.FC<SidebarDaosProps> = ({ extended, className, o
 
     const AddButton = useCallback(
         ({ addDao }: { addDao: () => void }) => (
-            <button className={clsx(css.daos_item, css.daos_itemAdd)} onClick={addDao} data-analytics-click="add_dao_button">
+            <button
+                className={clsx(css.daos_item, css.daos_itemAdd)}
+                onClick={addDao}
+                data-analytics-click="add_dao_button"
+            >
                 <span className={css.daos_addBtn}>
                     <PlusIcon />
                 </span>
@@ -49,14 +53,13 @@ export const SidebarDaos: React.FC<SidebarDaosProps> = ({ extended, className, o
                         key={dao.id}
                         data-analytics-click={dao.name}
                     >
-                        {!!dao?.profilePicture
-                            ? <img src={dao.profilePicture} alt="logo" className={css.daos_image} />
-                            : (
-                                <span className={css.daos_logo}>
-                                    <span>{getInitial(dao.name)}</span> 
-                                </span>
-                            )
-                        }
+                        {dao?.profilePicture ? (
+                            <img src={dao.profilePicture} alt="logo" className={css.daos_image} />
+                        ) : (
+                            <span className={css.daos_logo}>
+                                <span>{getInitial(dao.name)}</span>
+                            </span>
+                        )}
                         <span className={css.daos_name}>
                             <span>{dao.name}</span>
                         </span>

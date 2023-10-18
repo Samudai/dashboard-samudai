@@ -20,8 +20,8 @@ export const ForumComments: React.FC<ForumCommentsProps> = ({ discussion, commen
                 <div className={css.comments_content}>
                     <h2 className={css.comments_title}>Comments</h2>
                     <ul className={css.comments_list}>
-                        {comments.map(message => (
-                            <ForumCommentsItem 
+                        {comments.map((message) => (
+                            <ForumCommentsItem
                                 data={message}
                                 key={message.message_id}
                                 onReply={() => setReplyMessage(message)}

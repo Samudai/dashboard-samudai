@@ -73,7 +73,10 @@ export const useProgress = () => {
             // }
             dispatch(changeContributorProgress({ contributorProgress: contributorProgressData }));
             for (const key in ActivityEnums.ContributorItems) {
-                const value = ActivityEnums.ContributorItems[key as keyof typeof ActivityEnums.ContributorItems];
+                const value =
+                    ActivityEnums.ContributorItems[
+                        key as keyof typeof ActivityEnums.ContributorItems
+                    ];
                 if (contributorProgressData[value]) {
                     level = level + 1;
                 } else break;

@@ -107,8 +107,8 @@ const Jobs: React.FC = () => {
             navigate('/jobs/projects');
             return;
         }
-        var list: OpportunityResponse[] = [];
-        var bounty = {
+        let list: OpportunityResponse[] = [];
+        let bounty = {
             min: 1,
             max: 100,
         };

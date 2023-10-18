@@ -1,6 +1,5 @@
 import { TeamMember as TeamMemberData } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
-import { IUser } from 'utils/types/User';
 import styles from '../styles/TeamMember.module.scss';
 
 interface TeamMemberProps {

@@ -1,29 +1,15 @@
 import { useMemo } from 'react';
 import { DropResult } from 'react-beautiful-dnd';
-import { SubtasksBoard } from '../subtasks-board';
-import {
-    Task as ITask,
-    ProjectColumn,
-    ProjectResponse,
-    TaskFormResponse,
-    TaskResponse,
-} from '@samudai_xyz/gateway-consumer-types';
+import { Task as ITask, ProjectColumn, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { useHorizontalScroll } from 'hooks/useHorizontalScroll';
 import { useScrollbar } from 'hooks/useScrollbar';
-import {
-    groupByStatus,
-} from 'components/@pages/projects/lib';
-import { ProjectsTaskDetails } from 'components/@pages/projects/ui/projects-task-cr';
+import { groupByStatus } from 'components/@pages/projects/lib';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import { useCreateTask } from 'components/tasks-board/lib/hooks';
-import { WithSubtasks, useSubtaskState } from 'components/tasks-board/providers/withSubtasks';
+import { WithSubtasks } from 'components/tasks-board/providers/withSubtasks';
 import { Board } from '../board';
 import { Head } from '../head';
-import { Task } from '../task';
 import css from '../tasks-board/tasks-board.module.scss';
-import { Assignees } from '../assignees';
-import { ProjectsPayout, ProjectsPostJob } from 'components/@pages/projects';
 import ViewForm from 'components/@popups/CreateForm/ViewForm';
 import usePopup from 'hooks/usePopup';
 import { TaskInvestment } from '../task-investment';
@@ -64,11 +50,11 @@ function TasksBoardInvestmentWrapper({
         let destinationCol: ITask[] = [];
 
         for (let i = 0; i < renderItems.length; i++) {
-            let { data } = renderItems[i];
+            const { data } = renderItems[i];
 
             if (i !== groupIndex) continue;
 
-            for (let col of data) {
+            for (const col of data) {
                 if (col.column.column_id.toString() === destination.droppableId) {
                     destinationCol = col.items;
                 }
@@ -80,8 +66,8 @@ function TasksBoardInvestmentWrapper({
 
         if (!sourceItem || !destinationCol) return;
 
-        let prevItem = destinationCol[destination.index - 1];
-        let nextItem = destinationCol[destination.index];
+        const prevItem = destinationCol[destination.index - 1];
+        const nextItem = destinationCol[destination.index];
 
         let position = sourceItem.position;
 

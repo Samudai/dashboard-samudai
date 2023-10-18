@@ -26,7 +26,7 @@ export const JobsPayout: React.FC<JobsPayoutProps> = ({
     bountyPayout,
 }) => {
     const positions = getPositions();
-    
+
     return (
         <div className={css.payout} data-analytics-parent="jobs_payout_modal">
             <header className={css.head}>
@@ -44,18 +44,18 @@ export const JobsPayout: React.FC<JobsPayoutProps> = ({
                 )}
                 {type === 'bounty' && bountyPayout && (
                     <>
-                        {bountyPayout.map(item => item.transactions[0]).map((payout, i) => {
-                            return (
-                                <div className={css.view_payout}>
-                                    <span>
-                                        {positions[i].toLocaleUpperCase()} position
-                                    </span>
-                                    <strong>
-                                        {payout.currency.name} {payout.amount}
-                                    </strong>
-                                </div>
-                            );
-                        })}
+                        {bountyPayout
+                            .map((item) => item.transactions[0])
+                            .map((payout, i) => {
+                                return (
+                                    <div key={payout.id} className={css.view_payout}>
+                                        <span>{positions[i].toLocaleUpperCase()} position</span>
+                                        <strong>
+                                            {payout.currency.name} {payout.amount}
+                                        </strong>
+                                    </div>
+                                );
+                            })}
                     </>
                 )}
                 <div className={css.controls}>
@@ -65,7 +65,7 @@ export const JobsPayout: React.FC<JobsPayoutProps> = ({
                         color="green"
                         data-analytics-click="confirm_payout_button"
                     >
-                        <span>{type === 'task' ? 'Post Job' : 'Post Bounty' }</span>
+                        <span>{type === 'task' ? 'Post Job' : 'Post Bounty'}</span>
                     </Button>
                 </div>
             </footer>

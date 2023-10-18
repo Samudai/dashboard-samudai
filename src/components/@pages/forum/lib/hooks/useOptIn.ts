@@ -11,8 +11,9 @@ export const useOptIn = (data: DiscussionResponse) => {
     const handleOptIn = async () => {
         try {
             setOptedIn(true);
+            if (data?.discussion_id) return;
             await addParticipant({
-                participant: { discussion_id: data?.discussion_id!, member_id: getMemberId() },
+                participant: { discussion_id: data.discussion_id, member_id: getMemberId() },
             }).unwrap();
         } catch (err: any) {
             setOptedIn(false);

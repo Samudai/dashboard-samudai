@@ -11,7 +11,9 @@ export const PayoutTotal: React.FC<PayoutTotalProps> = ({ data, count }) => {
         const payout = Object.entries(data).map(([currency, value]) => ({ currency, value }));
 
         if (payout.length <= 1)
-            return [{ currency: `${payout[0]?.currency || ''}`, value: `${payout[0]?.value || 0}` }];
+            return [
+                { currency: `${payout[0]?.currency || ''}`, value: `${payout[0]?.value || 0}` },
+            ];
 
         return payout;
     }, [data]);
@@ -23,11 +25,15 @@ export const PayoutTotal: React.FC<PayoutTotalProps> = ({ data, count }) => {
                     <>
                         <li className={css.total_item} key={item.currency}>
                             <span>{item.currency} Payout</span>
-                            <span>{item.currency} {item.value}</span>
+                            <span>
+                                {item.currency} {item.value}
+                            </span>
                         </li>
                         <li className={css.total_subitem} key={`${item.currency}percontributor`}>
                             <span>Per Contributor</span>
-                            <span>{item.currency} {(+item.value)/count}</span>
+                            <span>
+                                {item.currency} {+item.value / count}
+                            </span>
                         </li>
                     </>
                 ))}

@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState } from 'react';
 
-export default function useLoading (delay: number = 2000) {
+export default function useLoading(delay: number = 2000) {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {

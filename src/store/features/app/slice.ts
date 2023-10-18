@@ -4,9 +4,9 @@ import { initialState } from './state';
 import reducers from './reducers';
 
 export const appSlice = createSlice({
-  name: 'app',
-  initialState,
-  reducers,
+    name: 'app',
+    initialState,
+    reducers,
 });
 
 export const selectApp = (state: RootState) => state.app;

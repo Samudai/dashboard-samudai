@@ -13,4 +13,4 @@ export const PayoutAdd: React.FC<PayoutAddProps> = ({ onAdd }) => {
             <span>Add a New Transaction</span>
         </button>
     );
-}
+};

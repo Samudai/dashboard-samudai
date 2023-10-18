@@ -9,15 +9,15 @@ import TotalAmount from './TotalAmountIcon';
 import User from './UserIcon';
 
 const ChartIcons = Object.assign(() => null, {
-  FavoriteChart,
-  BarChart,
-  Contributors,
-  ExpectedIncome,
-  Increase,
-  LineChart,
-  Tokens,
-  TotalAmount,
-  User,
+    FavoriteChart,
+    BarChart,
+    Contributors,
+    ExpectedIncome,
+    Increase,
+    LineChart,
+    Tokens,
+    TotalAmount,
+    User,
 });
 
 export default ChartIcons;

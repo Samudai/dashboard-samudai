@@ -1,6 +1,5 @@
 import React from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
-import { CSSTransition } from 'react-transition-group';
+import { NavLink } from 'react-router-dom';
 import clsx from 'clsx';
 import { searchVal } from 'store/services/Search/Model';
 import { useClickOutside } from 'hooks/useClickOutside';

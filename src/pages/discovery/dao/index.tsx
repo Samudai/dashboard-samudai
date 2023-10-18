@@ -1,7 +1,11 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
-import { selectAccess, selectAccessList, selectActiveDao, selectDaoProgress } from 'store/features/common/slice';
+import {
+    selectAccess,
+    selectAccessList,
+    selectActiveDao,
+    selectDaoProgress,
+} from 'store/features/common/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import {
     DaoCollaborations,
@@ -24,7 +28,6 @@ import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { getMemberId } from 'utils/utils';
 import Settings from 'ui/SVG/Settings';
 
-
 const Dao = () => {
     const { daoData, isMember } = useFetchDao();
     const navigate = useNavigate();
@@ -32,8 +35,10 @@ const Dao = () => {
     const currAccess = useTypedSelector(selectAccess);
     const daoProgressStatus = useTypedSelector(selectDaoProgress);
     const access =
-        useTypedSelector(selectAccessList)[daoData?.dao_id!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
-
+        !!daoData?.dao_id &&
+        useTypedSelector(selectAccessList)[daoData.dao_id]?.includes(
+            AccessEnums.AccessType.MANAGE_DAO
+        );
 
     const handleClickOnJoinDao = () => {
         mixpanel.track('join_dao_clicked', {
@@ -41,10 +46,10 @@ const Dao = () => {
             member_id: getMemberId(),
             timestamp: new Date().toUTCString(),
         });
-        if(daoData?.join_dao_link) {
-          window.open(daoData?.join_dao_link, '_blank');
-        }    
-    }
+        if (daoData?.join_dao_link) {
+            window.open(daoData?.join_dao_link, '_blank');
+        }
+    };
 
     const requestCollaborateModal = usePopup();
 
@@ -63,26 +68,51 @@ const Dao = () => {
                 <div className={css.head_row}>
                     <Head.Title title={daoData?.name || ''} />
                     <div className={css.head_controls}>
-                        {currDao !== daoData?.dao_id && currAccess && daoData?.open_to_collaboration && (
-                            <div
-                                style={{ marginRight: '24px' }}
-                                onClick={!daoProgressStatus.collaboration_pass_claim ? () => {
-                                    return toast('Attention', 3000, 'Collect collaboration pass to unlock Collaborate', '')();
-                                } : daoData.collaborations.some((item) => item.dao_id === currDao) ? () => {
-                                    return toast('Attention', 3000, 'Collaboration already exists', '')();
-                                } : undefined}
-                            >
-                                <Button
-                                    className={css.collaborateBtn}
-                                    color="green-outlined"
-                                    onClick={requestCollaborateModal.open}
-                                    disabled={!daoProgressStatus.collaboration_pass_claim || daoData.collaborations.some((item) => item.dao_id === currDao)}
+                        {currDao !== daoData?.dao_id &&
+                            currAccess &&
+                            daoData?.open_to_collaboration && (
+                                <div
+                                    style={{ marginRight: '24px' }}
+                                    onClick={
+                                        !daoProgressStatus.collaboration_pass_claim
+                                            ? () => {
+                                                  return toast(
+                                                      'Attention',
+                                                      3000,
+                                                      'Collect collaboration pass to unlock Collaborate',
+                                                      ''
+                                                  )();
+                                              }
+                                            : daoData.collaborations.some(
+                                                  (item) => item.dao_id === currDao
+                                              )
+                                            ? () => {
+                                                  return toast(
+                                                      'Attention',
+                                                      3000,
+                                                      'Collaboration already exists',
+                                                      ''
+                                                  )();
+                                              }
+                                            : undefined
+                                    }
                                 >
-                                    <Sprite url="/img/sprite.svg#collaborate" />
-                                    <span>Collaborate</span>
-                                </Button>
-                            </div>
-                        )}
+                                    <Button
+                                        className={css.collaborateBtn}
+                                        color="green-outlined"
+                                        onClick={requestCollaborateModal.open}
+                                        disabled={
+                                            !daoProgressStatus.collaboration_pass_claim ||
+                                            daoData.collaborations.some(
+                                                (item) => item.dao_id === currDao
+                                            )
+                                        }
+                                    >
+                                        <Sprite url="/img/sprite.svg#collaborate" />
+                                        <span>Collaborate</span>
+                                    </Button>
+                                </div>
+                            )}
 
                         {isMember ? (
                             <Button
@@ -96,16 +126,19 @@ const Dao = () => {
                             <div
                                 onClick={() => {
                                     if (!daoData?.join_dao_link) {
-                                        return toast('Attention', 3000, 'DAO is currently not looking for new participants', '')();
+                                        return toast(
+                                            'Attention',
+                                            3000,
+                                            'DAO is currently not looking for new participants',
+                                            ''
+                                        )();
                                     }
                                 }}
                             >
                                 <Button
                                     className={css.joinBtn}
                                     color="green"
-                                    onClick={() =>
-                                        handleClickOnJoinDao()
-                                    }
+                                    onClick={() => handleClickOnJoinDao()}
                                     disabled={!daoData?.join_dao_link}
                                     data-analytics-click="join_dao_from_discovery_btn"
                                 >
@@ -124,9 +157,11 @@ const Dao = () => {
                             </button>
                         )}
 
-                        {access && currDao === daoData?.dao_id && memberType === 'admin' && daoProgress === 1 && !trialDashboard && (
-                            <PointAnimation className={css.point} />
-                        )}
+                        {access &&
+                            currDao === daoData?.dao_id &&
+                            memberType === 'admin' &&
+                            daoProgress === 1 &&
+                            !trialDashboard && <PointAnimation className={css.point} />}
                     </div>
                 </div>
             </Head>
@@ -157,7 +192,7 @@ const Dao = () => {
             >
                 <CollaborateRequest
                     fromDaoId={currDao}
-                    toDaoId={daoData?.dao_id!}
+                    toDaoId={daoData?.dao_id || ''}
                     onClose={requestCollaborateModal.close}
                 />
             </PopupBox>

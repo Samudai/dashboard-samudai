@@ -6,15 +6,12 @@ export const SidebarSkeleton: React.FC = () => {
     return (
         <div className={css.empty}>
             <ul className={css.list}>
-                {[1,2,3,4].map((index) => (
-                    <li 
-                        className={css.list_item}
-                        key={index}
-                    >
-                        <Skeleton 
+                {[1, 2, 3, 4].map((index) => (
+                    <li className={css.list_item} key={index}>
+                        <Skeleton
                             styles={{
                                 height: 89,
-                                borderRadius: 8
+                                borderRadius: 8,
                             }}
                         />
                     </li>
@@ -22,4 +19,4 @@ export const SidebarSkeleton: React.FC = () => {
             </ul>
         </div>
     );
-}
+};

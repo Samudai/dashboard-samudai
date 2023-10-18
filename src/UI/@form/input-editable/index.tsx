@@ -29,42 +29,37 @@ export const InputEditable: React.FC<InputEditableProps> = ({
         }
         onChange(localValue);
         setIsEditable(false);
-    }
+    };
 
     useEffect(() => {
         setLocalValue(input);
-    }, [input])
+    }, [input]);
 
     return (
         <div className={clsx(css.root, !isEditable && css.rootReadonly)}>
-            <Input 
+            <Input
                 className={css.input}
                 value={localValue}
-                onChange={ev => setLocalValue(ev.target.value)}
+                onChange={(ev) => setLocalValue(ev.target.value)}
                 disabled={!isEditable}
                 placeholder={placeholder}
                 controls={
-                    isEditable 
-                        ? (
-                            <button 
-                                className={css.doneBtn}
-                                onClick={onSubmit}
-                                disabled={input === localValue}
-                            >
-                                <Sprite url="/img/sprite.svg#mark" />
-                            </button>
-                        ) 
-                        : undefined
+                    isEditable ? (
+                        <button
+                            className={css.doneBtn}
+                            onClick={onSubmit}
+                            disabled={input === localValue}
+                        >
+                            <Sprite url="/img/sprite.svg#mark" />
+                        </button>
+                    ) : undefined
                 }
             />
             {!isEditable && (
-                <button 
-                    className={css.editBtn}
-                    onClick={setIsEditable.bind(null, true)}
-                >
+                <button className={css.editBtn} onClick={setIsEditable.bind(null, true)}>
                     <Sprite url="/img/sprite.svg#pen" />
                 </button>
             )}
         </div>
     );
-}
+};

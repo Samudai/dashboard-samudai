@@ -30,28 +30,28 @@ export const useFilter = (discussionTags: string[]) => {
     const toggleTags = (name: string) => {
         const tags = filter.tags;
 
-        const inList = tags.findIndex(t => t === name) !== -1;
+        const inList = tags.findIndex((t) => t === name) !== -1;
 
-        if(name === 'All') {
-            setFilter({ tags: inList ? [] : ["All", ...discussionTags] });
+        if (name === 'All') {
+            setFilter({ tags: inList ? [] : ['All', ...discussionTags] });
             return;
         }
 
-        if(inList) {
-            setFilter({ tags: [...tags.filter(t => t !== 'All' && t !== name)] });
+        if (inList) {
+            setFilter({ tags: [...tags.filter((t) => t !== 'All' && t !== name)] });
         } else {
             const isAll = tags.length + 1 === discussionTags.length;
             const newTags = [...tags, name];
-            setFilter({ tags: isAll ? ['All', ...newTags] : newTags })
+            setFilter({ tags: isAll ? ['All', ...newTags] : newTags });
         }
     };
 
     const filterDiscussions = useCallback(
         (discussions: DiscussionResponse[]) => {
             const { tags, categories } = filter;
-            let discussionList: DiscussionResponse[] = [];
+            const discussionList: DiscussionResponse[] = [];
 
-            for (let discussion of discussions) {
+            for (const discussion of discussions) {
                 if (
                     categories.findIndex((c) =>
                         discussion.category.toLowerCase().includes(c.toLowerCase())
@@ -62,8 +62,8 @@ export const useFilter = (discussionTags: string[]) => {
                 if (tags.includes('All')) {
                     discussionList.push(discussion);
                 } else {
-                    if(
-                        tags.findIndex(c => discussion.tags && discussion.tags.includes(c)) === -1
+                    if (
+                        tags.findIndex((c) => discussion.tags && discussion.tags.includes(c)) === -1
                     ) {
                         continue;
                     }
@@ -81,8 +81,8 @@ export const useFilter = (discussionTags: string[]) => {
     };
 
     const updateTags = (tags: string[]) => {
-        setFilter({...filter, tags: ['All', ...tags]});
-    }
+        setFilter({ ...filter, tags: ['All', ...tags] });
+    };
 
     return {
         toggleCategory,

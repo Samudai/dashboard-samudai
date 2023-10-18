@@ -1,83 +1,65 @@
 import { useEffect, useState } from 'react';
-import {
-  ClanApplications,
-  ClanBadges,
-  ClanBounty,
-  ClanMembers,
-  ClanProjects,
-  ClanReviews,
-  ClanSkills,
-} from '../elements/clan';
+
 import { IClanInfo } from 'utils/types/Clan';
 import { mockup_clans } from 'root/mockup/clans';
-import {
-  useGetClanByMemberIdQuery,
-  useLazyGetClanByMemberIdQuery,
-} from 'store/services/userProfile/clans';
+import { useLazyGetClanByMemberIdQuery } from 'store/services/userProfile/clans';
 import useInput from 'hooks/useInput';
 import useRequest from 'hooks/useRequest';
-import { HatButton, HatInfo } from 'components/chat/elements/Components';
-import Content from 'components/chat/elements/Content';
-import Hat from 'components/chat/elements/Hat';
-import Settings from 'components/chat/elements/Settings';
-import Sidebar from 'components/chat/elements/Sidebar';
-import Workspace from 'components/chat/elements/Workspace';
-import ChatIcon from 'ui/SVG/ChatIcon';
 import styles from '../styles/Clans.module.scss';
 
 const Clans: React.FC = () => {
-  const [data, setData] = useState<IClanInfo[]>([]);
-  const [selected, setSelected] = useState<IClanInfo | null>(null);
-  const [value, setValue] = useInput('');
-  const [getClansByMember] = useLazyGetClanByMemberIdQuery();
+    const [data, setData] = useState<IClanInfo[]>([]);
+    const [selected, setSelected] = useState<IClanInfo | null>(null);
+    const [value, setValue] = useInput('');
+    const [getClansByMember] = useLazyGetClanByMemberIdQuery();
 
-  const [fetchData, loading] = useRequest(async () => {
-    await new Promise((res) => setTimeout(res, 250));
-    if (mockup_clans) {
-      setData(mockup_clans);
-      setSelected(mockup_clans[0]);
+    const [fetchData, loading] = useRequest(async () => {
+        await new Promise((res) => setTimeout(res, 250));
+        if (mockup_clans) {
+            setData(mockup_clans);
+            setSelected(mockup_clans[0]);
+        }
+    });
+
+    const fetchData1 = () => {
+        const localData = localStorage.getItem('signUp');
+        const parsedData = JSON.parse(localData!);
+        const memberId = parsedData.member_id;
+        getClansByMember(memberId, true)
+            .unwrap()
+            .then((res) => {
+                console.log('fetch1', res);
+                console.log(res.data);
+                // setData(res.data);
+                // setSelected(data[0]);
+            });
+    };
+
+    const handleSelectClan = (clan: IClanInfo) => {
+        setSelected(clan);
+    };
+
+    const filteredClans = value.trim()
+        ? data.filter((cl) => {
+              if (cl === selected || cl.name.toLowerCase().includes(value.trim().toLowerCase()))
+                  return true;
+
+              return false;
+          })
+        : data;
+
+    useEffect(() => {
+        fetchData();
+        // fetchData1();
+    }, []);
+
+    if (loading || selected === null) {
+        return <h2 className={styles.loading}>Loading...</h2>;
     }
-  });
 
-  const fetchData1 = () => {
-    const localData = localStorage.getItem('signUp');
-    const parsedData = JSON.parse(localData!);
-    const memberId = parsedData.member_id;
-    getClansByMember(memberId,true)
-      .unwrap()
-      .then((res) => {
-        console.log('fetch1', res);
-        console.log(res.data);
-        // setData(res.data);
-        // setSelected(data[0]);
-      });
-  };
-
-  const handleSelectClan = (clan: IClanInfo) => {
-    setSelected(clan);
-  };
-
-  const filteredClans = value.trim()
-    ? data.filter((cl) => {
-        if (cl === selected || cl.name.toLowerCase().includes(value.trim().toLowerCase()))
-          return true;
-
-        return false;
-      })
-    : data;
-
-  useEffect(() => {
-    fetchData();
-    // fetchData1();
-  }, []);
-
-  if (loading || selected === null) {
-    return <h2 className={styles.loading}>Loading...</h2>;
-  }
-
-  return (
-    <div className={styles.root}>
-      {/* <div className={styles.table}>
+    return (
+        <div className={styles.root}>
+            {/* <div className={styles.table}>
         <Sidebar
           title="Clans"
           searchProps={{
@@ -149,8 +131,8 @@ const Clans: React.FC = () => {
           </Workspace>
         </Content>
       </div> */}
-    </div>
-  );
+        </div>
+    );
 };
 
 export default Clans;

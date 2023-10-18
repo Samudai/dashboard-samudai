@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import Select from 'react-select';
 import { IProviderList, providerValues } from '../utils/constants';
-import { GnosisChainValues, IChainList, ParcelChainValues } from '../utils/providerConstants';
+import { GnosisChainValues, IChainList } from '../utils/providerConstants';
 import { paymentsSelectStyles } from '../utils/selectStyles';
 import { currencyAdd } from '../utils/util';
 import { Auth, IMember, Member } from '@samudai_xyz/gateway-consumer-types';
@@ -53,14 +53,14 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
     const notificationsSocket = useTypedSelector(selectSocket);
     const [safeOwners, setSafeOwners] = useState<string[]>([]);
 
-    let safeParcel: IProviderList[] = [
+    const safeParcel: IProviderList[] = [
         {
             id: 0,
             name: 'Select Safe Address',
             chain_id: 0,
         },
     ];
-    let safeGnosis: IProviderList[] = [
+    const safeGnosis: IProviderList[] = [
         {
             id: 0,
             name: 'Select Safe Address',
@@ -128,7 +128,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
     const fun2 = async () => {
         if (search.length < 3) return;
         try {
-            const res2 = await searchMember(!!search ? `${search}` : '').unwrap();
+            const res2 = await searchMember(search ? `${search}` : '').unwrap();
             setMemberData(res2?.data || ([] as Member[]));
         } catch (err) {
             toast('Failure', 5000, 'Error in fetching discovery data', '')();
@@ -151,7 +151,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
         setCurrency({} as IPaymentCurrency);
         setCurrencyList([] as IPaymentCurrency[]);
         let value;
-        let currencyVal: IPaymentCurrency[] = [];
+        const currencyVal: IPaymentCurrency[] = [];
         try {
             if (provider.name === 'gnosis') {
                 if (!!providerEth && !!safeGnosisData.chain_id) {
@@ -163,7 +163,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                     if (res.length > 0) {
                         res.forEach((item: GnosisTypes.SafeBalanceUsdResponse, id: number) => {
                             currencyVal.push({
-                                currency: !!item.token
+                                currency: item.token
                                     ? item.token.name
                                     : safeGnosisData.chain_id === 1 || safeGnosisData.chain_id === 5
                                     ? 'ETH'
@@ -175,13 +175,13 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                                       )
                                     : ethers.utils.formatEther(item.balance),
                                 token_address: item.tokenAddress,
-                                name: !!item.token
+                                name: item.token
                                     ? item.token.name
                                     : safeGnosisData.chain_id === 1 || safeGnosisData.chain_id === 5
                                     ? 'ETH'
                                     : 'MATIC',
-                                decimal: !!item.token ? item.token.decimals : 0,
-                                logo_uri: !!item.token ? item.token.logoUri : '',
+                                decimal: item.token ? item.token.decimals : 0,
+                                logo_uri: item.token ? item.token.logoUri : '',
                             });
                         });
 
@@ -191,7 +191,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                 }
                 console.log(currencyVal);
             } else if (provider.name === 'parcel') {
-                if (!!safeParcelData.chain_id) {
+                if (safeParcelData.chain_id) {
                     setCurrency({} as IPaymentCurrency);
                     setCurrencyList([] as IPaymentCurrency[]);
                     const auth: Auth = await parcelSign(providerEth!);
@@ -210,7 +210,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                                 res.data?.balances.forEach(
                                     (item: GnosisTypes.SafeBalanceUsdResponse) => {
                                         currencyVal.push({
-                                            currency: !!item.token
+                                            currency: item.token
                                                 ? item.token.name
                                                 : safeParcelData.chain_id === 1 ||
                                                   safeParcelData.chain_id === 5
@@ -223,14 +223,14 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                                                   )
                                                 : ethers.utils.formatEther(item.balance),
                                             token_address: item.tokenAddress,
-                                            name: !!item.token
+                                            name: item.token
                                                 ? item.token.name
                                                 : safeParcelData.chain_id === 1 ||
                                                   safeParcelData.chain_id === 5
                                                 ? 'ETH'
                                                 : 'MATIC',
-                                            decimal: !!item.token ? item.token.decimals : 0,
-                                            logo_uri: !!item.token ? item.token.logoUri : '',
+                                            decimal: item.token ? item.token.decimals : 0,
+                                            logo_uri: item.token ? item.token.logoUri : '',
                                         });
                                     }
                                 );
@@ -244,7 +244,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                 setCurrency({} as IPaymentCurrency);
                 setCurrencyList([] as IPaymentCurrency[]);
                 const tokenBalance = new UserTokenBalance();
-                let chainId: number = await providerEth!
+                const chainId: number = await providerEth!
                     .getNetwork()
                     .then((network) => network.chainId);
                 setChainId(chainId);
@@ -339,7 +339,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
             return toast('Failure', 5000, 'Insufficient Balance', '')();
         }
         if (provider.name === 'gnosis') {
-            if (!!providerEth) {
+            if (providerEth) {
                 const connectedWallet = await providerEth.getSigner().getAddress();
                 if (!safeOwners.includes(connectedWallet)) {
                     toast(
@@ -353,13 +353,13 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
             }
         }
         try {
-            let chainId: number = await providerEth!
+            const chainId: number = await providerEth!
                 .getNetwork()
                 .then((network: any) => network.chainId);
             let transaction_hash: GnosisTypes.SafeTransactionResponse | GnosisTypes.ErrorResponse =
                 {} as GnosisTypes.SafeTransactionResponse;
             let proposalId = '';
-            let hash = '';
+            const hash = '';
 
             if (!!address && !!bounty) {
                 if (provider.name === 'gnosis') {

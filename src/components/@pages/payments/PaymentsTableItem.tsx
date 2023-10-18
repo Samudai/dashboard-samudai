@@ -1,32 +1,26 @@
 import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { updateActivity } from '../../../utils/activity/updateActivity';
 import { getMemberId, getMemberIdfromAddress } from '../../../utils/utils';
-import { IProviderList, goToURL } from './utils/constants';
+import { goToURL } from './utils/constants';
 import { Auth, NotificationsEnums, PaymentEnums } from '@samudai_xyz/gateway-consumer-types';
-import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types/';
-import { Gnosis, GnosisFetch, GnosisTypes } from '@samudai_xyz/web3-sdk';
+import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
 import { ethers } from 'ethers';
 import { selectAccount, selectProvider } from 'store/features/common/slice';
 import { useCompleteJobPayoutMutation } from 'store/services/jobs/totalJobs';
-import { daoPaymentObject } from 'store/services/payments/model';
 import {
     useAddPaymentsMutation,
     useUpdatePaymentStatusMutation,
 } from 'store/services/payments/payments';
 import { useCompleteProjectPayoutMutation } from 'store/services/projects/totalProjects';
 import { useTypedSelector } from 'hooks/useStore';
-import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import LinkIcon from 'ui/SVG/LinkIcon';
 import VerifyIcon from 'ui/SVG/VerifyIcon';
-import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import sendNotification from 'utils/notification/sendNotification';
 import { parcelSign } from 'utils/parcelUtils';
 import { toast } from 'utils/toast';
-import { IPayment } from 'utils/types/Payments';
 
 interface ownProps {
     upcoming?: boolean;
@@ -48,7 +42,9 @@ const PaymentsTableItem: React.FC<ownProps> = ({
     payIds,
 }) => {
     const objDate = data.executionDate ? dayjs(data.executionDate) : dayjs(data.submissionDate);
-    const awaitPaymentDate = awaitingData?.created_at ? dayjs(awaitingData.created_at) : dayjs(Date().toString());
+    const awaitPaymentDate = awaitingData?.created_at
+        ? dayjs(awaitingData.created_at)
+        : dayjs(Date().toString());
     const [sdkVal, setSdkVal] = useState<Gnosis | null>(null);
     const [approvers, setApprovers] = useState<number>(0);
     const [confirmationReq, setConfirmationReq] = useState<number>(0);
@@ -196,7 +192,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({
 
     const handleInitiate = async () => {
         if (awaitingData?.provider?.provider_type === 'gnosis') {
-            if (!!providerEth) {
+            if (providerEth) {
                 const connectedWallet = await providerEth.getSigner().getAddress();
                 if (!awaitSafeOwners.includes(connectedWallet)) {
                     toast(
@@ -210,13 +206,13 @@ const PaymentsTableItem: React.FC<ownProps> = ({
             }
         }
         try {
-            let chainId: number = await providerEth!
+            const chainId: number = await providerEth!
                 .getNetwork()
                 .then((network: any) => network.chainId);
             let transaction_hash: GnosisTypes.SafeTransactionResponse | GnosisTypes.ErrorResponse =
                 {} as GnosisTypes.SafeTransactionResponse;
             let proposalId = '';
-            let hash = '';
+            const hash = '';
 
             if (awaitingData?.provider?.provider_type === 'gnosis') {
                 if (chainId === awaitingData.provider.chain_id) {
@@ -229,11 +225,11 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                         account!,
                         awaitingData?.payout_currency.token_address
                     )) as GnosisTypes.SafeTransactionResponse;
-                } else {
+                } else if (awaitingData?.provider?.chain_id) {
                     await window.ethereum!.request({
                         method: 'wallet_switchEthereumChain',
                         params: [
-                            { chainId: ethers.utils.hexValue(awaitingData?.provider?.chain_id!) },
+                            { chainId: ethers.utils.hexValue(awaitingData.provider.chain_id) },
                         ],
                     });
                     return;
@@ -314,7 +310,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                     initiated_at: date,
                     created_by: member_id,
                     status: awaitingData?.provider?.provider_type === 'wallet' ? 'paid' : 'pending',
-                    chain_id: awaitingData?.provider?.chain_id!,
+                    chain_id: awaitingData?.provider?.chain_id,
                     payout_id: awaitingData?.payout_id,
                     link_type: awaitingData?.link_type,
                     job_id: awaitingData?.link_type === 'task' ? awaitingData?.job_id : '',
@@ -334,7 +330,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                         origin: '/payments',
                         by: NotificationsEnums.NotificationCreatedby.MEMBER,
                         metadata: {
-                            id: res.data?.data?.payment_id!,
+                            id: res.data?.data?.payment_id,
                             // id: paymentMock.payment_id,
                         },
                         type: NotificationsEnums.SocketEventsToServicePayment
@@ -352,9 +348,9 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                             redirect_link: `/${daoid!}/payments`,
                             // id: paymentMock.payment_id,
                         },
-                        type: NotificationsEnums.SocketEventsToServicePayment.PAYMENT_CREATED_TO_CONTRIBUTOR_NOTIFICATION,
-                     });
-
+                        type: NotificationsEnums.SocketEventsToServicePayment
+                            .PAYMENT_CREATED_TO_CONTRIBUTOR_NOTIFICATION,
+                    });
 
                     toast('Success', 3000, 'Payment initiated successfully', '')();
                 });
@@ -372,7 +368,8 @@ const PaymentsTableItem: React.FC<ownProps> = ({
             setAmount(data.amountDetails.amount);
             const sdk = new Gnosis(providerEth!, data.chainId);
             setSdkVal(sdk);
-            sdk?.isTransactionExecutable(data.safeTxHash, data.safeAddress)
+            sdk
+                ?.isTransactionExecutable(data.safeTxHash, data.safeAddress)
                 .then((res) => {
                     const { isConfirmation, isOwner, isExecutable } =
                         res as GnosisTypes.SafeExecutionStatus;
@@ -394,7 +391,8 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                     //error toast
                     // toast('Failure', 5000, 'Something went wrong', 'error')();
                 });
-            sdk?.getTransactionDetails(data.safeTxHash)
+            sdk
+                ?.getTransactionDetails(data.safeTxHash)
                 .then((res) => {
                     const val = res as GnosisTypes.TransactionDetails;
                     const {
@@ -444,10 +442,14 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                 <div className="payments-table__col payments-table__col_date">
                     <p className="payments-table__date">
                         <span className="payments-table__date-date">
-                            {awaiting ? awaitPaymentDate.format('MMM D, YYYY') || '' : objDate.format('MMM D, YYYY') || ''}
+                            {awaiting
+                                ? awaitPaymentDate.format('MMM D, YYYY') || ''
+                                : objDate.format('MMM D, YYYY') || ''}
                         </span>
                         <span className="payments-table__date-time">
-                            {awaiting ? awaitPaymentDate.format('HH:mm A') || '' : objDate.format('HH:mm A') || ''}
+                            {awaiting
+                                ? awaitPaymentDate.format('HH:mm A') || ''
+                                : objDate.format('HH:mm A') || ''}
                         </span>
                     </p>
                 </div>
@@ -504,7 +506,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                     <div className={clsx('payments-table__status', `--${data.status}`)}>
                         <span
                             className="payments-table__status-label"
-                            style={{ cursor: pay === 'pay' || 'confirm' ? 'pointer' : '' }}
+                            style={{ cursor: pay === 'pay' || pay === 'confirm' ? 'pointer' : '' }}
                             onClick={data.status === 'pending' ? handlePayOnClick : () => {}}
                         >
                             {awaiting && awaitingData ? (

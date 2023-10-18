@@ -30,9 +30,9 @@ const Sidebar: React.FC = () => {
                         className={css.sidebar_logoBtn}
                         onClick={() => {
                             if (activeDao) {
-                                navigate(`/${activeDao}/dashboard/1`)
+                                navigate(`/${activeDao}/dashboard/1`);
                             } else {
-                                navigate(`/${getMemberId()}/profile`)
+                                navigate(`/${getMemberId()}/profile`);
                             }
                         }}
                         data-analytics-click="samudai_button"

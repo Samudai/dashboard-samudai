@@ -32,8 +32,9 @@ const Payments: React.FC = (props) => {
     const navigate = useNavigate();
     const member_id = getMemberId();
     const AccessList = useTypedSelector(selectAccessList);
-    const accessActiveDao = AccessList?.[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO) ||
-     AccessList?.[daoid!]?.includes(AccessEnums.AccessType.MANAGE_PAYMENT);
+    const accessActiveDao =
+        AccessList?.[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO) ||
+        AccessList?.[daoid!]?.includes(AccessEnums.AccessType.MANAGE_PAYMENT);
     const [addPaymentTrigger, { isLoading }] = useAddPaymentsMutation();
     const { data: chainList, isSuccess: isChainListSuccess } = useGetChainListQuery();
     const addPayment = usePopup();
@@ -72,10 +73,11 @@ const Payments: React.FC = (props) => {
                     origin: '/payments',
                     by: NotificationsEnums.NotificationCreatedby.MEMBER,
                     metadata: {
-                        id: res.data?.data?.payment_id!,
+                        id: res.data?.data?.payment_id || '',
                         // id: paymentMock.payment_id,
                     },
-                    type: NotificationsEnums.SocketEventsToServicePayment.PAYMENT_CREATED_NOTIFICATION,
+                    type: NotificationsEnums.SocketEventsToServicePayment
+                        .PAYMENT_CREATED_NOTIFICATION,
                 });
 
                 sendNotification({
@@ -89,7 +91,8 @@ const Payments: React.FC = (props) => {
                         redirect_link: `/${daoid!}/payments`,
                         // id: paymentMock.payment_id,
                     },
-                    type: NotificationsEnums.SocketEventsToServicePayment.PAYMENT_CREATED_TO_CONTRIBUTOR_NOTIFICATION,
+                    type: NotificationsEnums.SocketEventsToServicePayment
+                        .PAYMENT_CREATED_TO_CONTRIBUTOR_NOTIFICATION,
                 });
 
                 sendNotification({

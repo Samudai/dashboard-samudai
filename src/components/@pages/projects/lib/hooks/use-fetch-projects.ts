@@ -16,8 +16,7 @@ export const useFetchProjects = () => {
     const parsedData = !!localData && JSON.parse(localData);
     const member_id = !!parsedData && parsedData.member_id;
 
-    const [getProjects, { isLoading }] =
-        useGetProjectByMemberIdMutation();
+    const [getProjects, { isLoading }] = useGetProjectByMemberIdMutation();
 
     const fetchProjects = useCallback(async () => {
         const payload = {
@@ -37,7 +36,7 @@ export const useFetchProjects = () => {
             })
             .catch((err) => {
                 console.error(err);
-            })
+            });
     }, [daoid, roles]);
 
     useEffect(() => {

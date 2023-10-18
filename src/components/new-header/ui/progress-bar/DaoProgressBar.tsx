@@ -1,3 +1,4 @@
+import React from 'react';
 import { DaoProgressbar } from 'components/@pages/discovery-dao';
 import { useTypedSelector } from 'hooks/useStore';
 import daoCss from 'pages/discovery/dao/dao.module.scss';
@@ -6,15 +7,15 @@ import { selectActiveDao, selectDaoSubdomainClaimed } from 'store/features/commo
 import { PointAnimation } from 'ui/point-animation';
 
 interface DaoProgressBarProps {
-    daoProgress: number,
-    subdomainOnClick: () => void,
-    collaborationOnClick: () => void,
+    daoProgress: number;
+    subdomainOnClick: () => void;
+    collaborationOnClick: () => void;
 }
 
 export const DaoProgressBar: React.FC<DaoProgressBarProps> = ({
     daoProgress,
     subdomainOnClick,
-    collaborationOnClick
+    collaborationOnClick,
 }) => {
     const activeDao = useTypedSelector(selectActiveDao);
     const daoSubdomainClaimed = useTypedSelector(selectDaoSubdomainClaimed);
@@ -26,6 +27,7 @@ export const DaoProgressBar: React.FC<DaoProgressBarProps> = ({
                 progress={daoProgress}
                 steps={[
                     <div
+                        key="discord-connect"
                         className={daoCss.progress_item}
                         data-active={(daoProgress as any) === 0}
                     >
@@ -41,6 +43,7 @@ export const DaoProgressBar: React.FC<DaoProgressBarProps> = ({
                     </div>,
 
                     <div
+                        key="complete-profile"
                         className={daoCss.progress_item}
                         data-active={(daoProgress as any) === 1}
                     >
@@ -54,13 +57,9 @@ export const DaoProgressBar: React.FC<DaoProgressBarProps> = ({
 
                         <button
                             className={daoCss.progress_text}
-                            onClick={() =>
-                                navigate(`/${activeDao}/settings/dao`)
-                            }
+                            onClick={() => navigate(`/${activeDao}/settings/dao`)}
                             disabled={(daoProgress as any) !== 1}
-                            style={
-                                (daoProgress as any) !== 1 ? { cursor: 'default' } : {}
-                            }
+                            style={(daoProgress as any) !== 1 ? { cursor: 'default' } : {}}
                             data-analytics-click="complete_profile_button"
                         >
                             COMPLETE PROFILE
@@ -68,6 +67,7 @@ export const DaoProgressBar: React.FC<DaoProgressBarProps> = ({
                     </div>,
 
                     <div
+                        key="explore-dashboard"
                         className={daoCss.progress_item}
                         data-active={(daoProgress as any) === 2}
                     >
@@ -83,9 +83,7 @@ export const DaoProgressBar: React.FC<DaoProgressBarProps> = ({
                             className={daoCss.progress_text}
                             onClick={() => navigate(`/${activeDao}/dashboard/1`)}
                             disabled={(daoProgress as any) !== 2}
-                            style={
-                                (daoProgress as any) !== 2 ? { cursor: 'default' } : {}
-                            }
+                            style={(daoProgress as any) !== 2 ? { cursor: 'default' } : {}}
                             data-analytics-click="explore_workspace_button"
                         >
                             EXPLORE WORKSPACE
@@ -93,14 +91,13 @@ export const DaoProgressBar: React.FC<DaoProgressBarProps> = ({
                     </div>,
 
                     <div
+                        key="invite-member"
                         className={daoCss.progress_item}
                         data-active={(daoProgress as any) === 3}
                     >
                         <div className={daoCss.progress_icon}>
                             <div className={daoCss.progress_circle}>
-                                {daoProgress >= 4 && (
-                                    <img src="/img/icons/mark.png" alt="mark" />
-                                )}
+                                {daoProgress >= 4 && <img src="/img/icons/mark.png" alt="mark" />}
                                 {daoProgress < 4 && (
                                     <img src="/img/icons/lightning.png" alt="mark" />
                                 )}
@@ -111,9 +108,7 @@ export const DaoProgressBar: React.FC<DaoProgressBarProps> = ({
                             className={daoCss.progress_text}
                             onClick={() => {}}
                             disabled={(daoProgress as any) !== 3}
-                            style={
-                                (daoProgress as any) !== 3 ? { cursor: 'default' } : {}
-                            }
+                            style={(daoProgress as any) !== 3 ? { cursor: 'default' } : {}}
                         >
                             INVITE A FRIEND
                         </button>
@@ -121,9 +116,7 @@ export const DaoProgressBar: React.FC<DaoProgressBarProps> = ({
                             className={daoCss.progress_link}
                             onClick={subdomainOnClick}
                             disabled={(daoProgress as any) < 3}
-                            style={
-                                (daoProgress as any) < 3 ? { cursor: 'pointer' } : {}
-                            }
+                            style={(daoProgress as any) < 3 ? { cursor: 'pointer' } : {}}
                         >
                             Get your Subdomain
                             {!daoSubdomainClaimed && daoProgress >= 6 && (
@@ -133,6 +126,7 @@ export const DaoProgressBar: React.FC<DaoProgressBarProps> = ({
                     </div>,
 
                     <div
+                        key="create-project"
                         className={daoCss.progress_item}
                         data-active={(daoProgress as any) === 4}
                     >
@@ -148,15 +142,14 @@ export const DaoProgressBar: React.FC<DaoProgressBarProps> = ({
                             className={daoCss.progress_text}
                             onClick={() => navigate(`/${activeDao}/projects`)}
                             disabled={(daoProgress as any) !== 4}
-                            style={
-                                (daoProgress as any) !== 4 ? { cursor: 'default' } : {}
-                            }
+                            style={(daoProgress as any) !== 4 ? { cursor: 'default' } : {}}
                         >
                             LET'S CREATE A PROJECT
                         </button>
                     </div>,
 
                     <div
+                        key="explore-jobs"
                         className={daoCss.progress_item}
                         data-active={(daoProgress as any) === 5}
                     >
@@ -172,15 +165,14 @@ export const DaoProgressBar: React.FC<DaoProgressBarProps> = ({
                             className={daoCss.progress_text}
                             onClick={() => navigate(`/jobs/tasks`)}
                             disabled={(daoProgress as any) !== 5}
-                            style={
-                                (daoProgress as any) !== 5 ? { cursor: 'default' } : {}
-                            }
+                            style={(daoProgress as any) !== 5 ? { cursor: 'default' } : {}}
                         >
                             EXPLORE JOBS
                         </button>
                     </div>,
 
                     <div
+                        key="claim-collaboration"
                         className={daoCss.progress_item}
                         data-active={(daoProgress as any) === 6}
                     >
@@ -190,9 +182,7 @@ export const DaoProgressBar: React.FC<DaoProgressBarProps> = ({
                                     className={daoCss.progress_square}
                                     onClick={collaborationOnClick}
                                     disabled={!((daoProgress as any) === 6)}
-                                    style={
-                                        (daoProgress as any) < 6 ? { cursor: 'default' } : {}
-                                    }
+                                    style={(daoProgress as any) < 6 ? { cursor: 'default' } : {}}
                                 >
                                     <img src="/img/onboarding/collaboration-pass.png" alt="mark" />
                                 </button>
@@ -215,4 +205,4 @@ export const DaoProgressBar: React.FC<DaoProgressBarProps> = ({
             />
         </div>
     );
-}
+};

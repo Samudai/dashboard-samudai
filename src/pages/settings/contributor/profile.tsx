@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { MemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
-import clsx from 'clsx';
 import { selectTrialDashboard } from 'store/features/Onboarding/slice';
 import {
     changeContributorProgress,
@@ -23,20 +22,21 @@ import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
 import EditProfileSkills from 'components/@pages/profile/popups/EditProfileSkills';
 import PorfolioLinks, { FormDataLinksType } from 'components/@pages/profile/popups/PorfolioLinks';
 import ProfilePicture from 'components/@pages/profile/popups/ProfilePicture';
-import { ContributorTabs, SettingsProfileSkeleton } from 'components/@pages/settings';
+import { ContributorTabs } from 'components/@pages/settings';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import Select from 'ui/@form/Select/Select';
 import TextArea from 'ui/@form/TextArea/TextArea';
-import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import Switch from 'ui/Switch/Switch';
-import ShowIf from 'ui/show-if';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import css from 'scss/pages/settings-profile.module.scss';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
-import { useGetContributorDomainTagsQuery, useGetContributorSkillsQuery } from 'store/services/Discovery/Discovery';
+import {
+    useGetContributorDomainTagsQuery,
+    useGetContributorSkillsQuery,
+} from 'store/services/Discovery/Discovery';
 
 interface ProfileProps {}
 
@@ -75,8 +75,8 @@ const Profile: React.FC<ProfileProps> = (props) => {
     const [memberUpdate] = useUpdateMemberMutation();
     const [checkUserName] = useLazyCheckUserNameQuery();
     const [updateContributorProgress] = useUpdateContributorProgressMutation();
-    const {data: allSkills} = useGetContributorSkillsQuery();
-    const {data: allDomainTags} = useGetContributorDomainTagsQuery();
+    const { data: allSkills } = useGetContributorSkillsQuery();
+    const { data: allDomainTags } = useGetContributorDomainTagsQuery();
     const [isValid, setIsValid] = useState<boolean>(true);
     const [load, setLoad] = useState<boolean>(true);
     const [defaultUserName, setDefaultUserName] = useState<string>('');
@@ -213,14 +213,14 @@ const Profile: React.FC<ProfileProps> = (props) => {
         return values.some((value) => typeof value === 'string' && value.trim() !== '');
     };
 
-    console.log(formData.hourly_rate)
+    console.log(formData.hourly_rate);
 
     const handleSave = async () => {
         if (trialDashboard) {
             return discordModal.open();
         }
         if (!formData.name.trim()) return toast('Failure', 5000, 'Name is required', '')();
-        if (!!formData.name.trim()) {
+        if (formData.name.trim()) {
             const regex = new RegExp('^(?=.{2,20}$)[a-zA-Z]+(?: [a-zA-Z]+)?$');
             // if (!regex.test(formData.name.trim().toLowerCase()))
             //Will allow all unicode values
@@ -244,19 +244,19 @@ const Profile: React.FC<ProfileProps> = (props) => {
             setLoad(false);
             if (formData.avatar) {
                 const member_id = getMemberId();
-                let imageData = new FormData();
+                const imageData = new FormData();
                 imageData.append('file', formData.avatar!);
                 imageData.append('memberId', member_id);
-                imageData.append('typeOfProfilePicture', !!formData.NFT ? '1' : '0');
-                imageData.append('nftProfilePicture', !!formData.NFT ? formData.NFT : '');
+                imageData.append('typeOfProfilePicture', formData.NFT ? '1' : '0');
+                imageData.append('nftProfilePicture', formData.NFT ? formData.NFT : '');
                 uploadProfilePic(imageData)
                     .unwrap()
                     .then((res) => {
                         console.log(res);
-                        setPicUrl(!!res?.data ? res?.data : picUrl);
+                        setPicUrl(res?.data ? res?.data : picUrl);
                         dispatch(
                             changeProfilePicture({
-                                profilePicture: !!res?.data ? res?.data : picUrl,
+                                profilePicture: res?.data ? res?.data : picUrl,
                             })
                         );
                     })
@@ -282,7 +282,9 @@ const Profile: React.FC<ProfileProps> = (props) => {
                     ceramin_stream: data?.ceramic_stream || '',
                     present_role: formData?.present_role,
                     domain_tags_for_work: formData?.domain_tags_for_work,
-                    hourly_rate: !formData?.hourly_rate ? undefined : String(+formData?.hourly_rate),
+                    hourly_rate: !formData?.hourly_rate
+                        ? undefined
+                        : String(+formData?.hourly_rate),
                     currency: data?.currency || 'USDT',
                 },
                 socials: [
@@ -565,7 +567,9 @@ const Profile: React.FC<ProfileProps> = (props) => {
                             className={css.rate_input}
                             placeholder="Amount"
                             value={formData.hourly_rate || ''}
-                            onChange={(e) => setFormData({...formData, hourly_rate: e.target.value})}
+                            onChange={(e) =>
+                                setFormData({ ...formData, hourly_rate: e.target.value })
+                            }
                             data-analytics-click="amount_input"
                         />
                     </div>

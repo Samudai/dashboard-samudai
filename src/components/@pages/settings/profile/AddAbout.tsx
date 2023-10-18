@@ -2,7 +2,6 @@ import React from 'react';
 import { useParams } from 'react-router-dom';
 import { ActivityEnums, DAO } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
-import { setConstantValue } from 'typescript';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useUpdateDaoMutation } from 'store/services/Dao/dao';
 import store from 'store/store';
@@ -11,9 +10,6 @@ import { useTypedSelector } from 'hooks/useStore';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';
 import TextArea from 'ui/@form/TextArea/TextArea';
-import { Snapchat } from 'ui/SVG/socials';
-import { RequestType } from 'utils/activity/sendActivityUpdate';
-import { sendTrackingAnalytics } from 'utils/activity/sendTrackingAnalytics';
 import { updateActivity } from 'utils/activity/updateActivity';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
@@ -31,7 +27,7 @@ const AddAbout: React.FC<AddAboutProps> = ({ onCloseModal, daoData, setValue, va
     const [updateDao] = useUpdateDaoMutation();
     const { daoid } = useParams();
     const activeDao = useTypedSelector(selectActiveDao);
-    const [text, setText, _, clearText] = useInput<HTMLTextAreaElement>(!!value ? value : '');
+    const [text, setText, _, clearText] = useInput<HTMLTextAreaElement>(value ? value : '');
 
     const handleSubmit = () => {
         if (!text) {

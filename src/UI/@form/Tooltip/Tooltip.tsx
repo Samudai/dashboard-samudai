@@ -6,11 +6,11 @@ export enum Position {
     TOP = 'top',
     BOTTOM = 'bottom',
     LEFT = 'left',
-    RIGHT = 'right'
+    RIGHT = 'right',
 }
 
 interface TooltipProps {
-    position?: Position,
+    position?: Position;
     content: string;
     children: React.ReactNode;
 }
@@ -18,7 +18,7 @@ interface TooltipProps {
 const Tooltip: React.FC<TooltipProps> = ({ position = Position.BOTTOM, content, children }) => {
     const [tooltipShow, setTooltipShow] = useState(false);
     const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
-    
+
     const ref = useRef<HTMLDivElement>(null);
     const childrenRef = useRef<HTMLDivElement>(null);
 
@@ -30,27 +30,27 @@ const Tooltip: React.FC<TooltipProps> = ({ position = Position.BOTTOM, content, 
             const getStyle = () => {
                 switch (position) {
                     case Position.BOTTOM:
-                        return ({
+                        return {
                             y: coords.top + element.offsetHeight,
                             x: coords.left + element.offsetWidth / 2,
-                        });
+                        };
                     case Position.TOP:
-                        return ({
+                        return {
                             y: coords.top,
                             x: coords.left + element.offsetWidth / 2,
-                        });
+                        };
                     case Position.LEFT:
-                        return ({
+                        return {
                             y: coords.top + element.offsetHeight / 2,
                             x: coords.left,
-                        });
+                        };
                     case Position.RIGHT:
-                        return ({
+                        return {
                             y: coords.top + element.offsetHeight / 2,
                             x: coords.left + element.offsetWidth,
-                        });
+                        };
                 }
-            }
+            };
 
             setTooltipPos(getStyle());
             setTooltipShow(true);
@@ -71,7 +71,6 @@ const Tooltip: React.FC<TooltipProps> = ({ position = Position.BOTTOM, content, 
         setTooltipShow(false);
     };
 
-
     useEffect(() => {
         const element = ref.current;
 
@@ -82,60 +81,58 @@ const Tooltip: React.FC<TooltipProps> = ({ position = Position.BOTTOM, content, 
             const getStyle = () => {
                 switch (position) {
                     case Position.BOTTOM:
-                        return ({
+                        return {
                             top: tooltipPos.y + offset + 'px',
-                            left: tooltipPos.x - (coords.width / 2) + 'px',
-                        });
+                            left: tooltipPos.x - coords.width / 2 + 'px',
+                        };
                     case Position.TOP:
-                        return ({
-                            top: tooltipPos.y - (coords.height) - offset + 'px',
-                            left: tooltipPos.x - (coords.width / 2) + 'px',
-                        });
+                        return {
+                            top: tooltipPos.y - coords.height - offset + 'px',
+                            left: tooltipPos.x - coords.width / 2 + 'px',
+                        };
                     case Position.LEFT:
-                        return ({
-                            top: tooltipPos.y - (coords.height / 2) + 'px',
-                            left: tooltipPos.x - (coords.width) - offset + 'px',
-                        });
+                        return {
+                            top: tooltipPos.y - coords.height / 2 + 'px',
+                            left: tooltipPos.x - coords.width - offset + 'px',
+                        };
                     case Position.RIGHT:
-                        return ({
-                            top: tooltipPos.y - (coords.height / 2) + 'px',
+                        return {
+                            top: tooltipPos.y - coords.height / 2 + 'px',
                             left: tooltipPos.x + offset + 'px',
-                        });
+                        };
                 }
-            }
+            };
 
             Object.assign(element.style, getStyle());
         }
     }, [tooltipPos]);
 
-  return (
-    <>
-        <div
-            ref={childrenRef}
-            onMouseEnter={handleMouseEnter}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-        >
-            {children}
-        </div>
-        <CSSTransition
-            in={tooltipShow}
-            timeout={200}
-            classNames="mc-tooltip"
-            unmountOnExit
-            mountOnEnter
+    return (
+        <>
+            <div
+                ref={childrenRef}
+                onMouseEnter={handleMouseEnter}
+                onMouseMove={handleMouseMove}
+                onMouseLeave={handleMouseLeave}
             >
-            <div className={styles.root} ref={ref}>
-                {/* <div className={styles.icon}>
+                {children}
+            </div>
+            <CSSTransition
+                in={tooltipShow}
+                timeout={200}
+                classNames="mc-tooltip"
+                unmountOnExit
+                mountOnEnter
+            >
+                <div className={styles.root} ref={ref}>
+                    {/* <div className={styles.icon}>
                 <img src="/img/icons/user-laptop.png" alt="icon" />
                 </div> */}
-                <div className={styles.content}>
-                    {content}
+                    <div className={styles.content}>{content}</div>
                 </div>
-            </div>
-        </CSSTransition>
-    </>
-  );
+            </CSSTransition>
+        </>
+    );
 };
 
 export default Tooltip;

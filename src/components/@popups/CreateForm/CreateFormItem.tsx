@@ -9,14 +9,11 @@ import {
     getFormDataDefault,
 } from './utils/createFormData';
 import { selectStyles } from 'root/constants/selectStyles';
-import { options } from 'components/@pages/team/extensions/teamChart';
 import CloseButton from 'ui/@buttons/Close/Close';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
-import FileInput from 'ui/@form/FileInput/FileInput';
 import Input from 'ui/@form/Input/Input';
 import Radio from 'ui/@form/Radio/Radio';
 import TextInput from 'ui/@form/TextInput/TextInput';
-import { File } from 'ui/Attachment';
 import AttachmentIcon from 'ui/SVG/AttachmentIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import UploadIcon from 'ui/SVG/UploadIcon';

@@ -23,4 +23,3 @@ export const TransactionsSkeleton: React.FC = (props) => (
         ))}
     </React.Fragment>
 );
-

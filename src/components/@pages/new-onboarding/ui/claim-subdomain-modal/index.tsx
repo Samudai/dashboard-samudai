@@ -1,7 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
-import { changeDaoSubdomainClaimed, changeMemberSubdomainClaimed, selectAccount, selectActiveDao, selectProvider } from 'store/features/common/slice';
+import {
+    changeDaoSubdomainClaimed,
+    changeMemberSubdomainClaimed,
+    selectAccount,
+    selectActiveDao,
+    selectProvider,
+} from 'store/features/common/slice';
 import {
     useClaimSubdomainDaoMutation,
     useLazyCheckSubdomainExistsQuery,
@@ -60,7 +66,7 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
         // getSafes();
         setSafes([]);
         const funGnosis = async () => {
-            let chainId: number = await providerEth!
+            const chainId: number = await providerEth!
                 .getNetwork()
                 .then((network) => network.chainId);
             setChainId(chainId);

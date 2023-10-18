@@ -1,14 +1,13 @@
 import React, { useMemo, useState } from 'react';
 import { useApplicants } from '../../libs/hooks';
 import { JobsSkills } from '../jobs-skills';
-import { OpportunityResponse ,Applicant, JobsEnums } from '@samudai_xyz/gateway-consumer-types';
-import { ProfileDaoItem, ProfileSocials } from 'components/@pages/new-profile';
+import { OpportunityResponse, Applicant, JobsEnums } from '@samudai_xyz/gateway-consumer-types';
+import { ProfileDaoItem } from 'components/@pages/new-profile';
 import Popup from 'components/@popups/components/Popup/Popup';
 import { deserialize } from 'components/editor';
 import Button from 'ui/@buttons/Button/Button';
 import CloseButton from 'ui/@buttons/Close/Close';
 import TextArea from 'ui/@form/TextArea/TextArea';
-import { Discord, Dribbble, LinkedIn, Website2 } from 'ui/SVG/socials';
 import { getRawText } from 'utils/utils';
 import { ChatIcon } from '../icons';
 import css from './jobs-profile-modal.module.scss';
@@ -30,7 +29,7 @@ export const JobsProfileModal: React.FC<JobsProfileModalProps> = ({
     const [btnLoading, setBtnLoading] = useState(false);
 
     const { acceptApplicant, rejectApplicant } = useApplicants();
-    const navigate = useNavigate()
+    const navigate = useNavigate();
 
     const member = data?.member_details;
 
@@ -78,7 +77,10 @@ export const JobsProfileModal: React.FC<JobsProfileModalProps> = ({
             </div>
 
             <div className={css.user}>
-                <div className={css.user_img} onClick={() => navigate(`/${member?.member_id}/profile`)}>
+                <div
+                    className={css.user_img}
+                    onClick={() => navigate(`/${member?.member_id}/profile`)}
+                >
                     <img
                         src={member?.profile_picture || '/img/icons/user-4.png'}
                         alt="user"
@@ -87,7 +89,12 @@ export const JobsProfileModal: React.FC<JobsProfileModalProps> = ({
                 </div>
 
                 <div className={css.user_content}>
-                    <h3 className={css.user_name} onClick={() => navigate(`/${member?.member_id}/profile`)}>{member?.name}</h3>
+                    <h3
+                        className={css.user_name}
+                        onClick={() => navigate(`/${member?.member_id}/profile`)}
+                    >
+                        {member?.name}
+                    </h3>
                     <p className={css.user_position}>{member?.present_role}</p>
                 </div>
 

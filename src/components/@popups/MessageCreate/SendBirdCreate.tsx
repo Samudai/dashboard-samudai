@@ -39,7 +39,7 @@ const SendBirdCreate: React.FC<SendBirdCreateProps> = ({ currChannel, onClose })
     const currMode = useTypedSelector(mode);
     const currMemberId = getMemberId();
 
-    const {createChannel, createUsers, getUser} = useSendBirdChat(currMemberId!);
+    const { createChannel, createUsers, getUser } = useSendBirdChat(currMemberId!);
 
     const sendRequest = async () => {
         try {
@@ -60,7 +60,7 @@ const SendBirdCreate: React.FC<SendBirdCreateProps> = ({ currChannel, onClose })
                 },
                 type: NotificationsEnums.SocketEventsToServiceChat.CHAT_REQUESTED_NOTIFICATION,
             });
-            onClose?.()
+            onClose?.();
         } catch (err: any) {
             toast('Failure', 5000, 'Error sending message', '')();
             console.log(err);
@@ -84,16 +84,20 @@ const SendBirdCreate: React.FC<SendBirdCreateProps> = ({ currChannel, onClose })
                     await sendRequest();
                     break;
                 } else {
-                    await new Promise(resolve => setTimeout(resolve, 1000));
+                    await new Promise((resolve) => setTimeout(resolve, 1000));
                     retries++;
                 }
             }
         } else await sendRequest();
-    }
+    };
 
     const createForm = (
         <>
-            <SearchMemberByName value={memberName} setValue={setMemberName} setMemberId={setMemberId} />
+            <SearchMemberByName
+                value={memberName}
+                setValue={setMemberName}
+                setMemberId={setMemberId}
+            />
             <>
                 <PopupSubtitle className={styles.subtitle} text="Message" />
                 <TextArea
@@ -130,7 +134,11 @@ const SendBirdCreate: React.FC<SendBirdCreateProps> = ({ currChannel, onClose })
     }
 
     return (
-        <Popup className={styles.root} onClose={onClose} dataParentId="create_message_request_modal">
+        <Popup
+            className={styles.root}
+            onClose={onClose}
+            dataParentId="create_message_request_modal"
+        >
             <PopupTitle
                 icon="/img/icons/line-star.png"
                 className={styles.mainTitle}
@@ -154,7 +162,11 @@ const SendBirdCreate: React.FC<SendBirdCreateProps> = ({ currChannel, onClose })
                     ))}
                 </TabNavigation>
             </div>
-            {currTab === TabsEnum.PERSONAL ? createForm : <SendBirdGroupForm onClose={onClose} currChannel={currChannel} />}
+            {currTab === TabsEnum.PERSONAL ? (
+                createForm
+            ) : (
+                <SendBirdGroupForm onClose={onClose} currChannel={currChannel} />
+            )}
         </Popup>
     );
 };

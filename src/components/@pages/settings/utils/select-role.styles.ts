@@ -18,7 +18,7 @@ export const selectRoleStyles: StylesConfig<any> = {
     placeholder: (base, props) => ({
         ...base,
         ...selectStyles.placeholder?.(base, props),
-        textTransform: 'capitalize'
+        textTransform: 'capitalize',
     }),
     multiValue: (base) => ({
         display: 'flex',

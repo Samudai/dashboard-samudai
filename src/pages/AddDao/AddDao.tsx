@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { CSSTransition, SwitchTransition } from 'react-transition-group';
 import { SignUpModals, SignUpState } from '../sign-up/types';
 import axios from 'axios';
@@ -94,7 +93,11 @@ const AddDao: React.FC = () => {
 
     return !load ? (
         <>
-            <div className="sign-up" style={{ minHeight: '80vh' }} data-analytics-page="add_new_dao">
+            <div
+                className="sign-up"
+                style={{ minHeight: '80vh' }}
+                data-analytics-page="add_new_dao"
+            >
                 <SwitchTransition mode="out-in">
                     <CSSTransition key={modal} classNames="modal" timeout={500}>
                         <div className="sign-up__modal">

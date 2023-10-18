@@ -22,8 +22,9 @@ const Forum = () => {
     const { daoid } = useParams();
     const createModal = usePopup();
     const pinnedDiscussions = useTypedSelector(bookmarkedDiscussions);
-    const access =
-        useTypedSelector(selectAccessList)?.[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
+    const access = useTypedSelector(selectAccessList)?.[daoid!]?.includes(
+        AccessEnums.AccessType.MANAGE_DAO
+    );
 
     const getBookmarkedDiscussions = useMemo(() => {
         return items
@@ -43,7 +44,7 @@ const Forum = () => {
         if (tagList.length) {
             updateTags(tagList);
         }
-    },[tagList]);
+    }, [tagList]);
 
     const discussionItems = useMemo(() => filterDiscussions(items), [items, filterDiscussions]);
 
@@ -86,9 +87,7 @@ const Forum = () => {
                     )}
                 </div>
             </Head>
-            {loaded && (
-                <Loader />
-            )}
+            {loaded && <Loader />}
             {/* {!loaded && !items.length && (
                 <img src="/img/loader.png" alt="loader" className={css.forum_logo} />
             )} */}
@@ -98,30 +97,29 @@ const Forum = () => {
                         <ul className={css.forum_attached}>{getBookmarkedDiscussions}</ul>
 
                         <ul className={css.forum_list}>
-                            {discussionItems.length > 0 && discussionItems.map((post) => (
-                                <li
-                                    className={css.forum_post}
-                                    key={post.discussion_id}
-                                    data-analytics-click={'forum_item_' + post.discussion_id}
-                                >
-                                    <ForumPost data={post} />
-                                </li>
-                            ))}
+                            {discussionItems.length > 0 &&
+                                discussionItems.map((post) => (
+                                    <li
+                                        className={css.forum_post}
+                                        key={post.discussion_id}
+                                        data-analytics-click={'forum_item_' + post.discussion_id}
+                                    >
+                                        <ForumPost data={post} />
+                                    </li>
+                                ))}
 
                             {discussionItems.length === 0 && (
                                 <div className={css.empty}>
-                                    <img 
-                                        src="/img/forum.svg" 
-                                        alt="forum" 
-                                        className={css.empty_img} 
+                                    <img
+                                        src="/img/forum.svg"
+                                        alt="forum"
+                                        className={css.empty_img}
                                     />
 
-                                    <p className={css.empty_text}>
-                                        All your forums come here.
-                                    </p>
+                                    <p className={css.empty_text}>All your forums come here.</p>
 
                                     {access && (
-                                        <Button 
+                                        <Button
                                             className={css.empty_createBtn}
                                             color="orange-outlined"
                                         >

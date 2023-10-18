@@ -1,4 +1,3 @@
-import React from 'react';
 import { DragDropContext, Draggable, Droppable, OnDragEndResponder } from 'react-beautiful-dnd';
 import clsx from 'clsx';
 import { RequiredFields, SortByStatus } from 'components/@pages/projects/lib';
@@ -39,9 +38,14 @@ export function Board<T extends RequiredFields>({
                                 >
                                     {group.items.map((item, index) => (
                                         <Draggable
-                                            key={item.task_id || item.subtask_id || item.response_id}
+                                            key={
+                                                item.task_id || item.subtask_id || item.response_id
+                                            }
                                             draggableId={
-                                                item.task_id || item.subtask_id || item.response_id || index.toString()
+                                                item.task_id ||
+                                                item.subtask_id ||
+                                                item.response_id ||
+                                                index.toString()
                                             }
                                             index={index}
                                         >

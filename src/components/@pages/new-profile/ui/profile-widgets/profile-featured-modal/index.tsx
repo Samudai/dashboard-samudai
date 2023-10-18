@@ -63,15 +63,8 @@ export const ProfileFeaturedModal: React.FC<ProfileFeaturedModalProps> = ({
     };
 
     return (
-        <Popup 
-            className={css.root}
-            dataParentId="add_projects_modal"
-            onClose={onClose}
-        >
-            <PopupTitle 
-                icon="/img/icons/setup.png" 
-                title="Featured Projects" 
-            />
+        <Popup className={css.root} dataParentId="add_projects_modal" onClose={onClose}>
+            <PopupTitle icon="/img/icons/setup.png" title="Featured Projects" />
 
             <div className={css.spacer} />
 

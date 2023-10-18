@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { DropResult } from 'react-beautiful-dnd';
 import { useParams } from 'react-router-dom';
 import { SubtasksBoard } from '../subtasks-board';
@@ -28,7 +28,6 @@ import { ProjectsTaskDetails } from 'components/@pages/projects/ui/projects-task
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import { useCreateTask } from 'components/tasks-board/lib/hooks';
 import { WithSubtasks, useSubtaskState } from 'components/tasks-board/providers/withSubtasks';
-import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import { Assignees } from '../assignees';
@@ -61,7 +60,7 @@ function TasksBoardWrapper({
     onUpdate,
     option,
     onChangeOption,
-    onDelete
+    onDelete,
 }: TasksBoardProps) {
     const [taskData, setTaskData] = useState(items);
 
@@ -87,11 +86,7 @@ function TasksBoardWrapper({
         [daoid, project]
     );
 
-    const taskAccess = useMemo(
-        () =>
-            project.poc_member_id === memberId,
-        [daoid, project]
-    );
+    const taskAccess = useMemo(() => project.poc_member_id === memberId, [daoid, project]);
 
     const contributorAccess = project.contributors?.includes(memberId);
 
@@ -128,11 +123,11 @@ function TasksBoardWrapper({
         let destinationCol: TaskResponse[] = [];
 
         for (let i = 0; i < renderItems.length; i++) {
-            let { data } = renderItems[i];
+            const { data } = renderItems[i];
 
             if (i !== groupIndex) continue;
 
-            for (let col of data) {
+            for (const col of data) {
                 if (col.column.column_id.toString() === destination.droppableId) {
                     destinationCol = col.items;
                 }
@@ -144,16 +139,14 @@ function TasksBoardWrapper({
 
         if (!sourceItem || !destinationCol) return;
 
-        if (
-            (+destination.droppableId === lastColumnId && !!sourceItem.subtasks?.length)
-        ) {
+        if (+destination.droppableId === lastColumnId && !!sourceItem.subtasks?.length) {
             if (sourceItem.completed_subtask_count !== sourceItem.subtasks.length) {
                 return toast('Failure', 3000, `Please complete all subtasks for this task`, '')();
             }
         }
 
-        let prevItem = destinationCol[destination.index - 1];
-        let nextItem = destinationCol[destination.index];
+        const prevItem = destinationCol[destination.index - 1];
+        const nextItem = destinationCol[destination.index];
 
         let position = sourceItem.position;
 
@@ -175,7 +168,12 @@ function TasksBoardWrapper({
         );
     };
 
-    const handleCreateTask = (title: string, columnId: number, department?: string, contributor?: IMember) => {
+    const handleCreateTask = (
+        title: string,
+        columnId: number,
+        department?: string,
+        contributor?: IMember
+    ) => {
         const currTasks = taskData
             .filter((task) => task.col === columnId)
             .sort((task1, task2) => task1.position - task2.position);
@@ -316,32 +314,56 @@ function TasksBoardWrapper({
                                                                 ? ['department']
                                                                 : ['department', 'person']
                                                         }
-                                                        deleteTask={adminAccess ? onDelete : undefined}
+                                                        deleteTask={
+                                                            adminAccess ? onDelete : undefined
+                                                        }
                                                     />
                                                 )}
                                                 renderCreator={
                                                     adminAccess || taskAccess
                                                         ? (columnId) => (
-                                                            <Creator
-                                                                columnId={columnId}
-                                                                onSubmit={async (title, column_id) => {
-                                                                    if (item.type === 'department') {
-                                                                        handleCreateTask(title, column_id, item.department)
-                                                                    } else if (item.type === 'contributor') {
-                                                                        handleCreateTask(title, column_id, undefined, item.contributor)
-                                                                    } else {
-                                                                        handleCreateTask(title, column_id)
-                                                                    }
-                                                                }}
-                                                                dataClickIds={{
-                                                                    createButton:
-                                                                        'task_card_create_button',
-                                                                    titleInput: 'task_card_title_input',
-                                                                    submitButton:
-                                                                        'task_card_create_submit',
-                                                                }}
-                                                            />
-                                                        ) : undefined
+                                                              <Creator
+                                                                  columnId={columnId}
+                                                                  onSubmit={async (
+                                                                      title,
+                                                                      column_id
+                                                                  ) => {
+                                                                      if (
+                                                                          item.type === 'department'
+                                                                      ) {
+                                                                          handleCreateTask(
+                                                                              title,
+                                                                              column_id,
+                                                                              item.department
+                                                                          );
+                                                                      } else if (
+                                                                          item.type ===
+                                                                          'contributor'
+                                                                      ) {
+                                                                          handleCreateTask(
+                                                                              title,
+                                                                              column_id,
+                                                                              undefined,
+                                                                              item.contributor
+                                                                          );
+                                                                      } else {
+                                                                          handleCreateTask(
+                                                                              title,
+                                                                              column_id
+                                                                          );
+                                                                      }
+                                                                  }}
+                                                                  dataClickIds={{
+                                                                      createButton:
+                                                                          'task_card_create_button',
+                                                                      titleInput:
+                                                                          'task_card_title_input',
+                                                                      submitButton:
+                                                                          'task_card_create_submit',
+                                                                  }}
+                                                              />
+                                                          )
+                                                        : undefined
                                                 }
                                             />
                                         }
@@ -403,8 +425,12 @@ function TasksBoardWrapper({
                     <ProjectsPostJob
                         data={postJobState.payload!}
                         onClose={postJobState.close}
-                        opportunity={allOpportunities.find(item => item.task_id === postJobState.payload?.task_id)}
-                        bounty={allBounties.find(item => item.task_id === postJobState.payload?.task_id)}
+                        opportunity={allOpportunities.find(
+                            (item) => item.task_id === postJobState.payload?.task_id
+                        )}
+                        bounty={allBounties.find(
+                            (item) => item.task_id === postJobState.payload?.task_id
+                        )}
                     />
                 }
             />

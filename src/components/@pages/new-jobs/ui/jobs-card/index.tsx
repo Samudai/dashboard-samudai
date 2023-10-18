@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { JobsCardPayout } from '../jobs-card-payout';
 import { JobsTags } from '../jobs-tags';
-import { AccessEnums, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { IMember } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { selectTrialDashboard } from 'store/features/Onboarding/slice';
@@ -17,9 +17,7 @@ import { getMemberId } from 'utils/utils';
 import { EditIcon, FolderIcon, SaveIcon, TrashIcon } from '../icons';
 import css from './jobs-card.module.scss';
 import { PayoutCurrency } from 'components/payout/types';
-import sendNotification from 'utils/notification/sendNotification';
 import { toast } from 'utils/toast';
-
 
 interface JobsCardProps {
     className?: string;
@@ -90,15 +88,15 @@ export const JobsCard: React.FC<JobsCardProps> = ({
     );
 
     const onClick = (ev: React.MouseEvent<HTMLDivElement>) => {
-        let target = ev.target as HTMLDivElement;
+        const target = ev.target as HTMLDivElement;
         if (!target.closest('button') && !target.closest('[data-prevent]')) {
             onView?.();
         }
     };
 
     useEffect(() => {
-        setSaved(isSaved)
-    }, [isSaved])
+        setSaved(isSaved);
+    }, [isSaved]);
 
     return (
         <div
@@ -190,7 +188,9 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                                     <span className={css.info_tokens_val}>{payout[0].value}</span>
                                 )} */}
                             </div>
-                            <p className={css.info_label}>{type === 'task' ? 'Per Contributor' : 'Payout'}</p>
+                            <p className={css.info_label}>
+                                {type === 'task' ? 'Per Contributor' : 'Payout'}
+                            </p>
                         </JobsCardPayout>
                     )}
                 </li>
@@ -202,7 +202,7 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                     className={css.big_button}
                     onClick={() => {
                         if (trialDashboard) discordModal.open();
-                        else if(!contributorProgress.complete_profile){
+                        else if (!contributorProgress.complete_profile) {
                             // sendNotification({
                             //     to: [memberId],
                             //     for: NotificationsEnums.NotificationFor.MEMBER,
@@ -215,9 +215,13 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                             //     },
                             //     type: NotificationsEnums.SocketEventsToServiceContributorProfile.CONTRIBUTOR_COMPlETE_PROFILE_TO_APPLY_JOB,
                             // });
-                            toast('Attention', 3000, 'Please complete your profile to apply for the jobs.', '')();
-                        }
-                        else onApply();
+                            toast(
+                                'Attention',
+                                3000,
+                                'Please complete your profile to apply for the jobs.',
+                                ''
+                            )();
+                        } else onApply();
                     }}
                     data-analytics-click="apply_button"
                 >
@@ -294,7 +298,7 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                                 if (trialDashboard) discordModal.open();
                                 else {
                                     settings.onUnsave?.().then(() => setSaved(false));
-                                };
+                                }
                                 e.stopPropagation();
                             }}
                         >
@@ -309,7 +313,7 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                                 if (trialDashboard) discordModal.open();
                                 else {
                                     settings.onSave?.().then(() => setSaved(true));
-                                };
+                                }
                                 e.stopPropagation();
                             }}
                         >

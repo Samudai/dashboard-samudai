@@ -4,15 +4,12 @@ import SwiperCore, { SwiperOptions } from 'swiper';
 import Button from 'ui/@buttons/Button/Button';
 import css from './dao-collaborations.module.scss';
 import Sprite from 'components/sprite';
-import useLoading from 'hooks/use-loading';
 import { Skeleton } from 'components/new-skeleton';
 import { useNavigate } from 'react-router-dom';
 import useFetchDao from 'components/@pages/new-discovery/lib/hooks/use-fetch-dao';
 import { getAbbr } from 'utils/getAbbr';
 
-interface DaoCollaborationsProps {
-
-}
+interface DaoCollaborationsProps {}
 
 export const DaoCollaborations: React.FC<DaoCollaborationsProps> = (props) => {
     const [swiperCore, setSwiperCore] = useState<SwiperCore>();
@@ -27,20 +24,20 @@ export const DaoCollaborations: React.FC<DaoCollaborationsProps> = (props) => {
     };
 
     const nameAbbr = (name: string) => {
-        return getAbbr(name, {separator: '_'})
-    }
+        return getAbbr(name, { separator: '_' });
+    };
 
-    if(loading) {
+    if (loading) {
         return (
             <div className={css.clb}>
-                <Skeleton 
+                <Skeleton
                     styles={{
                         height: 92,
-                        borderRadius: 16
+                        borderRadius: 16,
                     }}
                 />
             </div>
-        )
+        );
     }
 
     return (
@@ -49,14 +46,17 @@ export const DaoCollaborations: React.FC<DaoCollaborationsProps> = (props) => {
                 <h3 className={css.head_title}>Past Collaborations</h3>
                 {!!daoData?.collaborations.length && (
                     <div className={css.controls}>
-                        <button 
+                        <button
                             className={css.controls_btn}
                             onClick={() => swiperCore?.slidePrev()}
                         >
-                            <Sprite url="/img/sprite.svg#arrow-right"  style={{ transform: 'scaleX(-1)' }} />
+                            <Sprite
+                                url="/img/sprite.svg#arrow-right"
+                                style={{ transform: 'scaleX(-1)' }}
+                            />
                         </button>
 
-                        <button 
+                        <button
                             className={css.controls_btn}
                             onClick={() => swiperCore?.slideNext()}
                         >
@@ -69,17 +69,15 @@ export const DaoCollaborations: React.FC<DaoCollaborationsProps> = (props) => {
             <div className={css.content}>
                 {!daoData?.collaborations.length && (
                     <div className={css.empty}>
-                        <img 
-                            className={css.empty_img} 
+                        <img
+                            className={css.empty_img}
                             src="/img/icons/handshake.svg"
                             alt="handshake"
                         />
 
                         <div className={css.empty_right}>
-                            <p className={css.empty_text}>
-                                No Collaborations yet.
-                            </p>
-                            <Button 
+                            <p className={css.empty_text}>No Collaborations yet.</p>
+                            <Button
                                 className={css.empty_btn}
                                 color="orange-outlined"
                                 onClick={() => navigate(`/discovery/dao`)}
@@ -92,17 +90,13 @@ export const DaoCollaborations: React.FC<DaoCollaborationsProps> = (props) => {
 
                 {!!daoData?.collaborations.length && (
                     <div className={css.collaborations}>
-                        <Swiper 
-                            {...swiperOptions} 
-                            onInit={setSwiperCore} 
-                            className={css.swiper}
-                        >
+                        <Swiper {...swiperOptions} onInit={setSwiperCore} className={css.swiper}>
                             {daoData?.collaborations?.map((item) => (
                                 <SwiperSlide className={css.swiper_slide} key={item.name}>
                                     <div className={css.item}>
                                         <div className={css.item_img}>
                                             {item?.profile_picture ? (
-                                                <img 
+                                                <img
                                                     src={item.profile_picture}
                                                     alt="logo"
                                                     className="img-cover"
@@ -122,4 +116,4 @@ export const DaoCollaborations: React.FC<DaoCollaborationsProps> = (props) => {
             </div>
         </div>
     );
-}
+};

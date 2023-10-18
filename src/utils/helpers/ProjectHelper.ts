@@ -3,80 +3,80 @@ import dayjs from 'dayjs';
 import { IProject, ITask, TaskStatus } from 'utils/types/Project';
 
 const createStatuses = (): Record<TaskStatus, number> => {
-  return {
-    [TaskStatus.NOT_STARTED]: 0,
-    [TaskStatus.IN_WORK]: 0,
-    [TaskStatus.REVIEW]: 0,
-    [TaskStatus.DONE]: 0,
-  };
+    return {
+        [TaskStatus.NOT_STARTED]: 0,
+        [TaskStatus.IN_WORK]: 0,
+        [TaskStatus.REVIEW]: 0,
+        [TaskStatus.DONE]: 0,
+    };
 };
 
 export class ProjectHelper {
-  /* 
+    /* 
     GETTERS
   */
-  static getStatistics(project: IProject) {
-    let status = createStatuses();
-    let tasksLength = project?.tasks?.length;
-    let hours = dayjs().diff(project.start_date, 'h');
-    let progress = 0;
+    static getStatistics(project: IProject) {
+        const status = createStatuses();
+        const tasksLength = project?.tasks?.length;
+        let hours = dayjs().diff(project.start_date, 'h');
+        let progress = 0;
 
-    for (let { status: s } of project.tasks) {
-      status[s]++;
-    }
-
-    hours = hours > 0 ? hours : 0;
-    progress = +((status.Done / tasksLength) * 100).toFixed(0);
-
-    return { status, tasksLength, hours, progress };
-  }
-
-  // Sort all tasks by status and count.
-  static countStatusAll(projects: IProject[]) {
-    const statuses = createStatuses();
-
-    for (let project of projects) {
-      for (let { status } of project.tasks) {
-        if (status in statuses) {
-          statuses[status]++;
+        for (const { status: s } of project.tasks) {
+            status[s]++;
         }
-      }
+
+        hours = hours > 0 ? hours : 0;
+        progress = +((status.Done / tasksLength) * 100).toFixed(0);
+
+        return { status, tasksLength, hours, progress };
     }
 
-    return statuses;
-  }
+    // Sort all tasks by status and count.
+    static countStatusAll(projects: IProject[]) {
+        const statuses = createStatuses();
 
-  // Concat all comments
-  static getCommentsAll(project: IProject) {
-    let comments: ITask['comments'] = [];
+        for (const project of projects) {
+            for (const { status } of project.tasks) {
+                if (status in statuses) {
+                    statuses[status]++;
+                }
+            }
+        }
 
-    for (let task of project.tasks) {
-      comments = [...comments, ...task.comments];
+        return statuses;
     }
 
-    return comments;
-  }
+    // Concat all comments
+    static getCommentsAll(project: IProject) {
+        let comments: ITask['comments'] = [];
 
-  // Concat all contributors
-  static getContributorsAll(project: IProject) {
-    let contributors: ITask['contributors'] = [];
+        for (const task of project.tasks) {
+            comments = [...comments, ...task.comments];
+        }
 
-    for (let task of project.tasks) {
-      contributors = [...contributors, ...task.contributors];
+        return comments;
     }
 
-    return contributors;
-  }
+    // Concat all contributors
+    static getContributorsAll(project: IProject) {
+        let contributors: ITask['contributors'] = [];
 
-  static countTasks(projects: IProject[]) {
-    return projects.reduce((len, project) => len + project.tasks.length, 0);
-  }
+        for (const task of project.tasks) {
+            contributors = [...contributors, ...task.contributors];
+        }
 
-  // Get all attachments
-  static getAttachmentsAll(project: ProjectResponse) {
-    return project?.tasks?.reduce(
-      (acc, task) => [...(acc || []), ...((task as any)?.files || [])],
-      [] as TaskResponse['files']
-    );
-  }
+        return contributors;
+    }
+
+    static countTasks(projects: IProject[]) {
+        return projects.reduce((len, project) => len + project.tasks.length, 0);
+    }
+
+    // Get all attachments
+    static getAttachmentsAll(project: ProjectResponse) {
+        return project?.tasks?.reduce(
+            (acc, task) => [...(acc || []), ...((task as any)?.files || [])],
+            [] as TaskResponse['files']
+        );
+    }
 }

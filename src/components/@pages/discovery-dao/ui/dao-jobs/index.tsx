@@ -13,27 +13,25 @@ import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import usePopup from 'hooks/usePopup';
 import clsx from 'clsx';
 
-interface DaoJobsProps {
-
-}
+interface DaoJobsProps {}
 
 export const DaoJobs: React.FC<DaoJobsProps> = (props) => {
     const { daoData, jobsList, jobsLoading, isMember } = useFetchDao();
     const navigate = useNavigate();
     const jobsModal = usePopup();
 
-    if(jobsLoading) {
+    if (jobsLoading) {
         return (
             <>
-                <Skeleton 
+                <Skeleton
                     styles={{
                         maxWidth: 155,
                         height: 33,
                         borderRadius: 5,
-                        marginBottom: 16,  
+                        marginBottom: 16,
                     }}
                 />
-                
+
                 <ul className={css.list}>
                     <li className={css.list_item}>
                         <DaoBlockSkeleton />
@@ -44,14 +42,17 @@ export const DaoJobs: React.FC<DaoJobsProps> = (props) => {
                     </li>
                 </ul>
             </>
-        )
+        );
     }
 
     return (
         <div className={css.root}>
             <div className={css.head}>
                 <h3 className={css.head_title}>Recent Jobs</h3>
-                <button className={css.head_link} onClick={() => jobsList.length && jobsModal.open()}>
+                <button
+                    className={css.head_link}
+                    onClick={() => jobsList.length && jobsModal.open()}
+                >
                     <Sprite url="/img/sprite.svg#arrow-send" />
                 </button>
             </div>
@@ -59,7 +60,7 @@ export const DaoJobs: React.FC<DaoJobsProps> = (props) => {
             <div className={css.content}>
                 {!jobsList.length && (
                     <div className={css.empty}>
-                        <img 
+                        <img
                             className={css.empty_img}
                             src="/img/icons/briefcase-account.svg"
                             alt="icon"
@@ -68,8 +69,8 @@ export const DaoJobs: React.FC<DaoJobsProps> = (props) => {
                             {daoData?.name} has no active jobs/bounties.
                         </p>
                         {isMember && (
-                            <Button 
-                                className={css.empty_btn} 
+                            <Button
+                                className={css.empty_btn}
                                 color="orange-outlined"
                                 onClick={() => navigate('/jobs/tasks')}
                             >
@@ -81,7 +82,7 @@ export const DaoJobs: React.FC<DaoJobsProps> = (props) => {
 
                 {!!jobsList.length && (
                     <ul className={css.list}>
-                        {jobsList.slice(0,2).map((item) => (
+                        {jobsList.slice(0, 2).map((item) => (
                             <li className={css.list_item} key={item.id}>
                                 <DaoJobsItem data={item} />
                             </li>
@@ -91,7 +92,11 @@ export const DaoJobs: React.FC<DaoJobsProps> = (props) => {
             </div>
             <PopupBox active={jobsModal.active} onClose={jobsModal.toggle}>
                 <Popup className={css.popup_root}>
-                    <PopupTitle className={css.popup_title} title='Recent Jobs' icon="/img/icons/magnifier.png" />
+                    <PopupTitle
+                        className={css.popup_title}
+                        title="Recent Jobs"
+                        icon="/img/icons/magnifier.png"
+                    />
                     <ul className={clsx(css.list, css.popup_list)}>
                         {jobsList.map((item) => (
                             <li className={css.list_item} key={item.id}>
@@ -103,4 +108,4 @@ export const DaoJobs: React.FC<DaoJobsProps> = (props) => {
             </PopupBox>
         </div>
     );
-}
+};

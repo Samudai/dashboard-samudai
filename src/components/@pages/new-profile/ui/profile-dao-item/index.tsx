@@ -1,14 +1,13 @@
-import { DaoTags } from 'components/@pages/new-discovery';
 import React from 'react';
 import { getAbbr } from 'utils/getAbbr';
 import css from './profile-dao-item.module.scss';
 import { DaoWorked } from '@samudai_xyz/gateway-consumer-types';
 
 interface ProfileDaoItemProps {
-    data: DaoWorked
+    data: DaoWorked;
 }
 
-export const ProfileDaoItem: React.FC<ProfileDaoItemProps> = ({data}) => {
+export const ProfileDaoItem: React.FC<ProfileDaoItemProps> = ({ data }) => {
     return (
         <div className={css.root}>
             <div className={css.row}>
@@ -24,4 +23,4 @@ export const ProfileDaoItem: React.FC<ProfileDaoItemProps> = ({data}) => {
             </div> */}
         </div>
     );
-}
+};

@@ -1,3 +1,3 @@
 export const openUrl = (url) => {
-  return url
-}
+    return url;
+};

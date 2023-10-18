@@ -1,11 +1,10 @@
 import { Skeleton } from 'components/new-skeleton';
-import React from 'react';
 import css from './daos-skeleton.module.scss';
 
 export const DaosSkeleton = () => {
     return (
         <div className={css.root}>
-            <Skeleton 
+            <Skeleton
                 styles={{
                     maxWidth: 248,
                     height: 44,
@@ -14,12 +13,9 @@ export const DaosSkeleton = () => {
             />
 
             <ul className={css.list}>
-                {[1,2,3,4,5].map((index) => (
-                    <li 
-                        className={css.list_item}
-                        key={index}
-                    >
-                        <Skeleton 
+                {[1, 2, 3, 4, 5].map((index) => (
+                    <li className={css.list_item} key={index}>
+                        <Skeleton
                             styles={{
                                 width: 345,
                                 height: 180,
@@ -30,4 +26,4 @@ export const DaosSkeleton = () => {
             </ul>
         </div>
     );
-}
+};

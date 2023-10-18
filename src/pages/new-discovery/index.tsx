@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import usePopup from 'hooks/usePopup';
 import {
@@ -28,7 +28,8 @@ const Discovery: React.FC = () => {
     const { role: roleParam, daoid } = useParams<{ role: string; daoid: string }>();
     const role = useMemo(() => roleParam?.toLowerCase() || '', [roleParam]);
     const { filter, setFilter, defaultFilter } = useDiscoveryFilter();
-    const { daoData, memberData, loading, discoveryTags, page, setPage, setLoading } = useFetchDiscovery(filter);
+    const { daoData, memberData, loading, discoveryTags, page, setPage, setLoading } =
+        useFetchDiscovery(filter);
 
     const navigate = useNavigate();
     const filterModal = usePopup();
@@ -58,13 +59,13 @@ const Discovery: React.FC = () => {
     useEffect(() => {
         setLoading(true);
         setFilter(defaultFilter);
-        setPage(page => ({...page, number: 1, noFetch: false, isLoading: false}))
-    }, [role])
+        setPage((page) => ({ ...page, number: 1, noFetch: false, isLoading: false }));
+    }, [role]);
 
     const handleScroll = () => {
         if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight) {
             if (!page.isLoading && !page.noFetch) {
-                setPage((page) => ({...page, number: page.number + 1, isLoading: true}))
+                setPage((page) => ({ ...page, number: page.number + 1, isLoading: true }));
             }
         }
     };
@@ -94,12 +95,12 @@ const Discovery: React.FC = () => {
                         title={`Discovery ${role === 'dao' ? 'DAO' : 'Contributor'}`}
                     />
 
-                     <div className={css.sort}>
+                    <div className={css.sort}>
                         <DiscoverySort
                             type={role}
                             value={filter.sort}
                             onChange={(sort) => setFilter({ sort: sort })}
-                            onClear={() => setFilter({ sort: {name: '', value: ''} })}
+                            onClear={() => setFilter({ sort: { name: '', value: '' } })}
                         />
                     </div>
 
@@ -166,9 +167,7 @@ const Discovery: React.FC = () => {
                                 </li>
                             ))}
                     </ul>
-                    {!!page.isLoading && (
-                        <Loader removeBg className={css.loader} />
-                    )}
+                    {!!page.isLoading && <Loader removeBg className={css.loader} />}
                 </div>
             </div>
 

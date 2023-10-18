@@ -5,17 +5,10 @@ interface ShowIfProps {
     condition: boolean;
 }
 
-const ShowIf: React.FC<ShowIfProps> = ({
-    children,
-    condition,
-}) => {
-    if(!condition) return null;
+const ShowIf: React.FC<ShowIfProps> = ({ children, condition }) => {
+    if (!condition) return null;
 
-    return (
-        <>
-            {children}
-        </>
-    );
-}
+    return <>{children}</>;
+};
 
 export default ShowIf;

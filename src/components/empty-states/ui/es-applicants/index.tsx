@@ -6,27 +6,16 @@ interface EsApplicantsProps {
     text: string | React.ReactNode;
 }
 
-export const EsApplicants: React.FC<EsApplicantsProps> = ({
-    text
-}) => {
+export const EsApplicants: React.FC<EsApplicantsProps> = ({ text }) => {
     return (
         <div className={css.empty}>
-            <img 
-                className={css.empty_img} 
-                src="/img/account.svg" 
-                alt="account" 
-            />
+            <img className={css.empty_img} src="/img/account.svg" alt="account" />
 
-            <p className={css.empty_text}>
-                {text}
-            </p>
+            <p className={css.empty_text}>{text}</p>
 
-            <Button
-                className={css.empty_postBtn}
-                color="orange-outlined"
-            >
+            <Button className={css.empty_postBtn} color="orange-outlined">
                 <span>Post a Job</span>
             </Button>
         </div>
     );
-}
+};

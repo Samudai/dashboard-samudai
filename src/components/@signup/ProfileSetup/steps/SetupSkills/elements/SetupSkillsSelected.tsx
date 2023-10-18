@@ -1,6 +1,5 @@
 import clsx from 'clsx';
 import UserSkill from 'ui/UserSkill/UserSkill';
-import { SkillHelper } from 'utils/helpers/SkillHelper';
 
 interface SetupSkillsSelectedType {
     skills: string[];
@@ -16,10 +15,12 @@ const SetupSkillsSelected: React.FC<SetupSkillsSelectedType> = ({
 }) => {
     return (
         <div className="setup-skills__skills-selected">
-            <ul className={clsx(
-              "setup-skills__skills-list",
-              isOpenWork && "setup-skills__skills-listWorks"
-            )}>
+            <ul
+                className={clsx(
+                    'setup-skills__skills-list',
+                    isOpenWork && 'setup-skills__skills-listWorks'
+                )}
+            >
                 {skills.map((skill) => (
                     <UserSkill
                         skill={skill}

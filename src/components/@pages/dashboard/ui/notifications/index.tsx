@@ -4,7 +4,6 @@ import useRequest from 'hooks/useRequest';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
 import {
-    NotificationsRequest,
     NotificationsRequestSkeleton,
     NotificationsTransaction,
     NotificationsTransactionSkeleton,

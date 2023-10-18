@@ -1,7 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-import { selectAccess, selectActiveDao } from 'store/features/common/slice';
-import { useGenerateOtpMutation, useDeleteTelegramMutation, useLazyGetTelegramExistsQuery } from 'store/services/Settings/settings';
+import { selectActiveDao } from 'store/features/common/slice';
+import {
+    useGenerateOtpMutation,
+    useDeleteTelegramMutation,
+    useLazyGetTelegramExistsQuery,
+} from 'store/services/Settings/settings';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
@@ -11,7 +14,7 @@ import DisconnectIcon from 'ui/SVG/DisconnectIcon';
 import styles from './styles/IntegrationsConnectItem.module.scss';
 import { getMemberId } from 'utils/utils';
 import css from './styles/TelegramIntegration.module.scss';
-import QRCode from "react-qr-code";
+import QRCode from 'react-qr-code';
 import Button from 'ui/@buttons/Button/Button';
 import CopyIcon from 'ui/SVG/CopyIcon';
 import { toast } from 'utils/toast';
@@ -52,7 +55,6 @@ const TelegramIntegration: React.FC<IntegrationsConnectItemProps> = ({
     const telegram_link = process.env.REACT_APP_TELEGRAM_BOT_LINK || '';
 
     console.log(process.env.REACT_APP_TELEGRAM_BOT_LINK);
-    
 
     useEffect(() => {
         setIsConnectedState(!!isConnected);
@@ -60,58 +62,67 @@ const TelegramIntegration: React.FC<IntegrationsConnectItemProps> = ({
 
     const handleCopy = (text: string, type: 'link' | 'otp') => {
         navigator.clipboard.writeText(text);
-        return toast('Success', 2000, type === 'link' ? 'Telegram Link Copied' : 'OTP Copied', '')();
+        return toast(
+            'Success',
+            2000,
+            type === 'link' ? 'Telegram Link Copied' : 'OTP Copied',
+            ''
+        )();
     };
 
     const handleConnect = async () => {
         if (isConnectedState) {
             deleteTelegram(memberId)
-            .unwrap()
-            .then((res) => {
-                console.log(res);
-                toast('Success', 2000, 'Telegram Successfully Disconnected', '')();
-                setIsConnectedState(false);
-            });
+                .unwrap()
+                .then((res) => {
+                    console.log(res);
+                    toast('Success', 2000, 'Telegram Successfully Disconnected', '')();
+                    setIsConnectedState(false);
+                });
         } else {
             setPage(PopupPage.GENERATE_LINK);
             connectModal.open();
         }
-    }
+    };
 
     const handleGenerateOtp = async () => {
         try {
-            generateOtp({memberId})
-            .unwrap()
-            .then((res) => {
-                setOtp(res.data.generatedOtp);
-                setPage(PopupPage.GENERATE_OTP)                
-            });
+            generateOtp({ memberId })
+                .unwrap()
+                .then((res) => {
+                    setOtp(res.data.generatedOtp);
+                    setPage(PopupPage.GENERATE_OTP);
+                });
         } catch (err) {
             console.log(err);
             toast('Failure', 2000, 'Failed to generate otp', '');
         }
-    }
+    };
 
     const handleVerify = async () => {
         try {
             getTelegramExists(memberId)
-            .unwrap()
-            .then((res) => {
-                console.log(res.data);
-                if(res.data.exist){
-                    setIsConnectedState(true);
-                    toast('Success', 2000, 'Telegram Successfully Connected', '')();
-                    connectModal.close();
-                }
-                else{
-                    toast('Failure', 2000, 'Bot is unable to get your otp.. Try sending it again!', '')();
-                }
-            });
+                .unwrap()
+                .then((res) => {
+                    console.log(res.data);
+                    if (res.data.exist) {
+                        setIsConnectedState(true);
+                        toast('Success', 2000, 'Telegram Successfully Connected', '')();
+                        connectModal.close();
+                    } else {
+                        toast(
+                            'Failure',
+                            2000,
+                            'Bot is unable to get your otp.. Try sending it again!',
+                            ''
+                        )();
+                    }
+                });
         } catch (err) {
             console.log(err);
             toast('Failure', 2000, 'Failed to verify telegram', '');
         }
-    }
+    };
 
     return (
         <div className={styles.root}>
@@ -123,8 +134,8 @@ const TelegramIntegration: React.FC<IntegrationsConnectItemProps> = ({
                 <div className={styles.right}>
                     {!!isConnectedState && <p className={styles.username}>{value}</p>}
                     <button className={styles.connectBtn} onClick={handleConnect}>
-                        {!!isConnectedState ? <DisconnectIcon /> : <ConnectIcon />}
-                        <span>{!!isConnectedState ? 'Disconnect' : 'Connect'}</span>
+                        {isConnectedState ? <DisconnectIcon /> : <ConnectIcon />}
+                        <span>{isConnectedState ? 'Disconnect' : 'Connect'}</span>
                     </button>
                 </div>
             </div>
@@ -144,14 +155,16 @@ const TelegramIntegration: React.FC<IntegrationsConnectItemProps> = ({
                                 <div className={css.text_container}>
                                     <span>or try this link</span>
                                     <div className={css.copy_text}>
-                                        <span onClick={() => window.open(telegram_link, '_blank')}>{telegram_link}</span>
+                                        <span onClick={() => window.open(telegram_link, '_blank')}>
+                                            {telegram_link}
+                                        </span>
                                         {/* <div className={css.copy_text_seperate} />
                                         <CopyIcon onClick={() => handleCopy(telegram_link, 'link')} /> */}
                                     </div>
                                 </div>
                                 <Button
                                     className={css.btn}
-                                    color='orange'
+                                    color="orange"
                                     onClick={handleGenerateOtp}
                                 >
                                     Generate OTP
@@ -160,18 +173,16 @@ const TelegramIntegration: React.FC<IntegrationsConnectItemProps> = ({
                         )}
                         {page === PopupPage.GENERATE_OTP && (
                             <>
-                                <span className={css.sub_title}>Enter the OTP in the chat with Samudai Bot.</span>
+                                <span className={css.sub_title}>
+                                    Enter the OTP in the chat with Samudai Bot.
+                                </span>
                                 <div className={css.otp_container}>
                                     <OTPInput length={6} value={otp} disabled />
                                     <div className={css.copy_otp}>
                                         <CopyIcon onClick={() => handleCopy(otp, 'otp')} />
                                     </div>
                                 </div>
-                                <Button
-                                    className={css.btn}
-                                    color='orange'
-                                    onClick={handleVerify}
-                                >
+                                <Button className={css.btn} color="orange" onClick={handleVerify}>
                                     Verify
                                 </Button>
                             </>

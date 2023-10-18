@@ -1,5 +1,4 @@
-import { RequiredFields } from 'components/@pages/projects/lib';
-import { ITemporarySubtaskItem, ITemporaryTaskItem } from './../types';
+import { ITemporaryTaskItem } from './../types';
 
 export const getMockTasks = (): ITemporaryTaskItem[] => [
     {

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import {
     AssignedTasks,
     PersonalTasks,
@@ -13,7 +13,7 @@ import Tabs from 'ui/tabs/tabs';
 import css from './projects.module.scss';
 
 const Projects = () => {
-    const {workProgress, loading} = useFetchProfileProjects();
+    const { workProgress, loading } = useFetchProfileProjects();
     const [tab, setTab] = useState<string>('assigned tasks');
 
     return (

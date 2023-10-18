@@ -72,9 +72,11 @@ const ProjectSettings: React.FC<ProjectSettingsProps> = ({ onClose, project, mem
                     {currentTab === Tabs.ACCESS_MANAGMENT && <Managment project={project} />}
                 </div>
             </div>
-            <PopupBox active={deletePopUp.active} onClose={deletePopUp.close}>
-                <DeletePopUp onClose={deletePopUp.close} id={project?.project_id!} project />
-            </PopupBox>
+            {project?.project_id && (
+                <PopupBox active={deletePopUp.active} onClose={deletePopUp.close}>
+                    <DeletePopUp onClose={deletePopUp.close} id={project.project_id} project />
+                </PopupBox>
+            )}
         </Popup>
     );
 };

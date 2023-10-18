@@ -27,10 +27,8 @@ import {
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AdminWidget from 'components/@pages/dashboard/elements/AdminWidget';
 import Loader from 'components/Loader/Loader';
-import Breadcrumbs from 'components/breadcrumbs';
 import Button from 'ui/@buttons/Button/Button';
 import { verifyLitAccess } from 'utils/lit-protocol/litProtocol';
-import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { IWidget } from 'utils/types/DAO';
 import './Dashboard.scss';
@@ -68,7 +66,7 @@ const Dao = () => {
                     // console.log('dbv', res.data?.dashboards);
 
                     // setDashboardId(res?.data?.dashboards[0]?.dashboard_id || '1');
-                    dispatch(changeActiveView(res?.data?.dashboards?.[0]?.dashboard_id!));
+                    dispatch(changeActiveView(res?.data?.dashboards?.[0]?.dashboard_id || ''));
                     dispatch(
                         updateLayoutView({
                             viewId: dashboardId,
@@ -131,7 +129,7 @@ const Dao = () => {
         try {
             const res = await verifyLitAccess(activeDao);
             console.log(res);
-            if (!!res) {
+            if (res) {
                 dispatch(changeTokenGating({ token_gating: true }));
                 dispatch(changeTokenVal({ token_val: 'true' }));
                 setTokenGating(true);

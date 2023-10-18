@@ -18,8 +18,9 @@ export const Transactions: React.FC = () => {
     const { daoid } = useParams();
     const [defaultProvider] = useLazyGetDefaultProviderQuery();
     const navigate = useNavigate();
-    const access =
-        useTypedSelector(selectAccessList)?.[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
+    const access = useTypedSelector(selectAccessList)?.[daoid!]?.includes(
+        AccessEnums.AccessType.MANAGE_DAO
+    );
 
     useEffect(() => {
         const fun = async () => {
@@ -27,10 +28,11 @@ export const Transactions: React.FC = () => {
                 const res = await defaultProvider(daoid!, true).unwrap();
                 setChainId(res?.data?.chain_id || 0);
                 setLoading(true);
-                const gnosis = new GnosisFetch(res?.data?.address!, res?.data?.chain_id!);
+                if (!res?.data) return;
+                const gnosis = new GnosisFetch(res.data.address, res.data.chain_id);
                 const bal = await gnosis.getRecentTransactions();
                 console.log('gnosis bal', bal);
-                bal?.results && setData([...bal?.results?.slice(0, 7)]);
+                bal?.results && setData([...bal.results.slice(0, 7)]);
                 setLoading(false);
             } catch (err) {
                 console.error(err);

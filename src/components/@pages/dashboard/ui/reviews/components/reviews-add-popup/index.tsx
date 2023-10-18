@@ -43,9 +43,9 @@ export const ReviewsAddPopup: React.FC<AddReviewProps> = ({
     const [link, setLink, _, clearlink] = useInput<HTMLTextAreaElement>('');
 
     const computedForm = useMemo(() => {
-        let starsValue = stars;
-        let linkValue = link.trim();
-        let isValid = starsValue > 0 && starsValue < 6 && linkValue !== '';
+        const starsValue = stars;
+        const linkValue = link.trim();
+        const isValid = starsValue > 0 && starsValue < 6 && linkValue !== '';
 
         return {
             isValid,

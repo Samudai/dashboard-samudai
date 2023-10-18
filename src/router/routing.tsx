@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Navigate, Route, Routes, useParams } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
 import { useAccount } from 'wagmi';
 import Web3Modal from 'web3modal';
@@ -8,11 +8,9 @@ import { changeUrl, selectUrl } from 'store/features/common/slice';
 import { selectUserData } from 'store/features/user/slice';
 import useLogin from 'hooks/useLogin';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import SignUp from 'pages/sign-up/SignUp';
 import CheckFile from 'utils/CheckFile';
-import ProtectedRoutes, { RoutesWithEnter } from './ProtectedRoutes';
+import ProtectedRoutes from './ProtectedRoutes';
 import { router } from './routes';
-import { IRoute } from './types';
 
 const BotsTemp = React.lazy(() => import('pages/DiscordTemp/BotsTemp'));
 const DiscordTemp = React.lazy(() => import('pages/DiscordTemp/DiscordTemp'));
@@ -58,21 +56,15 @@ const Routing = () => {
         const check = async () => {
             console.log(web3Modal);
             console.log(activeConnector, isConnected);
-            if (true) {
-                locationCheck.forEach(
-                    (val) => window.location.pathname.includes(val) && navigate(URL)
-                );
-                let url = window.location.href.replace(window.location.origin, '');
-                if (!urlLoad) {
-                    if (url === '/' || url === '/login' || url === '/signup' || url === '/')
-                        url = '/dashboard/1';
-                    dispatch(changeUrl({ url: url }));
-                    setURL(url);
-                }
-                navigate('/check');
-            } else {
-                navigate(URL);
+            locationCheck.forEach((val) => window.location.pathname.includes(val) && navigate(URL));
+            let url = window.location.href.replace(window.location.origin, '');
+            if (!urlLoad) {
+                if (url === '/' || url === '/login' || url === '/signup' || url === '/')
+                    url = '/dashboard/1';
+                dispatch(changeUrl({ url: url }));
+                setURL(url);
             }
+            navigate('/check');
         };
 
         if (window.location.pathname.split('/')[2] === 'form') {

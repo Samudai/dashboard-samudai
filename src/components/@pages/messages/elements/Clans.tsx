@@ -5,14 +5,12 @@ import { HatButton, HatInfo } from 'components/chat/elements/Components';
 import Content from 'components/chat/elements/Content';
 import ControlPanel from 'components/chat/elements/ControlPanel';
 import Hat from 'components/chat/elements/Hat';
-import Message from 'components/chat/elements/Message';
 import Settings from 'components/chat/elements/Settings';
 import Sidebar from 'components/chat/elements/Sidebar';
 import Workspace from 'components/chat/elements/Workspace';
 import Button from 'ui/@buttons/Button/Button';
 import InformationIcon from 'ui/SVG/InformationIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import { data as messagesData } from '../temp_data';
 import styles from '../styles/Clans.module.scss';
 import { SidebarSkeleton } from '../sidebar-skeleton';
 
@@ -60,7 +58,10 @@ const Clans: React.FC<ClansProps> = (props) => {
     }, []);
 
     return (
-        <div className={clsx(styles.chat, activeChat !== null && styles.chat_active)} data-analytics-page="messages_clans">
+        <div
+            className={clsx(styles.chat, activeChat !== null && styles.chat_active)}
+            data-analytics-page="messages_clans"
+        >
             <Sidebar
                 title="All Messages"
                 className={styles.sidebar}

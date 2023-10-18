@@ -1,22 +1,19 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ITemporaryComment } from '../../types';
 import { Comment, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import dayjs from 'dayjs';
 import { useAddCommentsMutation } from 'store/services/projects/totalProjects';
 import MessagePanel from 'components/message-panel';
 import { toast } from 'utils/toast';
 import css from './projects-comments.module.scss';
-import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
 import { getMemberId } from 'utils/utils';
-import { IMember } from '@samudai_xyz/gateway-consumer-types';
 import { useTypedSelector } from 'hooks/useStore';
 import { selectMemberData } from 'store/features/common/slice';
 import sendNotification from 'utils/notification/sendNotification';
 import { useParams } from 'react-router-dom';
 
 export enum CommentType {
-  TASK = 'task',
-  PROJECT = 'project',
+    TASK = 'task',
+    PROJECT = 'project',
 }
 
 interface ProjectsCommentsProps {
@@ -26,9 +23,9 @@ interface ProjectsCommentsProps {
     access?: boolean;
 }
 
-export const ProjectsComments: React.FC<ProjectsCommentsProps> = ({ 
+export const ProjectsComments: React.FC<ProjectsCommentsProps> = ({
     taskId,
-    comments: allComments, 
+    comments: allComments,
     updateDetails,
     access,
 }) => {
@@ -48,11 +45,11 @@ export const ProjectsComments: React.FC<ProjectsCommentsProps> = ({
             name: memberData?.name || '',
             profile_picture: memberData?.profile_picture || '',
             username: memberData?.username || '',
-        }
-    }, [memberData, member_id])
+        };
+    }, [memberData, member_id]);
 
     const onSubmit = (value: string) => {
-        let text = value.trim();
+        const text = value.trim();
         if (text.length === 0) {
             toast('Failure', 5000, 'Input Field cannot be empty', '')();
             return;
@@ -62,14 +59,17 @@ export const ProjectsComments: React.FC<ProjectsCommentsProps> = ({
             type: CommentType.TASK,
             link_id: taskId,
             author: member_id,
-        }
+        };
         const oldComments = [...comments];
-        setComments([...comments, {
-            ...payload,
-            id: '100',
-            author_member: myDetails,
-            created_at: new Date().toISOString()
-        }])
+        setComments([
+            ...comments,
+            {
+                ...payload,
+                id: '100',
+                author_member: myDetails,
+                created_at: new Date().toISOString(),
+            },
+        ]);
         addComment({
             comment: {
                 body: text,
@@ -88,24 +88,25 @@ export const ProjectsComments: React.FC<ProjectsCommentsProps> = ({
                     by: NotificationsEnums.NotificationCreatedby.MEMBER,
                     metadata: {
                         id: taskId,
-                        redirect_link: `/${daoid}/projects/${projectId}/board`
+                        redirect_link: `/${daoid}/projects/${projectId}/board`,
                     },
-                    type: NotificationsEnums.SocketEventsToServiceProject.COMMENT_TASK_ON_NOTIFICATION,
+                    type: NotificationsEnums.SocketEventsToServiceProject
+                        .COMMENT_TASK_ON_NOTIFICATION,
                 });
             })
             .catch((err) => {
-                setComments(oldComments)
-            })
+                setComments(oldComments);
+            });
     };
 
     const getTime = (createdAt: string) => {
         const date = new Date(Date.parse(createdAt));
-        return dayjs(date.toISOString()).fromNow()
-    }
+        return dayjs(date.toISOString()).fromNow();
+    };
 
     useEffect(() => {
-        if (allComments?.length) setComments(allComments)
-    }, [allComments])
+        if (allComments?.length) setComments(allComments);
+    }, [allComments]);
 
     return (
         <div className={css.comments}>
@@ -144,4 +145,3 @@ export const ProjectsComments: React.FC<ProjectsCommentsProps> = ({
         </div>
     );
 };
-

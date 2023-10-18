@@ -1,4 +1,3 @@
-
 import clsx from 'clsx';
 import { ArrowDownIcon } from 'components/editor/ui/icons';
 import { IPayout } from '../../types';
@@ -17,24 +16,20 @@ interface PayoutSingleProps {
 
 export const PayoutSingle: React.FC<PayoutSingleProps> = ({ payout, daoId, onChange }) => {
     const changePayout = (newPayout: IPayout) => {
-        onChange(
-            payout.map(p => p.id === newPayout.id ? newPayout : p)
-        );
-    }
+        onChange(payout.map((p) => (p.id === newPayout.id ? newPayout : p)));
+    };
 
     const removePayout = (rmPayout: IPayout) => {
-        onChange(
-            payout.filter(p => p.id !== rmPayout.id)
-        );
-    }
+        onChange(payout.filter((p) => p.id !== rmPayout.id));
+    };
 
     const addPayout = () => {
-        onChange([ ...payout, createPayoutDef() ])
-    }
+        onChange([...payout, createPayoutDef()]);
+    };
 
     return (
         <div className={css.single}>
-            <Accordeon 
+            <Accordeon
                 className={css.single_accordeon}
                 button={(active) => (
                     <button className={clsx(css.single_btn, active && css.single_btnActive)}>
@@ -44,9 +39,9 @@ export const PayoutSingle: React.FC<PayoutSingleProps> = ({ payout, daoId, onCha
                 )}
                 content={
                     <div className={css.single_content}>
-                        {payout.map(item => (
-                            <div className={css.single_item}>
-                                <PayoutField 
+                        {payout.map((item) => (
+                            <div className={css.single_item} key={item.id}>
+                                <PayoutField
                                     payout={item}
                                     onChange={changePayout}
                                     onRemove={removePayout}
@@ -63,4 +58,4 @@ export const PayoutSingle: React.FC<PayoutSingleProps> = ({ payout, daoId, onCha
             />
         </div>
     );
-}
+};

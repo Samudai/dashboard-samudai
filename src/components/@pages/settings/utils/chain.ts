@@ -1,39 +1,42 @@
 import { TokenGate } from './types';
 
 const chainData: TokenGate[] = [
-  {
-    chain: {
-      name: 'Ethereum',
+    {
+        chain: {
+            name: 'Ethereum',
+        },
+        token_type: [
+            {
+                name: 'ETH',
+                requiredMinValue: true,
+            },
+            {
+                name: 'ERC20',
+                requiredMinValue: true,
+                requiredContractAdderess: true,
+            },
+            {
+                name: 'ERC721',
+                requiredContractAdderess: true,
+            },
+            {
+                name: 'ERC1155',
+                requiredContractAdderess: true,
+            },
+        ],
     },
-    token_type: [
-      {
-        name: 'ETH',
-        requiredMinValue: true,
-      }, {
-        name: 'ERC20',
-        requiredMinValue: true,
-        requiredContractAdderess: true,
-      }, {
-        name: 'ERC721',
-        requiredContractAdderess: true,
-      }, {
-        name: 'ERC1155',
-        requiredContractAdderess: true,
-      },
-    ],
-  },
-  {
-    chain: {
-      name: 'Polygon',
+    {
+        chain: {
+            name: 'Polygon',
+        },
+        token_type: [],
     },
-    token_type: [],
-  },
-  {
-    chain: {
-      name: 'All the testnets for Ethereum',
+    {
+        chain: {
+            name: 'All the testnets for Ethereum',
+        },
+        token_type: [],
     },
-    token_type: [],
-  },
 ];
 
 export default chainData;

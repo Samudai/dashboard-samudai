@@ -6,24 +6,26 @@ import styles from '../styles/Messages.module.scss';
 interface MessagesProps {}
 
 const Messages: React.FC<MessagesProps> = (props) => {
-  return <React.Fragment>
-    <NfItem type="actions">
-      <NfTitle className={styles.msg_title}>Phyllis Hall sent a message</NfTitle>
-      <NfMessage />
-    </NfItem>
-    <NfItem type="actions">
-      <NfTitle className={styles.msg_title}>Phyllis Hall sent a message</NfTitle>
-      <NfMessage />
-    </NfItem>
-    <NfItem type="actions">
-      <NfTitle className={styles.msg_title}>Phyllis Hall sent a message</NfTitle>
-      <NfMessage />
-    </NfItem>
-    <NfItem type="actions">
-      <NfTitle className={styles.msg_title}>Phyllis Hall sent a message</NfTitle>
-      <NfMessage />
-    </NfItem>
-  </React.Fragment>;
+    return (
+        <React.Fragment>
+            <NfItem type="actions">
+                <NfTitle className={styles.msg_title}>Phyllis Hall sent a message</NfTitle>
+                <NfMessage />
+            </NfItem>
+            <NfItem type="actions">
+                <NfTitle className={styles.msg_title}>Phyllis Hall sent a message</NfTitle>
+                <NfMessage />
+            </NfItem>
+            <NfItem type="actions">
+                <NfTitle className={styles.msg_title}>Phyllis Hall sent a message</NfTitle>
+                <NfMessage />
+            </NfItem>
+            <NfItem type="actions">
+                <NfTitle className={styles.msg_title}>Phyllis Hall sent a message</NfTitle>
+                <NfMessage />
+            </NfItem>
+        </React.Fragment>
+    );
 };
 
 export default Messages;

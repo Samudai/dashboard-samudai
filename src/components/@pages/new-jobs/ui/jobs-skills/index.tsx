@@ -32,14 +32,14 @@ export const JobsSkills: React.FC<JobsSkillsProps> = ({
         };
     };
 
-    const handleKeyUp = (e : any) => {
+    const handleKeyUp = (e: any) => {
         console.log(e.key, inputValue);
 
-        if (e.key === "Enter") {
-                onChange([...values, inputValue]);
-                setHintsList([]);
-                setInputValue('');
-                setActiveDropdown(false);
+        if (e.key === 'Enter') {
+            onChange([...values, inputValue]);
+            setHintsList([]);
+            setInputValue('');
+            setActiveDropdown(false);
         }
     };
 
@@ -53,7 +53,7 @@ export const JobsSkills: React.FC<JobsSkillsProps> = ({
     };
 
     useEffect(() => {
-        let value = inputValue.toLowerCase().trim();
+        const value = inputValue.toLowerCase().trim();
         if (value.length === 0) {
             setHintsList(hints);
             return;

@@ -60,7 +60,7 @@ export const ProfileHourlyRate = () => {
                 <div className={css.rate_button}>
                     <Button
                         color="orange-outlined"
-                        onClick={() => hourlyRateModal.open({type: 'add'})}
+                        onClick={() => hourlyRateModal.open({ type: 'add' })}
                     >
                         <span>Add Hourly Rate</span>
                     </Button>
@@ -83,19 +83,21 @@ export const ProfileHourlyRate = () => {
                     </Button>
                 </div>
             )}
-            <PopupBox
-                active={hourlyRateModal.active}
-                onClose={hourlyRateModal.close}
-                children={
-                    <SetupHourlyRate
-                        type={hourlyRateModal.payload?.type!}
-                        onClose={hourlyRateModal.close}
-                        amount={hourlyRateModal.payload?.amount}
-                        currency={hourlyRateModal.payload?.currency}
-                        callback={handleUpdate}
-                    />
-                }
-            />
+            {hourlyRateModal.payload?.type && (
+                <PopupBox
+                    active={hourlyRateModal.active}
+                    onClose={hourlyRateModal.close}
+                    children={
+                        <SetupHourlyRate
+                            type={hourlyRateModal.payload.type}
+                            onClose={hourlyRateModal.close}
+                            amount={hourlyRateModal.payload?.amount}
+                            currency={hourlyRateModal.payload?.currency}
+                            callback={handleUpdate}
+                        />
+                    }
+                />
+            )}
         </div>
     );
 };

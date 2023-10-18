@@ -28,7 +28,6 @@ const SendBirdInput: React.FC<SendBirdInputProps> = ({
     onSend,
     onFileInputChange,
 }) => {
-
     const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
         if (e.key === 'Enter' && !e.shiftKey) {
             e.preventDefault();
@@ -43,17 +42,18 @@ const SendBirdInput: React.FC<SendBirdInputProps> = ({
             {!!replyMessage && (
                 <div className={styles.reply_box}>
                     <p
-                      className={styles.msgText}
-                      style={{ fontWeight: '700', marginBottom: '4px' }}
+                        className={styles.msgText}
+                        style={{ fontWeight: '700', marginBottom: '4px' }}
                     >
                         {replyMessage.sender.userId === getMemberId()
                             ? 'You'
-                            : replyMessage.sender.nickname
-                        }
+                            : replyMessage.sender.nickname}
                     </p>
                     <div className={styles.reply_box__text}>
                         {replyMessage.messageType === MessageType.USER && (
-                            <p className={styles.msgText}>{(replyMessage as UserMessage).message}</p>
+                            <p className={styles.msgText}>
+                                {(replyMessage as UserMessage).message}
+                            </p>
                         )}
                         {replyMessage.messageType === MessageType.FILE && (
                             <div style={{ height: '50px' }}>
@@ -78,10 +78,11 @@ const SendBirdInput: React.FC<SendBirdInputProps> = ({
                     data-analytics-click="message_input_box"
                 />
                 <div className={styles.control}>
-                    <button className={styles.controlItem} data-analytics-click="message_input_file">
-                        <FileInput
-                            onChange={(file, event) => onFileInputChange(event)}
-                        >
+                    <button
+                        className={styles.controlItem}
+                        data-analytics-click="message_input_file"
+                    >
+                        <FileInput onChange={(file, event) => onFileInputChange(event)}>
                             <FileIcon />
                         </FileInput>
                     </button>

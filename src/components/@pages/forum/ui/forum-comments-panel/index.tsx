@@ -1,15 +1,13 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useCreateMessage } from '../../lib/hooks';
-import { SmileIcon } from '../icons/smile-icon';
 import FileInput from 'ui/@form/FileInput/FileInput';
-import TextArea from 'ui/@form/TextArea/TextArea';
 import SendIcon from 'ui/SVG/SendIcon';
 import css from './forum-comments-panel.module.scss';
 import { MessageResponse } from '@samudai_xyz/gateway-consumer-types';
 import { CloseIcon } from '../icons/close-icon';
 import { getMemberId } from 'utils/utils';
 import clsx from 'clsx';
-import { MentionsInput, Mention } from 'react-mentions'
+import { MentionsInput, Mention } from 'react-mentions';
 import { useTypedSelector } from 'hooks/useStore';
 import { discussions } from 'store/features/discussion/slice';
 
@@ -20,7 +18,7 @@ interface ForumCommentsPanelProps {
 }
 
 const mentionStyle = {
-  backgroundColor: "#cee4e5",
+    backgroundColor: '#cee4e5',
 };
 
 const mentionsInputStyle = {
@@ -33,8 +31,7 @@ const mentionsInputStyle = {
         height: '50px',
     },
     '&multiLine': {
-        control: {
-        },
+        control: {},
         highlighter: {
             padding: '16px',
             height: '100%',
@@ -67,9 +64,13 @@ const mentionsInputStyle = {
             width: '100%',
         },
     },
-}
+};
 
-export const ForumCommentsPanel: React.FC<ForumCommentsPanelProps> = ({ discussionId, replyMessage, onCloseReply }) => {
+export const ForumCommentsPanel: React.FC<ForumCommentsPanelProps> = ({
+    discussionId,
+    replyMessage,
+    onCloseReply,
+}) => {
     const [btnLoading, setBtnLoading] = useState<boolean>(false);
     const [input, setInput] = useState('');
 
@@ -103,18 +104,15 @@ export const ForumCommentsPanel: React.FC<ForumCommentsPanelProps> = ({ discussi
     };
 
     const participants = useMemo(() => {
-        return discussionItems.find(d => d.discussion_id === discussionId)?.participants || [];
-    }, [discussionItems, discussionId])
+        return discussionItems.find((d) => d.discussion_id === discussionId)?.participants || [];
+    }, [discussionItems, discussionId]);
 
     const replaceMentionsId = (text: string) => {
         let modifiedText = text;
 
-        [...participants, {name: 'all', member_id: 'all'}].forEach((member) => {
+        [...participants, { name: 'all', member_id: 'all' }].forEach((member) => {
             const mentionRegex = new RegExp(`<@${member.member_id}>`, 'g');
-            modifiedText = modifiedText.replace(
-                mentionRegex,
-                `@${member.name}`
-            );
+            modifiedText = modifiedText.replace(mentionRegex, `@${member.name}`);
         });
 
         return modifiedText;
@@ -127,13 +125,10 @@ export const ForumCommentsPanel: React.FC<ForumCommentsPanelProps> = ({ discussi
             return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         };
 
-        [...participants, {name: 'all', member_id: 'all'}].forEach((member) => {
+        [...participants, { name: 'all', member_id: 'all' }].forEach((member) => {
             const escapedName = escapeRegexCharacters(member?.name || '');
             const mentionRegex = new RegExp(`@\\[${escapedName}\\]\\(${member.member_id}\\)`, 'g');
-            modifiedText = modifiedText.replace(
-                mentionRegex,
-                `<@${member.member_id}>`
-            );
+            modifiedText = modifiedText.replace(mentionRegex, `<@${member.member_id}>`);
         });
 
         return modifiedText;
@@ -149,20 +144,21 @@ export const ForumCommentsPanel: React.FC<ForumCommentsPanelProps> = ({ discussi
         <form className={css.panel} onSubmit={onSubmit} data-analytics-parent="comment_panel">
             {!!replyMessage && (
                 <div className={css.reply_box}>
-                    <p
-                      className={css.msgText}
-                      style={{ fontWeight: '700' }}
-                    >
-                        Replying to {' '}
+                    <p className={css.msgText} style={{ fontWeight: '700' }}>
+                        Replying to{' '}
                         <span style={{ color: '#B2FFC3' }}>
                             {replyMessage.sender_id === getMemberId()
                                 ? 'You'
-                                : replyMessage.sender?.name
-                            }
+                                : replyMessage.sender?.name}
                         </span>
                     </p>
                     <div className={css.reply_box__text}>
-                        <div className={clsx(css.msgText, css.msgText_show)} dangerouslySetInnerHTML={{ __html: replaceMentionsId(replyMessage.content || '') }} />
+                        <div
+                            className={clsx(css.msgText, css.msgText_show)}
+                            dangerouslySetInnerHTML={{
+                                __html: replaceMentionsId(replyMessage.content || ''),
+                            }}
+                        />
                         <CloseIcon onClick={onCloseReply} />
                     </div>
                 </div>
@@ -182,40 +178,64 @@ export const ForumCommentsPanel: React.FC<ForumCommentsPanelProps> = ({ discussi
                         style={mentionStyle}
                         trigger="@"
                         data={(query, func) => {
-                            const newList = participants.filter(m => {
+                            const newList = participants.filter((m) => {
                                 const search = query.toLowerCase();
-                                return m.name?.toLowerCase().includes(search) || m.username?.toLowerCase().includes(search)
-                            })
-                            return func([...newList.map(item => ({id: item.member_id, display: item.name})).slice(0,3), {id: 'all', display: 'all'}])
+                                return (
+                                    m.name?.toLowerCase().includes(search) ||
+                                    m.username?.toLowerCase().includes(search)
+                                );
+                            });
+                            return func([
+                                ...newList
+                                    .map((item) => ({ id: item.member_id, display: item.name }))
+                                    .slice(0, 3),
+                                { id: 'all', display: 'all' },
+                            ]);
                         }}
                         renderSuggestion={(item, search, highlightedDisplay, index, focused) => {
-                            const member = participants.find(p => p.member_id === item.id)
+                            const member = participants.find((p) => p.member_id === item.id);
                             if (item.id === 'all') {
                                 return (
                                     <>
                                         <div className={css.mention_horizontal_line} />
-                                        <div className={clsx(css.mention_item, focused && css.mention_focused)}>
+                                        <div
+                                            className={clsx(
+                                                css.mention_item,
+                                                focused && css.mention_focused
+                                            )}
+                                        >
                                             <div className={css.mention_info}>
                                                 <div className={css.mention_info_name}>@all</div>
-                                                <div className={css.mention_info_username}>everyone in the forum will be notified</div>
+                                                <div className={css.mention_info_username}>
+                                                    everyone in the forum will be notified
+                                                </div>
                                             </div>
                                         </div>
                                     </>
                                 );
                             } else {
                                 return (
-                                    <div className={clsx(css.mention_item, focused && css.mention_focused)}>
+                                    <div
+                                        className={clsx(
+                                            css.mention_item,
+                                            focused && css.mention_focused
+                                        )}
+                                    >
                                         <img
                                             src={member?.profile_picture}
                                             alt="user"
-                                            className={clsx("img-cover", css.mention_img)}
+                                            className={clsx('img-cover', css.mention_img)}
                                         ></img>
                                         <div className={css.mention_info}>
-                                            <div className={css.mention_info_name}>{member?.name || ''}</div>
-                                            <div className={css.mention_info_username}>{member?.username || ''}</div>
+                                            <div className={css.mention_info_name}>
+                                                {member?.name || ''}
+                                            </div>
+                                            <div className={css.mention_info_username}>
+                                                {member?.username || ''}
+                                            </div>
                                         </div>
                                     </div>
-                                )
+                                );
                             }
                         }}
                     />
@@ -243,7 +263,12 @@ export const ForumCommentsPanel: React.FC<ForumCommentsPanelProps> = ({ discussi
                         <SmileIcon />
                     </button> */}
 
-                    <button disabled={btnLoading} className={css.panel_sendBtn} type="submit" data-analytics-click="send">
+                    <button
+                        disabled={btnLoading}
+                        className={css.panel_sendBtn}
+                        type="submit"
+                        data-analytics-click="send"
+                    >
                         <SendIcon />
                         <span>Send</span>
                     </button>

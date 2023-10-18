@@ -28,11 +28,11 @@ export const JoinDaoModal: React.FC<JoinDaoModalProps> = ({ onClose }) => {
             <div className={css.text}>Join a DAO to explore Workspace on Samudai</div>
 
             <Button
-                color='orange'
+                color="orange"
                 className={css.button}
                 onClick={() => {
                     navigate(`/discovery/dao`);
-                    onClose?.()
+                    onClose?.();
                 }}
             >
                 Discover DAOs

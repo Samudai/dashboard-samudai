@@ -2,24 +2,21 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { ProjectsMember } from '../projects-member';
 import {
-    AccessEnums,
     ActivityEnums,
     Comment,
     ProjectColumn,
     ProjectResponse,
     SubTask,
     TaskResponse,
-    NotificationsEnums
+    NotificationsEnums,
 } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs, { Dayjs } from 'dayjs';
 import { Descendant } from 'slate';
-import { selectAccessList } from 'store/features/common/slice';
 import { useLazyGetTaskDetailsQuery } from 'store/services/projects/tasks';
 import { useGetPRsMutation, useTaskUpdateMutation } from 'store/services/projects/totalProjects';
 import store from 'store/store';
 import { useObjectState } from 'hooks/use-object-state';
-import { useTypedSelector } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
 import { Editor, deserialize, serialize } from 'components/editor';
 import MultiSelect from 'components/multi-select';
@@ -74,12 +71,12 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
     data,
     columns,
     project,
-    onClose, 
-    access, 
+    onClose,
+    access,
     personal,
     isEdit = false,
 }) => {
-    const { daoid, projectId } = useParams<{ daoid: string, projectId: string }>();
+    const { daoid, projectId } = useParams<{ daoid: string; projectId: string }>();
     const [activeTab, setActiveTab] = useState<TaskTabs>('subtasks');
     const [taskData, setTaskData] = useState<TaskResponse>(data!);
     const [getDetails] = useLazyGetTaskDetailsQuery();
@@ -126,7 +123,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
         try {
             const res = await getPrs({
                 dao_id: daoid!,
-                github_repos: !!project?.github_repos ? project?.github_repos : [],
+                github_repos: project?.github_repos ? project?.github_repos : [],
             }).unwrap();
 
             setPrs(res?.data?.pull_requests || []);
@@ -140,27 +137,32 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
     };
 
     const fetchDetails = async () => {
-        localStorage.setItem('_taskid', data?.task_id!);
-        localStorage.setItem('_projectid', data?.project_id!);
+        if (data?.task_id) {
+            localStorage.setItem('_taskid', data.task_id);
+            localStorage.setItem('_projectid', data?.project_id);
 
-        getDetails(data?.task_id!)
-            .unwrap()
-            .then((res) => {
-                if (!res?.data?.vc_claim?.includes(memberId)) {
-                    if (res?.data?.assignee_member?.includes(memberId)) {
-                        // setShowClaim(true);
+            getDetails(data.task_id)
+                .unwrap()
+                .then((res) => {
+                    if (!res?.data?.vc_claim?.includes(memberId)) {
+                        if (res?.data?.assignee_member?.includes(memberId)) {
+                            // setShowClaim(true);
+                        }
                     }
-                }
-                setTaskData(res.data!);
-                setState(getInputs(res.data!));
-            })
-            .finally(() => {
-                localStorage.removeItem('_taskid');
-                localStorage.removeItem('_projectid');
-            });
+                    setTaskData(res.data!);
+                    setState(getInputs(res.data!));
+                })
+                .finally(() => {
+                    localStorage.removeItem('_taskid');
+                    localStorage.removeItem('_projectid');
+                });
+        }
     };
 
     const onSave = () => {
+        if (!taskData || !taskData?.task_id) {
+            return;
+        }
         if (!state.title) {
             return toast('Attention', 5000, 'Title is required', '')();
         }
@@ -172,9 +174,9 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
 
         const payload = {
             task: {
-                task_id: taskData?.task_id!,
-                project_id: taskData.project_id!,
-                created_by: taskData?.created_by!,
+                task_id: taskData.task_id,
+                project_id: taskData.project_id,
+                created_by: taskData.created_by,
                 poc_member_id: state?.reviewer?.member_id,
                 tags: state?.departments?.map((i) => i.label),
                 assignee_member: state?.contributors?.map((i) => i.member_id),
@@ -182,7 +184,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                 description: serialize(state?.description),
                 description_raw: getRawText(state?.description),
                 updated_by: memberId,
-                deadline: state?.deadline?.toISOString()!,
+                deadline: state?.deadline?.toISOString(),
                 // github_pr: {
                 //     id: selectedPr.id,
                 //     html_url: selectedPr.html_url,
@@ -192,14 +194,18 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
             },
         };
 
-        localStorage.setItem('_taskid', data?.task_id!);
-        localStorage.setItem('_projectid', data?.project_id!);
+        localStorage.setItem('_taskid', taskData.task_id);
+        localStorage.setItem('_projectid', taskData.project_id);
 
         updateTask(payload)
             .unwrap()
             .then((res) => {
-                const oldContributors = taskData.assignee_member?.filter(i => !payload.task.assignee_member.includes(i));
-                const newContributors = payload.task.assignee_member?.filter(i => !taskData.assignee_member?.includes(i));
+                const oldContributors = taskData.assignee_member?.filter(
+                    (i) => !payload.task.assignee_member.includes(i)
+                );
+                const newContributors = payload.task.assignee_member?.filter(
+                    (i) => !taskData.assignee_member?.includes(i)
+                );
                 if (oldContributors?.length) {
                     sendNotification({
                         to: oldContributors,
@@ -207,10 +213,11 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                         from: memberId,
                         by: NotificationsEnums.NotificationCreatedby.MEMBER,
                         metadata: {
-                            id: taskData?.task_id!,
-                            redirect_link: `/${daoid}/projects/${projectId}/board`
+                            id: taskData.task_id || '',
+                            redirect_link: `/${daoid}/projects/${projectId}/board`,
                         },
-                        type: NotificationsEnums.SocketEventsToServiceProject.CONTRIBUTOR_REMOVED_FROM_TASK_CONTRIBUTOR,
+                        type: NotificationsEnums.SocketEventsToServiceProject
+                            .CONTRIBUTOR_REMOVED_FROM_TASK_CONTRIBUTOR,
                     });
                     sendNotification({
                         to: [daoid!],
@@ -218,10 +225,11 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                         from: memberId,
                         by: NotificationsEnums.NotificationCreatedby.MEMBER,
                         metadata: {
-                            id: taskData?.task_id!,
-                            redirect_link: `/${daoid}/projects/${projectId}/board`
+                            id: taskData.task_id || '',
+                            redirect_link: `/${daoid}/projects/${projectId}/board`,
                         },
-                        type: NotificationsEnums.SocketEventsToServiceProject.CONTRIBUTOR_REMOVED_FROM_TASK_DAO,
+                        type: NotificationsEnums.SocketEventsToServiceProject
+                            .CONTRIBUTOR_REMOVED_FROM_TASK_DAO,
                     });
                 }
                 if (newContributors?.length) {
@@ -231,10 +239,11 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                         from: memberId,
                         by: NotificationsEnums.NotificationCreatedby.MEMBER,
                         metadata: {
-                            id: taskData?.task_id!,
-                            redirect_link: `/${daoid}/projects/${projectId}/board`
+                            id: taskData.task_id || '',
+                            redirect_link: `/${daoid}/projects/${projectId}/board`,
                         },
-                        type: NotificationsEnums.SocketEventsToServiceProject.TASK_ASSIGNED_TO_CONTRIBUTOR,
+                        type: NotificationsEnums.SocketEventsToServiceProject
+                            .TASK_ASSIGNED_TO_CONTRIBUTOR,
                     });
                 }
                 sendNotification({
@@ -243,8 +252,8 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                     from: memberId,
                     by: NotificationsEnums.NotificationCreatedby.MEMBER,
                     metadata: {
-                        id: taskData?.task_id!,
-                        redirect_link: `/${daoid}/projects/${projectId}/board`
+                        id: taskData.task_id || '',
+                        redirect_link: `/${daoid}/projects/${projectId}/board`,
                     },
                     type: NotificationsEnums.SocketEventsToServiceProject.EDIT_IN_TASK,
                 });
@@ -252,7 +261,7 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                     dao_id: daoid!,
                     member_id: memberId,
                     project_id: project.project_id,
-                    task_id: taskData.task_id!,
+                    task_id: taskData.task_id,
                     action_type: ActivityEnums.ActionType.TASK_UPDATED,
                     visibility: project.visibility!,
                     member: {
@@ -274,11 +283,11 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                         message: '',
                     },
                     metadata: {
-                        id: taskData.task_id!,
+                        id: taskData.task_id,
                         title: taskData.title,
                     },
                 });
-                setActiveTab('subtasks')
+                setActiveTab('subtasks');
                 setEditMode(false);
                 toast('Success', 5000, 'Task updated successfully', '')();
             })
@@ -328,8 +337,8 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                         <CloseButton
                             className={css.creator_header_closeBtn}
                             onClick={() => {
-                                if (editMode) setEditMode(false)
-                                else onClose?.()
+                                if (editMode) setEditMode(false);
+                                else onClose?.();
                             }}
                         />
                     </div>
@@ -358,11 +367,13 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                             <p className={css.creator_departments_void}>
                                 <span>In &ensp;</span>
                                 <span data-column>
-                                {columns.find((col) => col.column_id === data?.col)?.name}
-                            </span>
+                                    {columns.find((col) => col.column_id === data?.col)?.name}
+                                </span>
                                 <span>&ensp; for</span>
                                 {!state.departments.length && !editMode && (
-                                    <span className={css.emptyText}>&ensp; No department added</span>
+                                    <span className={css.emptyText}>
+                                        &ensp; No department added
+                                    </span>
                                 )}
                             </p>
                         }
@@ -382,18 +393,24 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                             onChange={(deadline) => {
                                 if (deadline) {
                                     if (deadline.isBefore(dayjs())) {
-                                        return toast('Attention', 5000, `Invalid date selected. Please choose a future date.`, '')()
-                                    }
-                                    else setState({ deadline })
+                                        return toast(
+                                            'Attention',
+                                            5000,
+                                            `Invalid date selected. Please choose a future date.`,
+                                            ''
+                                        )();
+                                    } else setState({ deadline });
                                 }
                             }}
                         />
                     )}
                     {!editMode && (
                         <p className={css.creator_deadline_date}>
-                            {state.deadline
-                                ? dayjs(state.deadline).format('ddd, DD MMM,YYYY')
-                                : <div className={css.emptyText}>No deadline</div>}
+                            {state.deadline ? (
+                                dayjs(state.deadline).format('ddd, DD MMM,YYYY')
+                            ) : (
+                                <div className={css.emptyText}>No deadline</div>
+                            )}
                         </p>
                     )}
                 </div>
@@ -414,8 +431,8 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                             <ProjectsMember
                                 values={state.contributors || []}
                                 onChange={(contributors) =>
-                                setState({ contributors: contributors || null })
-                            }
+                                    setState({ contributors: contributors || null })
+                                }
                                 disabled={!editMode}
                                 title="Contributors"
                             />
@@ -442,9 +459,9 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                     <h3 className={css.creator_description_title}>Description</h3>
                     <Editor
                         className={clsx(
-                            editMode 
-                            ? css.creator_description_editor
-                            : css.creator_description_readonly
+                            editMode
+                                ? css.creator_description_editor
+                                : css.creator_description_readonly
                         )}
                         classNameEditor={css.creator_description_editor_field}
                         value={state.description}
@@ -466,8 +483,9 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                                         css.creator_tabs_item,
                                         activeTab === tab && css.creator_tabs_itemActive
                                     )}
+                                    key={tab}
                                     data-analytics-click={`task_details_${tab}_tab`}
-                            onClick={setActiveTab.bind(null, tab)}
+                                    onClick={setActiveTab.bind(null, tab)}
                                 >
                                     {tab === 'subtasks' && (
                                         <>
@@ -507,11 +525,11 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                                     access={access}
                                 />
                             )}
-                            {activeTab === 'payouts' && (
+                            {activeTab === 'payouts' && taskData?.task_id && (
                                 <PayoutItem
                                     link={{
                                         type: 'task',
-                                        id: taskData?.task_id!,
+                                        id: taskData.task_id,
                                     }}
                                     className={css.payoutItem}
                                     title={taskData.title}
@@ -519,17 +537,17 @@ export const ProjectsTaskDetails: React.FC<ProjectsTaskDetailsProps> = ({
                                     submit
                                 />
                             )}
-                            {activeTab === 'files' && (
+                            {activeTab === 'files' && taskData?.task_id && (
                                 <ProjectsFiles
-                                    taskId={taskData?.task_id!}
+                                    taskId={taskData.task_id}
                                     files={taskData?.files || []}
                                     updateDetails={fetchDetails}
                                     access={access}
                                 />
                             )}
-                            {activeTab === 'comments' && (
+                            {activeTab === 'comments' && taskData?.task_id && (
                                 <ProjectsComments
-                                    taskId={taskData?.task_id!}
+                                    taskId={taskData.task_id}
                                     comments={taskData?.comments || []}
                                     updateDetails={fetchDetails}
                                     access={access}

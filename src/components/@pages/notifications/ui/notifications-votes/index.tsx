@@ -10,22 +10,21 @@ interface NotificationsVotesProps {
 export const NotificationsVotes: React.FC<NotificationsVotesProps> = ({
     count,
     percent,
-    color = "#B2FFC3"
+    color = '#B2FFC3',
 }) => {
     return (
         <div className={css.votes}>
             <div className={css.votes_line}>
                 <span
-                    style={{ 
+                    style={{
                         width: `${percent}%`,
-                        backgroundColor: color 
+                        backgroundColor: color,
                     }}
                 />
             </div>
             <p className={css.votes_info}>
-                <strong>{count}</strong>{' '}
-                <span>votes</span>
+                <strong>{count}</strong> <span>votes</span>
             </p>
         </div>
     );
-}
+};

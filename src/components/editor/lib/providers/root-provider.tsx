@@ -1,7 +1,7 @@
 import React from 'react';
 import { ContainerContext } from '../hooks/use-container';
 import { Editor } from 'slate';
-import { EditorContext, LinkPopupContext, useLinkPopupInitialValue } from '../hooks';
+import { EditorContext } from '../hooks';
 
 interface RootProviderProps {
     editor: Editor;

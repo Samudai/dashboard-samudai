@@ -27,8 +27,9 @@ export const Proposals: React.FC = () => {
     const activeDAO = useTypedSelector(selectActiveDao);
     const providerEth = useTypedSelector(selectProvider);
     const [selectedProposal, setSelectedProposal] = useState<any>(null);
-    const access =
-        useTypedSelector(selectAccessList)?.[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
+    const access = useTypedSelector(selectAccessList)?.[daoid!]?.includes(
+        AccessEnums.AccessType.MANAGE_DAO
+    );
 
     const [data, setData] = useState<any[]>([]);
     const [loading1, setLoading1] = useState(true);
@@ -36,18 +37,18 @@ export const Proposals: React.FC = () => {
 
     const fetchData = async function () {
         setLoading1(true);
-        let chainId: number = await providerEth!.getNetwork().then((network) => network.chainId);
+        const chainId: number = await providerEth!.getNetwork().then((network) => network.chainId);
 
         // const localData = localStorage.getItem('signUp');
         // const parsedData = !!localData && JSON.parse(localData);
         // const member_id = !!parsedData && parsedData.member_id;
         const response = await getDao(daoid!).unwrap();
         const daoData = response?.data?.dao;
-        if (!!daoData?.snapshot) {
+        if (daoData?.snapshot) {
             setIsConnected(true);
         }
         const snap = new Snapshot(daoData?.snapshot || '');
-        localStorage.setItem('daoData', daoData?.snapshot!);
+        localStorage.setItem('daoData', daoData?.snapshot || '');
         const recentVal = await snap.getRecentProposals();
         setData(recentVal.data.proposals);
         setLoading1(false);
@@ -55,12 +56,12 @@ export const Proposals: React.FC = () => {
 
     const emptyPopupMessage = () => {
         toast(
-            "Attention",
+            'Attention',
             5000,
-            "No Proposals in Progress",
-            "There are no proposals in progress."
+            'No Proposals in Progress',
+            'There are no proposals in progress.'
         )();
-    }
+    };
 
     useEffect(() => {
         fetchData();

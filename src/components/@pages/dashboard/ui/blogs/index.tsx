@@ -23,8 +23,9 @@ export const Blogs: React.FC = (props = {}) => {
     const [getBlogs] = useLazyGetBlogQuery();
     const [data, setData] = useState<blogData[]>([]);
     const [loading, setLoading] = useState(false);
-    const access =
-        useTypedSelector(selectAccessList)?.[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
+    const access = useTypedSelector(selectAccessList)?.[daoid!]?.includes(
+        AccessEnums.AccessType.MANAGE_DAO
+    );
 
     const fetchData = () => {
         setLoading(true);
@@ -56,9 +57,9 @@ export const Blogs: React.FC = (props = {}) => {
                             loading={loading}
                             skeleton={<BlogsSkeleton />}
                         >
-                            {data?.slice(0, 3).map((item) => (
-                                <BlogsItem key={item.id} item={item} />
-                            ))}
+                            {data
+                                ?.slice(0, 3)
+                                .map((item) => <BlogsItem key={item.id} item={item} />)}
                         </Skeleton>
                     </div>
                 </Block.Scrollable>

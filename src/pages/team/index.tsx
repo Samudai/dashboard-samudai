@@ -46,7 +46,7 @@ const Team: React.FC = () => {
             }).unwrap();
             // console.log('team memdata', teamData.data);
             setSelectedMember(memberData.data);
-            setCandidatActive(teamData?.data?.[0]!);
+            setCandidatActive(teamData?.data?.[0]);
             setMemberData(teamData?.data || []);
             setLoading(false);
         };

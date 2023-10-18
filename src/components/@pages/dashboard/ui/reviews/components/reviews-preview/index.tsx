@@ -43,14 +43,14 @@ export const ReviewsPreview: React.FC<ReviewPreviewProps> = ({ className }) => {
                 d="M48.1341 65.0557C48.0508 65.0474 47.9508 65.0474 47.8591 65.0557C45.8758 64.9891 44.3008 63.3641 44.3008 61.3641C44.3008 59.3224 45.9508 57.6641 48.0008 57.6641C50.0424 57.6641 51.7008 59.3224 51.7008 61.3641C51.6924 63.3641 50.1174 64.9891 48.1341 65.0557Z"
                 stroke="#52585E"
                 strokeWidth="1.5"
-                stroke-linecap="round"
+                strokeLinecap="round"
                 strokeLinejoin="round"
             />
             <path
                 d="M43.9656 68.1359C41.949 69.4859 41.949 71.6859 43.9656 73.0276C46.2573 74.5609 50.0156 74.5609 52.3073 73.0276C54.324 71.6776 54.324 69.4776 52.3073 68.1359C50.024 66.6109 46.2656 66.6109 43.9656 68.1359Z"
                 stroke="#52585E"
                 strokeWidth="1.5"
-                stroke-linecap="round"
+                strokeLinecap="round"
                 strokeLinejoin="round"
             />
         </svg>

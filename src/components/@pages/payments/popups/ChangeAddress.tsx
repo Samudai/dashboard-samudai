@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import Select from 'react-select';
 import Popup from '../../../@popups/components/Popup/Popup';
 import PopupTitle from '../../../@popups/components/PopupTitle/PopupTitle';
@@ -11,10 +11,8 @@ import {
     providerValues,
 } from '../utils/providerConstants';
 import { paymentsSelectStyles } from '../utils/selectStyles';
-import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
 import { Gnosis } from '@samudai_xyz/web3-sdk';
-import { selectActiveDao, selectProvider } from 'store/features/common/slice';
-import { chainList, providerList } from 'store/features/payments/paymentsSlice';
+import { selectProvider } from 'store/features/common/slice';
 import { useUpdateProviderMutation } from 'store/services/payments/payments';
 import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';

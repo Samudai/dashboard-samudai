@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import Select from 'react-select';
 import {
     ActivityEnums,
     Project,
@@ -9,8 +8,6 @@ import {
 } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import dayjs, { Dayjs } from 'dayjs';
-import colors from 'root/constants/colors';
-import { selectStyles } from 'root/constants/selectStyles1';
 import { selectActiveDao } from 'store/features/common/slice';
 // import { IMember } from 'store/services/projects/model';
 import {
@@ -24,18 +21,15 @@ import useInput from 'hooks/useInput';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem';
-import styles1 from 'components/@pages/settings/styles/SelectRole.module.scss';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import ShareProject from 'components/UserProfile/ShareProjectPopUp';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import DatePicker from 'ui/@form/date-picker/date-picker';
-import Highlighter from 'ui/Highlighter/Highlighter';
 import UserInfo from 'ui/UserInfo/UserInfo';
 import { updateActivity } from 'utils/activity/updateActivity';
 import { toast } from 'utils/toast';
 import { IMember } from 'utils/types/User';
-import { gitHubAdmin } from 'utils/urls';
 import { getMemberId } from 'utils/utils';
 import styles from '../styles/Project.module.scss';
 
@@ -182,7 +176,7 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
     useEffect(() => {
         function checkUserData() {
             const localData = localStorage.getItem('githuborg');
-            if (!!localData) {
+            if (localData) {
                 setConnected(localData === 'true');
                 fun();
             }
@@ -355,9 +349,11 @@ const ProjectSettingsProject: React.FC<ProjectProps> = ({ project, onClose, user
                     <span>Save Project</span>
                 </Button>
             </div>
-            <PopupBox active={sharePopUp.active} onClose={sharePopUp.close}>
-                <ShareProject onClose={sharePopUp.close} projectId={project?.project_id!} />
-            </PopupBox>
+            {project?.project_id && (
+                <PopupBox active={sharePopUp.active} onClose={sharePopUp.close}>
+                    <ShareProject onClose={sharePopUp.close} projectId={project.project_id} />
+                </PopupBox>
+            )}
         </div>
     );
 };

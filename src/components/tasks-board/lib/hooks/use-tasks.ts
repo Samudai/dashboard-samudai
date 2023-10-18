@@ -1,11 +1,7 @@
 import { useEffect, useState } from 'react';
 import { DropResult } from 'react-beautiful-dnd';
 import { useParams } from 'react-router-dom';
-import {
-    ActivityEnums,
-    NotificationsEnums,
-    Task,
-} from '@samudai_xyz/gateway-consumer-types';
+import { ActivityEnums, NotificationsEnums, Task } from '@samudai_xyz/gateway-consumer-types';
 import { selectActiveDao, selectProvider } from 'store/features/common/slice';
 import { updateItem } from 'store/features/jobs/slice';
 import {
@@ -15,7 +11,6 @@ import {
 } from 'store/services/projects/totalProjects';
 import { useDeleteTaskMutation } from 'store/services/projects/tasks';
 import store from 'store/store';
-import { Gnosis } from '@samudai_xyz/web3-sdk';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { useFetchProject } from 'components/@pages/projects/lib/hooks/use-fetch-project';
 import { updateActivity } from 'utils/activity/updateActivity';
@@ -47,20 +42,27 @@ export const useTasks = (project_id?: string) => {
         projectId: string;
     }>();
 
-    const { data: taskData, isLoading: firstLoading } = useGetTasksByProjectIdQuery((project_id || projectId)!, {
-        skip: !(project_id || projectId)
-    });
+    const { data: taskData, isLoading: firstLoading } = useGetTasksByProjectIdQuery(
+        (project_id || projectId)!,
+        {
+            skip: !(project_id || projectId),
+        }
+    );
 
     const fetchTasks = () => {
         if (!!activeDAO && projectSuccess) {
-            setTasks(taskData?.data?.filter(task => !(task?.source === 'job' && !task?.assignee_member?.length)) || []);
-            setContributors(taskData?.contributors || [])
+            setTasks(
+                taskData?.data?.filter(
+                    (task) => !(task?.source === 'job' && !task?.assignee_member?.length)
+                ) || []
+            );
+            setContributors(taskData?.contributors || []);
         }
     };
 
     const updateTask = (newTask: Task, dropResult: DropResult) => {
         const oldTasks = tasks.slice();
-        const oldTask = oldTasks.find(task => task.task_id === newTask.task_id);
+        const oldTask = oldTasks.find((task) => task.task_id === newTask.task_id);
         const project = projectData?.project;
         if (!project) return;
         const columns = project.columns || [];
@@ -75,7 +77,7 @@ export const useTasks = (project_id?: string) => {
 
         if (!checkCol) {
             updateColumn({
-                task_id: newTask?.task_id!,
+                task_id: newTask?.task_id || '',
                 col: colNew?.column_id,
                 updated_by: member_id,
             })
@@ -89,23 +91,24 @@ export const useTasks = (project_id?: string) => {
                     );
 
                     sendNotification({
-                        to: [newTask?.poc_member_id!],
+                        to: newTask?.poc_member_id ? [newTask.poc_member_id] : [],
                         for: NotificationsEnums.NotificationFor.MEMBER,
                         from: member_id,
                         origin: `projects/${newTask?.project_id}/updateTask/${newTask?.task_id}`,
                         by: NotificationsEnums.NotificationCreatedby.MEMBER,
                         metadata: {
-                            id: newTask?.task_id!,
+                            id: newTask?.task_id || '',
                             redirect_link: `/${daoid}/projects/${newTask.project_id}/board`,
                             extra: {
-                                projectName : project.title,
-                                status : colNew.name
-                            }
+                                projectName: project.title,
+                                status: colNew.name,
+                            },
                         },
                         type: NotificationsEnums.SocketEventsToServiceProject.TASK_STATUS_CHANGED,
                     });
 
-                    const lastColumnId = [...columns].sort((a,b) => b.column_id - a.column_id)[0].column_id;
+                    const lastColumnId = [...columns].sort((a, b) => b.column_id - a.column_id)[0]
+                        .column_id;
 
                     if (colNew.column_id === lastColumnId) {
                         sendNotification({
@@ -115,10 +118,11 @@ export const useTasks = (project_id?: string) => {
                             origin: `projects/${newTask?.project_id}/updateTask/${newTask?.task_id}`,
                             by: NotificationsEnums.NotificationCreatedby.MEMBER,
                             metadata: {
-                                id: newTask?.task_id!,
+                                id: newTask?.task_id || '',
                                 redirect_link: `/${daoid}/projects/${newTask.project_id}/board`,
                             },
-                            type: NotificationsEnums.SocketEventsToServiceProject.TASK_STATUS_TO_COMPLETE,
+                            type: NotificationsEnums.SocketEventsToServiceProject
+                                .TASK_STATUS_TO_COMPLETE,
                         });
                         sendNotification({
                             to: [daoid!],
@@ -126,11 +130,11 @@ export const useTasks = (project_id?: string) => {
                             from: member_id,
                             by: NotificationsEnums.NotificationCreatedby.MEMBER,
                             metadata: {
-                                id: newTask?.task_id!,
+                                id: newTask?.task_id || '',
                                 redirect_link: `/${daoid}/projects/${newTask.project_id}/board`,
-                                extra : {
-                                    taskTitle : newTask?.title
-                                }
+                                extra: {
+                                    taskTitle: newTask?.title,
+                                },
                             },
                             type: NotificationsEnums.SocketEventsToServiceProject.REVIEW_NUDGE_DAO,
                         });
@@ -142,17 +146,18 @@ export const useTasks = (project_id?: string) => {
                                 by: NotificationsEnums.NotificationCreatedby.MEMBER,
                                 metadata: {
                                     id: daoid!,
-                                    redirect_link: `/${daoid}/projects/${newTask.project_id}/board`
+                                    redirect_link: `/${daoid}/projects/${newTask.project_id}/board`,
                                 },
-                                type: NotificationsEnums.SocketEventsToServiceProject.REVIEW_NUDGE_CONTRIBUTOR,
+                                type: NotificationsEnums.SocketEventsToServiceProject
+                                    .REVIEW_NUDGE_CONTRIBUTOR,
                             });
                         }
 
-                        if(newTask.payout?.length) {
+                        if (newTask.payout?.length) {
                             // const uniqueProviders = Array.from(new Set(newTask.payout.map((item : any)=> item.provider[0])));
                             // let uniqueSafeAddress = [...new Set(safeAddresses)]
                             // uniqueSafeAddress?.map((safeAddress) => {
-                                
+
                             //         if (!!providerEth && !!provider.chain_id) {
                             //             const value = new Gnosis(providerEth, provider.chain_id);
                             //             const res = (await value.getSafeOwners(provider.address)) as string[];
@@ -165,7 +170,7 @@ export const useTasks = (project_id?: string) => {
                             //         }
                             //      }
                             // )
-                            
+
                             sendNotification({
                                 to: [daoid!],
                                 for: NotificationsEnums.NotificationFor.ADMIN,
@@ -175,10 +180,10 @@ export const useTasks = (project_id?: string) => {
                                     id: '',
                                     redirect_link: `/${daoid!}/payments`,
                                 },
-                                type: NotificationsEnums.SocketEventsToServicePayment.INITIATE_PAYMENT,
+                                type: NotificationsEnums.SocketEventsToServicePayment
+                                    .INITIATE_PAYMENT,
                             });
                         }
-                        
 
                         updateActivity({
                             dao_id: daoid!,
@@ -195,8 +200,8 @@ export const useTasks = (project_id?: string) => {
                                 username:
                                     store.getState().commonReducer?.member?.data.username || '',
                                 profile_picture:
-                                    store.getState().commonReducer?.member?.data
-                                        .profile_picture || '',
+                                    store.getState().commonReducer?.member?.data.profile_picture ||
+                                    '',
                             },
                             dao: {
                                 dao_name: store.getState().commonReducer?.activeDaoName || '',
@@ -207,21 +212,21 @@ export const useTasks = (project_id?: string) => {
                                 project_name: '',
                             },
                             task: {
-                                task_name: newTask?.title!,
+                                task_name: newTask?.title || '',
                             },
                             action: {
                                 message: '',
                             },
                             metadata: {
-                                id: newTask?.task_id!,
-                                title: newTask?.title!,
-                                from: dropResult.source?.droppableId!,
-                                to: dropResult.destination?.droppableId!,
+                                id: newTask?.task_id,
+                                title: newTask?.title,
+                                from: dropResult.source?.droppableId,
+                                to: dropResult.destination?.droppableId,
                             },
                         });
                         mixpanel.track('task_completed', {
                             project_id: projectId,
-                            task_id: newTask?.task_id!,
+                            task_id: newTask?.task_id,
                             member_id: getMemberId(),
                             timestamp: new Date().toUTCString(),
                             dao_id: daoid!,
@@ -240,42 +245,39 @@ export const useTasks = (project_id?: string) => {
                         action_type: ActivityEnums.ActionType.TASK_UPDATED,
                         visibility: ActivityEnums.Visibility.PUBLIC,
                         member: {
-                            username:
-                                store.getState().commonReducer?.member?.data.username || '',
+                            username: store.getState().commonReducer?.member?.data.username || '',
                             profile_picture:
-                                store.getState().commonReducer?.member?.data.profile_picture ||
-                                '',
+                                store.getState().commonReducer?.member?.data.profile_picture || '',
                         },
                         dao: {
                             dao_name: store.getState().commonReducer?.activeDaoName || '',
-                            profile_picture:
-                                store.getState().commonReducer?.profilePicture || '',
+                            profile_picture: store.getState().commonReducer?.profilePicture || '',
                         },
                         project: {
                             project_name: '',
                         },
                         task: {
-                            task_name: newTask?.title!,
+                            task_name: newTask?.title,
                         },
                         action: {
                             message: '',
                         },
                         metadata: {
-                            id: newTask?.task_id!,
-                            title: newTask?.title!,
-                            from: dropResult.source?.droppableId!,
-                            to: dropResult.destination?.droppableId!,
+                            id: newTask?.task_id,
+                            title: newTask?.title,
+                            from: dropResult.source?.droppableId,
+                            to: dropResult.destination?.droppableId,
                         },
                     });
                 })
                 .catch(() => {
                     setTasks(oldTasks);
                 });
-        };
+        }
         if (!checkPos) {
-            console.log('check')
+            console.log('check');
             updateRow({
-                task_id: newTask?.task_id!,
+                task_id: newTask?.task_id || '',
                 updated_by: member_id,
                 position: newTask.position,
                 project_id: project.project_id!,
@@ -292,13 +294,13 @@ export const useTasks = (project_id?: string) => {
                 .catch((err) => {
                     setTasks(oldTasks);
                 });
-        };
+        }
     };
 
     const deleteTask = async (task_id: string, callback?: () => void) => {
         const oldTasks = [...tasks];
-        setTasks(tasks.filter(task => task.task_id !== task_id))
-        const deletingTask : Task = tasks.filter(task => task.task_id === task_id)[0];
+        setTasks(tasks.filter((task) => task.task_id !== task_id));
+        const deletingTask: Task = tasks.filter((task) => task.task_id === task_id)[0];
         await removeTask(task_id)
             .unwrap()
             .then(() => {
@@ -312,12 +314,12 @@ export const useTasks = (project_id?: string) => {
                     metadata: {
                         id: task_id!,
                         redirect_link: `/${daoid}/projects/${project_id || projectId}/board`,
-                        extra : { 
+                        extra: {
                             task_id: task_id,
                             project_id: deletingTask.project_id,
                             task_title: deletingTask.title,
                             taskPoc: deletingTask.poc_member_id as string,
-                        }
+                        },
                     },
                     type: NotificationsEnums.SocketEventsToServiceProject.TASK_DELETED,
                 });
@@ -326,12 +328,12 @@ export const useTasks = (project_id?: string) => {
                 toast('Success', 5000, 'Failed to delete task', '')();
                 setTasks(oldTasks);
                 console.log(err);
-            })
-    }
+            });
+    };
 
     useEffect(() => {
         fetchTasks();
-    }, [daoid, (project_id || projectId), taskData, activeDAO, projectData]);
+    }, [daoid, project_id || projectId, taskData, activeDAO, projectData]);
 
     return {
         isLoading: firstLoading || projectLoading,
@@ -339,6 +341,6 @@ export const useTasks = (project_id?: string) => {
         contributors,
         projectData,
         tasks,
-        deleteTask
+        deleteTask,
     };
 };

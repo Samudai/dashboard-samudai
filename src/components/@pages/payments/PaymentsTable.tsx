@@ -4,7 +4,6 @@ import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import axios from 'axios';
 import clsx from 'clsx';
 import { awaitingPaymentObject, daoPaymentObject } from 'store/services/payments/model';
-import { IPayment } from 'utils/types/Payments';
 import PaymentsTableItem from './PaymentsTableItem';
 import './styles/PaymentsTable.scss';
 

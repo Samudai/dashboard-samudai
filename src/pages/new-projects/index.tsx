@@ -15,9 +15,7 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Loader from 'components/Loader/Loader';
 import NotionPopup from 'components/UserProfile/ImportNotionIntegrate';
 import Button from 'ui/@buttons/Button/Button';
-import ImportIcon from 'ui/SVG/ImportIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import IncreaseIcon from 'ui/SVG/chart/IncreaseIcon';
 import Head from 'ui/head';
 import css from './projects.module.scss';
 import { useProgress } from 'hooks/use-progress';
@@ -119,9 +117,7 @@ const Projects: React.FC = () => {
 
                             <p className={css.empty_text}>
                                 <span>DAO Projects appear in here.</span>
-                                {access && (
-                                    <span>Create a project and track.</span>
-                                )}
+                                {access && <span>Create a project and track.</span>}
                             </p>
 
                             {access && (
@@ -151,7 +147,7 @@ const Projects: React.FC = () => {
                                     projects={projects.filter((p) => !p.pinned)}
                                     maxShow={6}
                                     isBoard
-                                    view='row'
+                                    view="row"
                                 />
                             </div>
                         </>

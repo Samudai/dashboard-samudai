@@ -1,22 +1,33 @@
 import { getDefaultProviderRequest } from '../Dashboard/model';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import store from 'store/store';
-import { IChainListResponse, addPaymentsRequest, addPaymentsResponse, addProviderRequest, addProviderResponse, createParcelTransactionRequest, createParcelTransactionResponse, getParcelSafesRequest, getParcelSafesResponse, getPaymentBYDaoResponse, getPendingPaymentBYDaoResponse, parcelBalanceRequest, parcelBalanceResponse, providerResponse, updatePaymentStatusRequest, updatePaymentStatusResponse, updateProviderRequest, updateStatusReq } from './model';
-
+import {
+    IChainListResponse,
+    addPaymentsRequest,
+    addPaymentsResponse,
+    addProviderRequest,
+    addProviderResponse,
+    getParcelSafesRequest,
+    getParcelSafesResponse,
+    getPaymentBYDaoResponse,
+    getPendingPaymentBYDaoResponse,
+    parcelBalanceRequest,
+    parcelBalanceResponse,
+    providerResponse,
+    updatePaymentStatusRequest,
+    updatePaymentStatusResponse,
+    updateProviderRequest,
+} from './model';
 
 require('dotenv').config();
-
-const jwt = localStorage.getItem('jwt');
 
 export const paymentsApi = createApi({
     reducerPath: 'paymentsApi',
     baseQuery: fetchBaseQuery({
         baseUrl: process.env.REACT_APP_GATEWAY,
-        prepareHeaders: (headers, { getState }) => {
-            if (true) {
-                headers.set('authorization', `Bearer ${localStorage.getItem('jwt')}`);
-                headers.set('daoId', store.getState().commonReducer.activeDao);
-            }
+        prepareHeaders: (headers) => {
+            headers.set('authorization', `Bearer ${localStorage.getItem('jwt')}`);
+            headers.set('daoId', store.getState().commonReducer.activeDao);
             return headers;
         },
     }),
@@ -109,19 +120,19 @@ export const paymentsApi = createApi({
 });
 
 export const {
-  useGetProviderQuery,
-  useLazyGetProviderQuery,
-  useGetChainListQuery,
-  useAddProviderMutation,
-  useLazyGetDefaultProviderQuery,
-  useGetPaymentByDaoQuery,
-  useGetAwaitingPaymentByDaoQuery,
-  useLazyGetPaymentByDaoQuery,
-  useAddPaymentsMutation,
-  useGetParcelBalanceMutation,
-  useUpdatePaymentStatusMutation,
-  useChangeDefaultMutation,
-  useDeleteProviderMutation,
-  useUpdateProviderMutation,
-  useGetParcelSafesMutation,
+    useGetProviderQuery,
+    useLazyGetProviderQuery,
+    useGetChainListQuery,
+    useAddProviderMutation,
+    useLazyGetDefaultProviderQuery,
+    useGetPaymentByDaoQuery,
+    useGetAwaitingPaymentByDaoQuery,
+    useLazyGetPaymentByDaoQuery,
+    useAddPaymentsMutation,
+    useGetParcelBalanceMutation,
+    useUpdatePaymentStatusMutation,
+    useChangeDefaultMutation,
+    useDeleteProviderMutation,
+    useUpdateProviderMutation,
+    useGetParcelSafesMutation,
 } = paymentsApi;
