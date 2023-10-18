@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
+import { ClaimSubdomain } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
+import { ethers } from 'ethers';
 import {
     changeDaoSubdomainClaimed,
     changeMemberSubdomainClaimed,
@@ -15,11 +17,11 @@ import {
 } from 'store/services/Dao/dao';
 import { useGetProviderQuery } from 'store/services/payments/payments';
 import {
+    useCreateSubdomainMutation,
     useLazyFetchSubdomainInfoForMemberQuery,
+    useLazyGetCIDQuery,
     useUpdateClaimSubdomainRequestMutation,
     useUpdateSubDomainMutation,
-    useLazyGetCIDQuery,
-    useCreateSubdomainMutation
 } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { GnosisChainValues, IChainList } from 'components/@pages/payments/utils/providerConstants';
@@ -30,8 +32,6 @@ import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import css from './claim-subdomain-modal.module.scss';
-import { ethers } from 'ethers';
-import { ClaimSubdomain } from '@samudai_xyz/web3-sdk';
 
 interface ClaimSubdomainModalProps {
     type?: 'dao' | 'contributor';
@@ -95,14 +95,16 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
             return;
         }
         try {
-            const claimSubdomainInstance = new ClaimSubdomain()
+            const claimSubdomainInstance = new ClaimSubdomain();
 
             const res = await getCID(memberId);
-            
-            claimSubdomainInstance.setCID(res.data?.data?.cid!);
-            
-            const subdomainClaimTX = await claimSubdomainInstance.claimSubdomain(subdomain, walletAddress!);
-            
+            claimSubdomainInstance.setCID(res.data?.data?.cid as string);
+
+            const subdomainClaimTX = await claimSubdomainInstance.claimSubdomain(
+                subdomain,
+                walletAddress!
+            );
+
             if (subdomainClaimTX.success) {
                 const payload = {
                     subdomain: {
@@ -110,22 +112,22 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
                         subdomain: subdomain,
                         redirection_link: window.location.origin + '/' + memberId + '/profile',
                         wallet_address: walletAddress!,
-                        transcation_hash: subdomainClaimTX.transactionHash
-                    }
-                }
-                createSubdomain(payload).unwrap()
-                .then(() => {
-                    toast('Success', 2000, 'Subdomain Created Successfully', '')();
-                })
-            }
-            else {
+                        transcation_hash: subdomainClaimTX.transactionHash,
+                    },
+                };
+                createSubdomain(payload)
+                    .unwrap()
+                    .then(() => {
+                        toast('Success', 2000, 'Subdomain Created Successfully', '')();
+                    });
+            } else {
                 toast('Failure', 5000, 'Something went wrong', 'Try again later!')();
             }
         } catch (err: any) {
             //Address already claimed subdomain
             toast('Failure', 5000, 'Something went wrong', err?.reason || err?.message)();
         }
-    }
+    };
 
     // const handleMemberClaim = async () => {
     //     if (!subdomain) {
