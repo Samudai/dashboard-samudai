@@ -227,3 +227,10 @@ export interface getDiscordGuilds {
     data?: discordData;
     error?: string;
 }
+
+export interface getCID {
+    message: string;
+    data: {
+        cid : string;
+    }
+}

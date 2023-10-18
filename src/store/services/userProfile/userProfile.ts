@@ -5,7 +5,7 @@ import {
     getProjectByMemberIdResponse,
 } from '../projects/model';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { Project } from '@samudai_xyz/gateway-consumer-types';
+import { Project, Subdomain} from '@samudai_xyz/gateway-consumer-types';
 import { ContributorItems } from '@samudai_xyz/gateway-consumer-types/dist/types/activity/enums';
 import store from 'store/store';
 import {
@@ -22,6 +22,7 @@ import {
     updateHourlyRate,
     updateMemberReq,
     updateOpenForOpportunity,
+    getCID,
 } from './model';
 
 require('dotenv').config();
@@ -221,6 +222,19 @@ export const userProfileApi = createApi({
         fetchSubdomainInfoForMember: builder.query<fetchSubdomainInfoResponse, string>({
             query: (memberId) => `/api/member/fetchsubdomainbymemberid/${memberId}`,
         }),
+        getCID: builder.query<getCID, string>({
+            query: (memberId) => `/api/member/getCID/${memberId}`,
+        }),
+        createSubdomain: builder.mutation<any, { subdomain: Subdomain }>({
+            query: (body) => ({
+                url: `/api/member/subdomain/create`,
+                method: 'POST',
+                body,
+            }),
+        }),
+        getSubdomain: builder.query<any, string>({
+            query: (memberId) => `/api/member/subdomain/get/${memberId}`,
+        })
     }),
 });
 
@@ -251,6 +265,9 @@ export const {
     useUpdateClaimSubdomainRequestMutation,
     useLazyCheckSubdomainExistsQuery,
     useLazyFetchSubdomainInfoForMemberQuery,
+    useLazyGetCIDQuery,
+    useCreateSubdomainMutation,
     useUpdateContributorProgressMutation,
     useLazyGetAllConnectionsByReceiverIdQuery,
+    useLazyGetSubdomainQuery,
 } = userProfileApi;

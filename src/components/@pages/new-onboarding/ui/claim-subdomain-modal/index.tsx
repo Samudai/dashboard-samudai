@@ -18,6 +18,8 @@ import {
     useLazyFetchSubdomainInfoForMemberQuery,
     useUpdateClaimSubdomainRequestMutation,
     useUpdateSubDomainMutation,
+    useLazyGetCIDQuery,
+    useCreateSubdomainMutation
 } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { GnosisChainValues, IChainList } from 'components/@pages/payments/utils/providerConstants';
@@ -29,6 +31,7 @@ import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import css from './claim-subdomain-modal.module.scss';
 import { ethers } from 'ethers';
+import { ClaimSubdomain } from '@samudai_xyz/web3-sdk';
 
 interface ClaimSubdomainModalProps {
     type?: 'dao' | 'contributor';
@@ -45,10 +48,12 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
     const provider = useTypedSelector(selectProvider);
     const [updateSubDomain] = useUpdateSubDomainMutation();
     const [claimSubdomainMember] = useUpdateClaimSubdomainRequestMutation();
+    const [createSubdomain] = useCreateSubdomainMutation();
     const [claimSubdomainDao] = useClaimSubdomainDaoMutation();
     const [checkSubdomainExists] = useLazyCheckSubdomainExistsQuery();
     const [fetchSubdomain] = useLazyFetchSubdomainInfoQuery();
     const [fetchSubdomainForMember] = useLazyFetchSubdomainInfoForMemberQuery();
+    const [getCID] = useLazyGetCIDQuery();
     const [addressValue, setAddressValue] = useState<string>('');
     const [daoClaimed, setDaoClaimed] = useState(true);
     const [memberClaimed, setMemberClaimed] = useState(true);
@@ -90,40 +95,82 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
             return;
         }
         try {
-            // const sdk = new Subdomain(process.env.REACT_APP_ENV!);
-            // const res = await sdk.claimSubdomain(subdomain, provider!);
-            const res = await claimSubdomainMember({
-                memberId: getMemberId(),
-                subdomain: subdomain,
-                walletAddress: walletAddress!,
-            }).unwrap();
+            const claimSubdomainInstance = new ClaimSubdomain()
 
-            if (res.data?.message) {
-                // await updateSubDomain({
-                //     memberId: getMemberId(),
-                //     subdomain: `${subdomain}.samudai.eth`,
-                // }).unwrap();
-                mixpanel.track('contributor_subdomain_claimed', {
-                    member_id: getMemberId(),
-                    timestamp: new Date().toUTCString(),
-                    subdomain: `${subdomain}.samudai.eth`,
-                });
-                toast(
-                    'Success',
-                    50000,
-                    'Successfully Requested',
-                    'You will recieve an airdrop soon if approved'
-                )();
-                dispatch(changeMemberSubdomainClaimed({ memberSubdomainClaimed: true }));
-                onClose?.();
-            } else {
-                toast('Failure', 5000, 'Something went wrong', 'False')();
+            const res = await getCID(memberId);
+            
+            claimSubdomainInstance.setCID(res.data?.data?.cid!);
+            
+            const subdomainClaimTX = await claimSubdomainInstance.claimSubdomain(subdomain, walletAddress!);
+            
+            if (subdomainClaimTX.success) {
+                const payload = {
+                    subdomain: {
+                        member_id: memberId,
+                        subdomain: subdomain,
+                        redirection_link: window.location.origin + '/' + memberId + '/profile',
+                        wallet_address: walletAddress!,
+                        transcation_hash: subdomainClaimTX.transactionHash
+                    }
+                }
+                createSubdomain(payload).unwrap()
+                .then(() => {
+                    toast('Success', 2000, 'Subdomain Created Successfully', '')();
+                })
+            }
+            else {
+                toast('Failure', 5000, 'Something went wrong', 'Try again later!')();
             }
         } catch (err: any) {
             //Address already claimed subdomain
             toast('Failure', 5000, 'Something went wrong', err?.reason || err?.message)();
         }
-    };
+    }
+
+    // const handleMemberClaim = async () => {
+    //     if (!subdomain) {
+    //         toast('Attention', 5000, 'Enter subdomain name', '')();
+    //         return;
+    //     }
+    //     if (memberClaimed) {
+    //         toast('Attention', 5000, 'You have already requested a subdomain', '')();
+    //         return;
+    //     }
+    //     try {
+    //         // const sdk = new Subdomain(process.env.REACT_APP_ENV!);
+    //         // const res = await sdk.claimSubdomain(subdomain, provider!);
+    //         const res = await claimSubdomainMember({
+    //             memberId: getMemberId(),
+    //             subdomain: subdomain,
+    //             walletAddress: walletAddress!,
+    //         }).unwrap();
+
+    //         if (res.data?.message) {
+    //             // await updateSubDomain({
+    //             //     memberId: getMemberId(),
+    //             //     subdomain: `${subdomain}.samudai.eth`,
+    //             // }).unwrap();
+    //             mixpanel.track('contributor_subdomain_claimed', {
+    //                 member_id: getMemberId(),
+    //                 timestamp: new Date().toUTCString(),
+    //                 subdomain: `${subdomain}.samudai.eth`,
+    //             });
+    //             toast(
+    //                 'Success',
+    //                 50000,
+    //                 'Successfully Requested',
+    //                 'You will recieve an airdrop soon if approved'
+    //             )();
+    //             dispatch(changeMemberSubdomainClaimed({ memberSubdomainClaimed: true }));
+    //             onClose?.();
+    //         } else {
+    //             toast('Failure', 5000, 'Something went wrong', 'False')();
+    //         }
+    //     } catch (err: any) {
+    //         //Address already claimed subdomain
+    //         toast('Failure', 5000, 'Something went wrong', err?.reason || err?.message)();
+    //     }
+    // };
 
     const handleDaoClaim = async () => {
         if (!subdomain) {

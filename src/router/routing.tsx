@@ -28,6 +28,8 @@ const PipelineFormPage = React.lazy(() => import('pages/pipeline-form'));
 const Onboarding = React.lazy(() => import('pages/onboarding'));
 const ConnectWallet = React.lazy(() => import('pages/onboarding/ConnectWallet'));
 const OnboardingEnables = React.lazy(() => import('pages/enables'));
+const Redirection = React.lazy(() => import('pages/Redirection/Redirection'));
+
 // const SignUp = React.lazy(() => import('pages/sign-up/SignUp'));
 
 const Routing = () => {
@@ -115,6 +117,7 @@ const Routing = () => {
             <Route path="/invite/project/:inviteid" element={<Invite />} />
             <Route path="/invite/member/:inviteid" element={<InviteMember />} />
             <Route path="/i/dm/:inviteid" element={<MemberDao />} />
+            <Route path="/redirect" element={<Redirection />} />
             <Route element={<ProtectedRoutes />}>
                 {filteredRoutes.map((route) => (
                     <Route
