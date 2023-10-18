@@ -95,7 +95,7 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
             
             claimSubdomainInstance.setCID(res.data?.data?.cid!);
             
-            const subdomainClaimTX = await claimSubdomainInstance.claimSubdomain(subdomain);
+            const subdomainClaimTX = await claimSubdomainInstance.claimSubdomain(subdomain, walletAddress!);
             
             if (subdomainClaimTX.success) {
                 const payload = {
