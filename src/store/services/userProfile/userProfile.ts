@@ -5,7 +5,7 @@ import {
     getProjectByMemberIdResponse,
 } from '../projects/model';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { Project, Subdomain} from '@samudai_xyz/gateway-consumer-types';
+import { Project, Subdomain } from '@samudai_xyz/gateway-consumer-types';
 import { ContributorItems } from '@samudai_xyz/gateway-consumer-types/dist/types/activity/enums';
 import store from 'store/store';
 import {
@@ -234,7 +234,7 @@ export const userProfileApi = createApi({
         }),
         getSubdomain: builder.query<any, string>({
             query: (memberId) => `/api/member/subdomain/get/${memberId}`,
-        })
+        }),
     }),
 });
 
