@@ -23,6 +23,7 @@ import {
     updateMemberReq,
     updateOpenForOpportunity,
     getCID,
+    checkSubdomainAccessResponse,
 } from './model';
 
 require('dotenv').config();
@@ -235,6 +236,9 @@ export const userProfileApi = createApi({
         getSubdomain: builder.query<any, string>({
             query: (memberId) => `/api/member/subdomain/get/${memberId}`,
         }),
+        checkSubdomainAccessForMember: builder.query<checkSubdomainAccessResponse, string>({
+            query: (memberId) => `/api/member/subdomain/checksubdomaincreate/${memberId}`,
+        }),
     }),
 });
 
@@ -270,4 +274,5 @@ export const {
     useUpdateContributorProgressMutation,
     useLazyGetAllConnectionsByReceiverIdQuery,
     useLazyGetSubdomainQuery,
+    useLazyCheckSubdomainAccessForMemberQuery,
 } = userProfileApi;

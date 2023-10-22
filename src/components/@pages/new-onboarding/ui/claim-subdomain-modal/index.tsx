@@ -18,7 +18,7 @@ import {
 import { useGetProviderQuery } from 'store/services/payments/payments';
 import {
     useCreateSubdomainMutation,
-    useLazyFetchSubdomainInfoForMemberQuery,
+    useLazyCheckSubdomainAccessForMemberQuery,
     useLazyGetCIDQuery,
     useUpdateClaimSubdomainRequestMutation,
     useUpdateSubDomainMutation,
@@ -52,7 +52,7 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
     const [claimSubdomainDao] = useClaimSubdomainDaoMutation();
     const [checkSubdomainExists] = useLazyCheckSubdomainExistsQuery();
     const [fetchSubdomain] = useLazyFetchSubdomainInfoQuery();
-    const [fetchSubdomainForMember] = useLazyFetchSubdomainInfoForMemberQuery();
+    const [checkSubdomainAccessForMember] = useLazyCheckSubdomainAccessForMemberQuery();
     const [getCID] = useLazyGetCIDQuery();
     const [addressValue, setAddressValue] = useState<string>('');
     const [daoClaimed, setDaoClaimed] = useState(true);
@@ -246,11 +246,11 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
 
         if (type === 'contributor') {
             const fn = async () => {
-                const res = await fetchSubdomainForMember(memberId!).unwrap();
-                if (res.data?.data) {
-                    setMemberClaimed(true);
-                } else if (res.data) {
+                const res = await checkSubdomainAccessForMember(memberId!).unwrap();
+                if (res.data?.access) {
                     setMemberClaimed(false);
+                } else if (res.data) {
+                    setMemberClaimed(true);
                 }
             };
             fn();
