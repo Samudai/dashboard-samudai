@@ -25,6 +25,7 @@ interface InputProps {
     error?: string | false;
     inputHeight?: string;
     autoFocus?: InputType['autoFocus'];
+    redOrGreen?: string;
 }
 
 const Input = React.forwardRef<HTMLDivElement, InputProps>(
@@ -39,6 +40,7 @@ const Input = React.forwardRef<HTMLDivElement, InputProps>(
             inputHeight,
             error,
             placeholder,
+            redOrGreen,
             ...props
         },
         ref
@@ -50,7 +52,18 @@ const Input = React.forwardRef<HTMLDivElement, InputProps>(
                         {title}
                     </h5>
                 )}
-                <div className="ui-input__field" data-role="field">
+                <div
+                    className="ui-input__field"
+                    data-role="field"
+                    style={{
+                        border:
+                            redOrGreen === 'red'
+                                ? 'solid #FF6D6D'
+                                : redOrGreen === 'green'
+                                ? 'solid #80F299'
+                                : 'none',
+                    }}
+                >
                     {icon}
                     <input
                         ref={inputRef}
@@ -59,13 +72,18 @@ const Input = React.forwardRef<HTMLDivElement, InputProps>(
                         className="ui-input__input"
                         placeholder={placeholder}
                         data-role="input"
-                        style={{ minHeight: inputHeight ? inputHeight : '' }}
+                        style={{
+                            minHeight: inputHeight ? inputHeight : '',
+                        }}
                         {...props}
                     />
                     {controls}
                 </div>
                 {error && (
-                    <p className="ui-input__error" data-role="error">
+                    <p
+                        className={redOrGreen === 'red' ? 'ui-input__error' : 'ui-input__success'}
+                        data-role="error"
+                    >
                         {error}
                     </p>
                 )}
