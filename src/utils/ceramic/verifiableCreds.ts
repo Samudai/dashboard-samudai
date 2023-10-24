@@ -153,7 +153,7 @@ export const getVerifiableCredentials = async (memberId: string) => {
             `${process.env.REACT_APP_GATEWAY}api/web3/verifiablecred/get/${memberId}`,
             {
                 headers: {
-                    authorization: `Bearer ${localStorage.getItem('jwt')}`,
+                    authorization: `Bearer ${process.env.REACT_APP_AUTH_TOKEN}`,
                 },
             }
         );

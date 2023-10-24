@@ -20,7 +20,7 @@ import css from './profile.module.scss';
 import usePopup from 'hooks/usePopup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Invite from 'components/UserProfile/InvitePopUp';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useProgress } from 'hooks/use-progress';
 import { PointAnimation } from 'ui/point-animation';
 import Settings from 'ui/SVG/Settings';
@@ -53,15 +53,15 @@ const Profile: React.FC = () => {
                             {memberType === 'contributor' && contributorProgress === 2 && (
                                 <PointAnimation className={css.point_left} />
                             )}
-                            <button
-                                className={css.contributor_inviteBtn}
-                                onClick={inviteModal.open}
-                            >
-                                <PersonAddIcon />
-                                <span>Invite</span>
-                            </button>
                             {isMyProfile && (
                                 <>
+                                    <button
+                                        className={css.contributor_inviteBtn}
+                                        onClick={inviteModal.open}
+                                    >
+                                        <PersonAddIcon />
+                                        <span>Invite</span>
+                                    </button>
                                     <button
                                         className={css.customizeBtn}
                                         onClick={() =>

@@ -259,6 +259,9 @@ const reducers = {
     ) => {
         state.memberSubdomainClaimed = payload.memberSubdomainClaimed;
     },
+    openLoginModal: (state: CommonSliceState, { payload }: PayloadAction<{ open: boolean }>) => {
+        state.loginModal = payload.open;
+    },
 };
 
 export default reducers;

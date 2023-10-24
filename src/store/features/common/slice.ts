@@ -62,6 +62,7 @@ export const selectDaoSubdomainClaimed = (state: RootState) =>
     state.commonReducer.daoSubdomainClaimed;
 export const selectMemberSubdomainClaimed = (state: RootState) =>
     state.commonReducer.memberSubdomainClaimed;
+export const loginModalState = (state: RootState) => state.commonReducer.loginModal;
 export const {
     changeActiveDao,
     changeActiveDaoName,
@@ -109,6 +110,7 @@ export const {
     changeContributorProgress,
     changeDaoSubdomainClaimed,
     changeMemberSubdomainClaimed,
+    openLoginModal,
 } = commonSlice.actions;
 
 export default commonSlice.reducer;

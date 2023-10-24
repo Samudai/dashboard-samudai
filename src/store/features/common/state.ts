@@ -67,6 +67,7 @@ export interface CommonSliceState {
     contributorProgress: { [key in ContributorItems]: boolean };
     daoSubdomainClaimed: boolean;
     memberSubdomainClaimed: boolean;
+    loginModal: boolean;
 }
 
 export const initialState: CommonSliceState = {
@@ -140,4 +141,5 @@ export const initialState: CommonSliceState = {
     },
     daoSubdomainClaimed: true,
     memberSubdomainClaimed: true,
+    loginModal: false,
 };
