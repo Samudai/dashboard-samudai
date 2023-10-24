@@ -17,7 +17,7 @@ function Redirection() {
                 .unwrap()
                 .then((res) => {
                     console.log(res.data.subdomain);
-                    navigate(res.data.subdomain.redirection_link);
+                    window.open(res.data.subdomain.redirection_link, '_self');
                 });
         }
     }, [member_id]);
