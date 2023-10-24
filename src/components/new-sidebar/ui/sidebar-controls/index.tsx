@@ -13,6 +13,7 @@ import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 
 interface SidebarControlsProps {
     extended: boolean;
+    noSettings?: boolean;
     onShrinkMenu: () => void;
 }
 
@@ -44,7 +45,11 @@ const ControlsBox = () => (
     </div>
 );
 
-export const SidebarControls: React.FC<SidebarControlsProps> = ({ extended, onShrinkMenu }) => {
+export const SidebarControls: React.FC<SidebarControlsProps> = ({
+    extended,
+    noSettings,
+    onShrinkMenu,
+}) => {
     const [helpActive, setHelpActive] = useState(false);
     const buttonRef = useClickOutside<HTMLDivElement>(() => setHelpActive(false));
     const helpMenuRef = useRef<HTMLDivElement>(null);
@@ -99,19 +104,21 @@ export const SidebarControls: React.FC<SidebarControlsProps> = ({ extended, onSh
                         </div>
                     )}
                 </div>
-                <NavLink
-                    to={
-                        !!activeDao && accessDao?.includes(AccessEnums.AccessType.MANAGE_DAO)
-                            ? '/' + activeDao + '/settings/dao'
-                            : '/' + getMemberId() + '/settings/contributor'
-                    }
-                    className={css.controls_btn}
-                    onClick={onShrinkMenu}
-                    data-analytics-click="settings_button"
-                >
-                    <Settings />
-                    <span>Settings</span>
-                </NavLink>
+                {!noSettings && (
+                    <NavLink
+                        to={
+                            !!activeDao && accessDao?.includes(AccessEnums.AccessType.MANAGE_DAO)
+                                ? '/' + activeDao + '/settings/dao'
+                                : '/' + getMemberId() + '/settings/contributor'
+                        }
+                        className={css.controls_btn}
+                        onClick={onShrinkMenu}
+                        data-analytics-click="settings_button"
+                    >
+                        <Settings />
+                        <span>Settings</span>
+                    </NavLink>
+                )}
             </div>
         </div>
     );

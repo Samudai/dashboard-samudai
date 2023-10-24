@@ -17,8 +17,6 @@ import PlusIcon from 'ui/SVG/PlusIcon';
 import WorldIcon from 'ui/SVG/WorldIcon';
 import { numFormatter, walletFormatter } from 'utils/utils';
 import styles from './proposals-details.module.scss';
-import { Snapshot } from '@samudai_xyz/web3-sdk';
-import { toast } from 'utils/toast';
 
 interface ProposalsDetailsProps {
     createAvailable?: boolean;

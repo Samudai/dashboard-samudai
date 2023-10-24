@@ -25,7 +25,9 @@ export const dashboardApi = createApi({
     baseQuery: fetchBaseQuery({
         baseUrl: process.env.REACT_APP_GATEWAY,
         prepareHeaders: (headers) => {
-            headers.set('authorization', `Bearer ${localStorage.getItem('jwt')}`);
+            if (!headers.has('authorization')) {
+                headers.set('authorization', `Bearer ${localStorage.getItem('jwt')}`);
+            }
             headers.set(
                 'daoId',
                 localStorage.getItem('daoid') || store.getState().commonReducer.activeDao
@@ -125,7 +127,13 @@ export const dashboardApi = createApi({
             invalidatesTags: ['tweets'],
         }),
         getUserReview: builder.query<{ data?: { reviews: MemberReviewResponse[] } }, string>({
-            query: (memberId) => `/api/member/review/get/${memberId}`,
+            query: (memberId) => ({
+                url: `/api/member/review/get/${memberId}`,
+                method: 'GET',
+                headers: {
+                    authorization: `Bearer ${process.env.REACT_APP_AUTH_TOKEN}`,
+                },
+            }),
             providesTags: ['userReview'],
         }),
         addUserReviews: builder.mutation<any, addUserReviewReq>({

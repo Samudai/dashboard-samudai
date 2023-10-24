@@ -33,7 +33,9 @@ export const userProfileApi = createApi({
     baseQuery: fetchBaseQuery({
         baseUrl: process.env.REACT_APP_GATEWAY,
         prepareHeaders: (headers) => {
-            headers.set('authorization', `Bearer ${localStorage.getItem('jwt')}`);
+            if (!headers.has('authorization')) {
+                headers.set('authorization', `Bearer ${localStorage.getItem('jwt')}`);
+            }
             headers.set('daoId', store.getState().commonReducer.activeDao);
             return headers;
         },
@@ -41,11 +43,23 @@ export const userProfileApi = createApi({
     tagTypes: ['Project', 'Member', 'Connections', 'progress'],
     endpoints: (builder) => ({
         getConnectionsByReceiverId: builder.query<getConnectionsById, string>({
-            query: (id) => `/api/member/connection/receiver/${id}`,
+            query: (id) => ({
+                url: `/api/member/connection/receiver/${id}`,
+                method: 'GET',
+                headers: {
+                    authorization: `Bearer ${process.env.REACT_APP_AUTH_TOKEN}`,
+                },
+            }),
             providesTags: ['Connections'],
         }),
         getConnectionsByMemberId: builder.query<getConnectionsById, string>({
-            query: (id) => `/api/member/connection/list/${id}`,
+            query: (id) => ({
+                url: `/api/member/connection/list/${id}`,
+                method: 'GET',
+                headers: {
+                    authorization: `Bearer ${process.env.REACT_APP_AUTH_TOKEN}`,
+                },
+            }),
             providesTags: ['Connections'],
         }),
         getConnectionsBySenderId: builder.query<getConnectionsById, string>({
@@ -106,6 +120,9 @@ export const userProfileApi = createApi({
                 url: `/api/member/fetch`,
                 method: 'POST',
                 body,
+                headers: {
+                    authorization: `Bearer ${process.env.REACT_APP_AUTH_TOKEN}`,
+                },
             }),
             invalidatesTags: ['Member'],
         }),

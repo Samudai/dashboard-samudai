@@ -1,7 +1,7 @@
 import React, { ReactElement, useEffect, useRef } from 'react';
 import { CSSTransition } from 'react-transition-group';
 import clsx from 'clsx';
-import { ReactChildType } from 'utils/types/index';
+import { ReactChildType } from 'utils/Types';
 import { useResize } from 'hooks/useResize';
 import After from './SelectAfter';
 import Before from './SelectBefore';

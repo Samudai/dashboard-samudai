@@ -96,7 +96,7 @@ export const useFetchProfile = () => {
     useEffect(() => {
         if (memberData) {
             AfterFetch(memberData);
-        } else {
+        } else if (memberid) {
             fetchUserProfile({
                 member: { type: 'member_id', value: memberid! },
             })

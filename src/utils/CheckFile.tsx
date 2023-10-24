@@ -182,7 +182,6 @@ const ConnectWalletComp: React.FC = () => {
                             store.dispatch(changeProvider({ provider: provider }));
                             store.dispatch(changeAccount({ account: account }));
                             console.log(provider);
-                            // routesFun();
                             if (loadUrl) {
                                 loadUrl !== ('/check' || '/' || '/signup' || '/jobs' || '/login')
                                     ? navigate(loadUrl)

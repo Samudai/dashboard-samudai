@@ -53,15 +53,15 @@ const Profile: React.FC = () => {
                             {memberType === 'contributor' && contributorProgress === 2 && (
                                 <PointAnimation className={css.point_left} />
                             )}
-                            <button
-                                className={css.contributor_inviteBtn}
-                                onClick={inviteModal.open}
-                            >
-                                <PersonAddIcon />
-                                <span>Invite</span>
-                            </button>
                             {isMyProfile && (
                                 <>
+                                    <button
+                                        className={css.contributor_inviteBtn}
+                                        onClick={inviteModal.open}
+                                    >
+                                        <PersonAddIcon />
+                                        <span>Invite</span>
+                                    </button>
                                     <button
                                         className={css.customizeBtn}
                                         onClick={() =>

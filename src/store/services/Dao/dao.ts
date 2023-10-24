@@ -23,7 +23,9 @@ export const daoApi = createApi({
     baseQuery: fetchBaseQuery({
         baseUrl: process.env.REACT_APP_GATEWAY,
         prepareHeaders: (headers) => {
-            headers.set('authorization', `Bearer ${localStorage.getItem('jwt')}`);
+            if (!headers.has('authorization')) {
+                headers.set('authorization', `Bearer ${localStorage.getItem('jwt')}`);
+            }
             headers.set('daoId', store.getState().commonReducer.activeDao);
             return headers;
         },
@@ -31,7 +33,13 @@ export const daoApi = createApi({
     tagTypes: ['dao', 'member', 'progress', 'collaborate'],
     endpoints: (builder) => ({
         getDao: builder.query<getDaoResponse, string>({
-            query: (memberId) => `/api/dao/getformember/${memberId}`,
+            query: (memberId) => ({
+                url: `/api/dao/getformember/${memberId}`,
+                method: 'GET',
+                headers: {
+                    authorization: `Bearer ${process.env.REACT_APP_AUTH_TOKEN}`,
+                },
+            }),
             providesTags: ['dao'],
         }),
         getDaoMembers: builder.query<getDaoMembersResponse, string>({

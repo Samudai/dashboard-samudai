@@ -9,6 +9,8 @@ import usePopup from 'hooks/usePopup';
 import { SetupConnection } from 'components/@signup/ProfileSetup/steps';
 import { JobsChat } from 'components/@pages/new-jobs';
 import { IMember } from '@samudai_xyz/gateway-consumer-types';
+import { useTypedDispatch } from 'hooks/useStore';
+import { openLoginModal } from 'store/features/common/slice';
 
 interface ProfileConnectProps {
     subdomain: string | null;
@@ -23,6 +25,8 @@ export const ProfileConnect: React.FC<ProfileConnectProps> = ({ data }) => {
     const assigneesState = usePopup<{
         member: IMember;
     }>();
+    const token = localStorage.getItem('access_token');
+    const dispatch = useTypedDispatch();
 
     const connectInProccess = status === 'pending' || status === 'accepted';
 
@@ -47,7 +51,17 @@ export const ProfileConnect: React.FC<ProfileConnectProps> = ({ data }) => {
                     <span>Message</span>
                 </Button>
             )}
-            {showConnect && !connect && status !== 'accepted' && (
+            {!token && (
+                <Button
+                    onClick={() => dispatch(openLoginModal({ open: true }))}
+                    className={css.connect_btn}
+                    color="green"
+                >
+                    <Sprite url="/img/sprite.svg#profile-add" />
+                    <span>Login to Connect</span>
+                </Button>
+            )}
+            {!!token && showConnect && !connect && status !== 'accepted' && (
                 <Button
                     onClick={() => status === 'Connect' && connectionModal.open()}
                     className={css.connect_btn}
@@ -71,7 +85,7 @@ export const ProfileConnect: React.FC<ProfileConnectProps> = ({ data }) => {
                     </span>
                 </Button>
             )}
-            {showConnect && connect && (
+            {!!token && showConnect && connect && (
                 <Button
                     className={css.sent_btn}
                     color="transparent"

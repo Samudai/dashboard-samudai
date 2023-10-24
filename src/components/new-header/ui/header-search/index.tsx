@@ -9,15 +9,19 @@ import Input from 'ui/@form/Input/Input';
 import Highlighter from 'ui/Highlighter/Highlighter';
 import Magnifier from 'ui/SVG/Magnifier';
 import css from './header-search.module.scss';
+import { useTypedDispatch } from 'hooks/useStore';
+import { openLoginModal } from 'store/features/common/slice';
 
 interface HeaderSearchProps {
     className?: string;
+    isPublic?: boolean;
 }
 
-export const HeaderSearch: React.FC<HeaderSearchProps> = ({ className }) => {
+export const HeaderSearch: React.FC<HeaderSearchProps> = ({ className, isPublic }) => {
     const { searchResults, setSearchResults, searchValue, handleSearch } = useSearch();
     const searchRef = useClickOutside<HTMLDivElement>(() => setSearchResults([]));
     const { ref, isScrollbar } = useScrollbar<HTMLDivElement>();
+    const dispatch = useTypedDispatch();
 
     const getPath = (ev: searchVal) => {
         if (ev.type === 'dao') return `/${ev.id}/dashboard/1`;
@@ -30,6 +34,9 @@ export const HeaderSearch: React.FC<HeaderSearchProps> = ({ className }) => {
                 <Input
                     value={searchValue}
                     onChange={handleSearch}
+                    onClick={() => {
+                        if (isPublic) dispatch(openLoginModal({ open: true }));
+                    }}
                     className={css.search_input}
                     icon={<Magnifier className={css.search_input_icon} />}
                     placeholder="Keyword"

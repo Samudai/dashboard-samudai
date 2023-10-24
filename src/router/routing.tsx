@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
 import { useAccount } from 'wagmi';
 import Web3Modal from 'web3modal';
 import MainLayout from 'root/layouts/main/main.layout';
+import PublicPage from 'pages/public/public-page';
 import { changeUrl, selectUrl } from 'store/features/common/slice';
 import { selectUserData } from 'store/features/user/slice';
 import useLogin from 'hooks/useLogin';
@@ -11,6 +12,11 @@ import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import CheckFile from 'utils/CheckFile';
 import ProtectedRoutes from './ProtectedRoutes';
 import { router } from './routes';
+import { publicRouter } from './publicRoutes';
+import checkIfValidUUID from 'utils/checkIfValidUUID';
+import { parseTime } from 'utils/format';
+import routes from 'root/router/routes';
+import { fetchUser } from 'store/features/user/async';
 
 const BotsTemp = React.lazy(() => import('pages/DiscordTemp/BotsTemp'));
 const DiscordTemp = React.lazy(() => import('pages/DiscordTemp/DiscordTemp'));
@@ -42,6 +48,10 @@ const Routing = () => {
     const [URL, setURL] = useState<string>(urlLoad!);
     const { connector: activeConnector, isConnected } = useAccount();
 
+    const token = localStorage.getItem('access_token');
+    const isTimeoutToken = token && Date.now() - +token > parseTime('3d');
+    const isRequestAuth = !token;
+
     useEffect(() => {
         const locationCheck = [
             '/gcaluser',
@@ -53,30 +63,43 @@ const Routing = () => {
             '/rediscord',
             '/bot',
         ];
+        let url = window.location.href.replace(window.location.origin, '');
+        const path = url.split('/');
         const check = async () => {
             console.log(web3Modal);
             console.log(activeConnector, isConnected);
             locationCheck.forEach((val) => window.location.pathname.includes(val) && navigate(URL));
-            let url = window.location.href.replace(window.location.origin, '');
             if (!urlLoad) {
-                if (url === '/' || url === '/login' || url === '/signup' || url === '/')
+                if (url === '/' || url === '/login' || url === '/signup' || url === '/') {
                     url = '/dashboard/1';
+                } else if (checkIfValidUUID(path[1]) && path[2] === 'profile') {
+                    url = `/${path[1]}/profile`;
+                }
                 dispatch(changeUrl({ url: url }));
                 setURL(url);
             }
             navigate('/check');
         };
 
-        if (window.location.pathname.split('/')[2] === 'form') {
+        if (isRequestAuth || isTimeoutToken) {
+            console.log('check');
+            localStorage.removeItem('access_token');
+            if (checkIfValidUUID(path[1]) && path[2] === 'profile') {
+                navigate(`/${path[1]}/profile/public`);
+            } else {
+                navigate(routes.login);
+            }
+        } else if (window.location.pathname.split('/')[2] === 'form') {
             navigate(window.location.pathname);
         } else {
+            dispatch(fetchUser());
             check();
         }
     }, []);
 
-    useEffect(() => {
-        checkAuth();
-    }, []);
+    // useEffect(() => {
+    //     checkAuth();
+    // }, []);
 
     const filteredRoutes = router.filter((route) => {
         if (user && route.access.includes('authorization')) return false;
@@ -118,6 +141,15 @@ const Routing = () => {
             <Route path="/invite/member/:inviteid" element={<InviteMember />} />
             <Route path="/i/dm/:inviteid" element={<MemberDao />} />
             <Route path="/redirect" element={<Redirection />} />
+            <Route element={<Outlet />}>
+                {publicRouter.map((route) => (
+                    <Route
+                        path={route.path}
+                        element={<PublicPage component={route.component} />}
+                        key={route.path}
+                    />
+                ))}
+            </Route>
             <Route element={<ProtectedRoutes />}>
                 {filteredRoutes.map((route) => (
                     <Route

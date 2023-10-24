@@ -46,7 +46,7 @@ export const useSearch = () => {
             const connData = await getConnections(memberId).unwrap();
             dispatch(setMemberData({ member: member.data!.member, connections: connData.data! }));
         };
-        fn();
+        if (memberId) fn();
     }, [memberid]);
 
     useEffect(() => {
