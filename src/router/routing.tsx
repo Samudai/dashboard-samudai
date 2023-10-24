@@ -86,6 +86,8 @@ const Routing = () => {
             localStorage.removeItem('access_token');
             if (checkIfValidUUID(path[1]) && path[2] === 'profile') {
                 navigate(`/${path[1]}/profile/public`);
+            } else if (path[1].includes('redirect')) {
+                navigate(window.location.pathname);
             } else {
                 navigate(routes.login);
             }
