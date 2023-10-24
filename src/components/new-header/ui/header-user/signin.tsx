@@ -1,11 +1,7 @@
-import React, { useEffect, useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import React, { useState } from 'react';
 import clsx from 'clsx';
-import routes from 'root/router/routes';
-import { changeProfilePicture, changeStreamId, changeUserName } from 'store/features/common/slice';
 import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch } from 'hooks/useStore';
-import { getMemberId } from 'utils/utils';
 import css from './header-user.module.scss';
 
 export const SignIn: React.FC<{ className?: string }> = ({ className }) => {

@@ -3,7 +3,6 @@ import routes from 'root/router/routes';
 import { fetchUser } from 'store/features/user/async';
 import { parseTime } from 'utils/format';
 import { useTypedDispatch } from './useStore';
-import checkIfValidUUID from 'utils/checkIfValidUUID';
 
 const useLogin = () => {
     const dispatch = useTypedDispatch();
