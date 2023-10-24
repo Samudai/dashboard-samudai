@@ -65,6 +65,7 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
     const claimSubdomainInstance = new ClaimSubdomain();
     const [errorMessage, setErrorMessage] = useState('');
     const [errorColor, setErrorColor] = useState('');
+    const [isButtonDisabled, setIsButtonDisabled] = useState(true);
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -97,14 +98,17 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
         if (subdomain === '') {
             setErrorMessage('');
             setErrorColor('');
+            setIsButtonDisabled(true);
         } else if (!validSubdomain && !subdomain.includes(' ')) {
             const delayDebounceFn = setTimeout(() => {
                 claimSubdomainInstance.isSubdomainAvailable(subdomain).then((res) => {
                     setSubdomainAvailable(res);
                     if (res) {
+                        setIsButtonDisabled(false);
                         setErrorMessage('This looks good :)');
                         setErrorColor('green');
                     } else {
+                        setIsButtonDisabled(true);
                         setErrorMessage('This subdomain is already taken');
                         setErrorColor('red');
                     }
@@ -112,6 +116,7 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
             }, 500);
             return () => clearTimeout(delayDebounceFn);
         } else {
+            setIsButtonDisabled(true);
             setErrorMessage('Invalid format for name!');
             setErrorColor('red');
         }
@@ -361,6 +366,8 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
                         onClick={() => {
                             type === 'dao' ? handleDaoClaim() : handleMemberClaim();
                         }}
+                        style={{ background: isButtonDisabled ? '#52585E' : '' }}
+                        disabled={isButtonDisabled}
                     >
                         Request Subdomain
                     </button>
