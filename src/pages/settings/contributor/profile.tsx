@@ -510,7 +510,13 @@ const Profile: React.FC<ProfileProps> = (props) => {
                                     Claim Subdomain
                                 </button>
                             ) : (
-                                subDomain + '.samudai.eth'
+                                <a
+                                    href={'https://' + subDomain + '.samudai.eth.limo'}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                >
+                                    {subDomain}.samudai.eth
+                                </a>
                             )}
                         </p>
                     </div>
