@@ -32,6 +32,8 @@ import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import css from './claim-subdomain-modal.module.scss';
 import { useNavigate } from 'react-router-dom';
+import sendNotification from 'utils/notification/sendNotification';
+import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types/dist/types';
 interface ClaimSubdomainModalProps {
     type?: 'dao' | 'contributor';
     onClose?: () => void;
@@ -155,7 +157,20 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
                 createSubdomain(payload)
                     .unwrap()
                     .then(() => {
-                        toast('Success', 2000, 'Subdomain Created Successfully', '')();
+                        // toast('Success', 2000, 'Subdomain Created Successfully', '')();
+                        sendNotification({
+                            to: memberId,
+                            for: NotificationsEnums.NotificationFor.MEMBER,
+                            from: getMemberId(),
+                            origin: '/subdomain',
+                            by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                            metadata: {
+                                id: '',
+                                redirect_link: `/${getMemberId()}/profile`,
+                            },
+                            type: NotificationsEnums.SocketEventsToServiceContributorProfile
+                                .CONTRIBUTOR_SUBDOMAIN_CLAIMED_SUCCESS,
+                        });
                     });
             } else {
                 toast('Failure', 5000, 'Something went wrong', 'Try again later!')();
