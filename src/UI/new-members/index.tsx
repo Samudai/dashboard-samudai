@@ -28,11 +28,7 @@ const Members: React.FC<MembersProps> = ({ maxShow, members, className, size = 3
         <div className={clsx(css.members, className)}>
             <ul className={css.members_list}>
                 {members.slice(0, maxShow).map((member, id) => (
-                    <li 
-                        className={css.members_item} 
-                        style={style} 
-                        key={member?.member_id || id}
-                    >
+                    <li className={css.members_item} style={style} key={member?.member_id || id}>
                         {member && (
                             <img
                                 src={member.profile_picture || '/img/icons/user-4.png'}
@@ -47,17 +43,18 @@ const Members: React.FC<MembersProps> = ({ maxShow, members, className, size = 3
                         <span>+{countMore}</span>
                     </li>
                 )}
-                {!members.length && Array.from({ length: 1 }).map((_, id) => (
-                    <li 
-                        className={clsx(css.members_more, css.members_more_empty)} 
-                        style={style} 
-                        key={id}
-                    >
-                        <PlusIcon />
-                        {/* <span className={css.members_placeholder} /> */}
-                    </li>
-                ))}
-            </ul> 
+                {!members.length &&
+                    Array.from({ length: 1 }).map((_, id) => (
+                        <li
+                            className={clsx(css.members_more, css.members_more_empty)}
+                            style={style}
+                            key={id}
+                        >
+                            <PlusIcon />
+                            {/* <span className={css.members_placeholder} /> */}
+                        </li>
+                    ))}
+            </ul>
         </div>
     );
 };

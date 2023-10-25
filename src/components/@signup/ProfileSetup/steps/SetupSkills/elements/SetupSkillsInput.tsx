@@ -8,114 +8,111 @@ import Select from 'ui/@form/Select/Select';
 import { SkillHelper } from 'utils/helpers/SkillHelper';
 
 interface SetupSkillsInputType {
-  selectedSkills: string[];
-  onAddSkill: (name: string) => void;
+    selectedSkills: string[];
+    onAddSkill: (name: string) => void;
 }
-const SetupSkillsInput: React.FC<SetupSkillsInputType> = ({
-  selectedSkills,
-  onAddSkill,
-}) => {
-  const [activeSelect, setActiveSelect] = useState<boolean>(false);
-  const [value, setValue] = useState<string>('');
-  const delaySearch = useDelayedSearch(handleExcludeSkillList, 200);
-  const [skills, setSkills] = useState<ISkill[]>(SkillHelper.getDafault());
-  const wrapperRef = useRef<HTMLDivElement>(null);
+const SetupSkillsInput: React.FC<SetupSkillsInputType> = ({ selectedSkills, onAddSkill }) => {
+    const [activeSelect, setActiveSelect] = useState<boolean>(false);
+    const [value, setValue] = useState<string>('');
+    const delaySearch = useDelayedSearch(handleExcludeSkillList, 200);
+    const [skills, setSkills] = useState<ISkill[]>(SkillHelper.getDafault());
+    const wrapperRef = useRef<HTMLDivElement>(null);
 
-  function handleExcludeSkillList(value: string) {
-    const selectedNames = selectedSkills.map((i) => i.toLocaleLowerCase());
-    let trimValue = value.trim();
+    function handleExcludeSkillList(value: string) {
+        const selectedNames = selectedSkills.map((i) => i.toLocaleLowerCase());
+        const trimValue = value.trim();
 
-    const newList = SkillHelper.getDafault().filter(({ name }) => {
-      let skillName = name.toLowerCase();
+        const newList = SkillHelper.getDafault().filter(({ name }) => {
+            const skillName = name.toLowerCase();
 
-      if (!skillName.includes(trimValue) || selectedNames.includes(skillName)) {
-        return false;
-      }
+            if (!skillName.includes(trimValue) || selectedNames.includes(skillName)) {
+                return false;
+            }
 
-      return true;
-    });
+            return true;
+        });
 
-    setSkills(newList);
-  }
-
-  const handleClickOutside = (e: MouseEvent) => {
-    const wrapperEl = wrapperRef.current;
-    if (wrapperEl && !e.composedPath().includes(wrapperEl)) {
-      setActiveSelect(false);
+        setSkills(newList);
     }
-  };
 
-  const handleChangeValue = (e: React.ChangeEvent<HTMLInputElement>) => {
-    let value = e.target.value;
-    setValue(value);
-    if (value.trim() && !activeSelect) {
-      setActiveSelect(true);
-    }
-  };
+    const handleClickOutside = (e: MouseEvent) => {
+        const wrapperEl = wrapperRef.current;
+        if (wrapperEl && !e.composedPath().includes(wrapperEl)) {
+            setActiveSelect(false);
+        }
+    };
 
-  const handleShowSelect = () => {
-    if (skills.length) {
-      setActiveSelect(true);
-    }
-  };
+    const handleChangeValue = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const value = e.target.value;
+        setValue(value);
+        if (value.trim() && !activeSelect) {
+            setActiveSelect(true);
+        }
+    };
 
-  const handleClickSkill = (name: string) => {
-    let value = name.trim();
+    const handleShowSelect = () => {
+        if (skills.length) {
+            setActiveSelect(true);
+        }
+    };
 
-    if (!value) return;
-    setValue('');
-    onAddSkill(value);
-  };
+    const handleClickSkill = (name: string) => {
+        const value = name.trim();
 
-  useEffect(() => {
-    if (skills.length === 0 && !value.trim()) {
-      setActiveSelect(false);
-    }
-  }, [skills]);
+        if (!value) return;
+        setValue('');
+        onAddSkill(value);
+    };
 
-  useEffect(() => {
-    delaySearch(value);
-  }, [selectedSkills, value]);
+    useEffect(() => {
+        if (skills.length === 0 && !value.trim()) {
+            setActiveSelect(false);
+        }
+    }, [skills]);
 
-  return (
-    <div className="profile-setup__input-wrapper" ref={wrapperRef}>
-      <Input
-        className="profile-setup__input"
-        value={value}
-        placeholder="Input skill"
-        onChange={handleChangeValue}
-        onClick={handleShowSelect}
-      />
-      <Select.List
-        className="profile-setup__select"
-        active={activeSelect}
-        onClickOutside={handleClickOutside}
-        maxShow={3}
-      >
-        {value.trim() && !SkillHelper.find(value) ? (
-          <Select.Item
-            className="profile-setup-si"
-            onClick={() => handleClickSkill(value)}
-          >
-            {/* <UserSkill
+    useEffect(() => {
+        delaySearch(value);
+    }, [selectedSkills, value]);
+
+    return (
+        <div className="profile-setup__input-wrapper" ref={wrapperRef}>
+            <Input
+                className="profile-setup__input"
+                value={value}
+                placeholder="Input skill"
+                onChange={handleChangeValue}
+                onClick={handleShowSelect}
+            />
+            <Select.List
+                className="profile-setup__select"
+                active={activeSelect}
+                onClickOutside={handleClickOutside}
+                maxShow={3}
+            >
+                {value.trim() && !SkillHelper.find(value) ? (
+                    <Select.Item
+                        className="profile-setup-si"
+                        onClick={() => handleClickSkill(value)}
+                    >
+                        {/* <UserSkill
               skill={createCustomSkill(value)}
               placeholder={'(custom)'}
               className="profile-setup-si__skill"
             /> */}
-          </Select.Item>
-        ) : null}
-        {skills.map((item) => (
-          <Select.Item
-            className="profile-setup-si"
-            key={item.name}
-            onClick={() => handleClickSkill(item.name)}
-          >
-            {/* <UserSkill skill={item} className="profile-setup-si__skill" /> */}
-          </Select.Item>
-        ))}
-      </Select.List>
-    </div>
-  );
+                    </Select.Item>
+                ) : null}
+                {skills.map((item) => (
+                    <Select.Item
+                        className="profile-setup-si"
+                        key={item.name}
+                        onClick={() => handleClickSkill(item.name)}
+                    >
+                        {/* <UserSkill skill={item} className="profile-setup-si__skill" /> */}
+                    </Select.Item>
+                ))}
+            </Select.List>
+        </div>
+    );
 };
 
 export default SetupSkillsInput;

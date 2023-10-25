@@ -1,7 +1,11 @@
 import { useEffect } from 'react';
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { selectAccount, selectMemberData, selectPushSDKSocket } from './store/features/common/slice';
+import {
+    selectAccount,
+    selectMemberData,
+    selectPushSDKSocket,
+} from './store/features/common/slice';
 import connectSocket, { connectPushSDKSocket } from './utils/notification/connectSocket';
 import IntractAttribution from '@intract/attribution';
 import '@lottiefiles/lottie-player';
@@ -21,7 +25,6 @@ import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Prompt from 'pages/onboarding/Prompts';
 import FastNotifications from 'components/FastNotifications';
 import Menu from 'components/menu/menu';
-import { sendTrackingAnalytics } from 'utils/activity/sendTrackingAnalytics';
 import { onClick as onClickAnalyticsHook } from 'utils/analytics';
 import listenNotification, { listenPushNotification } from 'utils/notification/listenNotification';
 import { getMemberId } from 'utils/utils';
@@ -94,7 +97,7 @@ const App = () => {
 
             await sb.updateCurrentUserInfo({
                 nickname: memberData?.name,
-                profileUrl: memberData?.profile_picture
+                profileUrl: memberData?.profile_picture,
             });
 
             const channelHandler = new GroupChannelHandler();
@@ -111,21 +114,21 @@ const App = () => {
             await sb.groupChannel.addGroupChannelHandler(uuid(), channelHandler);
 
             dispatch(setSendBird(sb));
-        }
+        };
         if (isOnboarded === 'true') {
-            fn()
+            fn();
         }
-    }, [isOnboarded])
+    }, [isOnboarded]);
 
     useEffect(() => {
         const fn = async () => {
             await sendbird.updateCurrentUserInfo({
                 nickname: memberData?.name,
-                profileUrl: memberData?.profile_picture
+                profileUrl: memberData?.profile_picture,
             });
-        }
+        };
         if (sendbird) fn();
-    }, [memberData])
+    }, [memberData]);
 
     useEffect(() => {
         const member_id = getMemberId();

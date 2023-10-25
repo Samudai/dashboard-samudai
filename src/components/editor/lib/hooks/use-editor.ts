@@ -5,5 +5,5 @@ import { createContext } from 'react';
 export const EditorContext = createContext({} as Editor);
 
 export const useEditor = () => {
-  return useContext(EditorContext);
-}
+    return useContext(EditorContext);
+};

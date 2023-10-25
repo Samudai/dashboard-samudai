@@ -16,13 +16,13 @@ interface PayoutMultipleProps {
     onRemove: (payout: IPayout) => void;
 }
 
-export const PayoutMultiple: React.FC<PayoutMultipleProps> = ({ 
+export const PayoutMultiple: React.FC<PayoutMultipleProps> = ({
     countApplicants,
     payout,
     disabled,
     daoId,
     onChange,
-    onRemove
+    onRemove,
 }) => {
     return (
         <Accordeon
@@ -49,14 +49,16 @@ export const PayoutMultiple: React.FC<PayoutMultipleProps> = ({
                     <ul className={css.stats}>
                         <li className={css.stats_item}>
                             <span>Total Amount</span>
-                            <span>{payout.currency.name} {payout.amount}</span>
+                            <span>
+                                {payout.currency.name} {payout.amount}
+                            </span>
                         </li>
-                        
+
                         <li className={css.stats_item}>
                             <span>Total Contributor</span>
                             <span>{countApplicants}</span>
                         </li>
-                        
+
                         <li className={css.stats_item}>
                             <span>Per Contributor</span>
                             <span>{((+payout.amount || 0) / countApplicants).toFixed(2)}</span>

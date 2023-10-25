@@ -68,11 +68,10 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
     const trialDashboard = useTypedSelector(selectTrialDashboard);
     const contributorProgress = useTypedSelector(selectContributorProgress);
 
-
     const totalPayout = useMemo(() => {
         const total: Record<string, number> = {};
 
-        for (let { payout_currency, payout_amount } of data?.payout || []) {
+        for (const { payout_currency, payout_amount } of data?.payout || []) {
             if (!+payout_amount) continue;
             total[payout_currency.name] = total[payout_currency.name]
                 ? total[payout_currency.name] + +payout_amount
@@ -105,7 +104,7 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                     onClose();
                     mixpanel.track('applied_job', {
                         job_id: data.job_id,
-                        dao_id : data.dao_id,
+                        dao_id: data.dao_id,
                         member_id: memberId,
                         timestamp: new Date().toUTCString(),
                     });
@@ -223,7 +222,9 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                                 <p className={css.deadline}>
                                     <span>Due Deadline</span>{' '}
                                     {data?.end_date && (
-                                        <strong>{dayjs(data.end_date).format('MMM DD, YYYY')}</strong>
+                                        <strong>
+                                            {dayjs(data.end_date).format('MMM DD, YYYY')}
+                                        </strong>
                                     )}
                                 </p>
                             </div>
@@ -233,12 +234,13 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                                     <span>Payout Summary</span>
                                     {data?.payout?.map((payout, i) => {
                                         return (
-                                            <div className={css.view_payout}>
+                                            <div key={payout.payout_id} className={css.view_payout}>
                                                 <span>
                                                     {positions[i].toLocaleUpperCase()} position
                                                 </span>
                                                 <strong>
-                                                    {payout.payout_currency.name} {payout.payout_amount}
+                                                    {payout.payout_currency.name}{' '}
+                                                    {payout.payout_amount}
                                                 </strong>
                                             </div>
                                         );
@@ -285,8 +287,9 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                     <>
                         <h3 className={css.total_title}>Payout Summary</h3>
                         {totalPayout.length > 0 &&
-                            totalPayout.map(([currency, count]) => (
+                            totalPayout.map(([currency, count], index) => (
                                 <PayoutTotal
+                                    key={index}
                                     data={{
                                         [currency]: count,
                                     }}
@@ -310,8 +313,8 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                             <Button
                                 className={css.foot_applyBtn}
                                 onClick={() => {
-                                    if (trialDashboard) discordModal.open()
-                                    else if(!contributorProgress.complete_profile){
+                                    if (trialDashboard) discordModal.open();
+                                    else if (!contributorProgress.complete_profile) {
                                         sendNotification({
                                             to: [memberId],
                                             for: NotificationsEnums.NotificationFor.MEMBER,
@@ -320,12 +323,13 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                                             by: NotificationsEnums.NotificationCreatedby.MEMBER,
                                             metadata: {
                                                 id: '',
-                                                redirect_link: `/${memberId}/settings/contributor`
+                                                redirect_link: `/${memberId}/settings/contributor`,
                                             },
-                                            type: NotificationsEnums.SocketEventsToServiceContributorProfile.CONTRIBUTOR_COMPlETE_PROFILE_TO_APPLY_JOB,
+                                            type: NotificationsEnums
+                                                .SocketEventsToServiceContributorProfile
+                                                .CONTRIBUTOR_COMPlETE_PROFILE_TO_APPLY_JOB,
                                         });
-                                    }
-                                    else setIsApply(true)
+                                    } else setIsApply(true);
                                 }}
                                 color="green"
                                 data-analytics-click="apply_button"
@@ -365,7 +369,7 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                 )}
             </div>
             <PopupBox active={discordModal.active} onClose={discordModal.toggle}>
-                <ConnectDiscordModal onClose={discordModal.close}/>
+                <ConnectDiscordModal onClose={discordModal.close} />
             </PopupBox>
         </Popup>
     );

@@ -1,6 +1,6 @@
-import PopupBox from "components/@popups/components/PopupBox/PopupBox";
-import usePopup from "hooks/usePopup";
-import { useEffect } from "react";
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import usePopup from 'hooks/usePopup';
+import { useEffect } from 'react';
 
 interface OnboardingPopupProps {
     timestamp: number;
@@ -10,7 +10,10 @@ interface OnboardingPopupProps {
 }
 
 const OnboardingPopup: React.FC<OnboardingPopupProps> = ({
-    timestamp, Component, skippable, callback
+    timestamp,
+    Component,
+    skippable,
+    callback,
 }) => {
     const popup = usePopup();
 
@@ -27,9 +30,9 @@ const OnboardingPopup: React.FC<OnboardingPopupProps> = ({
 
     return (
         <PopupBox active={popup.active} onClose={() => skippable && popup.close()}>
-            <Component onClose={popup.close}/>
+            <Component onClose={popup.close} />
         </PopupBox>
     );
-}
+};
 
 export default OnboardingPopup;

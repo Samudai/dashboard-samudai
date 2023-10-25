@@ -25,13 +25,13 @@ export const DiscoveryLoadState: React.FC<DiscoveryLoadStateProps> = ({ role }) 
                         }}
                     />
 
-                    <Skeleton 
+                    <Skeleton
                         styles={{
                             width: '100%',
                             marginLeft: 20,
                             maxWidth: 332,
                             height: 42,
-                            borderRadius: 25
+                            borderRadius: 25,
                         }}
                     />
                 </div>
@@ -40,14 +40,11 @@ export const DiscoveryLoadState: React.FC<DiscoveryLoadStateProps> = ({ role }) 
             <div className="container">
                 <ul className={css.list}>
                     {Array.from({ length: 6 }).map((_, id) => (
-                        <li 
-                            className={css.list_item}
-                            key={id}
-                        >
-                            <Skeleton 
+                        <li className={css.list_item} key={id}>
+                            <Skeleton
                                 styles={{
                                     height: 360,
-                                    borderRadius: 25
+                                    borderRadius: 25,
                                 }}
                             />
                         </li>

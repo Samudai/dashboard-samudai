@@ -3,7 +3,6 @@ import { DiscordIcons } from '../icons/discord-icons';
 import DiscordConnectButton from 'pages/onboarding/DiscordConnectButton';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
-import Sprite from 'components/sprite';
 import css from './connect-discord-modal.module.scss';
 
 interface ConnectDiscordModalProps {

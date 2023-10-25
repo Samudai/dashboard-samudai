@@ -26,7 +26,7 @@ export const HeaderViewItem: React.FC<HeaderViewItemProps> = ({
     const [isEdit, setIsEdit] = useState(false);
 
     const handleSubmit = () => {
-        let newValue = inputValue.trim();
+        const newValue = inputValue.trim();
         if (newValue === '') {
             setInputValue(view.name);
         }

@@ -1,20 +1,15 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ceramicInit } from './ceramic/ceramic';
 import mixpanel from './mixpanel/mixpanelInit';
 import connectSocket from './notification/connectSocket';
-import { Siwe } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
-import { ethers } from 'ethers';
 import { useAccount, useConnect, useWalletClient } from 'wagmi';
-import Web3Modal from 'web3modal';
 import { changeGoTo } from 'store/features/Onboarding/slice';
 import {
     changeAccount,
     changeActiveDao,
     changeJwt,
     changeProvider,
-    changeWeb3ModalProvider,
     selectUrl,
 } from 'store/features/common/slice';
 import store from 'store/store';
@@ -22,7 +17,6 @@ import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { walletClientToSigner } from 'pages/onboarding/utils';
 import Loader from 'components/Loader/Loader';
 import checkIfValidUUID from './checkIfValidUUID';
-import { toast } from './toast';
 import { getMemberId } from './utils';
 
 require('dotenv').config();
@@ -135,7 +129,7 @@ const ConnectWalletComp: React.FC = () => {
                                 discord: discord,
                             })
                         );
-                        localStorage.setItem('account_type', res?.data?.member_type!);
+                        localStorage.setItem('account_type', res?.data?.member_type);
 
                         store.dispatch(changeActiveDao({ activeDao: activeDAO }));
                         store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
@@ -157,7 +151,7 @@ const ConnectWalletComp: React.FC = () => {
                             name: res?.data?.member?.name,
                             username: res?.data?.member?.username,
                             wallet_address: res?.data?.member?.default_wallet_address,
-                        });                        
+                        });
                         mixpanel.identify(`${res?.data?.member?.member_id}`);
                         mixpanel.people.set({
                             $email: res?.data?.member?.email,
@@ -171,17 +165,24 @@ const ConnectWalletComp: React.FC = () => {
                         return res;
                     })
                     .then((res: any) => {
-                        localStorage.setItem('isOnboarded', !res?.data?.isOnboarded ? 'false' : 'true');
+                        localStorage.setItem(
+                            'isOnboarded',
+                            !res?.data?.isOnboarded ? 'false' : 'true'
+                        );
                         if (!res?.data?.isOnboarded) {
                             dispatch(changeGoTo({ goTo: res?.data?.goTo?.step }));
                             navigate('/signup');
-                        } else if (url === '' || url === '/' || '/check' || '/jobs') {
+                        } else if (
+                            url === '' ||
+                            url === '/' ||
+                            url === '/check' ||
+                            url === '/jobs'
+                        ) {
                             store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
                             store.dispatch(changeProvider({ provider: provider }));
                             store.dispatch(changeAccount({ account: account }));
                             console.log(provider);
-                            // routesFun();
-                            if (!!loadUrl) {
+                            if (loadUrl) {
                                 loadUrl !== ('/check' || '/' || '/signup' || '/jobs' || '/login')
                                     ? navigate(loadUrl)
                                     : navigate('/dashboard/1');
@@ -208,7 +209,7 @@ const ConnectWalletComp: React.FC = () => {
         } else if (isConnected && walletClient) {
             connectWallet();
             const member_id = getMemberId();
-            if (!!member_id) connectSocket(member_id);
+            if (member_id) connectSocket(member_id);
         } else if (isConnected === false) {
             navigate('/login');
         }

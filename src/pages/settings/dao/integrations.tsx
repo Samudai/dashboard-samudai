@@ -7,7 +7,6 @@ import {
     selectAccessList,
     selectActiveDao,
     selectGcal,
-    selectNotion,
     selectTwitterData,
 } from 'store/features/common/slice';
 import { useLazyGetConnectedQuery } from 'store/services/Settings/settings';
@@ -17,7 +16,6 @@ import IntegrationsConnectItem from 'components/@pages/settings/IntegrationsConn
 import ConnectSnapshot from 'components/@pages/settings/connects/ConnectSnapshot';
 import ConnectTwitter from 'components/@pages/settings/connects/ConnectTwitter';
 import Loader from 'components/Loader/Loader';
-import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/integrations.module.scss';
 import { getSettingsRoutes } from '../utils/settings-routes';
 
@@ -76,7 +74,9 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
     const gcalConnected = useTypedSelector(selectGcal);
     const twitterData = useTypedSelector(selectTwitterData);
     const { daoid } = useParams();
-    const access = useTypedSelector(selectAccessList)[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
+    const access = useTypedSelector(selectAccessList)[daoid!]?.includes(
+        AccessEnums.AccessType.MANAGE_DAO
+    );
 
     const navigate = useNavigate();
 
@@ -210,7 +210,7 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
         function checkUserData() {
             const connectedApp = 'notion';
             const localData = localStorage.getItem(connectedApp);
-            if (!!localData) {
+            if (localData) {
                 setNotionConnected(localData === 'true');
             }
         }

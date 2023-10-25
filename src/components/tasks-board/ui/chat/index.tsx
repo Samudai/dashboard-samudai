@@ -17,13 +17,11 @@ import Loader from 'components/Loader/Loader';
 interface ChatProps {
     data: IMember;
     pgpDecryptedPvtKey: string;
-    account: string | null; 
+    account: string | null;
     onClose?: () => void;
 }
 
-export const Chat: React.FC<ChatProps> = ({
-    data, account, pgpDecryptedPvtKey, onClose
-}) => {
+export const Chat: React.FC<ChatProps> = ({ data, account, pgpDecryptedPvtKey, onClose }) => {
     const [memberData, setMemberData] = useState<MemberResponse>();
     const [chats, setChats] = useState<MessageResponse[]>([]);
     const [value, setValue, _, clearValue] = useInput<HTMLTextAreaElement>('');
@@ -43,25 +41,29 @@ export const Chat: React.FC<ChatProps> = ({
                 type: 'member_id',
                 value: memberId,
             },
-        }).unwrap().then(res => {
-            return res.data?.member;
-        });
-    }
+        })
+            .unwrap()
+            .then((res) => {
+                return res.data?.member;
+            });
+    };
 
     const fetchConversation = async (walletAddress: string) => {
         const conversationHash = await PushAPI.chat.conversationHash({
             account: `eip155:${account}`,
-            conversationId: `eip155:${walletAddress}`
+            conversationId: `eip155:${walletAddress}`,
         });
         if (conversationHash && account) {
             setIsLoading(true);
             const chatHistory = await fetchHistory(
-                conversationHash.threadHash, account, pgpDecryptedPvtKey
+                conversationHash.threadHash,
+                account,
+                pgpDecryptedPvtKey
             ).finally(() => setIsLoading(false));
             setLastThreadHash(chatHistory[-1]?.link);
             setChats(convertMessageToType(chatHistory));
         }
-    }
+    };
 
     const sendMessage = (walletAddress: string) => {
         return async (content: string, type: 'Text' | 'Image' | 'File' | 'GIF') => {
@@ -80,39 +82,38 @@ export const Chat: React.FC<ChatProps> = ({
             } catch (e) {
                 console.log(e);
             }
-        }
+        };
     };
 
     const handleScroll = () => {
-        const scrollTop = listRef.current?.scrollTop
+        const scrollTop = listRef.current?.scrollTop;
         if (scrollTop === 0 && lastThreadHash) {
             const fn = async () => {
                 if (pgpDecryptedPvtKey) {
-                setIsPrevChatLoading(true);
-                const prevChatHistory = await fetchHistory(
-                    lastThreadHash,
-                    account!,
-                    pgpDecryptedPvtKey
-                ).finally(() => setIsPrevChatLoading(false));
-                console.log('chatHistory', prevChatHistory);
-                setLastThreadHash(prevChatHistory[-1]?.link);
-                const messageList = convertMessageToType(prevChatHistory);
-                setChats((chats) => [...messageList, ...chats]);
+                    setIsPrevChatLoading(true);
+                    const prevChatHistory = await fetchHistory(
+                        lastThreadHash,
+                        account!,
+                        pgpDecryptedPvtKey
+                    ).finally(() => setIsPrevChatLoading(false));
+                    console.log('chatHistory', prevChatHistory);
+                    setLastThreadHash(prevChatHistory[-1]?.link);
+                    const messageList = convertMessageToType(prevChatHistory);
+                    setChats((chats) => [...messageList, ...chats]);
                 }
             };
             fn();
         }
-    }
+    };
 
     useEffect(() => {
-        if(data.member_id && pgpDecryptedPvtKey) {
-            fetchMemberDetails(data.member_id)
-                .then(res => {
-                    if (res?.default_wallet_address) {
-                        setMemberData(res);
-                        fetchConversation(res.default_wallet_address);
-                    }
-                })
+        if (data.member_id && pgpDecryptedPvtKey) {
+            fetchMemberDetails(data.member_id).then((res) => {
+                if (res?.default_wallet_address) {
+                    setMemberData(res);
+                    fetchConversation(res.default_wallet_address);
+                }
+            });
         }
     }, [data, pgpDecryptedPvtKey]);
 
@@ -139,24 +140,34 @@ export const Chat: React.FC<ChatProps> = ({
             <div className={css.chat_content} data-role="content">
                 <div className={css.chat_messagesWrapper}>
                     {isPrevChatLoading && <Loader removeBg size={30} />}
-                    {isLoading ? <Loader /> : (
-                        <ul ref={listRef} onScroll={handleScroll} className={clsx(
-                            "orange-scrollbar",
-                            css.chat_messagesList,
-                            isScrollbar && css.chat_messagesListScrollbar,
-                        )}>
+                    {isLoading ? (
+                        <Loader />
+                    ) : (
+                        <ul
+                            ref={listRef}
+                            onScroll={handleScroll}
+                            className={clsx(
+                                'orange-scrollbar',
+                                css.chat_messagesList,
+                                isScrollbar && css.chat_messagesListScrollbar
+                            )}
+                        >
                             {chats.map((message, id, arr) => (
                                 <Message
                                     showAvatar
                                     key={id}
                                     me={message.sender_id === `eip155:${account}`}
                                     data={message}
-                                    members={[{
-                                        wallet: `eip155:${memberData?.default_wallet_address}`,
-                                        publicKey: '',
-                                        isAdmin: true,
-                                        image: memberData?.profile_picture || '/img/icons/user-4.png',
-                                    }]}
+                                    members={[
+                                        {
+                                            wallet: `eip155:${memberData?.default_wallet_address}`,
+                                            publicKey: '',
+                                            isAdmin: true,
+                                            image:
+                                                memberData?.profile_picture ||
+                                                '/img/icons/user-4.png',
+                                        },
+                                    ]}
                                 />
                             ))}
                             <div ref={bottomRef}></div>
@@ -166,7 +177,7 @@ export const Chat: React.FC<ChatProps> = ({
                 <ControlPanel
                     value={value}
                     onChange={setValue}
-                    onSend={sendMessage(memberData?.default_wallet_address!)}
+                    onSend={sendMessage(memberData?.default_wallet_address || '')}
                     clear={clearValue}
                     push
                 />

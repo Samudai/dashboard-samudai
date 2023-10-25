@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import clsx from 'clsx';
 import usePopup from 'hooks/usePopup';
 import UseOpensea from 'components/@popups/UseOpensea/UseOpensea';
@@ -9,11 +8,11 @@ import styles from '../styles/ProfilePicture.module.scss';
 import Sprite from 'components/sprite';
 
 interface ProfilePictureProps {
-      avatar: File | string | null;
-      className?: string;
+    avatar: File | string | null;
+    className?: string;
     title?: string;
-      onChange: (file: File) => void;
-      handleNFT: (file: string) => void;
+    onChange: (file: File) => void;
+    handleNFT: (file: string) => void;
 }
 
 const ProfilePicture: React.FC<ProfilePictureProps> = ({
@@ -32,11 +31,7 @@ const ProfilePicture: React.FC<ProfilePictureProps> = ({
                 </h3>
             )}
             <div className={styles.row} data-role="row">
-                <FileInput 
-                  className={styles.inputRoot} 
-                  onChange={onChange}
-                  accept="image/*" 
-                >
+                <FileInput className={styles.inputRoot} onChange={onChange} accept="image/*">
                     <div className={styles.input}>
                         <p className={styles.inputRounded}>
                             <div
@@ -52,8 +47,8 @@ const ProfilePicture: React.FC<ProfilePictureProps> = ({
                         </p>
                     </div>
                     <p className={styles.inputText}>
-                      <Sprite url="/img/sprite.svg#upload" />
-                      <span>Upload</span>
+                        <Sprite url="/img/sprite.svg#upload" />
+                        <span>Upload</span>
                     </p>
                 </FileInput>
                 <p className={styles.or}>or</p>

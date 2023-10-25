@@ -25,8 +25,9 @@ export const Activity: React.FC = () => {
     const navigate = useNavigate();
     const [getActivity, { isLoading }] = useLazyGetActivityQuery();
     const [projects, setProject] = useState<any[]>([]);
-    const access =
-        useTypedSelector(selectAccessList)?.[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
+    const access = useTypedSelector(selectAccessList)?.[daoid!]?.includes(
+        AccessEnums.AccessType.MANAGE_DAO
+    );
     // const [fetchData, loading] = useRequest(async function () {
     //   const { data } = await axios.get<any[]>('/mockup/activity.json');
     //   setData(data);
@@ -55,7 +56,7 @@ export const Activity: React.FC = () => {
             };
         });
         console.log('activity resp', data);
-        let uniq: any = {};
+        const uniq: any = {};
         res.data.forEach((item) => {
             if (item.project_id) {
                 uniq[item.project_id] = {
@@ -84,7 +85,7 @@ export const Activity: React.FC = () => {
                         time: getTime(item.timestamp_property),
                     };
                 });
-                let uniq: any = {};
+                const uniq: any = {};
                 res.data.forEach((item) => {
                     if (item.project_id) {
                         uniq[item.project_id] = {

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { WebNotification } from '@samudai_xyz/gateway-consumer-types';
 import { useLazyFetchNotificationsQuery } from 'store/services/Notifications/Notifications';
@@ -71,7 +71,7 @@ const NewNotifications = () => {
 
                     {!!currNotifications.length &&
                         currNotifications.map((notification) => (
-                            <div className={css.item}>
+                            <div key={notification.notificationId} className={css.item}>
                                 <NotificationsItem
                                     type="not-1"
                                     date={new Date(notification.timestamp).toISOString()}

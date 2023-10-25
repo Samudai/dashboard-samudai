@@ -8,22 +8,17 @@ import css from './notifications-item.module.scss';
 import { NotificationProps } from './types';
 
 export const NotificationsItem: React.FC<NotificationProps> = (props) => {
-
     const tags = props.tags?.length ? (
         <div className={css.tags}>
             <ul className={css.tags_list}>
                 {props.tags.map((item) => (
-                    <li 
-                        className={css.tags_item} 
-                        key={item}
-                    >
+                    <li className={css.tags_item} key={item}>
                         <span>{item}</span>
                     </li>
                 ))}
             </ul>
         </div>
     ) : null;
-    
 
     return (
         <div className={css.root}>
@@ -32,11 +27,17 @@ export const NotificationsItem: React.FC<NotificationProps> = (props) => {
                     <>
                         <div className={css.user} style={{ width: '20%' }}>
                             {props.user && (
-                                <div className={css.col_main} style={{ display: 'flex', alignItems: 'center' }}>
+                                <div
+                                    className={css.col_main}
+                                    style={{ display: 'flex', alignItems: 'center' }}
+                                >
                                     <div className={css.user_picture}>
-                                        <img 
-                                            src={props.user.profile_picture || '/img/icons/user-4.png'} 
-                                            alt="pictur" 
+                                        <img
+                                            src={
+                                                props.user.profile_picture ||
+                                                '/img/icons/user-4.png'
+                                            }
+                                            alt="pictur"
                                             className="user"
                                             style={{ borderRadius: '50%' }}
                                         />
@@ -52,25 +53,18 @@ export const NotificationsItem: React.FC<NotificationProps> = (props) => {
 
                         {!!props?.rating && (
                             <div className={css.col_rating}>
-                                <p 
-                                    className={css.rating}
-                                    data-rating={props.rating.toLowerCase()}
-                                >
+                                <p className={css.rating} data-rating={props.rating.toLowerCase()}>
                                     {props.rating}
                                 </p>
                             </div>
                         )}
 
                         <div className={css.col_text} style={{ width: '50%' }}>
-                            <p className={css.text}>
-                                {props.text}
-                            </p>
+                            <p className={css.text}>{props.text}</p>
                         </div>
 
                         <div className={css.col_date} style={{ width: '20%' }}>
-                            <p className={css.date}>
-                                {dayjs(props.date).format('DD MMM YYYY')}
-                            </p>
+                            <p className={css.date}>{dayjs(props.date).format('DD MMM YYYY')}</p>
                         </div>
 
                         {/* <div className={css.col_id}>
@@ -78,7 +72,12 @@ export const NotificationsItem: React.FC<NotificationProps> = (props) => {
                         </div> */}
 
                         <div className={css.col_view} style={{ width: '10%' }}>
-                            <Button className={css.viewBtn} color="black" onClick={props.onView} disabled={!props.onView}>
+                            <Button
+                                className={css.viewBtn}
+                                color="black"
+                                onClick={props.onView}
+                                disabled={!props.onView}
+                            >
                                 <span>View</span>
                             </Button>
                         </div>
@@ -90,31 +89,25 @@ export const NotificationsItem: React.FC<NotificationProps> = (props) => {
                         <div className={css.col_main}>
                             <div className={css.user}>
                                 <div className={css.user_picture}>
-                                    <img 
-                                        src={props.user.profile_picture || '/img/icons/user-4.png'} 
-                                        alt="pictur" 
+                                    <img
+                                        src={props.user.profile_picture || '/img/icons/user-4.png'}
+                                        alt="pictur"
                                         className="user"
                                     />
                                 </div>
 
                                 <div className={css.user_content}>
-                                    <h4 className={css.user_name}>
-                                        {props.user.name}
-                                    </h4>
+                                    <h4 className={css.user_name}>{props.user.name}</h4>
                                 </div>
                             </div>
                         </div>
-                    
+
                         <div className={css.col_382}>
-                            <p className={css.text}>
-                                Incoming Connection Request
-                            </p>
+                            <p className={css.text}>Incoming Connection Request</p>
                         </div>
 
                         <div className={css.col_152}>
-                            <p className={css.date}>
-                                {dayjs(props.date).fromNow()}
-                            </p>
+                            <p className={css.date}>{dayjs(props.date).fromNow()}</p>
                         </div>
 
                         <div className={css.col_controls}>
@@ -156,17 +149,11 @@ export const NotificationsItem: React.FC<NotificationProps> = (props) => {
                         </div>
 
                         <div className={css.col_132}>
-                             <p className={css.date}>
-                                {dayjs(props.date).fromNow()}
-                            </p>
+                            <p className={css.date}>{dayjs(props.date).fromNow()}</p>
                         </div>
 
                         <div className={css.col_132}>
-                            <ProjectsMember
-                                values={props.members as any} 
-                                size={30}
-                                disabled
-                            />
+                            <ProjectsMember values={props.members as any} size={30} disabled />
                         </div>
 
                         <div className={css.col_view}>
@@ -225,23 +212,27 @@ export const NotificationsItem: React.FC<NotificationProps> = (props) => {
                         </div>
 
                         <div className={css.col_170}>
-                            <NotificationsVotes 
+                            <NotificationsVotes
                                 count={props.votesFor}
-                                percent={(props.votesFor / (props.votesFor + props.votesAgain)) * 100}
+                                percent={
+                                    (props.votesFor / (props.votesFor + props.votesAgain)) * 100
+                                }
                             />
                         </div>
 
                         <div className={css.col_170}>
-                            <NotificationsVotes 
+                            <NotificationsVotes
                                 count={props.votesAgain}
-                                percent={(props.votesAgain / (props.votesFor + props.votesAgain)) * 100}
+                                percent={
+                                    (props.votesAgain / (props.votesFor + props.votesAgain)) * 100
+                                }
                                 color="#FDC087"
                             />
                         </div>
 
                         <div className={css.col_openstatus}>
-                            <div 
-                                className={css.openstatus} 
+                            <div
+                                className={css.openstatus}
                                 data-status={props.status.toLowerCase()}
                             >
                                 <span>{props.status}</span>
@@ -254,21 +245,21 @@ export const NotificationsItem: React.FC<NotificationProps> = (props) => {
 
                         <div className={css.col_arrows}>
                             <div className={css.arrow}>
-                                <Sprite 
+                                <Sprite
                                     style={{
-                                        stroke: "#FDC087"
+                                        stroke: '#FDC087',
                                     }}
-                                    url="/img/sprite.svg#arrow-down-long" 
+                                    url="/img/sprite.svg#arrow-down-long"
                                 />
                             </div>
-                            
+
                             <div className={css.arrow}>
-                                <Sprite 
+                                <Sprite
                                     style={{
-                                        stroke: "#B2FFC3",
-                                        transform: "scaleY(-1)"
+                                        stroke: '#B2FFC3',
+                                        transform: 'scaleY(-1)',
                                     }}
-                                    url="/img/sprite.svg#arrow-down-long" 
+                                    url="/img/sprite.svg#arrow-down-long"
                                 />
                             </div>
                         </div>
@@ -279,4 +270,4 @@ export const NotificationsItem: React.FC<NotificationProps> = (props) => {
             {tags}
         </div>
     );
-}
+};

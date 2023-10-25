@@ -52,7 +52,7 @@ const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
     const dispatch = useTypedDispatch();
 
     const handleNavPage = (next: number) => {
-        let nextPage = page + next;
+        const nextPage = page + next;
         if (nextPage <= 0 || nextPage >= COUNT_SHOW_PAGES) return;
 
         if (nextPage !== 0) {
@@ -85,7 +85,7 @@ const Projects: React.FC<ProjectsProps> = ({ projects, fetch1 }) => {
     useEffect(() => {
         setAccess(
             daoAccess?.includes(AccessEnums.AccessType.MANAGE_DAO) ||
-            daoAccess?.includes(AccessEnums.AccessType.MANAGE_PROJECT)
+                daoAccess?.includes(AccessEnums.AccessType.MANAGE_PROJECT)
         );
     }, [daoid, access]);
 

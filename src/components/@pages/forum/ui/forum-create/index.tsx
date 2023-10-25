@@ -1,19 +1,16 @@
 import React from 'react';
 import { useDiscussionCreate } from '../../lib/hooks';
-import { ForumInvite } from '../forum-invite';
-import { Descendant, Node } from 'slate';
+import { Descendant } from 'slate';
 import { tags } from 'store/features/discussion/slice';
 import { useObjectState } from 'hooks/use-object-state';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
-import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import { Editor, deserialize, serialize } from 'components/editor';
 import MultiSelect from 'components/multi-select';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
-import PlusIcon from 'ui/SVG/PlusIcon';
 import { DiscussionType } from 'utils/types/Discussions';
 import { getRawText } from 'utils/utils';
 import { ProjectsMember } from 'components/@pages/projects/ui/projects-member';
@@ -51,10 +48,13 @@ interface Inputs {
 export const ForumCreate: React.FC<ForumCreateProps> = ({ edit, onClose, refetchDiscussions }) => {
     const inviteModal = usePopup();
     const tagList = useTypedSelector(tags);
-    const handleCreate = useDiscussionCreate(() => {
-        refetchDiscussions?.();
-        onClose();
-    }, edit?.discussion_id);
+    const handleCreate = useDiscussionCreate(
+        () => {
+            refetchDiscussions?.();
+            onClose();
+        },
+        edit?.discussion_id
+    );
 
     const [state, setState] = useObjectState<Inputs>(
         edit
@@ -77,7 +77,7 @@ export const ForumCreate: React.FC<ForumCreateProps> = ({ edit, onClose, refetch
               }
     );
 
-    const onSubmit = (ev: React.FormEvent<HTMLFormElement>) => { 
+    const onSubmit = (ev: React.FormEvent<HTMLFormElement>) => {
         ev.preventDefault();
         handleCreate(
             {
@@ -144,11 +144,13 @@ export const ForumCreate: React.FC<ForumCreateProps> = ({ edit, onClose, refetch
                                 </div>
                                 {state.participants && (
                                     <div className={css.create_participants_list}>
-                                        <ProjectsMember 
+                                        <ProjectsMember
                                             values={state.participants}
                                             maxShow={4}
                                             size={30}
-                                            onChange={(members) => setState({ participants: members })}
+                                            onChange={(members) =>
+                                                setState({ participants: members })
+                                            }
                                             // disabled
                                         />
                                     </div>

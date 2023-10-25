@@ -11,7 +11,6 @@ import { TickIcon } from 'components/@pages/forum/ui/icons/tick-icon';
 import { CloseIcon } from 'components/@pages/forum/ui/icons/close-icon';
 import { toast } from 'utils/toast';
 import TextArea from 'ui/@form/TextArea/TextArea';
-import data from 'components/@popups/EventCreate/data';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import usePopup from 'hooks/usePopup';
 import { ConfirmationModal } from './DeleteChatModal';
@@ -21,231 +20,239 @@ import Tooltip from 'ui/@form/Tooltip/Tooltip';
 type CommonMessage = FileMessage | UserMessage;
 
 interface Member {
-  userId: string;
-  name: string;
-  image: string;
+    userId: string;
+    name: string;
+    image: string;
 }
 
 interface SendBirdMessageProps {
-  me: boolean;
-  message: CommonMessage;
-  members: Member[];
-  className?: string;
-  showAvatar?: boolean;
-  parentMessage?: CommonMessage;
-  updateMessage?: (messageToUpdate: CommonMessage, editMessage: string) => Promise<void>;
-  deleteMessage?: (messageToDelete: CommonMessage) => Promise<void>;
-  replyMessage?: (message: CommonMessage) => Promise<void>;
+    me: boolean;
+    message: CommonMessage;
+    members: Member[];
+    className?: string;
+    showAvatar?: boolean;
+    parentMessage?: CommonMessage;
+    updateMessage?: (messageToUpdate: CommonMessage, editMessage: string) => Promise<void>;
+    deleteMessage?: (messageToDelete: CommonMessage) => Promise<void>;
+    replyMessage?: (message: CommonMessage) => Promise<void>;
 }
 
-
 export function getOrdinalIndicator(day: number) {
-  if (day >= 11 && day <= 13) {
-    return 'th';
-  }
-  switch (day % 10) {
-    case 1:
-      return 'st';
-    case 2:
-      return 'nd';
-    case 3:
-      return 'rd';
-    default:
-      return 'th';
-  }
+    if (day >= 11 && day <= 13) {
+        return 'th';
+    }
+    switch (day % 10) {
+        case 1:
+            return 'st';
+        case 2:
+            return 'nd';
+        case 3:
+            return 'rd';
+        default:
+            return 'th';
+    }
 }
 
 const SendBirdMessageComp: React.FC<SendBirdMessageProps> = ({
-  me,
-  message,
-  className,
-  showAvatar,
-  members,
-  parentMessage,
-  updateMessage,
-  deleteMessage,
-  replyMessage
+    me,
+    message,
+    className,
+    showAvatar,
+    members,
+    parentMessage,
+    updateMessage,
+    deleteMessage,
+    replyMessage,
 }) => {
-  const [isHover, setIsHover] = useState(false);
-  const [isEdit, setIsEdit] = useState(false);
-  const [editMessage, setEditMessage] = useState('');
+    const [isHover, setIsHover] = useState(false);
+    const [isEdit, setIsEdit] = useState(false);
+    const [editMessage, setEditMessage] = useState('');
 
-  const deleteModal = usePopup();
+    const deleteModal = usePopup();
 
-  const getInfo = useMemo(() => {
-    return members.find(member => member.userId === message.sender.userId)
-  }, [members, message])
+    const getInfo = useMemo(() => {
+        return members.find((member) => member.userId === message.sender.userId);
+    }, [members, message]);
 
-  const ordinalIndicator = getOrdinalIndicator(dayjs(message.createdAt).date());
+    const ordinalIndicator = getOrdinalIndicator(dayjs(message.createdAt).date());
 
-  const handleUpdateMessage = async () => {
-    setIsEdit(false);
-    setEditMessage('');
-    if (editMessage.trim() === (message as UserMessage).message.trim()) {
-      return;
-    }
-    await updateMessage?.(message, editMessage)
-      .catch(() => {
-        toast('Failure', 5000, 'Error updating message', '')();
-      })
-  }
+    const handleUpdateMessage = async () => {
+        setIsEdit(false);
+        setEditMessage('');
+        if (editMessage.trim() === (message as UserMessage).message.trim()) {
+            return;
+        }
+        await updateMessage?.(message, editMessage).catch(() => {
+            toast('Failure', 5000, 'Error updating message', '')();
+        });
+    };
 
-  const editMenu = useMemo(() => (
-    <div className={styles.menu}>
-      <TickIcon
-        onClick={handleUpdateMessage}
-      />
-      <CloseIcon
-        onClick={() => {
-          setEditMessage('');
-          setIsEdit(false);
-        }}
-      />
-    </div>
-  ), [message, editMessage])
+    const editMenu = useMemo(
+        () => (
+            <div className={styles.menu}>
+                <TickIcon onClick={handleUpdateMessage} />
+                <CloseIcon
+                    onClick={() => {
+                        setEditMessage('');
+                        setIsEdit(false);
+                    }}
+                />
+            </div>
+        ),
+        [message, editMessage]
+    );
 
-  const menu = useMemo(() => (
-    <div className={styles.menu}>
-      <Tooltip content='Reply'>
-        <ReplyIcon
-          id='chat-reply'
-          onClick={() => replyMessage?.(message)}
-        />
-      </Tooltip>
-      {me && (
-        <SettingsDropdown className={styles.settings} button={<ChatMenuIcon />}>
-          {message.messageType === MessageType.USER && (
-            <SettingsDropdown.Item
-              className={styles.settings_option}
-              onClick={(e) => {
-                  setIsEdit(true);
-                  setEditMessage((message as UserMessage).message)
-                  e.stopPropagation();
-              }}
+    const menu = useMemo(
+        () => (
+            <div className={styles.menu}>
+                <Tooltip content="Reply">
+                    <ReplyIcon id="chat-reply" onClick={() => replyMessage?.(message)} />
+                </Tooltip>
+                {me && (
+                    <SettingsDropdown className={styles.settings} button={<ChatMenuIcon />}>
+                        {message.messageType === MessageType.USER && (
+                            <SettingsDropdown.Item
+                                className={styles.settings_option}
+                                onClick={(e) => {
+                                    setIsEdit(true);
+                                    setEditMessage((message as UserMessage).message);
+                                    e.stopPropagation();
+                                }}
+                            >
+                                <EditIcon />
+                                <span>Edit</span>
+                            </SettingsDropdown.Item>
+                        )}
+                        <SettingsDropdown.Item
+                            className={styles.settings_option}
+                            onClick={(e) => {
+                                deleteModal.open();
+                                e.stopPropagation();
+                            }}
+                        >
+                            <TrashIcon />
+                            <span>Delete</span>
+                        </SettingsDropdown.Item>
+                    </SettingsDropdown>
+                )}
+            </div>
+        ),
+        [me, message]
+    );
+
+    return (
+        <>
+            <li
+                onMouseEnter={() => setIsHover(true)}
+                onMouseLeave={() => setIsHover(false)}
+                className={clsx(styles.root, me && styles.rootMe, className)}
+                style={isEdit ? { backgroundColor: '#2B2E31' } : {}}
             >
-              <EditIcon />
-              <span>Edit</span>
-            </SettingsDropdown.Item>
-          )}
-          <SettingsDropdown.Item
-            className={styles.settings_option}
-            onClick={(e) => {
-                deleteModal.open()
-                e.stopPropagation();
-            }}
-          >
-            <TrashIcon />
-            <span>Delete</span>
-          </SettingsDropdown.Item>
-        </SettingsDropdown>
-      )}
-    </div>
-  ), [me, message])
-  
-  return (
-    <>
-      <li
-        onMouseEnter={() => setIsHover(true)}
-        onMouseLeave={() => setIsHover(false)}
-        className={clsx(styles.root, me && styles.rootMe, className)}
-        style={isEdit ? { backgroundColor: '#2B2E31' } : {}}
-      >
-        {showAvatar && !me && (
-          <div className={styles.avatar}>
-            <img
-              src={getInfo?.image || '/img/icons/user-4.png'}
-              alt="avatar"
-              className="img-cover"
-              style={{ maxHeight: '44px', maxWidth: '44px' }}
-            />
-            <span style={{ color: 'white' }}>{''}</span>
-          </div>
-        )}
-        <div className={styles.body}>
-          <div className={styles.header} style={me ? { marginLeft: 'auto' } : {}}>
-            {isHover && me && !isEdit && menu}
-            {me && isEdit && editMenu}
-            {message.messageType === MessageType.USER && (
-              <div className={styles.msg} style={isEdit ? { background: '#1F2123' } : {}}>
-                {!!parentMessage && (
-                  <div className={styles.reply_box}>
-                    <p
-                      className={styles.msgText}
-                      style={{ fontWeight: '700', marginBottom: '4px' }}
-                    >
-                      {parentMessage.sender.userId === getMemberId() ? 'You' : parentMessage.sender.nickname}
-                    </p>
-                    <div className={styles.reply_box__text}>
-                      {parentMessage.messageType === MessageType.USER && (
-                        <p className={styles.msgText}>{(parentMessage as UserMessage).message}</p>
-                      )}
-                      {parentMessage.messageType === MessageType.FILE && (
-                        <div style={{ height: '50px' }}>
-                          <img
-                            src={(parentMessage as FileMessage).url}
-                            alt="img"
+                {showAvatar && !me && (
+                    <div className={styles.avatar}>
+                        <img
+                            src={getInfo?.image || '/img/icons/user-4.png'}
+                            alt="avatar"
                             className="img-cover"
-                          />
-                        </div>
-                      )}
+                            style={{ maxHeight: '44px', maxWidth: '44px' }}
+                        />
+                        <span style={{ color: 'white' }}>{''}</span>
                     </div>
-                  </div>
                 )}
-                {!isEdit ? (
-                  <p className={styles.msgText}>{(message as UserMessage).message}</p>
-                ) : (
-                  <TextArea
-                    className={styles.msgText}
-                    style={{ width: '420px' }}
-                    value={editMessage}
-                    onChange={(e) => setEditMessage(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' && !e.shiftKey) {
-                          handleUpdateMessage();
-                      } else if (e.key === 'Enter' && e.shiftKey) {
-                          //give a new line on shift enter
-                          return 13;
-                      }
+                <div className={styles.body}>
+                    <div className={styles.header} style={me ? { marginLeft: 'auto' } : {}}>
+                        {isHover && me && !isEdit && menu}
+                        {me && isEdit && editMenu}
+                        {message.messageType === MessageType.USER && (
+                            <div
+                                className={styles.msg}
+                                style={isEdit ? { background: '#1F2123' } : {}}
+                            >
+                                {!!parentMessage && (
+                                    <div className={styles.reply_box}>
+                                        <p
+                                            className={styles.msgText}
+                                            style={{ fontWeight: '700', marginBottom: '4px' }}
+                                        >
+                                            {parentMessage.sender.userId === getMemberId()
+                                                ? 'You'
+                                                : parentMessage.sender.nickname}
+                                        </p>
+                                        <div className={styles.reply_box__text}>
+                                            {parentMessage.messageType === MessageType.USER && (
+                                                <p className={styles.msgText}>
+                                                    {(parentMessage as UserMessage).message}
+                                                </p>
+                                            )}
+                                            {parentMessage.messageType === MessageType.FILE && (
+                                                <div style={{ height: '50px' }}>
+                                                    <img
+                                                        src={(parentMessage as FileMessage).url}
+                                                        alt="img"
+                                                        className="img-cover"
+                                                    />
+                                                </div>
+                                            )}
+                                        </div>
+                                    </div>
+                                )}
+                                {!isEdit ? (
+                                    <p className={styles.msgText}>
+                                        {(message as UserMessage).message}
+                                    </p>
+                                ) : (
+                                    <TextArea
+                                        className={styles.msgText}
+                                        style={{ width: '420px' }}
+                                        value={editMessage}
+                                        onChange={(e) => setEditMessage(e.target.value)}
+                                        onKeyDown={(e) => {
+                                            if (e.key === 'Enter' && !e.shiftKey) {
+                                                handleUpdateMessage();
+                                            } else if (e.key === 'Enter' && e.shiftKey) {
+                                                //give a new line on shift enter
+                                                return 13;
+                                            }
+                                        }}
+                                        autoFocus
+                                        onFocus={function (e) {
+                                            const val = e.target.value;
+                                            e.target.value = '';
+                                            e.target.value = val;
+                                        }}
+                                    />
+                                )}
+                            </div>
+                        )}
+                        {message.messageType === MessageType.FILE && (
+                            <div className={styles.msg} style={{ width: '300px' }}>
+                                <img src={(message as FileMessage).url} alt="img" />
+                            </div>
+                        )}
+                        {isHover && !me && menu}
+                    </div>
+                    <div className={styles.foot}>
+                        {!!message.updatedAt && <p className={styles.footTime}>Edited •</p>}
+                        <p className={styles.footTime}>
+                            {dayjs(message.createdAt).format(`HH:mm A`)}
+                        </p>{' '}
+                        {/* D[${ordinalIndicator}] MMM */}
+                    </div>
+                </div>
+            </li>
+            <PopupBox active={deleteModal.active} onClose={deleteModal.close}>
+                <ConfirmationModal
+                    message={message}
+                    parentMessage={parentMessage}
+                    onConfirm={() => {
+                        deleteMessage?.(message);
+                        deleteModal.close();
                     }}
-                    autoFocus
-                    onFocus={function(e) {
-                      var val = e.target.value;
-                      e.target.value = '';
-                      e.target.value = val;
-                    }}
-                  />
-                )}
-              </div>
-            )}
-            {message.messageType === MessageType.FILE && (
-              <div className={styles.msg} style={{ width: '300px' }}>
-                <img
-                  src={(message as FileMessage).url}
-                  alt="img"
-                  />
-              </div>
-            )}
-            {isHover && !me && menu}
-          </div>
-          <div className={styles.foot}>
-            {!!message.updatedAt && <p className={styles.footTime}>Edited •</p>}
-            <p className={styles.footTime}>{dayjs(message.createdAt).format(`HH:mm A`)}</p> {/* D[${ordinalIndicator}] MMM */}
-          </div>
-        </div>
-      </li>
-      <PopupBox active={deleteModal.active} onClose={deleteModal.close}>
-        <ConfirmationModal
-          message={message}
-          parentMessage={parentMessage}
-          onConfirm={() => {
-            deleteMessage?.(message);
-            deleteModal.close();
-          }}
-          onClose={deleteModal.close}
-        />
-      </PopupBox>
-    </>
-  );
+                    onClose={deleteModal.close}
+                />
+            </PopupBox>
+        </>
+    );
 };
 
 export default SendBirdMessageComp;

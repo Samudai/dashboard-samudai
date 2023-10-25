@@ -1,7 +1,6 @@
 import data from '@emoji-mart/data/sets/14/apple.json';
 import dayjs from 'dayjs';
 import enLocale from 'dayjs/locale/en';
-import advancedFormat from 'dayjs/plugin/advancedFormat';
 import isBetween from 'dayjs/plugin/isBetween';
 import quarterOfYear from 'dayjs/plugin/quarterOfYear';
 import relativeTime from 'dayjs/plugin/relativeTime';

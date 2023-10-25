@@ -7,7 +7,7 @@ import mixpanel from 'mixpanel-browser';
 // but it's recommended you remove it for production
 require('dotenv').config();
 mixpanel.init(process.env.REACT_APP_MIXPANEL_TOKEN!, {
-  debug: true,
+    debug: true,
 });
 
 export default mixpanel;

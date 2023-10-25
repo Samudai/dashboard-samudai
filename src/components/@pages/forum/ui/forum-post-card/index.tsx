@@ -49,7 +49,10 @@ export const ForumPostCard: React.FC<ForumPostCardProps> = ({
     return (
         <div className={css.card} data-analytics-parent="forum_post_card">
             <header className={css.card_head}>
-                <div className={css.card_author} onClick={() => navigate(`/${data?.created_by.member_id}/profile`)}>
+                <div
+                    className={css.card_author}
+                    onClick={() => navigate(`/${data?.created_by.member_id}/profile`)}
+                >
                     <img
                         src={data.created_by.profile_picture || '/img/icons/user-4.png'}
                         alt="author"

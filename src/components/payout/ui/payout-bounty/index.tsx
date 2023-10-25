@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { IBountyPayout, IPayout } from '../../types';
 import { PayoutAdd } from '../payout-add';
 import { PayoutField } from '../payout-field';
@@ -18,8 +18,13 @@ interface PayoutBountyProps {
 
 const positions = getPositions();
 
-export const PayoutBounty: React.FC<PayoutBountyProps> = ({ 
-    payout, winners, disabled, hideInput, daoId, onChange 
+export const PayoutBounty: React.FC<PayoutBountyProps> = ({
+    payout,
+    winners,
+    disabled,
+    hideInput,
+    daoId,
+    onChange,
 }) => {
     const [countWinners, setCountWinners] = useState(0);
     const [activePosition, setActivePosition] = useState(0);

@@ -1,4 +1,4 @@
 export enum OnboardingStarsAs {
-    DAO = "DAO Admin",
-    Contributor = "Contributor",
+    DAO = 'DAO Admin',
+    Contributor = 'Contributor',
 }

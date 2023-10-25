@@ -5,7 +5,7 @@ import {
     getProjectByMemberIdResponse,
 } from '../projects/model';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { Project } from '@samudai_xyz/gateway-consumer-types';
+import { Project, Subdomain } from '@samudai_xyz/gateway-consumer-types';
 import { ContributorItems } from '@samudai_xyz/gateway-consumer-types/dist/types/activity/enums';
 import store from 'store/store';
 import {
@@ -22,32 +22,44 @@ import {
     updateHourlyRate,
     updateMemberReq,
     updateOpenForOpportunity,
+    getCID,
+    checkSubdomainAccessResponse,
 } from './model';
 
 require('dotenv').config();
-
-const jwt = localStorage.getItem('jwt');
 
 export const userProfileApi = createApi({
     reducerPath: 'userProfileApi',
     baseQuery: fetchBaseQuery({
         baseUrl: process.env.REACT_APP_GATEWAY,
-        prepareHeaders: (headers, { getState }) => {
-            if (true) {
+        prepareHeaders: (headers) => {
+            if (!headers.has('authorization')) {
                 headers.set('authorization', `Bearer ${localStorage.getItem('jwt')}`);
-                headers.set('daoId', store.getState().commonReducer.activeDao);
             }
+            headers.set('daoId', store.getState().commonReducer.activeDao);
             return headers;
         },
     }),
     tagTypes: ['Project', 'Member', 'Connections', 'progress'],
     endpoints: (builder) => ({
         getConnectionsByReceiverId: builder.query<getConnectionsById, string>({
-            query: (id) => `/api/member/connection/receiver/${id}`,
+            query: (id) => ({
+                url: `/api/member/connection/receiver/${id}`,
+                method: 'GET',
+                headers: {
+                    authorization: `Bearer ${process.env.REACT_APP_AUTH_TOKEN}`,
+                },
+            }),
             providesTags: ['Connections'],
         }),
         getConnectionsByMemberId: builder.query<getConnectionsById, string>({
-            query: (id) => `/api/member/connection/list/${id}`,
+            query: (id) => ({
+                url: `/api/member/connection/list/${id}`,
+                method: 'GET',
+                headers: {
+                    authorization: `Bearer ${process.env.REACT_APP_AUTH_TOKEN}`,
+                },
+            }),
             providesTags: ['Connections'],
         }),
         getConnectionsBySenderId: builder.query<getConnectionsById, string>({
@@ -108,6 +120,9 @@ export const userProfileApi = createApi({
                 url: `/api/member/fetch`,
                 method: 'POST',
                 body,
+                headers: {
+                    authorization: `Bearer ${process.env.REACT_APP_AUTH_TOKEN}`,
+                },
             }),
             invalidatesTags: ['Member'],
         }),
@@ -225,6 +240,23 @@ export const userProfileApi = createApi({
         fetchSubdomainInfoForMember: builder.query<fetchSubdomainInfoResponse, string>({
             query: (memberId) => `/api/member/fetchsubdomainbymemberid/${memberId}`,
         }),
+        getCID: builder.query<getCID, { memberId: string; subdomain: string }>({
+            query: ({ memberId, subdomain }) => `/api/member/getCID/${memberId}/${subdomain}`,
+        }),
+        createSubdomain: builder.mutation<any, { subdomain: Subdomain }>({
+            query: (body) => ({
+                url: `/api/member/subdomain/create`,
+                method: 'POST',
+                body,
+            }),
+        }),
+        getSubdomain: builder.query<any, { memberId: string; subdomain: string }>({
+            query: ({ memberId, subdomain }) =>
+                `/api/member/subdomain/get/${memberId}/${subdomain}`,
+        }),
+        checkSubdomainAccessForMember: builder.query<checkSubdomainAccessResponse, string>({
+            query: (memberId) => `/api/member/subdomain/checksubdomaincreate/${memberId}`,
+        }),
     }),
 });
 
@@ -255,6 +287,10 @@ export const {
     useUpdateClaimSubdomainRequestMutation,
     useLazyCheckSubdomainExistsQuery,
     useLazyFetchSubdomainInfoForMemberQuery,
+    useLazyGetCIDQuery,
+    useCreateSubdomainMutation,
     useUpdateContributorProgressMutation,
     useLazyGetAllConnectionsByReceiverIdQuery,
+    useLazyGetSubdomainQuery,
+    useLazyCheckSubdomainAccessForMemberQuery,
 } = userProfileApi;

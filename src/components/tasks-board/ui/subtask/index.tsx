@@ -6,7 +6,6 @@ import { SubTaskResponse } from '@samudai_xyz/gateway-consumer-types';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import { Assignees } from '../assignees';
 import usePopup from 'hooks/usePopup';
-import Members from 'ui/new-members';
 import Sprite from 'components/sprite';
 import { ConfirmationModal } from '../confirmation-modals/ConfirmationModal';
 import { ProjectsMember } from 'components/@pages/projects/ui/projects-member';
@@ -20,17 +19,20 @@ interface SubtaskProps {
     personal?: boolean;
 }
 
-export const Subtask: React.FC<SubtaskProps> = ({ data: subtaskData, deleteSubTask, personal = false }) => {
+export const Subtask: React.FC<SubtaskProps> = ({
+    data: subtaskData,
+    deleteSubTask,
+    personal = false,
+}) => {
     const [data, setData] = useState(subtaskData);
 
     const { subtaskDetailState } = useSubtaskState();
     const assigneesState = usePopup();
     const subtaskDeleteModal = usePopup();
 
-    const [updateSubTask] = useUpdateSubTaskMutation()
+    const [updateSubTask] = useUpdateSubTaskMutation();
 
     const onMemberChange = (members: IMember[]) => {
-
         const payload = {
             subtask: {
                 ...data,
@@ -39,13 +41,13 @@ export const Subtask: React.FC<SubtaskProps> = ({ data: subtaskData, deleteSubTa
             },
         };
 
-        const oldData = {...data};
+        const oldData = { ...data };
 
-        setData(data => ({
+        setData((data) => ({
             ...data,
             assignee_member: members.map((m) => m.member_id),
             assignees: members,
-        }))
+        }));
 
         updateSubTask(payload)
             .unwrap()
@@ -59,31 +61,32 @@ export const Subtask: React.FC<SubtaskProps> = ({ data: subtaskData, deleteSubTa
     };
 
     const handleOpen = (ev: React.MouseEvent<HTMLDivElement>) => {
-        let target = ev.target as HTMLDivElement;
+        const target = ev.target as HTMLDivElement;
         if (target.closest('button')) return;
         subtaskDetailState.open(data);
     };
-    
+
     useEffect(() => {
         setData(subtaskData);
-    }, [subtaskData])
+    }, [subtaskData]);
 
     return (
         <>
-            <div 
-                className={css.card} 
+            <div
+                className={css.card}
                 onClick={handleOpen}
                 data-card
-                data-analytics-click='subtask_card_click'
+                data-analytics-click="subtask_card_click"
             >
                 <div className={css.card_top}>
                     <h3 className={css.card_title}>{data.title}</h3>
                     {deleteSubTask && (
                         <div className={css.card_right}>
-                            <button className={css.card_removeBtn} onClick={subtaskDeleteModal.open}>
-                                <Sprite 
-                                    url="/img/sprite.svg#cross-box"
-                                />
+                            <button
+                                className={css.card_removeBtn}
+                                onClick={subtaskDeleteModal.open}
+                            >
+                                <Sprite url="/img/sprite.svg#cross-box" />
                             </button>
                         </div>
                     )}
@@ -100,25 +103,27 @@ export const Subtask: React.FC<SubtaskProps> = ({ data: subtaskData, deleteSubTa
                             />
                         </div>
 
-                        <button className={css.card_commentsBtn} onClick={assigneesState.open} data-analytics-click='subtask_card_chat'>
+                        <button
+                            className={css.card_commentsBtn}
+                            onClick={assigneesState.open}
+                            data-analytics-click="subtask_card_chat"
+                        >
                             <CommentsIcon />
                             <span>Chat</span>
                         </button>
                     </div>
                 )}
             </div>
-            <PopupBox 
+            <PopupBox
                 active={assigneesState.active}
                 onClose={assigneesState.close}
                 effect="side"
-                children={
-                    <Assignees subtaskData={data} onClose={assigneesState.close} />
-                }
+                children={<Assignees subtaskData={data} onClose={assigneesState.close} />}
             />
             {deleteSubTask && (
                 <PopupBox active={subtaskDeleteModal.active} onClose={subtaskDeleteModal.close}>
                     <ConfirmationModal
-                        type='Subtask'
+                        type="Subtask"
                         subtaskDetails={data}
                         onConfirm={() => deleteSubTask(data.subtask_id!)}
                         onClose={subtaskDeleteModal.close}

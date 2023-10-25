@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useAddTweetMutation } from 'store/services/Dashboard/dashboard';

@@ -1,9 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ProjectEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
-import {
-    changeProjectid,
-} from 'store/features/common/slice';
+import { changeProjectid } from 'store/features/common/slice';
 import { useUpdatePinnedMutation } from 'store/services/projects/totalProjects';
 import { useTypedDispatch } from 'hooks/useStore';
 import { toast } from 'utils/toast';
@@ -42,26 +40,22 @@ export const useProject = (data: ProjectResponse, board = false) => {
     };
 
     const onNavigate = async (ev: React.MouseEvent<HTMLDivElement>) => {
-        let target = ev.target as HTMLDivElement;
-        
-        if(target.closest("button")) {
+        const target = ev.target as HTMLDivElement;
+
+        if (target.closest('button')) {
             ev.preventDefault();
             return;
         }
-        
+
         if (isPrivate) {
             toast('Attention', 5000, 'Unable to open project', 'This project is private');
             return;
-        } 
-        
-        else if (data.project_type === ProjectEnums.ProjectType.INVESTMENT) {
+        } else if (data.project_type === ProjectEnums.ProjectType.INVESTMENT) {
             dispatch(changeProjectid({ projectid: data.project_id! }));
             setTimeout(() => {
                 navigate(`/${data.link_id}/projects/${data.project_id}/investmentboard`);
             }, 100);
-        }
-        
-        else if (
+        } else if (
             data.project_type === ProjectEnums.ProjectType.INTERNAL ||
             ProjectEnums.ProjectType.DEFAULT
         ) {

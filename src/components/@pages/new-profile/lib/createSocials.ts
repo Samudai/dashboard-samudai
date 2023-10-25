@@ -6,11 +6,11 @@ interface SocialItem {
 
 export const createSocials = (data: Record<string, string | undefined>) => {
     const socials: SocialItem[] = [];
-    
-    for(let [name, url] of Object.entries(data)) {
+
+    for (const [name, url] of Object.entries(data)) {
         // if(url === undefined) continue;
 
-        let icon = "/img/sprite.svg#";
+        let icon = '/img/sprite.svg#';
         // let lName = name.toLowerCase();
 
         // if(lName.includes('')) {};
@@ -19,11 +19,10 @@ export const createSocials = (data: Record<string, string | undefined>) => {
 
         socials.push({
             name,
-            url: url || '', 
-            icon
+            url: url || '',
+            icon,
         });
-    
     }
-    
+
     return socials;
-}
+};

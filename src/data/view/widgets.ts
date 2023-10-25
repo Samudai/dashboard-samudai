@@ -12,20 +12,15 @@ import {
     Reviews,
     Tokens,
     Proposals,
-    Transactions, 
+    Transactions,
     Twitter,
-    Portfolio,
-    MonthlyPlan,
-    NotificationsCenter,
 } from 'components/@pages/dashboard';
 import Chart from 'components/@pages/dashboard/elements/Chart/Chart';
-import Links from 'components/@pages/profile/elements/DaoSocials';
-import SocialPortfolio from 'components/@pages/profile/elements/SocialPortfolio';
 import { WidgetList } from 'utils/types/DAO';
 
 interface WidgetComponent {
     id: WidgetList;
-    component: (() => JSX.Element) | React.FC<{}>;
+    component: (() => JSX.Element) | React.FC;
 }
 
 export const widgets: WidgetComponent[] = [

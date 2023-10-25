@@ -4,17 +4,11 @@ import ReposSelect from '../ProjectImport/elements/ReposSelect';
 import Popup from '../components/Popup/Popup';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
-import {
-    ActivityEnums,
-    NotificationsEnums,
-    ProjectEnums,
-    ProjectResponse,
-} from '@samudai_xyz/gateway-consumer-types';
+import { ActivityEnums, ProjectEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import { IMember as ProjectMember } from '@samudai_xyz/gateway-consumer-types';
 import dayjs, { Dayjs } from 'dayjs';
 import { selectActiveDao } from 'store/features/common/slice';
 import { updateProject as updateExistingProject } from 'store/features/projects/projectSlice';
-import { getProjectByMemberIdQRequest } from 'store/services/projects/model';
 import {
     useLazyCheckGithubReposQuery,
     useLazyGetDepartmentByDaoIdQuery,
@@ -32,7 +26,6 @@ import Input from 'ui/@form/Input/Input';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import DatePicker from 'ui/@form/date-picker/date-picker';
 import { updateActivity } from 'utils/activity/updateActivity';
-import sendNotification from 'utils/notification/sendNotification';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import styles from './ProjectCreate.module.scss';
@@ -146,79 +139,79 @@ const ProjectUpdate: React.FC<ProjectUpdateProps> = ({ values, onClose }) => {
                 'Deadline cannot be before start date'
             )();
 
-    updateProject({
-      project: {
-        ...state,
-        start_date: startDate ? startDate.toISOString() : undefined,
-        end_date: endDate ? endDate.toISOString() : undefined,
-        department: department?.id,
-        poc_member_id: reviewer[0]?.member_id,
-        github_repos: selected.length ? selected : undefined,
-        visibility: isOpen
-          ? ProjectEnums.Visibility.PUBLIC
-          : ProjectEnums.Visibility.PRIVATE,
-      },
-    })
-      .unwrap() //TODO: add back to reducer
-      .then((res) => {
-        dispatch(updateExistingProject(state));
-        toast('Success', 5000, 'Project updated successfully', '')();
-        if (state.poc_member_id) {
-          // sendNotification({
-          //   to: [state.poc_member_id],
-          //   for: NotificationsEnums.NotificationFor.ADMIN,
-          //   from: getMemberId(),
-          //   origin: state.title,
-          //   by: NotificationsEnums.NotificationCreatedby.MEMBER,
-          //   metadata: {
-          //     id: res.data.project_id!,
-          //   },
-          //   type: NotificationsEnums.SocketEventsToService.ADDED_TO_PROJECT,
-          // });
-        }
-      updateActivity({
-          dao_id: activeDAO,
-          member_id: getMemberId(),
-          project_id: res.data.project_id!,
-          task_id: '',
-          discussion_id: '',
-          job_id: '',
-          payment_id: '',
-          bounty_id: '',
-          action_type: ActivityEnums.ActionType.PROJECT_UPDATED,
-          visibility: isOpen
-            ? ActivityEnums.Visibility.PUBLIC
-            : ActivityEnums.Visibility.PRIVATE,
-          member: {
-            username: store.getState().commonReducer?.member?.data.username || '',
-            profile_picture:
-              store.getState().commonReducer?.member?.data.profile_picture || '',
-          },
-          dao: {
-            dao_name: store.getState().commonReducer?.activeDaoName || '',
-            profile_picture: store.getState().commonReducer?.profilePicture || '',
-          },
-          project: {
-            project_name: state.title,
-          },
-          task: {
-            task_name: '',
-          },
-          action: {
-            message: '',
-          },
-          metadata: {
-            title: state.title,
-            id: res.data.project_id,
-          },
-        });
-        onClose?.();
-      })
-      .catch((err) => {
-        toast('Failure', 3000, 'Failed to update project', '')();
-        console.log(err);
-      });
-  };
+        updateProject({
+            project: {
+                ...state,
+                start_date: startDate ? startDate.toISOString() : undefined,
+                end_date: endDate ? endDate.toISOString() : undefined,
+                department: department?.id,
+                poc_member_id: reviewer[0]?.member_id,
+                github_repos: selected.length ? selected : undefined,
+                visibility: isOpen
+                    ? ProjectEnums.Visibility.PUBLIC
+                    : ProjectEnums.Visibility.PRIVATE,
+            },
+        })
+            .unwrap() //TODO: add back to reducer
+            .then((res) => {
+                dispatch(updateExistingProject(state));
+                toast('Success', 5000, 'Project updated successfully', '')();
+                if (state.poc_member_id) {
+                    // sendNotification({
+                    //   to: [state.poc_member_id],
+                    //   for: NotificationsEnums.NotificationFor.ADMIN,
+                    //   from: getMemberId(),
+                    //   origin: state.title,
+                    //   by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                    //   metadata: {
+                    //     id: res.data.project_id!,
+                    //   },
+                    //   type: NotificationsEnums.SocketEventsToService.ADDED_TO_PROJECT,
+                    // });
+                }
+                updateActivity({
+                    dao_id: activeDAO,
+                    member_id: getMemberId(),
+                    project_id: res.data.project_id!,
+                    task_id: '',
+                    discussion_id: '',
+                    job_id: '',
+                    payment_id: '',
+                    bounty_id: '',
+                    action_type: ActivityEnums.ActionType.PROJECT_UPDATED,
+                    visibility: isOpen
+                        ? ActivityEnums.Visibility.PUBLIC
+                        : ActivityEnums.Visibility.PRIVATE,
+                    member: {
+                        username: store.getState().commonReducer?.member?.data.username || '',
+                        profile_picture:
+                            store.getState().commonReducer?.member?.data.profile_picture || '',
+                    },
+                    dao: {
+                        dao_name: store.getState().commonReducer?.activeDaoName || '',
+                        profile_picture: store.getState().commonReducer?.profilePicture || '',
+                    },
+                    project: {
+                        project_name: state.title,
+                    },
+                    task: {
+                        task_name: '',
+                    },
+                    action: {
+                        message: '',
+                    },
+                    metadata: {
+                        title: state.title,
+                        id: res.data.project_id,
+                    },
+                });
+                onClose?.();
+            })
+            .catch((err) => {
+                toast('Failure', 3000, 'Failed to update project', '')();
+                console.log(err);
+            });
+    };
 
     const handleAddReviewer = (user: ProjectMember) => {
         setReviewer([user]);

@@ -6,47 +6,39 @@ import React, { useState } from 'react';
 import Input from 'ui/@form/Input/Input';
 import css from './describe-dao-modal.module.scss';
 
-interface DescribeDaoModalProps {
-
-}
+interface DescribeDaoModalProps {}
 
 export const DescribeDaoModal: React.FC<DescribeDaoModalProps> = (props) => {
     const [inputValue, setInputValue] = useState('');
     const [tags, setTags] = useState<string[]>([]);
 
-    const updateTags = () => { 
-        let val = inputValue.trim();
+    const updateTags = () => {
+        const val = inputValue.trim();
 
-        if(val.length < 2) return;
+        if (val.length < 2) return;
 
-        if(tags.findIndex(t => t === val) === -1) {
+        if (tags.findIndex((t) => t === val) === -1) {
             setTags([...tags, inputValue]);
-        } 
+        }
         setInputValue('');
-    }
+    };
 
     const onKeyDown = (ev: React.KeyboardEvent<HTMLInputElement>) => {
-        if(ev.code === 'Comma' || ev.code === 'Enter') {
+        if (ev.code === 'Comma' || ev.code === 'Enter') {
             ev.preventDefault();
             updateTags();
         }
-    }
+    };
 
     return (
         <Popup className={css.root}>
-            <PopupTitle 
-                icon="/img/smile.png"
-                title="What describes your DAO"
-            />
+            <PopupTitle icon="/img/smile.png" title="What describes your DAO" />
 
-            <PopupSubtitle 
-                className={css.subtitle}
-                text="Type Category"
-            />
+            <PopupSubtitle className={css.subtitle} text="Type Category" />
 
-            <Input 
+            <Input
                 value={inputValue}
-                onChange={ev => setInputValue(ev.target.value)}
+                onChange={(ev) => setInputValue(ev.target.value)}
                 className={css.input}
                 onKeyDown={onKeyDown}
                 placeholder="Collector DAO, Investment DAO, Product DAO etc"
@@ -61,4 +53,4 @@ export const DescribeDaoModal: React.FC<DescribeDaoModalProps> = (props) => {
             </button>
         </Popup>
     );
-}
+};

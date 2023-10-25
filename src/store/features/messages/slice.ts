@@ -15,5 +15,12 @@ export const currActiveChat = (state: RootState) => state.messages.activeChat;
 export const currActiveChannel = (state: RootState) => state.messages.activeChannel;
 export const reloadChats = (state: RootState) => state.messages.reloadChats;
 export const selectSendbird = (state: RootState) => state.messages.sendbird;
-export const { setOpenMessagePopup, setMode, setActiveChat, setReloadChats, setActiveChannel, setSendBird } = messageSlice.actions;
+export const {
+    setOpenMessagePopup,
+    setMode,
+    setActiveChat,
+    setReloadChats,
+    setActiveChannel,
+    setSendBird,
+} = messageSlice.actions;
 export default messageSlice.reducer;

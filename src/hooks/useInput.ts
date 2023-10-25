@@ -5,16 +5,16 @@ type useInputOutput<T> = [string, (e: React.ChangeEvent<T>) => void, string, () 
 type Input = HTMLInputElement | HTMLTextAreaElement;
 
 function useInput<T extends Input = HTMLInputElement>(value: string): useInputOutput<T> {
-  const [data, setData] = useState<string>(value);
+    const [data, setData] = useState<string>(value);
 
-  const clearData = data.trim();
-  const emptyState = () => setData('');
+    const clearData = data.trim();
+    const emptyState = () => setData('');
 
-  const onChange = (e: React.ChangeEvent<T>) => {
-    setData(e.target.value);
-  };
+    const onChange = (e: React.ChangeEvent<T>) => {
+        setData(e.target.value);
+    };
 
-  return [data, onChange, clearData, emptyState];
+    return [data, onChange, clearData, emptyState];
 }
 
 export default useInput;

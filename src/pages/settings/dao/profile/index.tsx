@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { AccessEnums, ActivityEnums, DAO, DAOView } from '@samudai_xyz/gateway-consumer-types';
+import { AccessEnums, ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
 import {
     changeDaoProgress,
@@ -21,7 +21,6 @@ import PorfolioLinks, { FormDataLinksType } from 'components/@pages/profile/popu
 import ProfilePicture from 'components/@pages/profile/popups/ProfilePicture';
 import { SettingsPoc } from 'components/@pages/settings';
 import Loader from 'components/Loader/Loader';
-import MultiSelect from 'components/multi-select';
 import Button from 'ui/@buttons/Button/Button';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import { InputEditable } from 'ui/@form/input-editable';
@@ -58,10 +57,6 @@ interface Inputs {
     profile_picture: string;
 }
 
-function getValues<T, K extends keyof T>(obj: T, key: K): T[K] {
-    return obj[key];
-}
-
 const Profile: React.FC = () => {
     const [state, setState] = useObjectState<Inputs>({
         bio: '',
@@ -78,7 +73,9 @@ const Profile: React.FC = () => {
     const [btnLoading, setBtnLoading] = useState(false);
 
     const { daoid } = useParams();
-    const access = useTypedSelector(selectAccessList)[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
+    const access = useTypedSelector(selectAccessList)[daoid!]?.includes(
+        AccessEnums.AccessType.MANAGE_DAO
+    );
     const [getDaoDetails, { data: daoData }] = useLazyGetDaoByDaoIdQuery();
     const [updateDaoDetails] = useUpdateDaoMutation();
     const [uploadProfilePic] = useUpdateDaoProfilePicMutation();
@@ -101,7 +98,7 @@ const Profile: React.FC = () => {
             return;
         }
         setState({ avatar: file, NFT: null });
-        let imageData = new FormData();
+        const imageData = new FormData();
         imageData.append('file', file!);
         imageData.append('daoId', daoid!);
         imageData.append('typeOfProfilePicture', '0');
@@ -109,9 +106,10 @@ const Profile: React.FC = () => {
         uploadProfilePic(imageData)
             .unwrap()
             .then((res) => {
-                setPicUrl(!!res?.profilePicture ? res?.profilePicture : picUrl);
+                setPicUrl(res?.profilePicture ? res?.profilePicture : picUrl);
             })
             .catch((err) => {
+                console.log(err);
                 toast('Failure', 5000, 'Profile Picture update failed', '')();
             });
     };
@@ -159,7 +157,7 @@ const Profile: React.FC = () => {
             created_at,
             updated_at,
             ...restDaoData
-        } = daoData?.data?.dao!;
+        } = daoData?.data?.dao || {};
         setBtnLoading(true);
         try {
             const payload = {

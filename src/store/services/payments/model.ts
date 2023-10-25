@@ -2,7 +2,6 @@ import { Auth, PaymentEnums, PayoutCurrency, TxData } from '@samudai_xyz/gateway
 import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
 import { GnosisTypes } from '@samudai_xyz/web3-sdk';
 
-
 export interface providerResponse {
     message: string;
     error?: {
@@ -86,7 +85,6 @@ export interface getPendingPaymentBYDaoResponse {
     data?: awaitingPaymentObject[];
 }
 
-
 export interface daoPaymentObject {
     id: string;
     payment_id: string;
@@ -151,7 +149,7 @@ export interface addPaymentsRequest {
         status: string;
         chain_id: number;
         payout_id?: string;
-        link_type? : string;
+        link_type?: string;
         type?: string;
     };
     reward?: any;

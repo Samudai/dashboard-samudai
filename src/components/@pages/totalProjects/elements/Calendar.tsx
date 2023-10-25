@@ -1,6 +1,5 @@
 import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import ProjectCalendar from 'components/ProjectCalendar/ProjectCalendar';
-import { IProject } from 'utils/types/Project';
 import styles from '../styles/Calendar.module.scss';
 
 interface CalendarProps {

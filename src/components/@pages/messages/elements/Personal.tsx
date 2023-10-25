@@ -8,11 +8,7 @@ import { ENV } from '@pushprotocol/restapi/src/lib/constants';
 import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { MessageResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import clsx from 'clsx';
-import {
-    changeChatKey,
-    selectChatKey,
-    selectChats,
-} from 'store/features/chats/slice';
+import { changeChatKey, selectChatKey, selectChats } from 'store/features/chats/slice';
 import { selectAccount, selectProvider } from 'store/features/common/slice';
 import { addMember, membersDetail } from 'store/features/members/slice';
 import {
@@ -41,9 +37,6 @@ import { ChatData } from 'components/chat/elements/Item';
 import Settings from 'components/chat/elements/Settings';
 import Sidebar from 'components/chat/elements/Sidebar';
 import Workspace from 'components/chat/elements/Workspace';
-import Button from 'ui/@buttons/Button/Button';
-import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
-import PlusIcon from 'ui/SVG/PlusIcon';
 import sendNotification from 'utils/notification/sendNotification';
 import { getMemberId } from 'utils/utils';
 import {
@@ -168,7 +161,7 @@ const Personal: React.FC = (props) => {
         if (chatKey) {
             setIsLoading(true);
             const chatHistory = await fetchHistory(
-                activeChat?.threadhash!,
+                activeChat?.threadhash || '',
                 account!,
                 chatKey
             ).finally(() => setIsLoading(false));
@@ -185,7 +178,7 @@ const Personal: React.FC = (props) => {
         (async () => {
             setInitialLoading(true);
             const { chats, chatRequests } =
-                ((await initializePush(account!, chatEnv, chatKey, dispatch).finally(() => 
+                ((await initializePush(account!, chatEnv, chatKey, dispatch).finally(() =>
                     setInitialLoading(false)
                 )) as {
                     chats: IFeedsNew[];
@@ -221,8 +214,8 @@ const Personal: React.FC = (props) => {
 
     useEffect(() => {
         console.log('CHECK');
-        if (chatData.length) {
-            dispatch(setActiveChat(chatData[0]?.original!));
+        if (chatData.length && chatData[0]?.original) {
+            dispatch(setActiveChat(chatData[0].original));
         }
     }, [chatData]);
 
@@ -407,7 +400,8 @@ const Personal: React.FC = (props) => {
                 image: activeChat.profilePicture || '',
             });
         } else if (activeChat?.groupInformation?.members) {
-            members.push(...activeChat?.groupInformation?.members);
+            activeChat?.groupInformation?.members &&
+                members.push(...activeChat.groupInformation.members);
         }
         return members;
     }, [activeChat]);
@@ -570,7 +564,7 @@ const Personal: React.FC = (props) => {
                                     onSend={sendMessage(
                                         activeChat?.wallets
                                             ? activeChat?.wallets
-                                            : activeChat?.groupInformation?.chatId!
+                                            : activeChat?.groupInformation?.chatId || ''
                                     )}
                                     clear={clearValue}
                                     push
@@ -583,7 +577,7 @@ const Personal: React.FC = (props) => {
 
             {!isLoading && activeMessages.length === 0 && (
                 <div className={styles.cnt}>
-                    <ContentSkeleton text='Your conversations appear here with people.' />
+                    <ContentSkeleton text="Your conversations appear here with people." />
                 </div>
             )}
             <PopupBox active={messageCreate.active} onClose={handleCloseMessageCreate}>

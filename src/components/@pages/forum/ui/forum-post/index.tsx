@@ -24,7 +24,12 @@ interface ForumPostProps {
     noFetch?: boolean;
 }
 
-export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = false, noFetch }) => {
+export const ForumPost: React.FC<ForumPostProps> = ({
+    className,
+    data,
+    small = false,
+    noFetch,
+}) => {
     const [isPinned, setIsPinned] = useState(data.pinned!);
 
     const { daoid } = useParams<{ daoid: string }>();
@@ -34,14 +39,15 @@ export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = f
     const [updateView] = useLazyUpdateViewQuery();
 
     const linkHref = `/${daoid}/forum/${data.discussion_id}`;
-    const access =
-        useTypedSelector(selectAccessList)?.[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
+    const access = useTypedSelector(selectAccessList)?.[daoid!]?.includes(
+        AccessEnums.AccessType.MANAGE_DAO
+    );
     const discordModal = usePopup();
     const trialDashboard = useTypedSelector(selectTrialDashboard);
 
     const openLink = (ev: React.MouseEvent<HTMLAnchorElement>) => {
         ev.preventDefault();
-        let target = ev.target as HTMLDivElement;
+        const target = ev.target as HTMLDivElement;
         if (!target.closest('button')) {
             navigate(linkHref);
             updateView(data.discussion_id);
@@ -71,7 +77,7 @@ export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = f
             .replace(/\s?(day)[s]?/g, 'd')
             .replace(/\s?(second)[s]?/g, 's')
             .replace(/\s?(minute)[s]?/g, 'm')
-            .replace(/\s?(hour)[s]?/g, 'h')
+            .replace(/\s?(hour)[s]?/g, 'h');
     }, [data]);
 
     return (
@@ -107,7 +113,7 @@ export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = f
             <p className={css.post_date}>{dateFrom}</p>
 
             <div className={css.post_members}>
-                {data.participants.slice(0,3).map((item) => (
+                {data.participants.slice(0, 3).map((item) => (
                     <img
                         src={item.profile_picture || '/img/icons/user-4.png'}
                         key={item.member_id}
@@ -139,7 +145,7 @@ export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = f
                             className={css.post_controlsBtn}
                             color="green"
                             onClick={() => {
-                                if (trialDashboard) discordModal.open()
+                                if (trialDashboard) discordModal.open();
                                 else handleOptIn();
                             }}
                         >
@@ -162,7 +168,7 @@ export const ForumPost: React.FC<ForumPostProps> = ({ className, data, small = f
             )}
 
             <PopupBox active={discordModal.active} onClose={discordModal.toggle}>
-                <ConnectDiscordModal onClose={discordModal.close}/>
+                <ConnectDiscordModal onClose={discordModal.close} />
             </PopupBox>
         </a>
     );

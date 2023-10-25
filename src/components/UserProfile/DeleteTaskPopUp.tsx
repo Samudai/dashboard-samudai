@@ -1,18 +1,15 @@
 import React, { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { selectActiveDao, selectRoles } from 'store/features/common/slice';
-import { useCreateDiscussionMutation } from 'store/services/Discussion/discussion';
 import { useDeleteTaskMutation } from 'store/services/projects/tasks';
 import { useDeleteProjectMutation } from 'store/services/projects/totalProjects';
 import { useGetProjectByMemberIdMutation } from 'store/services/userProfile/userProfile';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import { useTypedSelector } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Loader from 'components/Loader/Loader';
 import Button from 'ui/@buttons/Button/Button';
-import { cutText } from 'utils/format';
 import { toast } from 'utils/toast';
-import { getMemberId } from 'utils/utils';
 import './styles/ClaimSubdomain.scss';
 
 interface IProps {

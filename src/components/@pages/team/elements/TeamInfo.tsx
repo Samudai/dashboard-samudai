@@ -13,7 +13,6 @@ import ProjectActive from 'components/project/elements/ProjectActive';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
 import SkillList from 'ui/SkillList/SkillList';
 import { getMemberId } from 'utils/utils';
-import TeamChart from './TeamChart';
 import TeamUpdate from './TeamUpdate';
 import css from '../styles/TeamInfo.module.scss';
 
@@ -103,17 +102,13 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
                     <h4 className={css.block_title} style={{ color: '#B2FFC3' }}>
                         Closed Tasks
                     </h4>
-                    <p className={css.block_value}>
-                        {user?.closed_task || ''}
-                    </p>
+                    <p className={css.block_value}>{user?.closed_task || ''}</p>
                 </div>
                 <div className={css.block}>
                     <h4 className={css.block_title} style={{ color: '#FDC087' }}>
                         Open Tasks
                     </h4>
-                    <p className={css.block_value}>
-                        {user?.open_task || ''}
-                    </p>
+                    <p className={css.block_value}>{user?.open_task || ''}</p>
                 </div>
             </li>
 
@@ -251,7 +246,7 @@ const TeamInfo: React.FC<TeamInfoProps> = ({ user }) => {
                             {selectedMember?.last_activity?.map((item: any, id: number) => {
                                 return (
                                     <TeamUpdate key={id}>
-                                        {returnData(item, selectedMember?.member?.name!)}
+                                        {returnData(item, selectedMember?.member?.name || '')}
                                     </TeamUpdate>
                                 );
                             })}

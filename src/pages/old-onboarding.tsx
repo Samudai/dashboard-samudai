@@ -17,7 +17,7 @@ const getFormData = () =>
         capabilities: [],
         turnedWidget: false,
         movedWidget: false,
-    } as OnboardingFormData);
+    }) as OnboardingFormData;
 
 const Onboarding: React.FC = (props) => {
     const [formData, setFormData] = useState(getFormData());

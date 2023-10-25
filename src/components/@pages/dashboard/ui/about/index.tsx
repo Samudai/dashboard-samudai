@@ -30,8 +30,9 @@ export const About: React.FC = () => {
     const aboutPopup = usePopup();
     const showText = usePopup();
     const [daoData, setDaoData] = useState<any>();
-    const access =
-        useTypedSelector(selectAccessList)?.[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
+    const access = useTypedSelector(selectAccessList)?.[daoid!]?.includes(
+        AccessEnums.AccessType.MANAGE_DAO
+    );
 
     const onChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
         setValue(e.target.value);
@@ -52,7 +53,7 @@ export const About: React.FC = () => {
         const parsedData = !!localData && JSON.parse(localData);
         const member_id = !!parsedData && parsedData.member_id;
 
-        if (!!member_id) {
+        if (member_id) {
             try {
                 const response = await getDao(activeDAO).unwrap();
                 const data = response?.data?.dao;
@@ -111,7 +112,7 @@ export const About: React.FC = () => {
                     )}
                     {/* {access && <Block.Link onClick={aboutPopup.open} />} */}
                 </Block.Header>
-                {!!value ? (
+                {value ? (
                     <Block.Scrollable>
                         <Skeleton
                             className="about-dao__content"

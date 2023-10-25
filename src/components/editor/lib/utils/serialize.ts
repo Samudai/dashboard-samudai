@@ -1,4 +1,3 @@
-import { CSSProperties } from 'react';
 import { CustomElement, CustomText } from '../../editor-types';
 import escapeHtml from 'escape-html';
 import { Descendant, Text } from 'slate';
@@ -105,7 +104,7 @@ export const parseFromSlateToString = (node: CustomElement | CustomText): string
 
     const children = node.children.map((n) => parseFromSlateToString(n)).join('');
 
-    let align = (node as any).align ? ` style="text-align: ${(node as any).align};"` : '';
+    const align = (node as any).align ? ` style="text-align: ${(node as any).align};"` : '';
 
     switch (node.type) {
         case 'h2':
@@ -148,7 +147,7 @@ export const deserialize = (text?: string) => {
     ] as Descendant[];
 
     if (!text) return newDescedant;
-    
+
     const document = createDomFromString(text);
     const descedants = parseDocumentToSlate(document.body) as Descendant[];
 

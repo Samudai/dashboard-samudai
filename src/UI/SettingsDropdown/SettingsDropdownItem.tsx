@@ -1,22 +1,22 @@
 import clsx from 'clsx';
 
 type SettingsDropdownItemProps = React.DetailedHTMLProps<
-  React.HTMLAttributes<HTMLDivElement>,
-  HTMLDivElement
+    React.HTMLAttributes<HTMLDivElement>,
+    HTMLDivElement
 > & {
-  children?: React.ReactNode;
+    children?: React.ReactNode;
 };
 
 const SettingsDropdownItem: React.FC<SettingsDropdownItemProps> = ({
-  className,
-  children,
-  ...props
+    className,
+    children,
+    ...props
 }) => {
-  return (
-    <div {...props} className={clsx('settings-dropdown-item', className)}>
-      {children}
-    </div>
-  );
+    return (
+        <div {...props} className={clsx('settings-dropdown-item', className)}>
+            {children}
+        </div>
+    );
 };
 
 export default SettingsDropdownItem;

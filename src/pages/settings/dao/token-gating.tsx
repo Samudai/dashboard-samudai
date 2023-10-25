@@ -5,7 +5,7 @@ import { getSettingsRoutes } from '../utils/settings-routes';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import { ethers } from 'ethers';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
-import { selectAccess, selectAccessList, selectActiveDao } from 'store/features/common/slice';
+import { selectAccessList, selectActiveDao } from 'store/features/common/slice';
 import { useLazyGetTokenGatingQuery } from 'store/services/Settings/settings';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
@@ -23,7 +23,6 @@ import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import Switch from 'ui/Switch/Switch';
 import { initLit } from 'utils/lit-protocol/litProtocol';
-import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/token-gating.module.scss';
 
 interface TokenGatingProps {}
@@ -59,7 +58,9 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
     const [value, setValue] = useState<string>('');
     const [type, setType] = useState<string>('');
     const { daoid } = useParams();
-    const access = useTypedSelector(selectAccessList)[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
+    const access = useTypedSelector(selectAccessList)[daoid!]?.includes(
+        AccessEnums.AccessType.MANAGE_DAO
+    );
     const activeDao = useTypedSelector(selectActiveDao);
     const navigate = useNavigate();
 

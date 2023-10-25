@@ -26,7 +26,7 @@ export const EventsItem: React.FC<any> = ({
                 <div className="expected-events-item__name">
                     <p className="expected-events-item__event">
                         {!!name && name}{' '}
-                        {!!user_count
+                        {user_count
                             ? `(${user_count} Members)`
                             : !!users?.length && `(${users.length} Members)`}
                     </p>

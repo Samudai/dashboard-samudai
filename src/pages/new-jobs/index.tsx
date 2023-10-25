@@ -92,7 +92,7 @@ const Jobs: React.FC<JobsProps> = () => {
                     {jobs.map((job) => (
                         <li className={css.jobs_item} key={job.job_id}>
                             <JobsCard
-                                type='task'
+                                type="task"
                                 title={job.title}
                                 projectName={job?.project_name}
                                 daoName={job?.dao_name}
@@ -102,7 +102,9 @@ const Jobs: React.FC<JobsProps> = () => {
                                     return {
                                         currency: payout.payout_currency,
                                         value: payout.payout_amount,
-                                        icon: payout.payout_currency.logo_uri || '/img/tokens/ethereum-blue.png',
+                                        icon:
+                                            payout.payout_currency.logo_uri ||
+                                            '/img/tokens/ethereum-blue.png',
                                     };
                                 })}
                                 tags={job.skills}
@@ -118,7 +120,9 @@ const Jobs: React.FC<JobsProps> = () => {
                                         closed: job.status === 'closed',
                                     })
                                 }
-                                isSaved={favOpportunityList.some(opportunity => opportunity.job_id === job.job_id)}
+                                isSaved={favOpportunityList.some(
+                                    (opportunity) => opportunity.job_id === job.job_id
+                                )}
                                 settings={{
                                     onArchive: () => archiveOpportunity(job.job_id),
                                     onSave: () => FavouriteOpportunity(job.job_id),
@@ -152,33 +156,35 @@ const Jobs: React.FC<JobsProps> = () => {
                     />
                 }
             />
-            <PopupBox
-                active={viewModal.active}
-                onClose={viewModal.close}
-                effect="side"
-                children={
-                    <JobsViewModal
-                        type={viewModal.payload?.type!}
-                        apply_tab={viewModal.payload?.apply_tab!}
-                        data={viewModal.payload?.data!}
-                        applicantStatus={viewModal.payload?.status}
-                        onClose={viewModal.close}
-                        closed={viewModal.payload?.closed}
-                        callback={(id) => {
-                            const newApplicant: Applicant = {
-                                applicant_id: '',
-                                job_id: id!,
-                                member_id: memberId,
-                                clan_id: '',
-                                answers: {},
-                                status: JobsEnums.ApplicantStatusType.APPLIED,
-                                application: '',
-                            };
-                            setApplicants([...applicants, newApplicant]);
-                        }}
-                    />
-                }
-            />
+            {viewModal?.payload && (
+                <PopupBox
+                    active={viewModal.active}
+                    onClose={viewModal.close}
+                    effect="side"
+                    children={
+                        <JobsViewModal
+                            type={viewModal.payload.type}
+                            apply_tab={viewModal.payload.apply_tab}
+                            data={viewModal.payload.data}
+                            applicantStatus={viewModal.payload?.status}
+                            onClose={viewModal.close}
+                            closed={viewModal.payload?.closed}
+                            callback={(id) => {
+                                const newApplicant: Applicant = {
+                                    applicant_id: '',
+                                    job_id: id!,
+                                    member_id: memberId,
+                                    clan_id: '',
+                                    answers: {},
+                                    status: JobsEnums.ApplicantStatusType.APPLIED,
+                                    application: '',
+                                };
+                                setApplicants([...applicants, newApplicant]);
+                            }}
+                        />
+                    }
+                />
+            )}
             <PopupBox active={discordModal.active} onClose={discordModal.toggle}>
                 <ConnectDiscordModal onClose={discordModal.close} />
             </PopupBox>

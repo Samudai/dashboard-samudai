@@ -15,8 +15,8 @@ export class MutationObserverElement {
 
     onMutation = () => {
         this.onUpdate?.();
-        console.log('mutattion')
-    }
+        console.log('mutattion');
+    };
 
     destroy() {
         this.observer.disconnect();

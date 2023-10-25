@@ -11,7 +11,7 @@ export const useFetchActiveProjects = () => {
     const { memberid } = useParams();
     const [getDao] = useLazyGetDaoQuery();
     const [userData, setUserData] = useState<any[]>([]);
-    const [projects, setProjects] = useState<ProjectResponse[]>()
+    const [projects, setProjects] = useState<ProjectResponse[]>();
 
     useEffect(() => {
         const obj: any = [];
@@ -52,7 +52,7 @@ export const useFetchActiveProjects = () => {
     }, [activeDAO, memberid, userData, projects]);
 
     return {
-        data: projects?.filter(p => p.completed === false) || [],
+        data: projects?.filter((p) => p.completed === false) || [],
         isLoading,
     };
 };

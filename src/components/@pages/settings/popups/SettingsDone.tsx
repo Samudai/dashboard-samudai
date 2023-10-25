@@ -5,24 +5,19 @@ import Complete from 'ui/Complete/Complete';
 import styles from '../styles/SettingsDone.module.scss';
 
 interface SettingsDoneProps {
-  onClose?: () => void;
+    onClose?: () => void;
 }
 
 const SettingsDone: React.FC<SettingsDoneProps> = ({ onClose }) => {
-  return (
-    <Popup className={styles.root}>
-      <PopupTitle 
-        icon="/img/icons/complete.png"
-        title="Done"
-      />
-      <Complete 
-        className={styles.complete}
-      />
-      <Button color='green' className={styles.closeBtn} onClick={onClose}>
-        <span>Close</span>
-      </Button>
-    </Popup>
-  );
-}
+    return (
+        <Popup className={styles.root}>
+            <PopupTitle icon="/img/icons/complete.png" title="Done" />
+            <Complete className={styles.complete} />
+            <Button color="green" className={styles.closeBtn} onClick={onClose}>
+                <span>Close</span>
+            </Button>
+        </Popup>
+    );
+};
 
 export default SettingsDone;

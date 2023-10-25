@@ -1,5 +1,5 @@
-import { useObjectState } from "hooks/use-object-state";
-import { DiscoveryFilterInputs } from "../../types";
+import { useObjectState } from 'hooks/use-object-state';
+import { DiscoveryFilterInputs } from '../../types';
 
 const defaultFilter = {
     search: '',
@@ -9,11 +9,11 @@ const defaultFilter = {
     open_to_collaborate: false,
     open_for_opportunity: false,
     skills: [],
-    sort: {name: '', value: ''},
-}
+    sort: { name: '', value: '' },
+};
 
 export const useDiscoveryFilter = () => {
     const [filter, setFilter] = useObjectState<DiscoveryFilterInputs>(defaultFilter);
 
     return { filter, setFilter, defaultFilter };
-}
+};

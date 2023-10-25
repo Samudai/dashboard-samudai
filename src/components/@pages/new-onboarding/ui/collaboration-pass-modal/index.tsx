@@ -17,7 +17,7 @@ export const CollaborationPassModal: React.FC<CollaborationPassModalProps> = ({ 
     const daoProgress = useTypedSelector(selectDaoProgress);
     const activeDAO = useTypedSelector(selectActiveDao);
     const dispatch = useTypedDispatch();
-    
+
     const [updateDaoProgress] = useUpdateDaoProgressMutation();
 
     const handleClick = () => {
@@ -47,9 +47,9 @@ export const CollaborationPassModal: React.FC<CollaborationPassModalProps> = ({ 
             })
             .catch((err) => {
                 toast('Failure', 5000, 'Something went wrong', '')();
-                console.log(err)
+                console.log(err);
             });
-    }
+    };
 
     return (
         <Popup className={css.root} onClose={onClose}>
@@ -58,20 +58,15 @@ export const CollaborationPassModal: React.FC<CollaborationPassModalProps> = ({ 
                 <span>Collaboration Pass Unlocked</span>
             </h2>
 
-            <p className={css.text}>
-                You can now collaborate with other DAOs on Samudai
-            </p>
+            <p className={css.text}>You can now collaborate with other DAOs on Samudai</p>
 
-            <img 
-              src={'/img/onboarding/collaboration-pass.png'}
-              alt="screen"
-              className={css.screen_image}
+            <img
+                src={'/img/onboarding/collaboration-pass.png'}
+                alt="screen"
+                className={css.screen_image}
             />
-        
-            <button 
-                className={css.button} 
-                onClick={handleClick}
-            >
+
+            <button className={css.button} onClick={handleClick}>
                 Checkout Now!
             </button>
         </Popup>

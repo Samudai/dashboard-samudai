@@ -86,7 +86,6 @@ export const PaymentsItemSkeleton: React.FC = () => {
                 />
             </div>
             <div className={css.col_dots}>
-                
                 <Skeleton
                     styles={{
                         height: 4,
@@ -94,7 +93,7 @@ export const PaymentsItemSkeleton: React.FC = () => {
                         borderRadius: 50,
                     }}
                 />
-                
+
                 <Skeleton
                     styles={{
                         marginTop: 1.75,
@@ -103,7 +102,7 @@ export const PaymentsItemSkeleton: React.FC = () => {
                         borderRadius: 50,
                     }}
                 />
-                
+
                 <Skeleton
                     styles={{
                         marginTop: 1.75,

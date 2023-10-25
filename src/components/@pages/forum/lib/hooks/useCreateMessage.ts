@@ -1,6 +1,10 @@
 import React, { useState, useMemo } from 'react';
 import { DiscussionEnums, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
-import { useCreateMessageMutation, useDeleteMessageMutation, useEditMessageMutation } from 'store/services/Discussion/discussion';
+import {
+    useCreateMessageMutation,
+    useDeleteMessageMutation,
+    useEditMessageMutation,
+} from 'store/services/Discussion/discussion';
 import { uploadFile } from 'utils/fileupload/fileupload';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
@@ -8,7 +12,7 @@ import { FileUploadType, StorageType } from 'utils/types/FileUpload';
 import { useFetchDiscussion } from './useFetchDiscussion';
 import sendNotification from 'utils/notification/sendNotification';
 import { getMemberId } from 'utils/utils';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import { useTypedSelector } from 'hooks/useStore';
 import { discussions } from 'store/features/discussion/slice';
 import { createMessageReq } from 'store/services/Discussion/model';
 
@@ -29,8 +33,8 @@ export const useCreateMessage = (dicussionId: string) => {
     }, [dicussionId, discussionItems]);
 
     const participants = useMemo(() => {
-        return discussionItems.find(d => d.discussion_id === dicussionId)?.participants || [];
-    }, [discussionItems, dicussionId])
+        return discussionItems.find((d) => d.discussion_id === dicussionId)?.participants || [];
+    }, [discussionItems, dicussionId]);
 
     const getTaggedMemberIds = (text: string) => {
         const pattern = /<@([^>]+)>/g;
@@ -38,7 +42,7 @@ export const useCreateMessage = (dicussionId: string) => {
 
         if (matches) {
             const uniqueIdsSet = new Set<string>();
-            matches.forEach(match => {
+            matches.forEach((match) => {
                 const arr = match.match(/<@([^>]+)>/);
                 if (arr) {
                     const id = arr[1];
@@ -49,7 +53,7 @@ export const useCreateMessage = (dicussionId: string) => {
         } else {
             return [];
         }
-    }
+    };
 
     const handleSend = async (replyMessageId?: string) => {
         const taggedArray = getTaggedMemberIds(text);
@@ -60,7 +64,7 @@ export const useCreateMessage = (dicussionId: string) => {
         const payload: createMessageReq = {
             message: {
                 discussion_id: dicussionId!,
-                type: !!text ? DiscussionEnums.MessageType.TEXT : DiscussionEnums.MessageType.FILE,
+                type: text ? DiscussionEnums.MessageType.TEXT : DiscussionEnums.MessageType.FILE,
                 content: text,
                 sender_id: member_id,
                 attachment_link: null,
@@ -86,19 +90,19 @@ export const useCreateMessage = (dicussionId: string) => {
                     by: NotificationsEnums.NotificationCreatedby.MEMBER,
                     metadata: {
                         id: dicussionId,
-                        redirect_link: `/${discussion.dao_id}/forum/${dicussionId}`
+                        redirect_link: `/${discussion.dao_id}/forum/${dicussionId}`,
                     },
                     type: NotificationsEnums.SocketEventsToServiceForum.ALL_TAGGED_IN_COMMENT,
                 });
             } else if (taggedArray.length) {
                 sendNotification({
-                    to: taggedArray.filter(item => item !== getMemberId()),
+                    to: taggedArray.filter((item) => item !== getMemberId()),
                     for: NotificationsEnums.NotificationFor.MEMBER,
                     from: getMemberId(),
                     by: NotificationsEnums.NotificationCreatedby.MEMBER,
                     metadata: {
                         id: dicussionId,
-                        redirect_link: `/${discussion.dao_id}/forum/${dicussionId}`
+                        redirect_link: `/${discussion.dao_id}/forum/${dicussionId}`,
                     },
                     type: NotificationsEnums.SocketEventsToServiceForum.TAGGED_IN_COMMENT,
                 });
@@ -110,7 +114,7 @@ export const useCreateMessage = (dicussionId: string) => {
                 by: NotificationsEnums.NotificationCreatedby.MEMBER,
                 metadata: {
                     id: dicussionId,
-                    redirect_link: `/${discussion.dao_id}/forum/${dicussionId}`
+                    redirect_link: `/${discussion.dao_id}/forum/${dicussionId}`,
                 },
                 type: NotificationsEnums.SocketEventsToServiceForum.COMMENT_ADDED_ON_DISCUSSION,
             });
@@ -121,7 +125,7 @@ export const useCreateMessage = (dicussionId: string) => {
                 by: NotificationsEnums.NotificationCreatedby.MEMBER,
                 metadata: {
                     id: dicussionId,
-                    redirect_link: `/${discussion.dao_id}/forum/${dicussionId}`
+                    redirect_link: `/${discussion.dao_id}/forum/${dicussionId}`,
                 },
                 type: NotificationsEnums.SocketEventsToServiceForum.COLLECTED_COMMENTS_NOTIFICATION,
             });
@@ -144,7 +148,7 @@ export const useCreateMessage = (dicussionId: string) => {
         const payload = {
             messageId: messageId,
             content: newText,
-        }
+        };
 
         try {
             if (newText === '') {
@@ -156,7 +160,7 @@ export const useCreateMessage = (dicussionId: string) => {
         } catch (err: any) {
             toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
         }
-    }
+    };
 
     const handleDeleteMessage = async (messageId: string) => {
         try {
@@ -165,7 +169,7 @@ export const useCreateMessage = (dicussionId: string) => {
         } catch (err: any) {
             toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
         }
-    }
+    };
 
     const handleFileLoad = async (file: File | null) => {
         try {
@@ -192,7 +196,6 @@ export const useCreateMessage = (dicussionId: string) => {
         handleSend,
         handleFileLoad,
         handleEditMessage,
-        handleDeleteMessage
-    }
+        handleDeleteMessage,
+    };
 };
-

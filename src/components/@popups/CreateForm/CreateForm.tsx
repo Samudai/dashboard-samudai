@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import React from 'react';
-import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import { AnswerType, GetFormDataItemType, getFormDataItem } from './utils/createFormData';
 import { FormEnums } from '@samudai_xyz/gateway-consumer-types';

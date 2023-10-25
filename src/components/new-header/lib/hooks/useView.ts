@@ -25,8 +25,9 @@ export const useView = () => {
     const { id, name } = useTypedSelector(selectDaoViewActive);
     const views = useTypedSelector(selectDaoViews);
     const activeDao = useTypedSelector(selectActiveDao);
-    const access =
-        useTypedSelector(selectAccessList)?.[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
+    const access = useTypedSelector(selectAccessList)?.[daoid!]?.includes(
+        AccessEnums.AccessType.MANAGE_DAO
+    );
     const dispatch = useTypedDispatch();
     const [createDashboard] = useCreateDashboardMutation();
     const [updateDashboardName] = useUpdateDashboardNameMutation();
@@ -100,9 +101,9 @@ export const useView = () => {
 
     const handleSubmitViewValue = async (viewId: string, value: string) => {
         try {
-            console.log(' TEST ',viewId, value)
+            console.log(' TEST ', viewId, value);
             if (value) {
-                let foundView = views.find((view) => view.id === viewId);
+                const foundView = views.find((view) => view.id === viewId);
                 if (foundView) {
                     const newView = viewsLocal.filter((view) => view.id === viewId);
 

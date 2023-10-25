@@ -27,12 +27,12 @@ const Checkbox: React.FC<CheckboxProps> = ({
     return (
         <div
             className={clsx(
-                'ui-checkbox', 
-                { 
-                  '--checked': active,
-                  '--mark': mark, 
-                }, 
-                variant || 'filled', 
+                'ui-checkbox',
+                {
+                    '--checked': active,
+                    '--mark': mark,
+                },
+                variant || 'filled',
                 className
             )}
             onClick={onChecked}

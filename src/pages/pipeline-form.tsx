@@ -4,7 +4,6 @@ import { FormEnums } from '@samudai_xyz/gateway-consumer-types';
 import { selectAccount } from 'store/features/common/slice';
 import { useLazyGetFormbyFormIdQuery } from 'store/services/Dashboard/dashboard';
 import { useTypedSelector } from 'hooks/useStore';
-import CreateForm from 'components/@popups/CreateForm/CreateForm';
 import UpdateForm from 'components/@popups/CreateForm/UpdateForm';
 import { GetFormDataItemType } from 'components/@popups/CreateForm/utils/createFormData';
 import Button from 'ui/@buttons/Button/Button';
@@ -56,8 +55,8 @@ const PipelineFormPage: React.FC<PipelineFormProps> = (props) => {
                     })),
                 }));
                 setData(modifiedData as GetFormDataItemType[]);
-                setDaoid(res?.data?.data?.form?.dao_id!);
-                setType(res?.data?.data?.form?.type!);
+                setDaoid(res?.data?.data?.form?.dao_id || '');
+                setType(res?.data?.data?.form?.type);
                 setShow(!!account || res?.data?.data?.form?.type === FormEnums.FormType.SUPPORT);
                 if (res?.data?.data?.form?.type === FormEnums.FormType.SUPPORT) {
                     setAccount(getMemberId());
@@ -71,7 +70,7 @@ const PipelineFormPage: React.FC<PipelineFormProps> = (props) => {
 
     return (
         <div className={styles.root} data-analytics-page="pipeline_form_page">
-            {!!account ? (
+            {account ? (
                 <div className="container" data-analytics-parent="pipeline_form_parent">
                     <header className={styles.head}>
                         <img

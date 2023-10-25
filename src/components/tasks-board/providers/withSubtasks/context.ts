@@ -33,7 +33,7 @@ export const SubtasksContext = createContext<SubtasksContextType>({
     subtaskDetailState: getState(),
     assigneesState: getState(),
     payoutState: getState(),
-    postJobState: getState()
+    postJobState: getState(),
 });
 
 export const useSubtaskInitialValue = () => {
@@ -50,7 +50,7 @@ export const useSubtaskInitialValue = () => {
         subtaskDetailState,
         assigneesState,
         payoutState,
-        postJobState
+        postJobState,
     };
 };
 

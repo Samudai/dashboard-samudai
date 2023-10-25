@@ -21,8 +21,8 @@ export const ProfileProgress: React.FC<ProfileProgressProps> = ({ progress, open
     const navigate = useNavigate();
 
     const total = useMemo(() => {
-        return progress ? Object.keys(progress).length : 4
-    }, [progress])
+        return progress ? Object.keys(progress).length : 4;
+    }, [progress]);
 
     const currProgress = useMemo(() => {
         let count = 0;
@@ -30,22 +30,24 @@ export const ProfileProgress: React.FC<ProfileProgressProps> = ({ progress, open
             for (const key in progress) {
                 if (progress[key as ContributorItems] === true) {
                     count++;
-                }
-                else break;
+                } else break;
             }
         }
         return count;
-    }, [progress])
+    }, [progress]);
 
     return (
-        <div 
+        <div
             className={css.progress}
             style={{ backgroundImage: 'url(/img/profile-progress-background.png)' }}
         >
             <ul className={css.bar}>
                 {Array.from({ length: total + 1 }).map((_, id) => (
                     <li
-                        className={clsx(css.bar_item, id + 1 <= currProgress + 1 && css.bar_itemActive)}
+                        className={clsx(
+                            css.bar_item,
+                            id + 1 <= currProgress + 1 && css.bar_itemActive
+                        )}
                         key={id}
                     />
                 ))}
@@ -61,7 +63,10 @@ export const ProfileProgress: React.FC<ProfileProgressProps> = ({ progress, open
 
             <div className={css.controls}>
                 {!progress?.complete_profile && (
-                    <button className={css.controls_btn} onClick={() => navigate(`/${getMemberId()}/settings/contributor`)}>
+                    <button
+                        className={css.controls_btn}
+                        onClick={() => navigate(`/${getMemberId()}/settings/contributor`)}
+                    >
                         <Sprite url="/img/sprite.svg#element-plus" />
                         <span>Complete Profile</span>
                     </button>
@@ -73,7 +78,10 @@ export const ProfileProgress: React.FC<ProfileProgressProps> = ({ progress, open
                     </button>
                 )}
                 {!progress?.connect_with_contributors && (
-                    <button className={css.controls_btn} onClick={() => navigate(`/discovery/contributor`)}>
+                    <button
+                        className={css.controls_btn}
+                        onClick={() => navigate(`/discovery/contributor`)}
+                    >
                         <Sprite url="/img/sprite.svg#element-plus" />
                         <span>Connect with 2 Contributors</span>
                     </button>

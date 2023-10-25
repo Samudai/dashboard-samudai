@@ -5,9 +5,9 @@ const useLoading = (delay = 1000) => {
 
     useEffect(() => {
         setTimeout(() => setLoading(false), delay);
-    }, [])
+    }, []);
 
     return loading;
-}
+};
 
 export default useLoading;

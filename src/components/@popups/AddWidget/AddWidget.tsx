@@ -20,40 +20,42 @@ interface AddWidgetProps extends PopupShowProps {
 }
 
 const AddWidget: React.FC<AddWidgetProps> = ({ className, active, onClose }) => {
-  const { id, widgets } = useTypedSelector(selectDaoViewActive);
-  const { daoid } = useParams();
-  const dispatch = useTypedDispatch();
-  const daoProgress = useTypedSelector(selectDaoProgress);
-  const [updateDaoProgress] = useUpdateDaoProgressMutation();
+    const { id, widgets } = useTypedSelector(selectDaoViewActive);
+    const { daoid } = useParams();
+    const dispatch = useTypedDispatch();
+    const daoProgress = useTypedSelector(selectDaoProgress);
+    const [updateDaoProgress] = useUpdateDaoProgressMutation();
 
-  const toggleWidgetActivity = (widgetId: number) => {
-    dispatch(
-      toggleActiveWidget({
-        viewId: id,
-        widgetId,
-      })
-    );
-    if (!daoProgress.explore_dashboard) {
-      updateDaoProgress({daoId: daoid!, itemId: ActivityEnums.DAOItems.EXPLORE_DASHBOARD})
-          .unwrap()
-          .then(() => {
-              dispatch(changeDaoProgress({
-                  daoProgress: {...daoProgress, explore_dashboard: true}
-              }))
-              mixpanel.track('admin_explore_dashboard', {
-                  dao_id: daoid,
-                  member_id: getMemberId(),
-                  timestamp: new Date().toUTCString(),
-              });
-          })
-          .catch((err) => console.log(err))
-    }
-  };
+    const toggleWidgetActivity = (widgetId: number) => {
+        dispatch(
+            toggleActiveWidget({
+                viewId: id,
+                widgetId,
+            })
+        );
+        if (!daoProgress.explore_dashboard) {
+            updateDaoProgress({ daoId: daoid!, itemId: ActivityEnums.DAOItems.EXPLORE_DASHBOARD })
+                .unwrap()
+                .then(() => {
+                    dispatch(
+                        changeDaoProgress({
+                            daoProgress: { ...daoProgress, explore_dashboard: true },
+                        })
+                    );
+                    mixpanel.track('admin_explore_dashboard', {
+                        dao_id: daoid,
+                        member_id: getMemberId(),
+                        timestamp: new Date().toUTCString(),
+                    });
+                })
+                .catch((err) => console.log(err));
+        }
+    };
 
     const onClickOutside = (event: MouseEvent) => {
         const target = event.target as Element;
-        let isCurrentPopup = target.closest('#addwidget-popup');
-        let isOpenButton = target.closest('#addwidget-btn');
+        const isCurrentPopup = target.closest('#addwidget-popup');
+        const isOpenButton = target.closest('#addwidget-btn');
         if (!isCurrentPopup && !isOpenButton && active) {
             onClose();
         }

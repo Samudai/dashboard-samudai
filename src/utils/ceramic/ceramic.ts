@@ -18,10 +18,9 @@ const generateMessageForEntropy = (ethereum_address: string): string => {
 
 const generateSignature = async (signer: JsonRpcSigner | Wallet) => {
     try {
-        let signedText: string;
         const userAddres: string = await signer.getAddress();
         const message: string = generateMessageForEntropy(userAddres);
-        signedText = await signer.signMessage(message);
+        const signedText = await signer.signMessage(message);
 
         const hash: any = utils.keccak256(signedText);
 

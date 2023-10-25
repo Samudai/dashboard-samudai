@@ -227,3 +227,16 @@ export interface getDiscordGuilds {
     data?: discordData;
     error?: string;
 }
+
+export interface getCID {
+    message: string;
+    data: {
+        cid: string;
+    };
+}
+
+export interface checkSubdomainAccessResponse {
+    message: string;
+    data?: { access: boolean };
+    error?: string;
+}

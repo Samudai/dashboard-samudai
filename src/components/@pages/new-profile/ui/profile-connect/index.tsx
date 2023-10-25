@@ -9,6 +9,8 @@ import usePopup from 'hooks/usePopup';
 import { SetupConnection } from 'components/@signup/ProfileSetup/steps';
 import { JobsChat } from 'components/@pages/new-jobs';
 import { IMember } from '@samudai_xyz/gateway-consumer-types';
+import { useTypedDispatch } from 'hooks/useStore';
+import { openLoginModal } from 'store/features/common/slice';
 
 interface ProfileConnectProps {
     subdomain: string | null;
@@ -17,17 +19,14 @@ interface ProfileConnectProps {
     data: MemberResponse;
 }
 
-export const ProfileConnect: React.FC<ProfileConnectProps> = ({data}) => {
-    const { 
-        showConnect, 
-        connect, 
-        status,
-        handleConnect, 
-    } = useConnect();
+export const ProfileConnect: React.FC<ProfileConnectProps> = ({ data }) => {
+    const { showConnect, connect, status, handleConnect } = useConnect();
     const connectionModal = usePopup();
     const assigneesState = usePopup<{
         member: IMember;
     }>();
+    const token = localStorage.getItem('access_token');
+    const dispatch = useTypedDispatch();
 
     const connectInProccess = status === 'pending' || status === 'accepted';
 
@@ -38,12 +37,12 @@ export const ProfileConnect: React.FC<ProfileConnectProps> = ({data}) => {
                     onClick={() => {
                         assigneesState.open({
                             member: {
-                                member_id: data?.member_id!,
-                                username: data?.username!,
+                                member_id: data.member_id,
+                                username: data.username,
                                 profile_picture: data?.profile_picture,
                                 name: data?.name,
                             },
-                        })
+                        });
                     }}
                     className={css.connect_btn}
                     color="green"
@@ -52,7 +51,17 @@ export const ProfileConnect: React.FC<ProfileConnectProps> = ({data}) => {
                     <span>Message</span>
                 </Button>
             )}
-            {showConnect && !connect && status !== 'accepted' && (
+            {!token && (
+                <Button
+                    onClick={() => dispatch(openLoginModal({ open: true }))}
+                    className={css.connect_btn}
+                    color="green"
+                >
+                    <Sprite url="/img/sprite.svg#profile-add" />
+                    <span>Login to Connect</span>
+                </Button>
+            )}
+            {!!token && showConnect && !connect && status !== 'accepted' && (
                 <Button
                     onClick={() => status === 'Connect' && connectionModal.open()}
                     className={css.connect_btn}
@@ -76,9 +85,9 @@ export const ProfileConnect: React.FC<ProfileConnectProps> = ({data}) => {
                     </span>
                 </Button>
             )}
-            {showConnect && connect && (
-                <Button 
-                    className={css.sent_btn} 
+            {!!token && showConnect && connect && (
+                <Button
+                    className={css.sent_btn}
                     color="transparent"
                     style={{
                         cursor: 'default',
@@ -88,8 +97,8 @@ export const ProfileConnect: React.FC<ProfileConnectProps> = ({data}) => {
                     <Sprite url="/img/sprite.svg#profile-add" />
                     <span>Pending</span>
                 </Button>
-               // <Button 
-                //     className={css.sent_btn} 
+                // <Button
+                //     className={css.sent_btn}
                 //     color="transparent"
                 //     style={{
                 //         cursor: 'default',
@@ -111,17 +120,19 @@ export const ProfileConnect: React.FC<ProfileConnectProps> = ({data}) => {
                     />
                 }
             />
-            <PopupBox
-                active={assigneesState.active}
-                onClose={assigneesState.close}
-                effect="side"
-                children={
-                    <JobsChat
-                        member={assigneesState.payload?.member!}
-                        onClose={assigneesState.close}
-                    />
-                }
-            />
+            {assigneesState.payload?.member && (
+                <PopupBox
+                    active={assigneesState.active}
+                    onClose={assigneesState.close}
+                    effect="side"
+                    children={
+                        <JobsChat
+                            member={assigneesState.payload.member}
+                            onClose={assigneesState.close}
+                        />
+                    }
+                />
+            )}
         </>
     );
 };

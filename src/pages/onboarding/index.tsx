@@ -9,13 +9,11 @@ import {
     changeTrailDashboard,
     selectDiscord,
     selectGoTo,
-    selectSelectedDiscord,
 } from 'store/features/Onboarding/slice';
 import {
     useCompleteBotAddedMutation,
     useLazyGetLatestDaoForMemberQuery,
     useOnboardingUpdateAdminMutation,
-    useOnboardingUpdateMutation,
     useTypeOfMemberMutation,
 } from 'store/services/Login/login';
 import { useLazyGetDiscordGuildsQuery } from 'store/services/userProfile/userProfile';
@@ -28,10 +26,9 @@ import Input from 'ui/@form/Input/Input';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { discordBot } from 'utils/urls';
-import { getMemberId, getTrailDaoId } from 'utils/utils';
+import { getMemberId } from 'utils/utils';
 import DiscordConnectButton from './DiscordConnectButton';
 import css from './onboarding.module.scss';
-import Enables from 'pages/enables';
 import { profileImages } from 'components/@popups/MessageCreate/constants';
 
 interface Inputs {
@@ -100,7 +97,8 @@ const Onboarding = () => {
                 value: {
                     user: member_type,
                     name: state.name,
-                    profile_picture: profileImages[Math.floor(Math.random() * profileImages.length)]
+                    profile_picture:
+                        profileImages[Math.floor(Math.random() * profileImages.length)],
                 },
             });
 
@@ -132,7 +130,7 @@ const Onboarding = () => {
             .unwrap()
             .then(async (res) => {
                 console.log('res:', res.data);
-                if (!!res?.data?.dao?.dao_id) {
+                if (res?.data?.dao?.dao_id) {
                     clearTimeout(timer);
                     const daoid = res.data?.dao?.dao_id;
                     await completeBotAdded({

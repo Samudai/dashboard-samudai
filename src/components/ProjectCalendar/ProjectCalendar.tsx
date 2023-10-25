@@ -45,7 +45,7 @@ const ProjectCalendar: React.FC<ProjectCalendarProps> = ({ projects }) => {
     }, [activeTab]);
 
     const projectsRender = useMemo(() => {
-      return projects.filter((val) => val.access !== 'hidden')
+        return projects.filter((val) => val.access !== 'hidden');
     }, [projects]);
 
     return (
@@ -61,9 +61,7 @@ const ProjectCalendar: React.FC<ProjectCalendarProps> = ({ projects }) => {
                     <ul className={styles.grid}>
                         <Component
                             month={month}
-                            projects={projectsRender.length 
-                                ? projectsRender
-                                : [] as any}
+                            projects={projectsRender.length ? projectsRender : ([] as any)}
                             handleScroll={handleScroll}
                         />
                     </ul>

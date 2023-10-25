@@ -2,17 +2,14 @@ import React from 'react';
 import { useParams } from 'react-router-dom';
 import { DiscussionEnums } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
-import { clear } from 'console';
-import { Picker } from 'emoji-mart';
 import { useCreateMessageMutation } from 'store/services/Discussion/discussion';
 import usePopup from 'hooks/usePopup';
 import { FileIcon } from 'components/@pages/forum/ui/icons/file-icon';
 import { GifIcon } from 'components/@pages/forum/ui/icons/gif-icon';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import Loader from 'components/Loader/Loader';
 import FileInput from 'ui/@form/FileInput/FileInput';
 import TextArea from 'ui/@form/TextArea/TextArea';
-import { downloadFile, uploadFile } from 'utils/fileupload/fileupload';
+import { uploadFile } from 'utils/fileupload/fileupload';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { FileUploadType, StorageType } from 'utils/types/FileUpload';
@@ -56,7 +53,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
         const payload = {
             message: {
                 discussion_id: id!,
-                type: !!value ? DiscussionEnums.MessageType.TEXT : DiscussionEnums.MessageType.FILE,
+                type: value ? DiscussionEnums.MessageType.TEXT : DiscussionEnums.MessageType.FILE,
                 content: value,
                 sender_id: member_id,
                 attachment_link: null,

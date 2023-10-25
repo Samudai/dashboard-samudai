@@ -60,6 +60,6 @@ export const useFetchEvent = () => {
     return {
         finalEvents,
         events,
-        loading
+        loading,
     };
 };

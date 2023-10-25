@@ -7,7 +7,10 @@ import Sidebar from 'components/chat/elements/Sidebar';
 import Workspace from 'components/chat/elements/Workspace';
 import Button from 'ui/@buttons/Button/Button';
 import styles from '../styles/Collaboration.module.scss';
-import { useFetchCollaborationsQuery, useUpdateCollaborationMutation } from 'store/services/Dao/dao';
+import {
+    useFetchCollaborationsQuery,
+    useUpdateCollaborationMutation,
+} from 'store/services/Dao/dao';
 import { useTypedSelector } from 'hooks/useStore';
 import { selectActiveDao } from 'store/features/common/slice';
 import { CollaborationResponse, DAOEnums } from '@samudai_xyz/gateway-consumer-types';
@@ -26,7 +29,7 @@ const Collaboration: React.FC<CollaborationProps> = () => {
 
     const currDao = useTypedSelector(selectActiveDao);
 
-    const { data, isLoading } = useFetchCollaborationsQuery(currDao, {skip: !currDao});
+    const { data, isLoading } = useFetchCollaborationsQuery(currDao, { skip: !currDao });
     const [updateCollaboration] = useUpdateCollaborationMutation();
 
     const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -34,11 +37,14 @@ const Collaboration: React.FC<CollaborationProps> = () => {
     };
 
     const handleSubmit = async (type: 'accept' | 'reject') => {
+        if (!activeData?.collaboration_id) return;
+
         const payload: updateCollaborationRequest = {
-            collaborationId: activeData?.collaboration_id!,
+            collaborationId: activeData.collaboration_id,
             replyingMemberId: getMemberId(),
-            status: type === 'accept' ? DAOEnums.InviteStatus.ACCEPTED : DAOEnums.InviteStatus.DECLINED
-        }
+            status:
+                type === 'accept' ? DAOEnums.InviteStatus.ACCEPTED : DAOEnums.InviteStatus.DECLINED,
+        };
 
         await updateCollaboration(payload)
             .unwrap()
@@ -49,17 +55,20 @@ const Collaboration: React.FC<CollaborationProps> = () => {
             .catch((err) => {
                 toast('Failure', 5000, 'Failed to update Collaboration request', '')();
                 console.log(err);
-            })
-    }
+            });
+    };
 
     useEffect(() => {
         if (activeData) {
             setStatus(activeData.status);
         }
-    }, [activeData])
+    }, [activeData]);
 
     return (
-        <div className={clsx(styles.chat, activeData !== null && styles.chat_active)} data-analytics-page="messages_collaboration">
+        <div
+            className={clsx(styles.chat, activeData !== null && styles.chat_active)}
+            data-analytics-page="messages_collaboration"
+        >
             <Sidebar
                 title="Requests"
                 className={styles.sidebar}
@@ -76,9 +85,10 @@ const Collaboration: React.FC<CollaborationProps> = () => {
                 //     </Button>
                 // }
             >
-                {isLoading 
-                    ? <SidebarSkeleton />
-                    : data?.data?.map((item) => (
+                {isLoading ? (
+                    <SidebarSkeleton />
+                ) : (
+                    data?.data?.map((item) => (
                         <Sidebar.CollaborationItem
                             hideMessage
                             type="collaboration"
@@ -86,13 +96,19 @@ const Collaboration: React.FC<CollaborationProps> = () => {
                             data={item}
                             onClick={setActiveData.bind(null, item)}
                         />
-                ))}
+                    ))
+                )}
             </Sidebar>
-            {!!activeData ? (
+            {activeData ? (
                 <Content className={styles.main}>
                     <Hat className={styles.hat}>
                         <div className={styles.hatLeft}>
-                            <HatAvatar img={activeData?.applying_member?.profile_picture || "/img/icons/user-2.png"} />
+                            <HatAvatar
+                                img={
+                                    activeData?.applying_member?.profile_picture ||
+                                    '/img/icons/user-2.png'
+                                }
+                            />
                             <HatTitle
                                 text={`Collaboration request from ${activeData?.applying_member.name}`}
                                 className={styles.hatTitle}
@@ -137,10 +153,12 @@ const Collaboration: React.FC<CollaborationProps> = () => {
                                         </li>
 
                                         <li className={styles.conditionItem}>
-                                            <h5 className={styles.conditionItemTitle}>Requirements</h5>
+                                            <h5 className={styles.conditionItemTitle}>
+                                                Requirements
+                                            </h5>
                                             {activeData?.requirements?.map((item, index) => (
-                                                <p className={styles.conditionItemText}>
-                                                    {index+1}. {item}
+                                                <p key={index} className={styles.conditionItemText}>
+                                                    {index + 1}. {item}
                                                 </p>
                                             ))}
                                         </li>
@@ -150,20 +168,26 @@ const Collaboration: React.FC<CollaborationProps> = () => {
                                                 How would this benefit us?
                                             </h5>
                                             <p className={styles.conditionItemText}>
-                                               {activeData.benefits}
+                                                {activeData.benefits}
                                             </p>
                                         </li>
                                     </ul>
                                     <div className={styles.control}>
                                         <Button
-                                            className={clsx(styles.controlBtn, styles.controlBtnReject)}
+                                            className={clsx(
+                                                styles.controlBtn,
+                                                styles.controlBtnReject
+                                            )}
                                             onClick={() => handleSubmit('reject')}
                                         >
                                             <span>Reject</span>
                                         </Button>
                                         <Button
                                             color="green"
-                                            className={clsx(styles.controlBtn, styles.controlBtnAccept)}
+                                            className={clsx(
+                                                styles.controlBtn,
+                                                styles.controlBtnAccept
+                                            )}
                                             onClick={() => handleSubmit('accept')}
                                         >
                                             <span>Accept</span>

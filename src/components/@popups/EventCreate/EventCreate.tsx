@@ -1,26 +1,19 @@
 import React, { useState } from 'react';
 import { useParams } from 'react-router-dom';
-import Select, { components } from 'react-select';
 import Popup from '../components/Popup/Popup';
 import PopupBox from '../components/PopupBox/PopupBox';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
-import { eventCreateStyles } from './eventCreate.styles';
 import clsx from 'clsx';
 import dayjs, { Dayjs } from 'dayjs';
 import { mockup_users } from 'root/mockup/users';
 import useInput from 'hooks/useInput';
 import Button from 'ui/@buttons/Button/Button';
-import CloseButton from 'ui/@buttons/Close/Close';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Input from 'ui/@form/Input/Input';
 import TextArea from 'ui/@form/TextArea/TextArea';
 import DatePicker from 'ui/@form/date-picker/date-picker';
-import { TimeRangeType } from 'ui/@form/time-picker/generate-time';
 import TimePicker from 'ui/@form/time-picker/time-picker';
-import Highlighter from 'ui/Highlighter/Highlighter';
-import ClockIcon from 'ui/SVG/ClockIcon';
-import Magnifier from 'ui/SVG/Magnifier';
 import { gcalCreateEvent } from 'utils/calendar/googleCal';
 import { toast } from 'utils/toast';
 import { IUser } from 'utils/types/User';
@@ -68,7 +61,7 @@ const EventCreate: React.FC<PopupShowProps> = ({
     };
 
     function validateEmail(email: string) {
-        var re = /\S+@\S+\.\S+/;
+        const re = /\S+@\S+\.\S+/;
         return re.test(email);
     }
 
@@ -89,7 +82,7 @@ const EventCreate: React.FC<PopupShowProps> = ({
             from.getMinutes(),
             from.getSeconds()
         );
-        var dateTo = new Date(
+        const dateTo = new Date(
             date1.getFullYear(),
             date1.getMonth(),
             date1.getDate(),
@@ -125,7 +118,7 @@ const EventCreate: React.FC<PopupShowProps> = ({
         }
         try {
             const val = await gcalCreateEvent(
-                !!contributor ? getMemberId() : daoid,
+                contributor ? getMemberId() : daoid,
                 emailsArr,
                 isOpen,
                 title,
@@ -178,115 +171,115 @@ const EventCreate: React.FC<PopupShowProps> = ({
           })
         : [];
 
-      return (
-            <PopupBox className={styles.root} active={active} onClose={onClose}>
-                  <Popup className={styles.popup} dataParentId="event_create_modal">
-                        <PopupTitle
-                              icon="/img/icons/wall-clock.png"
-                              title={
-                                    <>
-                                          Create <strong>New</strong> Event
-                                    </>
-                              }
+    return (
+        <PopupBox className={styles.root} active={active} onClose={onClose}>
+            <Popup className={styles.popup} dataParentId="event_create_modal">
+                <PopupTitle
+                    icon="/img/icons/wall-clock.png"
+                    title={
+                        <>
+                            Create <strong>New</strong> Event
+                        </>
+                    }
+                />
+                <form className={styles.form}>
+                    <div className={styles.formField}>
+                        <PopupSubtitle text="Title" className={styles.formTitle} />
+                        <Input
+                            className={styles.input}
+                            value={title}
+                            placeholder="Enter Title"
+                            onChange={setTitle}
+                            data-analytics-click="title_input"
                         />
-                        <form className={styles.form}>
-                              <div className={styles.formField}>
-                                    <PopupSubtitle text="Title" className={styles.formTitle} />
-                                    <Input
-                                          className={styles.input}
-                                          value={title}
-                                          placeholder="Enter Title"
-                                          onChange={setTitle}
-                                        data-analytics-click="title_input"
+                    </div>
+
+                    <div className={styles.formField}>
+                        <PopupSubtitle text="Description" className={styles.formTitle} />
+                        <TextArea
+                            className={styles.textarea}
+                            value={description}
+                            onChange={setDescription}
+                            placeholder="Enter Event Description"
+                            cancelAutoHeight
+                            data-analytics-click="event_description"
                         />
-                              </div>
+                    </div>
 
-                              <div className={styles.formField}>
-                                    <PopupSubtitle text="Description" className={styles.formTitle} />
-                                    <TextArea
-                                          className={styles.textarea}
-                                          value={description}
-                                          onChange={setDescription}
-                                          placeholder="Enter Event Description"
-                                          cancelAutoHeight
-                                        data-analytics-click="event_description"
-                        />
-                              </div>
+                    <div className={clsx(styles.formField, styles.formFieldRow)}>
+                        <div className={styles.col} data-analytics-parent="start_date">
+                            <TimePicker
+                                title="Start Date"
+                                time={timeFrom}
+                                step={30}
+                                from={0}
+                                to={12}
+                                onTimeChange={setTimeFrom}
+                            />
+                        </div>
+                        <div className={styles.col} data-analytics-parent="end_date">
+                            <TimePicker
+                                title="End Date"
+                                time={timeTo}
+                                step={30}
+                                from={timeFrom?.get('h')}
+                                to={12}
+                                onTimeChange={setTimeTo}
+                            />
+                        </div>
+                    </div>
 
-                              <div className={clsx(styles.formField, styles.formFieldRow)}>
-                                    <div className={styles.col} data-analytics-parent="start_date">
-                                          <TimePicker
-                                                title="Start Date"
-                                                time={timeFrom}
-                                                step={30}
-                                                from={0}
-                                                to={12}
-                                                onTimeChange={setTimeFrom}
-                                          />
-                                    </div>
-                                    <div className={styles.col} data-analytics-parent="end_date">
-                                          <TimePicker
-                                                title="End Date"
-                                                time={timeTo}
-                                                step={30}
-                                                from={timeFrom?.get('h')}
-                                                to={12}
-                                                onTimeChange={setTimeTo}
-                                          />
-                                    </div>
-                              </div>
-
-                              <div className={styles.formField} data-analytics-click="choose_date">
-                                    <PopupSubtitle text="Select Day" className={styles.formTitle} />
-                                    <DatePicker className={styles.input} value={date} onChange={setDate} />
-                              </div>
+                    <div className={styles.formField} data-analytics-click="choose_date">
+                        <PopupSubtitle text="Select Day" className={styles.formTitle} />
+                        <DatePicker className={styles.input} value={date} onChange={setDate} />
+                    </div>
 
                     <div className={styles.formField}>
                         <PopupSubtitle text="To Invite" className={styles.formTitle} />
 
-                                    <Input
-                                          className={styles.input}
-                                          value={emails}
-                                          placeholder="Enter Comma separated emails"
-                                          onChange={setEmails}
+                        <Input
+                            className={styles.input}
+                            value={emails}
+                            placeholder="Enter Comma separated emails"
+                            onChange={setEmails}
                             icon={
-                              <Sprite 
-                                url="/img/sprite.svg#magnifier" 
-                                className={styles.inputMagnifier}
-                              />
-                          }
-                                        data-analytics-click="email_input"
+                                <Sprite
+                                    url="/img/sprite.svg#magnifier"
+                                    className={styles.inputMagnifier}
+                                />
+                            }
+                            data-analytics-click="email_input"
                         />
 
-                                    <div
-                                          className={styles.formField}
-                                          style={{ display: 'flex', gap: 8, marginBlock: 38 }}
-                                    >
-                                                        <div className={styles.checkbox} onClick={() => setOpen(!isOpen)}>
-                                                <Checkbox
-                                                      value={isOpen}
-                                                      active={isOpen}
-                                                      className={styles.checkboxBlock}
-                                                />
-                                          </div>
-                            <PopupSubtitle text="Create Meet Link" className={styles.formTitle} />
-                                    </div>
-
-                                    {!isOpen && (
-                                          <div className={styles.formField}>
-                                                <PopupSubtitle
-                                                      text="Google Meet Link"
-                                                      className={styles.formTitle}
-                                                />
-                                                <Input
-                                                      className={styles.input}
-                                                      value={location}
-                                                      placeholder="Insert link"
-                                                      onChange={setLocation}
-                                                    data-analytics-click="link_input"
+                        <div
+                            className={styles.formField}
+                            style={{ display: 'flex', gap: 8, marginBlock: 38 }}
+                        >
+                            <div className={styles.checkbox} onClick={() => setOpen(!isOpen)}>
+                                <Checkbox
+                                    value={isOpen}
+                                    active={isOpen}
+                                    className={styles.checkboxBlock}
                                 />
-                                          </div>
-                                    )}
+                            </div>
+                            <PopupSubtitle text="Create Meet Link" className={styles.formTitle} />
+                        </div>
+
+                        {!isOpen && (
+                            <div className={styles.formField}>
+                                <PopupSubtitle
+                                    text="Google Meet Link"
+                                    className={styles.formTitle}
+                                />
+                                <Input
+                                    className={styles.input}
+                                    value={location}
+                                    placeholder="Insert link"
+                                    onChange={setLocation}
+                                    data-analytics-click="link_input"
+                                />
+                            </div>
+                        )}
 
                         {/* <div className={styles.members}>
               <ul className={styles.membersList}>
@@ -306,17 +299,17 @@ const EventCreate: React.FC<PopupShowProps> = ({
             </div> */}
                     </div>
 
-                              <Button
+                    <Button
                         className={styles.submit}
                         onClick={handleSubmit}
                         data-analytics-click="submit_button"
                     >
-                                    <span>Create</span>
-                              </Button>
-                        </form>
-                  </Popup>
-            </PopupBox>
-      );
+                        <span>Create</span>
+                    </Button>
+                </form>
+            </Popup>
+        </PopupBox>
+    );
 };
 
 export default EventCreate;

@@ -1,13 +1,19 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import {
-    DiscussionResponse,
-} from '@samudai_xyz/gateway-consumer-types/';
+import { DiscussionResponse } from '@samudai_xyz/gateway-consumer-types/';
 import { useLazyGetDaoByDaoIdQuery } from 'store/services/Dao/dao';
-import { useLazyGetDiscussionsByMemberIdQuery, useLazyGetTagsQuery } from 'store/services/Discussion/discussion';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import {
+    useLazyGetDiscussionsByMemberIdQuery,
+    useLazyGetTagsQuery,
+} from 'store/services/Discussion/discussion';
+import { useTypedDispatch } from 'hooks/useStore';
 import { getMemberId } from 'utils/utils';
-import { updateBookmarkCount, updateBookmarkedDiscussions, updateDiscussions, updateTags } from 'store/features/discussion/slice';
+import {
+    updateBookmarkCount,
+    updateBookmarkedDiscussions,
+    updateDiscussions,
+    updateTags,
+} from 'store/features/discussion/slice';
 
 export const useForum = () => {
     const [discussions] = useLazyGetDiscussionsByMemberIdQuery();
@@ -35,7 +41,7 @@ export const useForum = () => {
                     bookmarkCount += 1;
                     bookmarkedDiscussions.push(item.discussion_id);
                 }
-            })
+            });
             dispatch(updateBookmarkCount(bookmarkCount));
             dispatch(updateBookmarkedDiscussions(bookmarkedDiscussions));
         } catch (error) {
@@ -61,11 +67,11 @@ export const useForum = () => {
         } catch (error) {
             console.log(error);
         }
-    }
+    };
 
     useEffect(() => {
         (async () => {
-            setLoaded(true)
+            setLoaded(true);
             await fetchDiscussions();
             await fetchDao();
             await fetchTags();
@@ -77,6 +83,6 @@ export const useForum = () => {
         loaded,
         items,
         items1,
-        fetchDiscussions
+        fetchDiscussions,
     };
 };

@@ -23,29 +23,22 @@ const Enables: React.FC = () => {
             }
             localStorage.removeItem('enablesType');
         }, 6000);
-    }, [type, trialDao])
+    }, [type, trialDao]);
 
     if (!type) {
         window.location.reload();
         window.location.href = `/login`;
-        return (<></>);
-    }
-
-    else {
+        return <></>;
+    } else {
         return (
             <OnboardingLayout progress={5}>
                 <div className={css.content}>
                     <div className={css.left}>
-                        <img 
-                            className={css.logo}
-                            src={require('assets/images/logo.png')} 
-                            alt="" 
-                        />
+                        <img className={css.logo} src={require('assets/images/logo.png')} alt="" />
 
                         {type === 'trial' ? (
                             <h2 className={css.title}>
                                 Loading <strong>Dashboard</strong> to explore
-                                
                             </h2>
                         ) : (
                             <h2 className={css.title}>
@@ -55,15 +48,12 @@ const Enables: React.FC = () => {
                     </div>
 
                     <div className={css.right}>
-                        <Marquee 
-                            duration={1}
-                            words={getEnablesWordList(type)}
-                        />
+                        <Marquee duration={1} words={getEnablesWordList(type)} />
                     </div>
                 </div>
             </OnboardingLayout>
         );
     }
-}
+};
 
 export default Enables;

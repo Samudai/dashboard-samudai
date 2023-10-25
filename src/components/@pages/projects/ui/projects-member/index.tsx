@@ -1,18 +1,13 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import React, { useMemo, useState } from 'react';
 import { CSSTransition } from 'react-transition-group';
-import { SubTaskResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import clsx from 'clsx';
-import { useUpdateSubTaskMutation } from 'store/services/projects/totalProjects';
 import { useMembers } from 'hooks/use-members';
 import { useClickOutside } from 'hooks/useClickOutside';
 import { useScrollbar } from 'hooks/useScrollbar';
-import { useSubTasks } from 'components/tasks-board/lib/hooks/use-subTasks';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Input from 'ui/@form/Input/Input';
 import Magnifier from 'ui/SVG/Magnifier';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import { toast } from 'utils/toast';
 import { IMember } from 'utils/types/User';
 import css from './projects-member.module.scss';
 import PenIcon from 'ui/SVG/PenIcon';
@@ -81,7 +76,11 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
     const style = { width: `${size}px`, height: `${size}px` };
 
     return (
-        <div className={clsx(css.members, css[`members_` + edgeSide], className)} ref={ref} onClick={e => e.stopPropagation()}>
+        <div
+            className={clsx(css.members, css[`members_` + edgeSide], className)}
+            ref={ref}
+            onClick={(e) => e.stopPropagation()}
+        >
             {title && <h3 className={css.members_title}>{title}</h3>}
             <ul className={css.members_list} data-class="list">
                 {renderValues.map((member) => {
@@ -116,12 +115,10 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                     </li>
                 )}
                 {!renderValues.length && disabled && (
-                    <li
-                        data-class="item"
-                        className={clsx(css.members_item)}
-                        style={style}
-                    >
-                        <div className={css.members_btn}><PlusIcon /></div>
+                    <li data-class="item" className={clsx(css.members_item)} style={style}>
+                        <div className={css.members_btn}>
+                            <PlusIcon />
+                        </div>
                     </li>
                 )}
                 {!disabled && (
@@ -135,7 +132,12 @@ export const ProjectsMember: React.FC<ProjectsMemberProps> = ({
                                 else setIsDropdown(!isDropdown);
                             }}
                         >
-                            {icon || (single ? <PenIcon style={{ width: '50%', height: '50%'}} /> : <PlusIcon />)}
+                            {icon ||
+                                (single ? (
+                                    <PenIcon style={{ width: '50%', height: '50%' }} />
+                                ) : (
+                                    <PlusIcon />
+                                ))}
                         </button>
                     </li>
                 )}

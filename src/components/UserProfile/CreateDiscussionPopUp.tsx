@@ -44,7 +44,7 @@ const CreateDiscussion: React.FC<IProps> = ({ onClose, data }) => {
             participants: [],
         })
             .unwrap()
-            .then(res => {
+            .then((res) => {
                 setLoad(false);
                 mixpanel.track('create_discussion', {
                     discussion_id: res.data.discussion_id,
@@ -65,7 +65,7 @@ const CreateDiscussion: React.FC<IProps> = ({ onClose, data }) => {
             .catch(() => {
                 setLoad(false);
                 toast('Failure', 5000, 'Creating discussion failed', '')();
-            })
+            });
     };
 
     return (

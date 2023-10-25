@@ -14,9 +14,9 @@ export const useFetchProject = (project_id?: string) => {
         data: projectData,
         isSuccess,
         isFetching,
-        isLoading
+        isLoading,
     } = useGetProjectByIdQuery((project_id || projectId)!, {
-        skip: !(project_id || projectId)
+        skip: !(project_id || projectId),
     });
 
     useEffect(() => {
@@ -24,12 +24,12 @@ export const useFetchProject = (project_id?: string) => {
     });
 
     const access = projectData?.data.project.access === ('manage_project' || 'create_task');
-    
-        return {
+
+    return {
         projectData: projectData?.data,
         isLoading,
         isSuccess,
         isFetching,
-        access
+        access,
     };
 };

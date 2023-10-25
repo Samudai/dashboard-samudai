@@ -3,12 +3,12 @@ export interface NotificationBase {
 }
 
 export interface Notification1 extends NotificationBase {
-    type: "not-1";
+    type: 'not-1';
     user?: {
         name: string;
         profile_picture: string;
         location: string;
-    }
+    };
     rating?: string;
     text: string;
     date: string;
@@ -17,11 +17,11 @@ export interface Notification1 extends NotificationBase {
 }
 
 export interface Notification2 extends NotificationBase {
-    type: "not-2";
+    type: 'not-2';
     user: {
         name: string;
         profile_picture: string;
-    }
+    };
     text: string;
     date: string;
     onCancel?: () => void;
@@ -29,41 +29,41 @@ export interface Notification2 extends NotificationBase {
 }
 
 export interface Notification3 extends NotificationBase {
-    type: "not-3";
+    type: 'not-3';
     title: string;
     category: string;
     projectName: string;
     status: string;
     oldStatus: string;
     date: string;
-    members: { name: string; profile_picture: string; }[];
+    members: { name: string; profile_picture: string }[];
     onView?: () => void;
 }
 
 export interface Notification4 extends NotificationBase {
-    type: "not-4";
+    type: 'not-4';
     user: {
         name: string;
         profile_picture: string;
-    }
+    };
     text: string;
     date: string;
     onCancel?: () => void;
 }
 
 export interface Notification5 extends NotificationBase {
-    type: "not-5";
+    type: 'not-5';
     user: {
         name: string;
         profile_picture: string;
-    }
+    };
     text: string;
     date: string;
     onView?: () => void;
 }
 
 export interface Notification6 extends NotificationBase {
-    type: "not-6";
+    type: 'not-6';
     title: string;
     location: string;
     startDate: string;
@@ -72,7 +72,7 @@ export interface Notification6 extends NotificationBase {
 }
 
 export interface Notification7 extends NotificationBase {
-    type: "not-7";
+    type: 'not-7';
     title: string;
     votesFor: number;
     votesAgain: number;
@@ -85,7 +85,7 @@ export interface Notification8 extends NotificationBase {
     user: {
         name: string;
         profile_picture: string;
-    }
+    };
     title: string;
     date: string;
     text: string;
@@ -98,13 +98,16 @@ export interface Notification9 extends NotificationBase {
     user: {
         name: string;
         profile_picture: string;
-    }
+    };
     title: string;
     date: string;
 }
 
-export type NotificationProps = 
-    Notification1 | Notification2 | 
-    Notification3 | Notification6 | 
-    Notification7 | Notification8 | 
-    Notification9;
+export type NotificationProps =
+    | Notification1
+    | Notification2
+    | Notification3
+    | Notification6
+    | Notification7
+    | Notification8
+    | Notification9;
