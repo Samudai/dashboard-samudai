@@ -118,7 +118,7 @@
   },
   "devDependencies": {
     "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
-    "@trivago/prettier-plugin-sort-imports": "^3.3.0",
+    "@trivago/prettier-plugin-sort-imports": "^4.2.1",
     "@types/mixpanel-browser": "^2.38.0",
     "@types/react-beautiful-dnd": "^13.1.2",
     "@types/react-linkify": "^1.0.1",
