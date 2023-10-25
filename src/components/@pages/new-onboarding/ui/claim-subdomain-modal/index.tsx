@@ -135,48 +135,46 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
         }
         try {
             setPopop(2);
+            const res = await getCID({ memberId, subdomain });
+            claimSubdomainInstance.setCID(res.data?.data?.cid as string);
+            const subdomainClaimTX = await claimSubdomainInstance.claimSubdomain(
+                subdomain,
+                walletAddress!
+            );
 
-            sendNotification({
-                to: [memberId],
-                for: NotificationsEnums.NotificationFor.MEMBER,
-                from: getMemberId(),
-                origin: '/subdomain',
-                by: NotificationsEnums.NotificationCreatedby.MEMBER,
-                metadata: {
-                    id: '',
-                    redirect_link: `/${getMemberId()}/profile`,
-                },
-                type: NotificationsEnums.SocketEventsToServiceContributorProfile
-                    .CONTRIBUTOR_SUBDOMAIN_CLAIMED_SUCCESS,
-            });
+            console.log('subdomainClaimTX', subdomainClaimTX.transactionHash);
 
-            // const res = await getCID({ memberId, subdomain });
-            // claimSubdomainInstance.setCID(res.data?.data?.cid as string);
-            // const subdomainClaimTX = await claimSubdomainInstance.claimSubdomain(
-            //     subdomain,
-            //     walletAddress!
-            // );
-
-            // console.log('subdomainClaimTX', subdomainClaimTX.transactionHash);
-
-            // if (subdomainClaimTX.success) {
-            //     const payload = {
-            //         subdomain: {
-            //             member_id: memberId,
-            //             subdomain: subdomain,
-            //             redirection_link: window.location.origin + '/' + memberId + '/profile',
-            //             wallet_address: walletAddress!,
-            //             transaction_hash: subdomainClaimTX.transactionHash,
-            //         },
-            //     };
-            //     createSubdomain(payload)
-            //         .unwrap()
-            //         .then(() => {
-            //             // toast('Success', 2000, 'Subdomain Created Successfully', '')();
-            //         });
-            // } else {
-            //     toast('Failure', 5000, 'Something went wrong', 'Try again later!')();
-            // }
+            if (subdomainClaimTX.success) {
+                const payload = {
+                    subdomain: {
+                        member_id: memberId,
+                        subdomain: subdomain,
+                        redirection_link: window.location.origin + '/' + memberId + '/profile',
+                        wallet_address: walletAddress!,
+                        transaction_hash: subdomainClaimTX.transactionHash,
+                    },
+                };
+                createSubdomain(payload)
+                    .unwrap()
+                    .then(() => {
+                        // toast('Success', 2000, 'Subdomain Created Successfully', '')();
+                        sendNotification({
+                            to: [memberId],
+                            for: NotificationsEnums.NotificationFor.MEMBER,
+                            from: getMemberId(),
+                            origin: '/subdomain',
+                            by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                            metadata: {
+                                id: '',
+                                redirect_link: `/${getMemberId()}/profile`,
+                            },
+                            type: NotificationsEnums.SocketEventsToServiceContributorProfile
+                                .CONTRIBUTOR_SUBDOMAIN_CLAIMED_SUCCESS,
+                        });
+                    });
+            } else {
+                toast('Failure', 5000, 'Something went wrong', 'Try again later!')();
+            }
         } catch (err: any) {
             //Address already claimed subdomain
             toast('Failure', 5000, 'Something went wrong', err?.reason || err?.message)();
