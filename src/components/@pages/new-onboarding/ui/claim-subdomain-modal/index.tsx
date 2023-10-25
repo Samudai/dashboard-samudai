@@ -133,7 +133,7 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
         }
         try {
             setPopop(2);
-            const res = await getCID(memberId);
+            const res = await getCID({ memberId, subdomain });
             claimSubdomainInstance.setCID(res.data?.data?.cid as string);
             const subdomainClaimTX = await claimSubdomainInstance.claimSubdomain(
                 subdomain,
