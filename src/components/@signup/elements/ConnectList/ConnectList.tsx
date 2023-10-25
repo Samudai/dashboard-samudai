@@ -8,23 +8,23 @@ import Wallet from './ConnectListWallet';
 import './ConnectList.scss';
 
 interface ConnectListProps {
-  className?: string;
-  children?: React.ReactNode;
+    className?: string;
+    children?: React.ReactNode;
 }
 
 const ConnectList: React.FC<ConnectListProps> = ({ className, children }) => {
-  return (
-    <div className={clsx('connect-list', className)}>
-      <ul className="connect-list__list">{children}</ul>
-    </div>
-  );
+    return (
+        <div className={clsx('connect-list', className)}>
+            <ul className="connect-list__list">{children}</ul>
+        </div>
+    );
 };
 
 export default Object.assign(ConnectList, {
-  Item,
-  Wallet,
-  Children,
-  Bot,
-  Gcal,
-  Discord,
+    Item,
+    Wallet,
+    Children,
+    Bot,
+    Gcal,
+    Discord,
 });

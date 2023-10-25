@@ -28,7 +28,7 @@ const Connections: React.FC = () => {
     const fetchConnections = async () => {
         try {
             const res = await getRequests(memberid!).unwrap();
-            setRequests(res?.data?.connections!);
+            setRequests(res?.data?.connections || []);
         } catch (err) {
             console.log(err);
         }
@@ -36,7 +36,7 @@ const Connections: React.FC = () => {
     const fetchRequests = async () => {
         try {
             const res = await getConnections(memberid!).unwrap();
-            setConnections(res?.data?.connections!);
+            setConnections(res?.data?.connections || []);
         } catch (err) {
             console.log(err);
         }

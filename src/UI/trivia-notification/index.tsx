@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import css from './trivia-notification.module.scss';
 
 interface TriviaNotificationProps {
@@ -6,14 +6,11 @@ interface TriviaNotificationProps {
     text: string;
 }
 
-export const TriviaNotification: React.FC<TriviaNotificationProps> = ({
-    text,
-    title,
-}) => {
+export const TriviaNotification: React.FC<TriviaNotificationProps> = ({ text, title }) => {
     return (
         <div className={css.root}>
             <h3 className={css.title}>{title}</h3>
             <p className={css.text}>{text}</p>
         </div>
     );
-}
+};

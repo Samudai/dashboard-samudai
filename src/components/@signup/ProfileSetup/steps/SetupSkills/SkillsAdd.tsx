@@ -1,9 +1,7 @@
-import { Dispatch, SetStateAction, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import SetupSkillsSelected from './elements/SetupSkillsSelected';
 // import { RequestType } from '../../../../../../utils/activity/sendActivityUpdate';
-import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
-import clsx from 'clsx';
 import { selectActiveDao } from 'store/features/common/slice';
 import {
     useAddReviewsMutation,
@@ -16,10 +14,7 @@ import Popup from 'components/@popups/components/Popup/Popup';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';
-import Input from 'ui/@form/Input/Input';
-import InputStars from 'ui/@form/InputStars/InputStars';
 import TextArea from 'ui/@form/TextArea/TextArea';
-import { updateActivity } from 'utils/activity/updateActivity';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 // import styles from 'components/@pages/dashboard/styles/popups/BlogsPopup.module.scss';
@@ -43,9 +38,9 @@ const AddReview: React.FC<AddReviewProps> = ({ onClose, data, changeSkills }) =>
     const [skills, setSkills] = useState<string[]>(data || []);
 
     const computedForm = useMemo(() => {
-        let starsValue = stars;
-        let linkValue = link.trim();
-        let isValid = starsValue > 0 && starsValue < 6 && linkValue !== '';
+        const starsValue = stars;
+        const linkValue = link.trim();
+        const isValid = starsValue > 0 && starsValue < 6 && linkValue !== '';
 
         return {
             isValid,
@@ -73,20 +68,13 @@ const AddReview: React.FC<AddReviewProps> = ({ onClose, data, changeSkills }) =>
     };
 
     const validate = (text: string) => {
-        let reg = /^[A-Za-z- ]+$/; // valid alphabet with space
+        const reg = /^[A-Za-z- ]+$/; // valid alphabet with space
         return reg.test(text);
     };
 
     return (
-        <Popup 
-            className={styles.root}
-            dataParentId="add_skills_modal"
-            onClose={onClose}
-        >
-            <PopupTitle
-                icon="/img/icons/setup.png"
-                title="Your skills"
-            />
+        <Popup className={styles.root} dataParentId="add_skills_modal" onClose={onClose}>
+            <PopupTitle icon="/img/icons/setup.png" title="Your skills" />
 
             {/* <TextArea
         placeholder="Write your review"
@@ -100,7 +88,7 @@ const AddReview: React.FC<AddReviewProps> = ({ onClose, data, changeSkills }) =>
             {/* {skills.length === 0 ? (
                 <p className={styles.empty}>Simply Search and add your skills</p>
             ) : ( */}
-                <SetupSkillsSelected skills={skills} onRemoveSkill={onRemoveSkills} />
+            <SetupSkillsSelected skills={skills} onRemoveSkill={onRemoveSkills} />
             {/* )} */}
 
             {/* <SetupSkillsSelected skills={skills} onRemoveSkill={onRemoveSkills} /> */}

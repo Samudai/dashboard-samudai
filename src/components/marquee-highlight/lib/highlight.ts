@@ -1,15 +1,15 @@
 export const createHighlight = (element: HTMLElement) => {
-    let opacity = 0;
+    const opacity = 0;
     let raf = -1;
     let now = performance.now();
 
     const update = (timestamp: number) => {
-        if(timestamp - now < (1000 / 16)) return;
+        if (timestamp - now < 1000 / 16) return;
 
         now = timestamp;
 
         const parent = element.parentElement;
-        if(!parent) return;
+        if (!parent) return;
 
         const center = parent.offsetHeight / 2;
     };

@@ -10,6 +10,6 @@ export { ProfileEvents } from './profile-events';
 export { ProfileConnections } from './profile-connections';
 
 export { ProfileFeaturedModal } from './profile-featured-modal';
-export { ProfileWorksModal } from './profile-works-modal'; 
+export { ProfileWorksModal } from './profile-works-modal';
 export { ProfileHourlyRate } from './profile-hourly-rate';
 export { ProfileMembers } from './profile-members';

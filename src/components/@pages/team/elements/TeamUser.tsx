@@ -45,9 +45,7 @@ const TeamUser: React.FC<TeamUserProps> = ({ user }) => {
           </div>
         </div> */}
                 <div className={styles.dataRight}>
-                    <p className={styles.dataTask}>
-                        {user?.projects?.length}
-                    </p>
+                    <p className={styles.dataTask}>{user?.projects?.length}</p>
                     <p className={styles.dataSubtitle}>Projects</p>
                 </div>
             </div>

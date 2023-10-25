@@ -13,27 +13,43 @@ import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 
 interface SidebarControlsProps {
     extended: boolean;
+    noSettings?: boolean;
     onShrinkMenu: () => void;
 }
 
 const ControlsBox = () => (
     <div className={css.controls_help_box} data-anlytics-click="control_box_menu">
-        <NavLink className={css.controls_help_item} to="https://samudai.gitbook.io/samudai-playbook/" target="_blank" data-analytics-click="FAQ">
+        <NavLink
+            className={css.controls_help_item}
+            to="https://samudai.gitbook.io/samudai-playbook/"
+            target="_blank"
+            data-analytics-click="FAQ"
+        >
             Guidebook
         </NavLink>
         <NavLink
             className={css.controls_help_item}
             to={`/${process.env.REACT_APP_FORM_ID}/form`}
-            data-analytics-click="report_a_bug">
+            data-analytics-click="report_a_bug"
+        >
             Report a Bug
         </NavLink>
-        <NavLink className={css.controls_help_item} to="https://calendly.com/samudai/feedback" target="_blank" data-analytics-click="talk_to_us">
+        <NavLink
+            className={css.controls_help_item}
+            to="https://calendly.com/samudai/feedback"
+            target="_blank"
+            data-analytics-click="talk_to_us"
+        >
             Talk to Us
         </NavLink>
     </div>
 );
 
-export const SidebarControls: React.FC<SidebarControlsProps> = ({ extended, onShrinkMenu }) => {
+export const SidebarControls: React.FC<SidebarControlsProps> = ({
+    extended,
+    noSettings,
+    onShrinkMenu,
+}) => {
     const [helpActive, setHelpActive] = useState(false);
     const buttonRef = useClickOutside<HTMLDivElement>(() => setHelpActive(false));
     const helpMenuRef = useRef<HTMLDivElement>(null);
@@ -88,17 +104,21 @@ export const SidebarControls: React.FC<SidebarControlsProps> = ({ extended, onSh
                         </div>
                     )}
                 </div>
-                <NavLink
-                    to={(!!activeDao && accessDao?.includes(AccessEnums.AccessType.MANAGE_DAO))
-                        ? '/' + activeDao + '/settings/dao'
-                        : '/' + getMemberId() + '/settings/contributor'}
-                    className={css.controls_btn}
-                    onClick={onShrinkMenu}
-                    data-analytics-click="settings_button"
-                >
-                    <Settings />
-                    <span>Settings</span>
-                </NavLink>
+                {!noSettings && (
+                    <NavLink
+                        to={
+                            !!activeDao && accessDao?.includes(AccessEnums.AccessType.MANAGE_DAO)
+                                ? '/' + activeDao + '/settings/dao'
+                                : '/' + getMemberId() + '/settings/contributor'
+                        }
+                        className={css.controls_btn}
+                        onClick={onShrinkMenu}
+                        data-analytics-click="settings_button"
+                    >
+                        <Settings />
+                        <span>Settings</span>
+                    </NavLink>
+                )}
             </div>
         </div>
     );

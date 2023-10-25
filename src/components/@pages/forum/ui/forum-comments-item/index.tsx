@@ -1,8 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { AccessEnums, MessageResponse } from '@samudai_xyz/gateway-consumer-types';
 import dayjs from 'dayjs';
-import LikeIcon from 'ui/SVG/LikeIcon';
-import { previewFile } from 'utils/fileupload/fileupload';
 import css from './forum-comments-item.module.scss';
 import clsx from 'clsx';
 import Tooltip from 'ui/@form/Tooltip/Tooltip';
@@ -15,7 +13,6 @@ import { TickIcon } from 'components/@pages/forum/ui/icons/tick-icon';
 import { CloseIcon } from 'components/@pages/forum/ui/icons/close-icon';
 import { useCreateMessage } from '../../lib/hooks';
 import { toast } from 'utils/toast';
-import TextArea from 'ui/@form/TextArea/TextArea';
 import { useNavigate, useParams } from 'react-router-dom';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import usePopup from 'hooks/usePopup';
@@ -23,7 +20,7 @@ import { ConfirmationModal } from '../forum-comment-delete';
 import { useTypedSelector } from 'hooks/useStore';
 import { discussions } from 'store/features/discussion/slice';
 import { selectAccessList } from 'store/features/common/slice';
-import { MentionsInput, Mention } from 'react-mentions'
+import { MentionsInput, Mention } from 'react-mentions';
 
 interface ForumCommentsItemProps {
     data: MessageResponse;
@@ -31,7 +28,7 @@ interface ForumCommentsItemProps {
 }
 
 const mentionStyle = {
-  backgroundColor: "#cee4e5",
+    backgroundColor: '#cee4e5',
 };
 
 const mentionsInputStyle = {
@@ -44,8 +41,7 @@ const mentionsInputStyle = {
         height: '50px',
     },
     '&multiLine': {
-        control: {
-        },
+        control: {},
         highlighter: {
             padding: '16px',
             height: '100%',
@@ -79,7 +75,7 @@ const mentionsInputStyle = {
             width: '100%',
         },
     },
-}
+};
 
 export const ForumCommentsItem: React.FC<ForumCommentsItemProps> = ({ data, onReply }) => {
     const [imageUrl, setImageUrl] = useState('');
@@ -94,15 +90,19 @@ export const ForumCommentsItem: React.FC<ForumCommentsItemProps> = ({ data, onRe
     const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
     const discussionItems = useTypedSelector(discussions);
 
-    const { handleEditMessage: updateMessage, handleDeleteMessage: deleteMessage } = useCreateMessage(data.discussion_id);
+    const { handleEditMessage: updateMessage, handleDeleteMessage: deleteMessage } =
+        useCreateMessage(data.discussion_id);
 
-    const access = useMemo(() => (
-        daoAccess?.includes(AccessEnums.AccessType.MANAGE_DAO) ||
-        discussionItems.find(d => d.discussion_id === data.discussion_id)?.created_by?.member_id === getMemberId()
-    ), [daoAccess, discussionItems])
+    const access = useMemo(
+        () =>
+            daoAccess?.includes(AccessEnums.AccessType.MANAGE_DAO) ||
+            discussionItems.find((d) => d.discussion_id === data.discussion_id)?.created_by
+                ?.member_id === getMemberId(),
+        [daoAccess, discussionItems]
+    );
 
     useEffect(() => {
-        if (!!data.attachment_link) {
+        if (data.attachment_link) {
             setImageUrl(data.attachment_link);
         }
     }, [data]);
@@ -115,11 +115,10 @@ export const ForumCommentsItem: React.FC<ForumCommentsItemProps> = ({ data, onRe
         if (editMessage.trim() === data.content) {
             return;
         }
-        await updateMessage?.(data.message_id, editMessage)
-            .catch(() => {
-                toast('Failure', 5000, 'Error updating comment', '')();
-            })
-    }
+        await updateMessage?.(data.message_id, editMessage).catch(() => {
+            toast('Failure', 5000, 'Error updating comment', '')();
+        });
+    };
 
     const handleDeleteMessage = async () => {
         setBtnLoading(true);
@@ -130,37 +129,36 @@ export const ForumCommentsItem: React.FC<ForumCommentsItemProps> = ({ data, onRe
             .catch(() => {
                 toast('Failure', 5000, 'Error deleting comment', '')();
             })
-            .finally(() => setBtnLoading(false))
-    }
+            .finally(() => setBtnLoading(false));
+    };
 
-
-    const editMenu = useMemo(() => (
-        <div className={css.menu}>
-            <TickIcon
-                onClick={handleUpdateMessage}
-            />
-            <CloseIcon
-                onClick={() => {
-                    setEditMessage('');
-                    setIsEdit(false);
-                }}
-            />
-        </div>
-    ), [data, editMessage])
+    const editMenu = useMemo(
+        () => (
+            <div className={css.menu}>
+                <TickIcon onClick={handleUpdateMessage} />
+                <CloseIcon
+                    onClick={() => {
+                        setEditMessage('');
+                        setIsEdit(false);
+                    }}
+                />
+            </div>
+        ),
+        [data, editMessage]
+    );
 
     const participants = useMemo(() => {
-        return discussionItems.find(d => d.discussion_id === data.discussion_id)?.participants || [];
-    }, [discussionItems, data])
+        return (
+            discussionItems.find((d) => d.discussion_id === data.discussion_id)?.participants || []
+        );
+    }, [discussionItems, data]);
 
     const replaceParentMentionsId = (text: string) => {
         let modifiedText = text;
 
-        [...participants, {name: 'all', member_id: 'all'}].forEach((member) => {
+        [...participants, { name: 'all', member_id: 'all' }].forEach((member) => {
             const mentionRegex = new RegExp(`<@${member.member_id}>`, 'g');
-            modifiedText = modifiedText.replace(
-                mentionRegex,
-                `@${member.name}`
-            );
+            modifiedText = modifiedText.replace(mentionRegex, `@${member.name}`);
         });
 
         return modifiedText;
@@ -169,22 +167,19 @@ export const ForumCommentsItem: React.FC<ForumCommentsItemProps> = ({ data, onRe
     const replaceMentionsId = (text: string) => {
         let modifiedText = text;
 
-        [...participants, {name: 'all', member_id: 'all'}].forEach((member) => {
+        [...participants, { name: 'all', member_id: 'all' }].forEach((member) => {
             const mentionRegex = new RegExp(`<@${member.member_id}>`, 'g');
-            modifiedText = modifiedText.replace(
-                mentionRegex,
-                (match, id) => {
-                    if (member.member_id === 'all') {
-                        return `<span style="color: #FDC087;">@${member.name}</span>`;
-                    } else {
-                        return `
+            modifiedText = modifiedText.replace(mentionRegex, (match, id) => {
+                if (member.member_id === 'all') {
+                    return `<span style="color: #FDC087;">@${member.name}</span>`;
+                } else {
+                    return `
                             <a href="/${member.member_id}/profile" target="blank" style="display: unset">
                                 <span style="color: #FDC087; cursor: pointer;">@${member.name}</span>
                             </a>
                         `;
-                    }
                 }
-            );
+            });
         });
 
         return modifiedText;
@@ -193,7 +188,7 @@ export const ForumCommentsItem: React.FC<ForumCommentsItemProps> = ({ data, onRe
     const replaceMentionsReverse = (text: string) => {
         let modifiedText = text;
 
-        [...participants, {name: 'all', member_id: 'all'}].forEach((member) => {
+        [...participants, { name: 'all', member_id: 'all' }].forEach((member) => {
             const mentionRegex = new RegExp(`<@${member.member_id}>`, 'g');
             modifiedText = modifiedText.replace(
                 mentionRegex,
@@ -211,13 +206,10 @@ export const ForumCommentsItem: React.FC<ForumCommentsItemProps> = ({ data, onRe
             return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         };
 
-        [...participants, {name: 'all', member_id: 'all'}].forEach((member) => {
+        [...participants, { name: 'all', member_id: 'all' }].forEach((member) => {
             const escapedName = escapeRegexCharacters(member?.name || '');
             const mentionRegex = new RegExp(`@\\[${escapedName}\\]\\(${member.member_id}\\)`, 'g');
-            modifiedText = modifiedText.replace(
-                mentionRegex,
-                `<@${member.member_id}>`
-            );
+            modifiedText = modifiedText.replace(mentionRegex, `<@${member.member_id}>`);
         });
 
         return modifiedText;
@@ -233,26 +225,30 @@ export const ForumCommentsItem: React.FC<ForumCommentsItemProps> = ({ data, onRe
         <div className={css.comment}>
             {!!data.parent_message?.discussion_id && (
                 <div className={css.reply_box}>
-                    <p
-                      className={css.msgText}
-                      style={{ fontWeight: '700' }}
-                    >
-                        Replying to {' '}
+                    <p className={css.msgText} style={{ fontWeight: '700' }}>
+                        Replying to{' '}
                         <span>
                             {data.parent_message.sender.member_id === getMemberId()
                                 ? 'You'
-                                : data.parent_message.sender?.name
-                            }
+                                : data.parent_message.sender?.name}
                         </span>
                         {' - '}
                     </p>
                     <div className={css.reply_box__text}>
-                        <div className={clsx(css.msgText, css.msgText_show)} dangerouslySetInnerHTML={{ __html: replaceParentMentionsId(data.parent_message.content || '') }} />
+                        <div
+                            className={clsx(css.msgText, css.msgText_show)}
+                            dangerouslySetInnerHTML={{
+                                __html: replaceParentMentionsId(data.parent_message.content || ''),
+                            }}
+                        />
                     </div>
                 </div>
             )}
             <div className={css.comment_head}>
-                <div className={css.comment_author} onClick={() => navigate(`/${data?.sender?.member_id}/profile`)}>
+                <div
+                    className={css.comment_author}
+                    onClick={() => navigate(`/${data?.sender?.member_id}/profile`)}
+                >
                     <img
                         src={data.sender?.profile_picture || '/img/icons/user-4.png'}
                         className="img-cover"
@@ -269,10 +265,15 @@ export const ForumCommentsItem: React.FC<ForumCommentsItemProps> = ({ data, onRe
             {data.type === 'text' && (
                 <>
                     {!isEdit ? (
-                        <div className={css.comment_content} dangerouslySetInnerHTML={{ __html: replaceMentionsId(data.content || '') }} />
+                        <div
+                            className={css.comment_content}
+                            dangerouslySetInnerHTML={{
+                                __html: replaceMentionsId(data.content || ''),
+                            }}
+                        />
                     ) : (
                         <div className={css.edit}>
-                             <MentionsInput
+                            <MentionsInput
                                 className={css.mention_input}
                                 value={input}
                                 onChange={(ev) => handleInputChange(ev.target.value)}
@@ -288,8 +289,8 @@ export const ForumCommentsItem: React.FC<ForumCommentsItemProps> = ({ data, onRe
                                 placeholder="Add your comment"
                                 data-analytics-click="input_comment"
                                 autoFocus
-                                onFocus={function(e) {
-                                    var val = e.target.value;
+                                onFocus={function (e) {
+                                    const val = e.target.value;
                                     e.target.value = '';
                                     e.target.value = val;
                                 }}
@@ -299,40 +300,85 @@ export const ForumCommentsItem: React.FC<ForumCommentsItemProps> = ({ data, onRe
                                     style={mentionStyle}
                                     trigger="@"
                                     data={(query, func) => {
-                                        const newList = participants.filter(m => {
+                                        const newList = participants.filter((m) => {
                                             const search = query.toLowerCase();
-                                            return m.name?.toLowerCase().includes(search) || m.username?.toLowerCase().includes(search)
-                                        })
-                                        return func([...newList.map(item => ({id: item.member_id, display: item.name})).slice(0,3), {id: 'all', display: 'all'}])
+                                            return (
+                                                m.name?.toLowerCase().includes(search) ||
+                                                m.username?.toLowerCase().includes(search)
+                                            );
+                                        });
+                                        return func([
+                                            ...newList
+                                                .map((item) => ({
+                                                    id: item.member_id,
+                                                    display: item.name,
+                                                }))
+                                                .slice(0, 3),
+                                            { id: 'all', display: 'all' },
+                                        ]);
                                     }}
-                                    renderSuggestion={(item, search, highlightedDisplay, index, focused) => {
-                                        const member = participants.find(p => p.member_id === item.id)
+                                    renderSuggestion={(
+                                        item,
+                                        search,
+                                        highlightedDisplay,
+                                        index,
+                                        focused
+                                    ) => {
+                                        const member = participants.find(
+                                            (p) => p.member_id === item.id
+                                        );
                                         if (item.id === 'all') {
                                             return (
                                                 <>
                                                     <div className={css.mention_horizontal_line} />
-                                                    <div className={clsx(css.mention_item, focused && css.mention_focused)}>
+                                                    <div
+                                                        className={clsx(
+                                                            css.mention_item,
+                                                            focused && css.mention_focused
+                                                        )}
+                                                    >
                                                         <div className={css.mention_info}>
-                                                            <div className={css.mention_info_name}>@all</div>
-                                                            <div className={css.mention_info_username}>everyone in the forum will be notified</div>
+                                                            <div className={css.mention_info_name}>
+                                                                @all
+                                                            </div>
+                                                            <div
+                                                                className={
+                                                                    css.mention_info_username
+                                                                }
+                                                            >
+                                                                everyone in the forum will be
+                                                                notified
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </>
                                             );
                                         } else {
                                             return (
-                                                <div className={clsx(css.mention_item, focused && css.mention_focused)}>
+                                                <div
+                                                    className={clsx(
+                                                        css.mention_item,
+                                                        focused && css.mention_focused
+                                                    )}
+                                                >
                                                     <img
                                                         src={member?.profile_picture}
                                                         alt="user"
-                                                        className={clsx("img-cover", css.mention_img)}
+                                                        className={clsx(
+                                                            'img-cover',
+                                                            css.mention_img
+                                                        )}
                                                     ></img>
                                                     <div className={css.mention_info}>
-                                                        <div className={css.mention_info_name}>{member?.name || ''}</div>
-                                                        <div className={css.mention_info_username}>{member?.username || ''}</div>
+                                                        <div className={css.mention_info_name}>
+                                                            {member?.name || ''}
+                                                        </div>
+                                                        <div className={css.mention_info_username}>
+                                                            {member?.username || ''}
+                                                        </div>
                                                     </div>
                                                 </div>
-                                            )
+                                            );
                                         }
                                     }}
                                 />
@@ -361,13 +407,16 @@ export const ForumCommentsItem: React.FC<ForumCommentsItemProps> = ({ data, onRe
                         </div>
                     )}
                 </>
-            )}  
+            )}
             {data.type === 'file' && !!data.content && (
                 <>
-                    <a href={imageUrl} download={data.content} className={clsx(
-                        css.comment_content,
-                        css.comment_contentLink
-                    )}>{data.content}</a>
+                    <a
+                        href={imageUrl}
+                        download={data.content}
+                        className={clsx(css.comment_content, css.comment_contentLink)}
+                    >
+                        {data.content}
+                    </a>
                     <img className={css.comment_attachment} src={imageUrl} alt={data.content} />
                 </>
             )}
@@ -378,11 +427,8 @@ export const ForumCommentsItem: React.FC<ForumCommentsItemProps> = ({ data, onRe
                         <span>NN</span>
                     </button> */}
                     <div className={css.comment_menu}>
-                        <Tooltip content='Reply'>
-                            <ReplyIcon
-                                id='chat-reply'
-                                onClick={onReply}
-                            />
+                        <Tooltip content="Reply">
+                            <ReplyIcon id="chat-reply" onClick={onReply} />
                         </Tooltip>
                         {(me || access) && (
                             <SettingsDropdown className={css.settings} button={<ChatMenuIcon />}>
@@ -391,8 +437,8 @@ export const ForumCommentsItem: React.FC<ForumCommentsItemProps> = ({ data, onRe
                                         className={css.settings_option}
                                         onClick={(e) => {
                                             setIsEdit(true);
-                                            setEditMessage(data.content || '')
-                                            setInput(replaceMentionsReverse(data.content || ''))
+                                            setEditMessage(data.content || '');
+                                            setInput(replaceMentionsReverse(data.content || ''));
                                             e.stopPropagation();
                                         }}
                                     >
@@ -403,7 +449,7 @@ export const ForumCommentsItem: React.FC<ForumCommentsItemProps> = ({ data, onRe
                                 <SettingsDropdown.Item
                                     className={css.settings_option}
                                     onClick={(e) => {
-                                        deleteModal.open()
+                                        deleteModal.open();
                                         e.stopPropagation();
                                     }}
                                 >

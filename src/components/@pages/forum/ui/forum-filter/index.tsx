@@ -35,7 +35,9 @@ export const ForumFilter: React.FC<ForumFilterProps> = ({
         return string.charAt(0).toUpperCase() + string.slice(1);
     };
 
-    const categories = Object.values(DiscussionEnums.DiscussionCategory).map(str => capitaliseFirstLetter(str));
+    const categories = Object.values(DiscussionEnums.DiscussionCategory).map((str) =>
+        capitaliseFirstLetter(str)
+    );
 
     const tagInFilter = (name: string) =>
         filter.tags.findIndex((t) => t.toLowerCase() === name.toLowerCase()) !== -1;

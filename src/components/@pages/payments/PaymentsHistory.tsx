@@ -4,7 +4,6 @@ import { PaymentsItemSkeleton } from './payments-item-skeleton';
 import { alchemy } from './utils/Alchemy';
 import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { Gnosis, GnosisFetch } from '@samudai_xyz/web3-sdk';
-import { init } from 'emoji-mart';
 import { BigNumber, ethers } from 'ethers';
 import { selectActiveDao, selectProvider } from 'store/features/common/slice';
 import { providerList } from 'store/features/payments/paymentsSlice';

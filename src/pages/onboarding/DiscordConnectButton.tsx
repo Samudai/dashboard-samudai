@@ -1,12 +1,10 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { changeDiscordData, changeGoTo } from 'store/features/Onboarding/slice';
-import { changeUrl } from 'store/features/common/slice';
+import { changeDiscordData } from 'store/features/Onboarding/slice';
 import { useCompleteTrialDashboardMutation } from 'store/services/Login/login';
 import { useTypedDispatch } from 'hooks/useStore';
 import Sprite from 'components/sprite';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
-import { toast } from 'utils/toast';
 import { discordOAuth } from 'utils/urls';
 import { getMemberId } from 'utils/utils';
 import css from './onboarding.module.scss';
@@ -16,9 +14,10 @@ interface DiscordConnectButtonProps {
     type?: 'default' | 'new';
 }
 
-const DiscordConnectButton: React.FC<DiscordConnectButtonProps> = ({ 
-    isTrialComplete, type = 'default'
- }) => {
+const DiscordConnectButton: React.FC<DiscordConnectButtonProps> = ({
+    isTrialComplete,
+    type = 'default',
+}) => {
     const dispatch = useTypedDispatch();
     const navigate = useNavigate();
     const memberType = localStorage.getItem('account_type');
@@ -35,7 +34,7 @@ const DiscordConnectButton: React.FC<DiscordConnectButtonProps> = ({
         });
         const host = encodeURIComponent(window.location.origin + '/discord');
         window.open(discordOAuth(host));
-    }
+    };
 
     useEffect(() => {
         function checkUserData() {
@@ -70,7 +69,7 @@ const DiscordConnectButton: React.FC<DiscordConnectButtonProps> = ({
 
     useEffect(() => {
         function checkUserData() {
-            let localData = localStorage.getItem('discordGuilds');
+            const localData = localStorage.getItem('discordGuilds');
             dispatch(changeDiscordData({ discord: JSON.parse(localData!) }));
         }
         window.addEventListener('storage', checkUserData);

@@ -10,9 +10,7 @@ import {
 import clsx from 'clsx';
 import { useHorizontalScroll } from 'hooks/useHorizontalScroll';
 import { useScrollbar } from 'hooks/useScrollbar';
-import {
-    groupByStatus,
-} from 'components/@pages/projects/lib';
+import { groupByStatus } from 'components/@pages/projects/lib';
 import { ProjectsTaskDetails } from 'components/@pages/projects/ui/projects-task-cr';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import { useCreateTask } from 'components/tasks-board/lib/hooks';
@@ -65,11 +63,11 @@ function TasksBoardPersonalWrapper({
         let destinationCol: TaskResponse[] = [];
 
         for (let i = 0; i < renderItems.length; i++) {
-            let { data } = renderItems[i];
+            const { data } = renderItems[i];
 
             if (i !== groupIndex) continue;
 
-            for (let col of data) {
+            for (const col of data) {
                 if (col.column.column_id.toString() === destination.droppableId) {
                     destinationCol = col.items;
                 }
@@ -81,8 +79,8 @@ function TasksBoardPersonalWrapper({
 
         if (!sourceItem || !destinationCol) return;
 
-        let prevItem = destinationCol[destination.index - 1];
-        let nextItem = destinationCol[destination.index];
+        const prevItem = destinationCol[destination.index - 1];
+        const nextItem = destinationCol[destination.index];
 
         let position = sourceItem.position;
 
@@ -105,11 +103,12 @@ function TasksBoardPersonalWrapper({
     };
 
     const handleCreateTask = (title: string, columnId: number) => {
-        const currTasks = taskData.filter(task => task.col === columnId)
-                            .sort((task1, task2) => task1.position - task2.position);
+        const currTasks = taskData
+            .filter((task) => task.col === columnId)
+            .sort((task1, task2) => task1.position - task2.position);
 
         const oldTasks = [...taskData];
-        
+
         const newTask: createTaskRequest = {
             task: {
                 project_id: project.project_id!,
@@ -117,16 +116,15 @@ function TasksBoardPersonalWrapper({
                 created_by: memberId as string,
                 poc_member_id: memberId as string,
                 col: columnId,
-                position: currTasks.length ? currTasks[currTasks.length-1].position + 65536 : 65536,
-            }
+                position: currTasks.length
+                    ? currTasks[currTasks.length - 1].position + 65536
+                    : 65536,
+            },
         };
 
         setTaskData([...taskData, newTask.task as TaskResponse]);
 
-        return onSubmit(
-            newTask,
-            project
-        ).catch(() => setTaskData(oldTasks));
+        return onSubmit(newTask, project).catch(() => setTaskData(oldTasks));
     };
 
     useEffect(() => {
@@ -185,11 +183,11 @@ function TasksBoardPersonalWrapper({
                 onClose={subtaskState.close}
                 effect="bottom"
                 children={
-                  <SubtasksBoardPersonal
-                    columns={columns}
-                    taskData={subtaskState.payload}
-                    projectId={project.project_id!}
-                  />
+                    <SubtasksBoardPersonal
+                        columns={columns}
+                        taskData={subtaskState.payload}
+                        projectId={project.project_id!}
+                    />
                 }
             />
             <PopupBox

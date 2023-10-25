@@ -23,7 +23,6 @@ import { tasksApi } from './services/projects/tasks';
 import { userClansProfileApi } from './services/userProfile/clans';
 import { userProfileApi } from './services/userProfile/userProfile';
 import { AnyAction, configureStore } from '@reduxjs/toolkit';
-import { logger } from 'redux-logger';
 import { discoveryApi } from 'store/services/Discovery/Discovery';
 import { discussionApi } from 'store/services/Discussion/discussion';
 import { gifApi } from 'store/services/Gif/gif';
@@ -48,10 +47,11 @@ export const postSuccessLoggerMiddleware =
             action.meta.requestStatus === 'fulfilled'
         ) {
             if (
-                action.meta.arg.endpointName === 'getMemberById' ||
-                action.meta.arg.endpointName === 'getProjectByMemberId'
+                !(
+                    action.meta.arg.endpointName === 'getMemberById' ||
+                    action.meta.arg.endpointName === 'getProjectByMemberId'
+                )
             ) {
-            } else {
                 analyticsPayload.type = 'POST';
                 analyticsPayload.endpoint = action.meta.baseQueryMeta.url;
                 analyticsPayload.endpointName = action.meta.arg.endpointName;

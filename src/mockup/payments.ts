@@ -1,28 +1,18 @@
-import {
-  IPayment,
-  IPaymentCurrency,
-  IPaymentProvider,
-  IPaymentWallet,
-} from 'utils/types/Payments';
-import { getRandomArrayElement, getRandomArrayLength, getRandomDate } from './utils';
+import { IPaymentProvider, IPaymentWallet } from 'utils/types/Payments';
 
-export const mockup_providers: IPaymentProvider[] = Array.from({ length: 4 }).map(
-  (_, id) => ({
+export const mockup_providers: IPaymentProvider[] = Array.from({ length: 4 }).map((_, id) => ({
     id: id.toString(),
     address: '0x....',
     icon: '/img/providers/gnosis.svg',
     name: `Gnosis ${id + 1}`,
-  })
-);
+}));
 
-export const mockup_wallets: IPaymentWallet[] = Array.from({ length: 4 }).map(
-  (_, id) => ({
+export const mockup_wallets: IPaymentWallet[] = Array.from({ length: 4 }).map((_, id) => ({
     id: id.toString(),
     address: '0x....',
     icon: '/img/tokens/eth.svg',
     name: `Ethereum ${id + 1}`,
-  })
-);
+}));
 
 // export const mockup_currencies: IPaymentCurrency[] = Array.from({ length: 4 }).map(
 //   (_, id) => ({

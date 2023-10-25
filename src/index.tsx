@@ -1,4 +1,4 @@
-import React, { Suspense } from 'react';
+import { Suspense } from 'react';
 import ReactDOM from 'react-dom/client';
 import { Provider } from 'react-redux';
 import { BrowserRouter as Router } from 'react-router-dom';
@@ -13,11 +13,10 @@ import Loader from 'components/Loader/Loader';
 
 require('dotenv').config();
 
-
 if (process.env.REACT_APP_ENV !== 'local' && process.env.REACT_APP_ENV !== 'development') {
-  console.log = () => {};
-  console.error = () => {};
-  console.debug = () => {};
+    console.log = () => {};
+    console.error = () => {};
+    console.debug = () => {};
 }
 
 deviceApple();
@@ -26,17 +25,17 @@ supportWebp();
 const rootElement = document.getElementById('app');
 
 if (!rootElement) {
-  throw Error('Not found root element');
+    throw Error('Not found root element');
 }
 
 const root = ReactDOM.createRoot(rootElement);
 
 root.render(
-  <Suspense fallback={<Loader />}>
-    <Provider store={store}>
-      <Router>
-        <App />
-      </Router>
-    </Provider>
-  </Suspense>
+    <Suspense fallback={<Loader />}>
+        <Provider store={store}>
+            <Router>
+                <App />
+            </Router>
+        </Provider>
+    </Suspense>
 );

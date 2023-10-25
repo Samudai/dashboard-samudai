@@ -1,9 +1,8 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
 import { useClickOutside } from 'hooks/useClickOutside';
 import CloseButton from 'ui/@buttons/Close/Close';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import { DiscussionType } from 'utils/types/Discussions';
 import css from './multi-select.module.scss';
 
 type BaseObject = { value: string | number; label: string };

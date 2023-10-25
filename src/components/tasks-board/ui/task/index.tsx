@@ -7,16 +7,12 @@ import MultiSelect from 'components/multi-select';
 import Sprite from 'components/sprite';
 import { useSubtaskState } from 'components/tasks-board/providers/withSubtasks';
 import CommentsIcon from 'ui/SVG/CommentsIcon';
-import Members from 'ui/new-members';
 import ProjectProgress from 'ui/project-progress';
 import css from './task.module.scss';
-import { useTypedSelector } from 'hooks/useStore';
-import { selectAccessList } from 'store/features/common/slice';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import usePopup from 'hooks/usePopup';
 import { ConfirmationModal } from '../confirmation-modals/ConfirmationModal';
 import { IMember } from 'utils/types/User';
-import { useTaskUpdateMutation } from 'store/services/projects/totalProjects';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import { useAssignTaskMutation } from 'store/services/projects/tasks';
@@ -34,7 +30,12 @@ interface TaskProps {
 }
 
 export const Task: React.FC<TaskProps> = ({
-    data: taskData, fields, shaking, deleteTask, cancelShaking, personal = false
+    data: taskData,
+    fields,
+    shaking,
+    deleteTask,
+    cancelShaking,
+    personal = false,
 }) => {
     const [data, setData] = useState(taskData);
     const { subtaskState, detailState, assigneesState, payoutState, postJobState } =
@@ -46,7 +47,6 @@ export const Task: React.FC<TaskProps> = ({
     const [assignTask] = useAssignTaskMutation();
 
     const onMemberChange = (members: IMember[], member?: IMember) => {
-
         const payload: assignTaskType = {
             taskAssign: {
                 type: 'member',
@@ -58,13 +58,13 @@ export const Task: React.FC<TaskProps> = ({
             },
         };
 
-        const oldData = {...data};
+        const oldData = { ...data };
 
-        setData(data => ({
+        setData((data) => ({
             ...data,
             assignee_member: members.map((m) => m.member_id),
             assignees: members,
-        }))
+        }));
 
         assignTask(payload)
             .unwrap()
@@ -77,10 +77,11 @@ export const Task: React.FC<TaskProps> = ({
                         from: getMemberId(),
                         by: NotificationsEnums.NotificationCreatedby.MEMBER,
                         metadata: {
-                            id: data?.task_id!,
+                            id: data?.task_id || '',
                             redirect_link: `/${daoid}/projects/${data.project_id}/board`,
                         },
-                        type: NotificationsEnums.SocketEventsToServiceProject.TASK_ASSIGNED_TO_CONTRIBUTOR,
+                        type: NotificationsEnums.SocketEventsToServiceProject
+                            .TASK_ASSIGNED_TO_CONTRIBUTOR,
                     });
                 }
             })
@@ -91,7 +92,7 @@ export const Task: React.FC<TaskProps> = ({
     };
 
     const handleOpen = (ev: React.MouseEvent<HTMLDivElement>) => {
-        let target = ev.target as HTMLDivElement;
+        const target = ev.target as HTMLDivElement;
         if (target.closest('button')) return;
         if (shaking === null) {
             detailState.open(data);
@@ -108,7 +109,7 @@ export const Task: React.FC<TaskProps> = ({
 
     useEffect(() => {
         setData(taskData);
-    }, [taskData])
+    }, [taskData]);
 
     return (
         <>
@@ -125,7 +126,7 @@ export const Task: React.FC<TaskProps> = ({
                                     <MultiSelect
                                         className={css.card_departments}
                                         classNameItem={css.card_departments_item}
-                                        data={data.tags?.map(i => ({value: i, label: i})) || []}
+                                        data={data.tags?.map((i) => ({ value: i, label: i })) || []}
                                         onChange={() => {}}
                                         maxShow={1}
                                         disabled
@@ -153,12 +154,10 @@ export const Task: React.FC<TaskProps> = ({
                                 onClick={(e) => {
                                     e.stopPropagation();
                                     e.preventDefault();
-                                    taskDeleteModal.open()
+                                    taskDeleteModal.open();
                                 }}
                             >
-                                <Sprite 
-                                    url="/img/sprite.svg#cross-box"
-                                />
+                                <Sprite url="/img/sprite.svg#cross-box" />
                             </button>
                         </div>
                     )}
@@ -191,7 +190,7 @@ export const Task: React.FC<TaskProps> = ({
             {deleteTask && (
                 <PopupBox active={taskDeleteModal.active} onClose={taskDeleteModal.close}>
                     <ConfirmationModal
-                        type='Task'
+                        type="Task"
                         taskDetails={data}
                         onConfirm={() => deleteTask(data.task_id!)}
                         onClose={taskDeleteModal.close}

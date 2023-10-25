@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react';
 import clsx from 'clsx';
-import { selectUserData } from 'store/features/user/slice';
-import { useTypedSelector } from 'hooks/useStore';
 import * as SocialIcons from 'ui/SVG/socials';
 import SocialsItem from './SocialsItem';
 import './Socials.scss';
@@ -29,7 +27,7 @@ const Socials: React.FC<SocialsProps> = ({ className, social }) => {
     }, [social]);
 
     return (
-        <div className={clsx('socials', className)} >
+        <div className={clsx('socials', className)}>
             <ul className="socials__list">
                 {/* <SocialsItem
           className="icon-discord"

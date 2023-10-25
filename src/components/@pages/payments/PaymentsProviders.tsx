@@ -59,7 +59,7 @@ const PaymentsProviders: React.FC = () => {
         Math.ceil(data?.length / MAX_ELEMENTS_PER_PAGE)
     );
     const handleNavPage = (next: number) => {
-        let nextPage = page + next;
+        const nextPage = page + next;
         if (nextPage <= 0 || nextPage >= COUNT_SHOW_PAGES) return;
 
         if (nextPage !== 0) {
@@ -89,19 +89,19 @@ const PaymentsProviders: React.FC = () => {
         addProviderApi({ provider: payload })
             .unwrap()
             .then((res) => {
-                console.log(res);
-
-                sendNotification({
-                    to: [daoid!],
-                    for: NotificationsEnums.NotificationFor.ADMIN,
-                    from: getMemberId(),
-                    by: NotificationsEnums.NotificationCreatedby.MEMBER,
-                    metadata: {
-                        id: res?.data?.provider_id!,
-                        redirect_link: `/${daoid!}/payments`,
-                    },
-                    type: NotificationsEnums.SocketEventsToServicePayment.PROVIDER_ADDED,
-                });
+                if (res?.data?.provider_id) {
+                    sendNotification({
+                        to: [daoid!],
+                        for: NotificationsEnums.NotificationFor.ADMIN,
+                        from: getMemberId(),
+                        by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                        metadata: {
+                            id: res.data.provider_id,
+                            redirect_link: `/${daoid!}/payments`,
+                        },
+                        type: NotificationsEnums.SocketEventsToServicePayment.PROVIDER_ADDED,
+                    });
+                }
             })
             .catch((err) => {
                 console.log(err);
@@ -150,10 +150,12 @@ const PaymentsProviders: React.FC = () => {
                 )}
             >
                 <div className="payments-desk__header">
-                    <h3 className="payments-desk__header-title">Added {data.length === 0 ? "Wallets" : "Providers"}</h3>
+                    <h3 className="payments-desk__header-title">
+                        Added {data.length === 0 ? 'Wallets' : 'Providers'}
+                    </h3>
                     <Button className="payments-desk__header-btn" onClick={addProvider.open}>
                         <PlusIcon />
-                        <span>{data.length === 0 ? "Add Wallet" : "Add Provider"}</span>
+                        <span>{data.length === 0 ? 'Add Wallet' : 'Add Provider'}</span>
                     </Button>
                 </div>
                 <ul className="payments-desk__list">

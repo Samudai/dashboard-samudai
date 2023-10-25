@@ -7,7 +7,7 @@ export const groupImages = [
     'https://cdn.samudai.xyz/images/Frame%201321315304.png',
     'https://cdn.samudai.xyz/images/Frame%201321315305.png',
     'https://cdn.samudai.xyz/images/Frame%201321315306.png',
-]
+];
 
 export const profileImages = [
     'https://cdn.samudai.xyz/images/Frame%201321315307.png',
@@ -18,4 +18,4 @@ export const profileImages = [
     'https://cdn.samudai.xyz/images/Frame%201321315312.png',
     'https://cdn.samudai.xyz/images/Frame%201321315313.png',
     'https://cdn.samudai.xyz/images/Frame%201321315314.png',
-]
+];

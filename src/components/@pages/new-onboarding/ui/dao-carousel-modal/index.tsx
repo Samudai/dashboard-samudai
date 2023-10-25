@@ -14,16 +14,15 @@ interface DaoCarouselModalProps {
 
 export const DaoCarouselModal: React.FC<DaoCarouselModalProps> = ({ onClose }) => {
     const [isDisabled, setIsDisabled] = useState(true);
-    
+
     const surveyPopup = usePopup();
 
     useEffect(() => {
         const timer = setTimeout(() => {
-        setIsDisabled(false);
+            setIsDisabled(false);
         }, 8000);
 
         return () => clearTimeout(timer);
-
     }, []);
 
     return (
@@ -40,12 +39,12 @@ export const DaoCarouselModal: React.FC<DaoCarouselModalProps> = ({ onClose }) =
                 <div className={css.carousel}>
                     <OnboardingCarousel
                         items={[
-                            <DaoScreens screen={0} />,
-                            <DaoScreens screen={1} />,
-                            <DaoScreens screen={2} />,
-                            <DaoScreens screen={3} />,
-                            <DaoScreens screen={4} />,
-                            <DaoScreens screen={5} />,
+                            <DaoScreens key="screen-0" screen={0} />,
+                            <DaoScreens key="screen-1" screen={1} />,
+                            <DaoScreens key="screen-2" screen={2} />,
+                            <DaoScreens key="screen-3" screen={3} />,
+                            <DaoScreens key="screen-4" screen={4} />,
+                            <DaoScreens key="screen-5" screen={5} />,
                         ]}
                     />
                 </div>

@@ -35,7 +35,7 @@ const Attachments: React.FC<AttachmentsProps> = ({ onClickBack }) => {
     };
 
     const handleNavPage = (next: number) => {
-        let nextPage = page + next;
+        const nextPage = page + next;
 
         if (nextPage !== 0) {
             setPage(nextPage);

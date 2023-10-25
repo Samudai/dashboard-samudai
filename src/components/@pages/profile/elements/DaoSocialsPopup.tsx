@@ -1,6 +1,5 @@
-import { Dispatch, SetStateAction, useEffect, useState } from 'react';
+import { Dispatch, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import data from '../../../@popups/EventCreate/data';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import * as Socials from 'UI/SVG/socials';
 import { selectAccess } from 'store/features/common/slice';
@@ -14,9 +13,9 @@ import { toast } from 'utils/toast';
 import styles from './DaoSocialsPopup.module.scss';
 
 interface PorfolioLinksProps {
-      links: any;
-      onClose?: () => void;
-      setFormData: Dispatch<any>;
+    links: any;
+    onClose?: () => void;
+    setFormData: Dispatch<any>;
     dataParentId?: string;
 }
 interface FormDataLinksType {
@@ -79,7 +78,9 @@ const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({
     const [socials, setSocials] = useState(order);
     const { daoid } = useParams();
 
-    const access: boolean = useTypedSelector(selectAccess)?.includes(AccessEnums.AccessType.MANAGE_DAO);
+    const access: boolean = useTypedSelector(selectAccess)?.includes(
+        AccessEnums.AccessType.MANAGE_DAO
+    );
 
     useEffect(() => {
         setSocials(order.map((item) => ({ ...item, value: links[item.name] })));
@@ -148,77 +149,72 @@ const DaoSocialsPopup: React.FC<PorfolioLinksProps> = ({
         }
     };
 
-      return (
-            <Popup className={styles.popup} onClose={onClose} dataParentId={dataParentId}>
-                  <div className={styles.head}>
-                        {/* <h2 className={styles.headTitle}>Socials</h2> */}
+    return (
+        <Popup className={styles.popup} onClose={onClose} dataParentId={dataParentId}>
+            <div className={styles.head}>
+                {/* <h2 className={styles.headTitle}>Socials</h2> */}
                 <PopupTitle
                     className={styles.popupTitle}
                     icon="/img/icons/setup.png"
                     title="Add Socials Links"
                 />
-                        {false && (
-                              <Button
-                                    color="orange"
-                                    onClick={() =>
-                                          setSocials([
-                                                ...socials,
-                                                {
-                                                      name: 'Link',
-                                                      value: '',
-                                                      icon: <></>,
-                                                      id: socials.length + 1,
-                                                      placeholder: '',
-                                                      username: '',
-                                                },
-                                          ])
-                                    }
-                                  data-analytics-click="add_social_button"
+                {false && (
+                    <Button
+                        color="orange"
+                        onClick={() =>
+                            setSocials([
+                                ...socials,
+                                {
+                                    name: 'Link',
+                                    value: '',
+                                    icon: <></>,
+                                    id: socials.length + 1,
+                                    placeholder: '',
+                                    username: '',
+                                },
+                            ])
+                        }
+                        data-analytics-click="add_social_button"
                     >
-                                    <span>Add Social</span>
-                              </Button>
+                        <span>Add Social</span>
+                    </Button>
+                )}
+            </div>
+            <ul className={styles.list}>
+                {socials?.map((item: any) => (
+                    <li className={styles.listItem} key={item.name}>
+                        {typeof item.icon === 'string' ? (
+                            <div className={styles.icon1}>
+                                <img src={item.icon} alt="icon" />
+                            </div>
+                        ) : (
+                            <div className={styles.icon1}>{item.icon}</div>
                         )}
-                  </div>
-                  <ul className={styles.list}>
-                        {socials?.map((item: any) => (
-                              <li className={styles.listItem} key={item.name}>
-                                    {typeof item.icon === 'string' ? (
-                                          <div className={styles.icon1}>
-                                                <img src={item.icon} alt="icon" />
-                                          </div>
-                                    ) : (
-                                          <div className={styles.icon1}>{item.icon}</div>
-                                    )}
-                                    <Input
-                                          value={item.value}
-                                          onChange={(e) => handleChange(e, item.id)}
-                                          name={item.name}
-                                          placeholder={
-                                
+                        <Input
+                            value={item.value}
+                            onChange={(e) => handleChange(e, item.id)}
+                            name={item.name}
+                            placeholder={
                                 item.placeholder.toLowerCase() + item.username.toLowerCase()
-                            
                             }
-                                          className={styles.input}
-                                        data-analytics-click={item.name + '_input'}
+                            className={styles.input}
+                            data-analytics-click={item.name + '_input'}
                         />
-                              </li>
-                        ))}
-                  </ul>
-                  <div className={styles.controls}>
-                      <Button
-                    
-                  className={styles.saveBtn} 
-                  onClick={handleSave}
-                    
-                  disabled={!access}
-              
+                    </li>
+                ))}
+            </ul>
+            <div className={styles.controls}>
+                <Button
+                    className={styles.saveBtn}
+                    onClick={handleSave}
+                    disabled={!access}
                     data-analytics-click="save_add_socials"
                 >
-                            <span>Save</span>
-                      </Button>
-                  </div>
-            </Popup>
-      );
+                    <span>Save</span>
+                </Button>
+            </div>
+        </Popup>
+    );
 };
 
 export default DaoSocialsPopup;

@@ -15,10 +15,10 @@ import { toast } from 'utils/toast';
 
 interface ProjectsPayoutProps {
     link: {
-        type: 'task' | 'subtask',
-        id: string
-    }
-    taskData?: TaskResponse,
+        type: 'task' | 'subtask';
+        id: string;
+    };
+    taskData?: TaskResponse;
     onClose?: () => void;
 }
 
@@ -38,9 +38,11 @@ export const ProjectsPayout: React.FC<ProjectsPayoutProps> = ({ link, taskData, 
     const totalPayout = useMemo(() => {
         const total: Record<string, number> = {};
 
-        for(let {payout_currency, payout_amount} of payoutList) {
-            if(!+payout_amount!) continue;
-            total[payout_currency.name] = total[payout_currency.name] ? total[payout_currency.name] + +payout_amount! : +payout_amount!;
+        for (const { payout_currency, payout_amount } of payoutList) {
+            if (!+payout_amount!) continue;
+            total[payout_currency.name] = total[payout_currency.name]
+                ? total[payout_currency.name] + +payout_amount!
+                : +payout_amount!;
         }
 
         return Object.entries(total);
@@ -55,12 +57,12 @@ export const ProjectsPayout: React.FC<ProjectsPayoutProps> = ({ link, taskData, 
     );
 
     const handleSubmit = async () => {
-        const newPayoutList = [...payoutList.filter(payout => !payout.payout_id)]
+        const newPayoutList = [...payoutList.filter((payout) => !payout.payout_id)];
         if (!newPayoutList.length) {
             return toast('Attention', 5000, 'Please add payouts', '')();
         }
-        await addBulkPayout(payoutList.filter(payout => !payout.payout_id))
-    }
+        await addBulkPayout(payoutList.filter((payout) => !payout.payout_id));
+    };
 
     return (
         <Popup className={css.payout}>
@@ -72,10 +74,7 @@ export const ProjectsPayout: React.FC<ProjectsPayoutProps> = ({ link, taskData, 
                 {/* <h3 className={css.payout_content_title}>Task</h3> */}
                 <ul className={css.payout_content_list}>
                     <li className={css.payout_content_item}>
-                        <PayoutItem
-                            link={link}
-                            access={access}
-                        />
+                        <PayoutItem link={link} access={access} />
                     </li>
                 </ul>
             </div>
@@ -87,19 +86,20 @@ export const ProjectsPayout: React.FC<ProjectsPayoutProps> = ({ link, taskData, 
                         <p>----</p>
                     </div>
                 )}
-                {totalPayout.length > 0 && totalPayout.map(([currency, count]) => (
-                    <div className={css.payout_total_row}>
-                        <p>{currency} Payout</p>
-                        <p>{count}</p>
-                    </div>
-                ))}
+                {totalPayout.length > 0 &&
+                    totalPayout.map(([currency, count], index) => (
+                        <div key={index} className={css.payout_total_row}>
+                            <p>{currency} Payout</p>
+                            <p>{count}</p>
+                        </div>
+                    ))}
             </div>
             <div className={css.payout_controls}>
                 <Button
-                    className={css.payout_confirmBtn} 
+                    className={css.payout_confirmBtn}
                     color="green"
                     onClick={handleSubmit}
-                    disabled={!payoutList.filter(payout => !payout.payout_id).length}
+                    disabled={!payoutList.filter((payout) => !payout.payout_id).length}
                 >
                     <span>Confirm Payout</span>
                 </Button>

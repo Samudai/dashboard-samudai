@@ -7,30 +7,24 @@ interface DaoReviewsItemProps {
     data: ReviewResponse;
 }
 
-export const DaoReviewsItem: React.FC<DaoReviewsItemProps> = ({data}) => {
+export const DaoReviewsItem: React.FC<DaoReviewsItemProps> = ({ data }) => {
     return (
         <div className={css.review}>
             <div className={css.img}>
-                <img 
-                    src={data.member.profile_picture || "/img/icons/user-4.png" }
-                    alt="user" 
-                    className="img-cover" 
+                <img
+                    src={data.member.profile_picture || '/img/icons/user-4.png'}
+                    alt="user"
+                    className="img-cover"
                 />
             </div>
 
             <div className={css.content}>
                 <h5 className={css.name}>{data.member?.name}</h5>
-                
-                <Stars 
-                    rate={data?.rating} 
-                    className={css.stars}
-                    colorActive="#FDC087"
-                />
 
-                <p className={css.text}>
-                    {data?.content}
-                </p> 
+                <Stars rate={data?.rating} className={css.stars} colorActive="#FDC087" />
+
+                <p className={css.text}>{data?.content}</p>
             </div>
         </div>
     );
-}
+};

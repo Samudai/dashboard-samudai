@@ -11,7 +11,7 @@ import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import { BountyResponse, JobsEnums, Submission } from '@samudai_xyz/gateway-consumer-types';
 import { useSubmissions } from '../../libs/hooks';
 import { indexes } from 'components/@pages/projects/ui/projects-post-job/components/job-card';
-import sideBarCss from 'components/new-sidebar/ui/sidebar-daos/sidebar-daos.module.scss'
+import sideBarCss from 'components/new-sidebar/ui/sidebar-daos/sidebar-daos.module.scss';
 import { ensureHttpsProtocol, getInitial } from 'utils/utils';
 import clsx from 'clsx';
 import { Editor, deserialize } from 'components/editor';
@@ -28,15 +28,18 @@ interface JobsSubmissionModalProps {
 }
 
 export const JobsSubmissionModal: React.FC<JobsSubmissionModalProps> = ({
-    bountyId, data, bounty, onClose 
+    bountyId,
+    data,
+    bounty,
+    onClose,
 }) => {
     const [tab, setTab] = useState<'rejection' | 'award' | 'main'>('main');
     const [rank, setRank] = useState<number>();
     const [description, setDescription] = useState('');
     const member_id = getMemberId();
-    const navigate = useNavigate()
+    const navigate = useNavigate();
 
-    const {acceptSubmission, rejectSubmission} = useSubmissions();
+    const { acceptSubmission, rejectSubmission } = useSubmissions();
 
     const handleAward = () => {
         acceptSubmission({
@@ -45,20 +48,22 @@ export const JobsSubmissionModal: React.FC<JobsSubmissionModalProps> = ({
             submission_id: data.submission_id,
             rank,
         }).then(() => {
-            sendNotification({
-                to: [bounty?.dao_id!],
-                for: NotificationsEnums.NotificationFor.ADMIN,
-                from: member_id,
-                by: NotificationsEnums.NotificationCreatedby.MEMBER,
-                metadata: {
-                    id: '',
-                    redirect_link: `/${bounty?.dao_id!}/payments`,
-                },
-                type: NotificationsEnums.SocketEventsToServicePayment.INITIATE_PAYMENT,
-            });
+            if (bounty?.dao_id) {
+                sendNotification({
+                    to: [bounty.dao_id],
+                    for: NotificationsEnums.NotificationFor.ADMIN,
+                    from: member_id,
+                    by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                    metadata: {
+                        id: '',
+                        redirect_link: `/${bounty.dao_id}/payments`,
+                    },
+                    type: NotificationsEnums.SocketEventsToServicePayment.INITIATE_PAYMENT,
+                });
+            }
             onClose();
-        })
-    }
+        });
+    };
 
     const handleReject = () => {
         rejectSubmission({
@@ -66,8 +71,8 @@ export const JobsSubmissionModal: React.FC<JobsSubmissionModalProps> = ({
             member_id: data.member_id!,
             submission_id: data.submission_id,
             feedback: description,
-        }).then(() => onClose())
-    }
+        }).then(() => onClose());
+    };
 
     return (
         <Popup className={css.submission}>
@@ -99,11 +104,16 @@ export const JobsSubmissionModal: React.FC<JobsSubmissionModalProps> = ({
                                 <div
                                     className={css.profile}
                                     style={{ cursor: 'pointer' }}
-                                    onClick={() => navigate(`/${data?.member_details?.member_id}/profile`)}
+                                    onClick={() =>
+                                        navigate(`/${data?.member_details?.member_id}/profile`)
+                                    }
                                 >
                                     <div className={css.profile_image}>
                                         <img
-                                            src={data?.member_details?.profile_picture || "/img/icons/user-4.png"}
+                                            src={
+                                                data?.member_details?.profile_picture ||
+                                                '/img/icons/user-4.png'
+                                            }
                                             alt="user"
                                             className="img-cover"
                                         />
@@ -125,7 +135,12 @@ export const JobsSubmissionModal: React.FC<JobsSubmissionModalProps> = ({
 
                     <div className={css.submission_item}>
                         <h4 className={css.submission_subtitle}>Link to the Project</h4>
-                        <a className={css.link} href={data?.file && ensureHttpsProtocol(data?.file)} target="_blank" rel="noreferrer">
+                        <a
+                            className={css.link}
+                            href={data?.file && ensureHttpsProtocol(data?.file)}
+                            target="_blank"
+                            rel="noreferrer"
+                        >
                             <span>{data?.file}</span>
                             <LinkIcon />
                         </a>
@@ -160,20 +175,22 @@ export const JobsSubmissionModal: React.FC<JobsSubmissionModalProps> = ({
                 <div className={css.submission_item}>
                     <h4 className={css.submission_subtitle}>Award Position</h4>
                     <ul className={css.position}>
-                        {bounty?.payout
-                            ?.map((payout, index) => (
-                                <li
-                                    className={css.position_item}
-                                    onClick={() => setRank(index+1)}
-                                >
-                                    <span>{indexes[index]} Position</span>
-                                    <span>{payout.payout_currency.name} {payout.payout_amount}</span>
-                                    <Checkbox
-                                        className={css.position_checkbox}
-                                        active={rank === index + 1}
-                                    />
-                                </li>
-                            ))}
+                        {bounty?.payout?.map((payout, index) => (
+                            <li
+                                key={payout.payout_id}
+                                className={css.position_item}
+                                onClick={() => setRank(index + 1)}
+                            >
+                                <span>{indexes[index]} Position</span>
+                                <span>
+                                    {payout.payout_currency.name} {payout.payout_amount}
+                                </span>
+                                <Checkbox
+                                    className={css.position_checkbox}
+                                    active={rank === index + 1}
+                                />
+                            </li>
+                        ))}
                         {/* <li className={css.position_item}>
                             <span>First Position</span>
                             <span>USDT 1000</span>
@@ -193,9 +210,15 @@ export const JobsSubmissionModal: React.FC<JobsSubmissionModalProps> = ({
                 </div>
             )}
 
-            {data.status !== JobsEnums.ApplicantStatusType.APPLIED &&  (
+            {data.status !== JobsEnums.ApplicantStatusType.APPLIED && (
                 <div className={css.apply_status_controls}>
-                    <div className={css.apply_status} onClick={(e) => {e.stopPropagation()}} data-status={data.status.toLowerCase()}>
+                    <div
+                        className={css.apply_status}
+                        onClick={(e) => {
+                            e.stopPropagation();
+                        }}
+                        data-status={data.status.toLowerCase()}
+                    >
                         <span>{data.status}</span>
                     </div>
                 </div>
@@ -223,21 +246,13 @@ export const JobsSubmissionModal: React.FC<JobsSubmissionModalProps> = ({
                     )}
 
                     {tab === 'award' && (
-                        <Button
-                            className={css.controls_btn}
-                            color="green"
-                            onClick={handleAward}    
-                        >
+                        <Button className={css.controls_btn} color="green" onClick={handleAward}>
                             <span>Confirm Award</span>
                         </Button>
                     )}
 
                     {tab === 'rejection' && (
-                        <Button
-                            className={css.controls_btn}
-                            color="green"
-                            onClick={handleReject}    
-                        >
+                        <Button className={css.controls_btn} color="green" onClick={handleReject}>
                             <span>Confirm Rejection</span>
                         </Button>
                     )}

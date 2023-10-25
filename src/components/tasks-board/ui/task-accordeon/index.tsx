@@ -13,11 +13,11 @@ export const TaskAccordeon: React.FC<TaskAccordeonProps> = ({ button, children, 
     const contentRef = useRef<HTMLDivElement>(null);
 
     const onClick = (ev: React.MouseEvent<HTMLDivElement>) => {
-        if(disabled) return;
+        if (disabled) return;
         const target = ev.target as HTMLDivElement;
-        if(target.closest("button")) return;
+        if (target.closest('button')) return;
         setActive(!active);
-    }
+    };
 
     const isEmpty = !button.props.children;
 
@@ -30,24 +30,14 @@ export const TaskAccordeon: React.FC<TaskAccordeonProps> = ({ button, children, 
     }, [active, disabled]);
 
     return (
-        <div className={clsx(
-            css.root, 
-            disabled && css.rootDisabled,
-            active && css.rootActive
-        )}>
+        <div className={clsx(css.root, disabled && css.rootDisabled, active && css.rootActive)}>
             {!isEmpty && (
-                <div 
-                    className={css.button}
-                    onClick={onClick}
-                >
+                <div className={css.button} onClick={onClick}>
                     {button}
                 </div>
             )}
 
-            <div 
-                className={css.content} 
-                ref={contentRef}
-            >
+            <div className={css.content} ref={contentRef}>
                 {children}
             </div>
         </div>

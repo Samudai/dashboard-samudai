@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import css from './jobs-filter-item.module.scss';
 import Input from 'ui/@form/Input/Input';
@@ -45,10 +45,15 @@ export function JobsFilterItem({
         if (!search) {
             setFilteredItems(items);
         } else {
-            const unselectedItems = items.filter(item => !selectedItems.includes(item))
-            setFilteredItems([...selectedItems, ...unselectedItems.filter(item => item.toLowerCase().includes(search.toLowerCase()))])
+            const unselectedItems = items.filter((item) => !selectedItems.includes(item));
+            setFilteredItems([
+                ...selectedItems,
+                ...unselectedItems.filter((item) =>
+                    item.toLowerCase().includes(search.toLowerCase())
+                ),
+            ]);
         }
-    }, [search, items, selectedItems])
+    }, [search, items, selectedItems]);
 
     return (
         <div className={css.block}>

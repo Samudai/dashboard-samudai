@@ -66,9 +66,7 @@ const PopupBox: React.FC<PopupBoxProps> = ({
             unmountOnExit
             onExited={handleScroll.bind(null, true)}
         >
-            <div
-                className={clsx('popup-box custom-scrollbar', `popup-box-${effect}`, className)}
-            >
+            <div className={clsx('popup-box custom-scrollbar', `popup-box-${effect}`, className)}>
                 <div
                     className={clsx('popup-box__scrollable', popupClassName || 'popup-box__fade')}
                     onMouseDown={handleClickWrapper}

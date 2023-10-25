@@ -5,7 +5,6 @@ import { DiscoveryFilterItem } from '../discovery-filter-item';
 import {
     useGetContributorDomainTagsQuery,
     useGetContributorSkillsQuery,
-    useGetContributorTagsQuery,
     useGetDaoTagsQuery,
 } from 'store/services/Discovery/Discovery';
 import { SetFieldsType } from 'hooks/use-object-state';
@@ -93,7 +92,9 @@ export const DiscoveryFilterModal: React.FC<DiscoveryFilterModalProps> = ({
             <DiscoveryFilterItem
                 title="Domain Tags"
                 items={
-                    (type === 'dao' ? daoTagList?.data?.tags : contributorTagList?.data?.domainTags) || []
+                    (type === 'dao'
+                        ? daoTagList?.data?.tags
+                        : contributorTagList?.data?.domainTags) || []
                 }
                 maxShowItems={7}
                 selectedItems={filter.tags}

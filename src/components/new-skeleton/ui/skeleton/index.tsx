@@ -12,27 +12,28 @@ interface SkeletonProps {
 }
 
 export const Skeleton: React.FC<SkeletonProps> = ({ className, styles, breakpoints, fixed }) => {
-    const [breakpoint, setBreakpoint] = useState(
-        getBreakpoint(breakpoints || {}, styles)
-    );
+    const [breakpoint, setBreakpoint] = useState(getBreakpoint(breakpoints || {}, styles));
 
     const onResize = () => {
         const bp = getBreakpoint(breakpoints || {}, styles);
-        if(breakpoint.size !== bp.size) {
+        if (breakpoint.size !== bp.size) {
             setBreakpoint(bp);
         }
-    }
+    };
 
     useEffect(() => {
-        window.addEventListener("resize", onResize);
-        return () => window.removeEventListener("resize", onResize);
-    }, [breakpoint])
+        window.addEventListener('resize', onResize);
+        return () => window.removeEventListener('resize', onResize);
+    }, [breakpoint]);
 
     useEffect(() => {
         onResize();
     }, []);
 
     return (
-        <div className={clsx(css.skeleton, fixed && css.skeleton_static, className)} style={breakpoint.styles} />
+        <div
+            className={clsx(css.skeleton, fixed && css.skeleton_static, className)}
+            style={breakpoint.styles}
+        />
     );
-}
+};

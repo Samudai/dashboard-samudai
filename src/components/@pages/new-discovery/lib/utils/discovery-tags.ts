@@ -17,11 +17,11 @@ export const tagsList = [
 ];
 
 export const getTagData = (name: string) => {
-    return tagsList.find(
-        n => n.name.toLowerCase().includes(name.toLowerCase())
-    ) || ({
-        name,
-        color: '#F9F9F9',
-        icon: '#default'
-    });
-}
+    return (
+        tagsList.find((n) => n.name.toLowerCase().includes(name.toLowerCase())) || {
+            name,
+            color: '#F9F9F9',
+            icon: '#default',
+        }
+    );
+};

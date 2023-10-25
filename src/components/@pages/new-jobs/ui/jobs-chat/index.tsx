@@ -11,7 +11,6 @@ interface JobsChatProps {
 }
 
 export const JobsChat: React.FC<JobsChatProps> = ({ member, onClose }) => {
-
     return (
         <Popup className={css.assignees} dataParentId="chat_modal">
             <div className={css.assignees_head}>

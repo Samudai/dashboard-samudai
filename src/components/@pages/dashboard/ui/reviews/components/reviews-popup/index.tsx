@@ -44,7 +44,7 @@ export const ReviewsPopup: React.FC<ReviewPopupProps> = ({
     const access = useTypedSelector(selectAccess)?.includes(AccessEnums.AccessType.MANAGE_DAO);
 
     const handleNavPage = (next: number) => {
-        let nextPage = page + next;
+        const nextPage = page + next;
         if (nextPage <= 0 || nextPage >= COUNT_SHOW_PAGES) return;
 
         if (nextPage !== 0) {
@@ -65,7 +65,7 @@ export const ReviewsPopup: React.FC<ReviewPopupProps> = ({
         );
     }, [reviews, page]);
 
-    console.log(reviews, renderReviews)
+    console.log(reviews, renderReviews);
 
     return (
         <Popup

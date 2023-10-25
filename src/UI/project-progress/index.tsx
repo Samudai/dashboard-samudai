@@ -9,17 +9,15 @@ interface ProjectProgressProps {
     total: number;
 }
 
-const ProjectProgress: React.FC<ProjectProgressProps> = ({
-    className,
-    done,
-    total
-}) => {
+const ProjectProgress: React.FC<ProjectProgressProps> = ({ className, done, total }) => {
     return (
-        <div className={clsx(
-            className,
-            css.progress,
-            done === total && total !== 0 && css.progressDone 
-        )}>
+        <div
+            className={clsx(
+                className,
+                css.progress,
+                done === total && total !== 0 && css.progressDone
+            )}
+        >
             <div className={css.progress_icon}>
                 <MarkIcon />
             </div>
@@ -29,6 +27,6 @@ const ProjectProgress: React.FC<ProjectProgressProps> = ({
             </p>
         </div>
     );
-}
+};
 
 export default ProjectProgress;

@@ -25,6 +25,6 @@ const getMarked = ({ leaf, children }: RenderLeafProps) => {
 };
 
 export const renderLeaf = (props: RenderLeafProps) => {
-    let childrenLeaf = getMarked(props);
+    const childrenLeaf = getMarked(props);
     return <span {...props.attributes}>{childrenLeaf}</span>;
 };

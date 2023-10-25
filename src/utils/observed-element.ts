@@ -5,7 +5,7 @@ export class ObserverElement {
     width = 0;
     height = 0;
 
-    constructor (
+    constructor(
         private readonly element: HTMLElement,
         private readonly onUpdate?: UpdateFunction
     ) {
@@ -14,13 +14,13 @@ export class ObserverElement {
     }
 
     onResize = ([entry]: ResizeObserverEntry[]) => {
-        if(entry) {
+        if (entry) {
             const { width, height } = entry.contentRect;
             this.width = width;
             this.height = height;
             this.onUpdate?.(this.width, this.height);
         }
-    }
+    };
 
     destroy() {
         this.observer.disconnect();

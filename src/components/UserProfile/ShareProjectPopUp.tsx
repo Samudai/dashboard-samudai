@@ -1,9 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Select from 'react-select';
-import clsx from 'clsx';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useLazyGetProjectAccessQuery } from 'store/services/projects/totalProjects';
-import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
 import AccessManagmentItem from 'components/@pages/settings/AccessManagmentItem';
 import styles from 'components/@pages/settings/styles/SelectRole.module.scss';
@@ -11,7 +9,6 @@ import { selectRoleStyles1 } from 'components/@pages/settings/utils/select-role.
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';
-import Input from 'ui/@form/Input/Input';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import css from './discovery-filter-item.module.scss';
 

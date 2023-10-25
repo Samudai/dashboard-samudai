@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { RequestType } from '../../../utils/activity/sendActivityUpdate';
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
 import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';

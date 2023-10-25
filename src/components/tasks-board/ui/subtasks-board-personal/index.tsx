@@ -1,6 +1,11 @@
 import React, { useMemo } from 'react';
 import { DropResult } from 'react-beautiful-dnd';
-import { ProjectColumn, SubTask, SubTaskResponse, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import {
+    ProjectColumn,
+    SubTask,
+    SubTaskResponse,
+    TaskResponse,
+} from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { useHorizontalScroll } from 'hooks/useHorizontalScroll';
 import { useScrollbar } from 'hooks/useScrollbar';
@@ -24,19 +29,24 @@ interface SubtasksBoardPersonalProps {
     projectId: string;
 }
 
-export const SubtasksBoardPersonal: React.FC<SubtasksBoardPersonalProps> = ({ columns, taskData, projectId }) => {
-    const {
-        subTasks, createSubTask, updateSubTask, setSubTasks
-    } = useSubTasks(taskData.task_id!, projectId);
+export const SubtasksBoardPersonal: React.FC<SubtasksBoardPersonalProps> = ({
+    columns,
+    taskData,
+    projectId,
+}) => {
+    const { subTasks, createSubTask, updateSubTask, setSubTasks } = useSubTasks(
+        taskData.task_id!,
+        projectId
+    );
     const { ref, isScrollbar } = useScrollbar<HTMLDivElement>();
     const { subtaskDetailState } = useSubtaskState();
     const { targetRef } = useHorizontalScroll<HTMLDivElement>({
-        ignoreElements: '[data-card]'
+        ignoreElements: '[data-card]',
     });
     const memberId = getMemberId();
 
     const getRequiredFields = (subTasks: SubTask[]) => {
-        return subTasks.map(subtask => {
+        return subTasks.map((subtask) => {
             return {
                 ...subtask,
                 subtask_id: subtask.subtask_id,
@@ -44,11 +54,14 @@ export const SubtasksBoardPersonal: React.FC<SubtasksBoardPersonalProps> = ({ co
                 col: subtask.col,
                 position: subtask.position,
                 task_id: '',
-            }
-        })
-    }
+            };
+        });
+    };
 
-    const renderItems = useMemo(() => groupByStatus(columns, getRequiredFields(subTasks)), [columns, subTasks]);
+    const renderItems = useMemo(
+        () => groupByStatus(columns, getRequiredFields(subTasks)),
+        [columns, subTasks]
+    );
 
     const handleChange = (groupIndex: number, dropResult: DropResult) => {
         const { source, destination } = dropResult;
@@ -61,11 +74,11 @@ export const SubtasksBoardPersonal: React.FC<SubtasksBoardPersonalProps> = ({ co
         let destinationCol: SubTask[] = [];
 
         for (let i = 0; i < renderItems.length; i++) {
-            let { data } = renderItems[i];
+            const { data } = renderItems[i];
 
             if (i !== groupIndex) continue;
 
-            for (let col of data) {
+            for (const col of data) {
                 if (col.column.column_id.toString() === destination.droppableId) {
                     destinationCol = col.items;
                 }
@@ -77,8 +90,8 @@ export const SubtasksBoardPersonal: React.FC<SubtasksBoardPersonalProps> = ({ co
 
         if (!sourceItem || !destinationCol) return;
 
-        let prevItem = destinationCol[destination.index - 1];
-        let nextItem = destinationCol[destination.index];
+        const prevItem = destinationCol[destination.index - 1];
+        const nextItem = destinationCol[destination.index];
 
         let position = sourceItem.position;
 
@@ -101,8 +114,9 @@ export const SubtasksBoardPersonal: React.FC<SubtasksBoardPersonalProps> = ({ co
     };
 
     const handleCreateSubTask = (title: string, columnId: number) => {
-        const currSubTasks = subTasks.filter(subtask => subtask.col === columnId)
-                                .sort((subtask1, subtask2) => subtask1.position - subtask2.position);
+        const currSubTasks = subTasks
+            .filter((subtask) => subtask.col === columnId)
+            .sort((subtask1, subtask2) => subtask1.position - subtask2.position);
 
         const oldSubtasks = [...subTasks];
 
@@ -111,24 +125,26 @@ export const SubtasksBoardPersonal: React.FC<SubtasksBoardPersonalProps> = ({ co
 
         const payload: createSubTaskRequest = {
             subtask: {
-                    project_id: projectId!,
-                    task_id: taskData.task_id!,
-                    title: title,
-                    created_by: memberId as string,
-                    poc_member_id: memberId as string,
-                    col: columnId,
-                    position: currSubTasks.length ? currSubTasks[currSubTasks.length-1].position + 65536 : 65536,
+                project_id: projectId!,
+                task_id: taskData.task_id!,
+                title: title,
+                created_by: memberId as string,
+                poc_member_id: memberId as string,
+                col: columnId,
+                position: currSubTasks.length
+                    ? currSubTasks[currSubTasks.length - 1].position + 65536
+                    : 65536,
             },
-		};
+        };
 
         setSubTasks([...subTasks, payload.subtask as SubTaskResponse]);
 
         return createSubTask(payload)
-          .catch(() => setSubTasks(oldSubtasks))
-          .finally(() => {
-              localStorage.removeItem('_taskid');
-              localStorage.removeItem('_projectid');
-          });
+            .catch(() => setSubTasks(oldSubtasks))
+            .finally(() => {
+                localStorage.removeItem('_taskid');
+                localStorage.removeItem('_projectid');
+            });
     };
 
     return (
@@ -143,7 +159,7 @@ export const SubtasksBoardPersonal: React.FC<SubtasksBoardPersonalProps> = ({ co
                             isScrollbar && css.board_wrapperScrollbar
                         )}
                     >
-                        <Head data={renderItems[0]?.data} project_id={projectId}/>
+                        <Head data={renderItems[0]?.data} project_id={projectId} />
                         <div ref={ref} className={`orange-scrollbar ${css.board_container}`}>
                             {renderItems.map((item, index) =>
                                 item.data.length > 0 ? (
@@ -151,7 +167,9 @@ export const SubtasksBoardPersonal: React.FC<SubtasksBoardPersonalProps> = ({ co
                                         <Board
                                             data={item.data}
                                             onChange={handleChange.bind(null, index)}
-                                            renderElement={(item) => <Subtask data={item} personal />}
+                                            renderElement={(item) => (
+                                                <Subtask data={item} personal />
+                                            )}
                                             renderCreator={(columnId) => (
                                                 <Creator
                                                     columnId={columnId}
@@ -171,7 +189,9 @@ export const SubtasksBoardPersonal: React.FC<SubtasksBoardPersonalProps> = ({ co
                 onClose={subtaskDetailState.close}
                 effect="side"
                 enableScrollOnActive
-                children={<ProjectsSubtasksDetails data={subtaskDetailState.payload!} access personal />}
+                children={
+                    <ProjectsSubtasksDetails data={subtaskDetailState.payload!} access personal />
+                }
             />
         </>
     );

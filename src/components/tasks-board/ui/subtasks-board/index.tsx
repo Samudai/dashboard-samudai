@@ -1,6 +1,12 @@
 import React, { useMemo } from 'react';
 import { DropResult } from 'react-beautiful-dnd';
-import { AccessEnums, ProjectColumn, SubTask, SubTaskResponse, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import {
+    AccessEnums,
+    ProjectColumn,
+    SubTask,
+    SubTaskResponse,
+    TaskResponse,
+} from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { useHorizontalScroll } from 'hooks/useHorizontalScroll';
 import { useScrollbar } from 'hooks/useScrollbar';
@@ -28,29 +34,30 @@ interface SubtasksBoardProps {
 }
 
 export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns, taskData }) => {
-    const {
-        subTasks, projectData, createSubTask, updateSubTask, setSubTasks, deleteSubTask
-    } = useSubTasks(taskData.task_id!);
+    const { subTasks, projectData, createSubTask, updateSubTask, setSubTasks, deleteSubTask } =
+        useSubTasks(taskData.task_id!);
     const { ref, isScrollbar } = useScrollbar<HTMLDivElement>();
     const { subtaskDetailState } = useSubtaskState();
     const { targetRef } = useHorizontalScroll<HTMLDivElement>({
-        ignoreElements: '[data-card]'
+        ignoreElements: '[data-card]',
     });
     const { daoid, projectId } = useParams();
     const memberId = getMemberId();
     const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
 
-    const adminAccess = useMemo(() => (
-        daoAccess?.includes(AccessEnums.AccessType.MANAGE_DAO) ||
-        daoAccess?.includes(AccessEnums.AccessType.MANAGE_PROJECT) ||
-        projectData?.project.poc_member_id === memberId || 
-        taskData.poc_member_id === memberId
-    ), [daoid, projectData, taskData]);
-    
+    const adminAccess = useMemo(
+        () =>
+            daoAccess?.includes(AccessEnums.AccessType.MANAGE_DAO) ||
+            daoAccess?.includes(AccessEnums.AccessType.MANAGE_PROJECT) ||
+            projectData?.project.poc_member_id === memberId ||
+            taskData.poc_member_id === memberId,
+        [daoid, projectData, taskData]
+    );
+
     const contributorAccess = taskData.assignee_member?.includes(memberId);
 
     const getRequiredFields = (subTasks: SubTask[]) => {
-        return subTasks.map(subtask => {
+        return subTasks.map((subtask) => {
             return {
                 ...subtask,
                 subtask_id: subtask.subtask_id,
@@ -58,11 +65,14 @@ export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns, taskData 
                 col: subtask.col,
                 position: subtask.position,
                 task_id: '',
-            }
-        })
-    }
+            };
+        });
+    };
 
-    const renderItems = useMemo(() => groupByStatus(columns, getRequiredFields(subTasks)), [columns, subTasks]);
+    const renderItems = useMemo(
+        () => groupByStatus(columns, getRequiredFields(subTasks)),
+        [columns, subTasks]
+    );
 
     const handleChange = (groupIndex: number, dropResult: DropResult) => {
         const { source, destination } = dropResult;
@@ -73,24 +83,24 @@ export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns, taskData 
 
         if (!(adminAccess || contributorAccess)) {
             return toast('Failure', 3000, `You don't have access for this action`, '')();
-        };
+        }
         const lastColumnId = [...columns].sort((a, b) => b.column_id - a.column_id)[0].column_id;
         if (
             (+destination.droppableId === lastColumnId || +source.droppableId === lastColumnId) &&
             !adminAccess
         ) {
-            return toast('Failure', 3000, `You don't have access for this action`, '')();;
+            return toast('Failure', 3000, `You don't have access for this action`, '')();
         }
 
         let sourceItem: SubTask | undefined;
         let destinationCol: SubTask[] = [];
 
         for (let i = 0; i < renderItems.length; i++) {
-            let { data } = renderItems[i];
+            const { data } = renderItems[i];
 
             if (i !== groupIndex) continue;
 
-            for (let col of data) {
+            for (const col of data) {
                 if (col.column.column_id.toString() === destination.droppableId) {
                     destinationCol = col.items;
                 }
@@ -102,8 +112,8 @@ export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns, taskData 
 
         if (!sourceItem || !destinationCol) return;
 
-        let prevItem = destinationCol[destination.index - 1];
-        let nextItem = destinationCol[destination.index];
+        const prevItem = destinationCol[destination.index - 1];
+        const nextItem = destinationCol[destination.index];
 
         let position = sourceItem.position;
 
@@ -126,8 +136,9 @@ export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns, taskData 
     };
 
     const handleCreateSubTask = (title: string, columnId: number) => {
-        const currSubTasks = subTasks.filter(subtask => subtask.col === columnId)
-                                .sort((subtask1, subtask2) => subtask1.position - subtask2.position);
+        const currSubTasks = subTasks
+            .filter((subtask) => subtask.col === columnId)
+            .sort((subtask1, subtask2) => subtask1.position - subtask2.position);
 
         const oldSubtasks = [...subTasks];
 
@@ -135,15 +146,17 @@ export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns, taskData 
 
         const payload: createSubTaskRequest = {
             subtask: {
-                    project_id: projectId!,
-                    task_id: taskData.task_id!,
-                    title: title,
-                    created_by: memberId as string,
-                    poc_member_id: memberId as string,
-                    col: columnId,
-                    position: currSubTasks.length ? currSubTasks[currSubTasks.length-1].position + 65536 : 65536,
+                project_id: projectId!,
+                task_id: taskData.task_id!,
+                title: title,
+                created_by: memberId as string,
+                poc_member_id: memberId as string,
+                col: columnId,
+                position: currSubTasks.length
+                    ? currSubTasks[currSubTasks.length - 1].position + 65536
+                    : 65536,
             },
-		};
+        };
 
         setSubTasks([...subTasks, payload.subtask as SubTaskResponse]);
 
@@ -152,7 +165,7 @@ export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns, taskData 
 
     return (
         <>
-            <Popup className={css.board} resizeTop dataParentId='subtask_board_bottom'>
+            <Popup className={css.board} resizeTop dataParentId="subtask_board_bottom">
                 <div className="container">
                     <div className={css.board_title}>Subtasks</div>
                     <div
@@ -171,18 +184,30 @@ export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns, taskData 
                                         <Board
                                             data={item.data}
                                             onChange={handleChange.bind(null, index)}
-                                            renderElement={(item) => <Subtask data={item} deleteSubTask={deleteSubTask} />}
-                                            renderCreator={adminAccess ? (columnId) => (
-                                                <Creator
-                                                    columnId={columnId}
-                                                    onSubmit={handleCreateSubTask}
-                                                    dataClickIds={{
-                                                        createButton: 'subtask_card_create_button',
-                                                        titleInput: 'subtask_card_create_input',
-                                                        submitButton: 'subtask_card_create_submit',
-                                                    }}
+                                            renderElement={(item) => (
+                                                <Subtask
+                                                    data={item}
+                                                    deleteSubTask={deleteSubTask}
                                                 />
-                                            ) : undefined}
+                                            )}
+                                            renderCreator={
+                                                adminAccess
+                                                    ? (columnId) => (
+                                                          <Creator
+                                                              columnId={columnId}
+                                                              onSubmit={handleCreateSubTask}
+                                                              dataClickIds={{
+                                                                  createButton:
+                                                                      'subtask_card_create_button',
+                                                                  titleInput:
+                                                                      'subtask_card_create_input',
+                                                                  submitButton:
+                                                                      'subtask_card_create_submit',
+                                                              }}
+                                                          />
+                                                      )
+                                                    : undefined
+                                            }
                                         />
                                     </div>
                                 ) : null
@@ -199,7 +224,9 @@ export const SubtasksBoard: React.FC<SubtasksBoardProps> = ({ columns, taskData 
                 children={
                     <ProjectsSubtasksDetails
                         data={subtaskDetailState.payload!}
-                        access={adminAccess || subtaskDetailState.payload?.poc_member_id === memberId}
+                        access={
+                            adminAccess || subtaskDetailState.payload?.poc_member_id === memberId
+                        }
                     />
                 }
             />

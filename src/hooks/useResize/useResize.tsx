@@ -2,31 +2,31 @@ import { useEffect, useRef, useState } from 'react';
 import { resizer } from './resizer';
 
 export interface ContentSizeType {
-  width: number;
-  height: number;
+    width: number;
+    height: number;
 }
 
 function useResize<E extends HTMLElement>() {
-  const elementRef = useRef<E>(null);
-  
-  const [contentSize, setContentSize] = useState<ContentSizeType>({
-    width: 0,
-    height: 0,
-  });
+    const elementRef = useRef<E>(null);
 
-  useEffect(() => {
-    const element = elementRef.current;
-    if (element) {
-      resizer.observe(element, (data) => {
-        setContentSize(data);
-      });
-      return () => {
-        resizer.unobserve(element);
-      };
-    }
-  }, [elementRef.current]);
+    const [contentSize, setContentSize] = useState<ContentSizeType>({
+        width: 0,
+        height: 0,
+    });
 
-  return { elementRef, contentSize };
+    useEffect(() => {
+        const element = elementRef.current;
+        if (element) {
+            resizer.observe(element, (data) => {
+                setContentSize(data);
+            });
+            return () => {
+                resizer.unobserve(element);
+            };
+        }
+    }, [elementRef.current]);
+
+    return { elementRef, contentSize };
 }
 
 export default useResize;

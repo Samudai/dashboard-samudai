@@ -1,11 +1,5 @@
 import { useEffect, useState, useMemo } from 'react';
-import { useParams } from 'react-router-dom';
-import {
-    DiscussionEnums,
-    DiscussionResponse,
-    MessageResponse,
-    NotificationsEnums,
-} from '@samudai_xyz/gateway-consumer-types';
+import { DiscussionEnums, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import {
     useAddParticipantMutation,
     useRemoveParticipantMutation,
@@ -28,11 +22,10 @@ import {
     updateBookmarkCount,
     updateBookmarkedDiscussions,
     updateComments,
-    updateDiscussions
+    updateDiscussions,
 } from 'store/features/discussion/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { selectActiveDao } from 'store/features/common/slice';
-import { creatDiscussionRequest } from 'store/services/Discussion/model';
 
 interface IMember {
     member_id: string;
@@ -75,7 +68,7 @@ export const useFetchDiscussion = (postId?: string, noFetch?: boolean) => {
             })
             .finally(() => {
                 setLoading(false);
-            })
+            });
     };
 
     const handleOptIn = async () => {
@@ -95,7 +88,7 @@ export const useFetchDiscussion = (postId?: string, noFetch?: boolean) => {
                 by: NotificationsEnums.NotificationCreatedby.MEMBER,
                 metadata: {
                     id: postId!,
-                    redirect_link: `/${activeDao}/forum/${postId}`
+                    redirect_link: `/${activeDao}/forum/${postId}`,
                 },
                 type: NotificationsEnums.SocketEventsToServiceForum.MEMBER_JOINED,
             });
@@ -123,7 +116,7 @@ export const useFetchDiscussion = (postId?: string, noFetch?: boolean) => {
                 by: NotificationsEnums.NotificationCreatedby.MEMBER,
                 metadata: {
                     id: postId!,
-                    redirect_link: `/${activeDao}/forum/${postId}`
+                    redirect_link: `/${activeDao}/forum/${postId}`,
                 },
                 type: NotificationsEnums.SocketEventsToServiceForum.MEMBER_LEFT,
             });
@@ -160,7 +153,7 @@ export const useFetchDiscussion = (postId?: string, noFetch?: boolean) => {
                 by: NotificationsEnums.NotificationCreatedby.MEMBER,
                 metadata: {
                     id: postId!,
-                    redirect_link: `/${activeDao}/forum`
+                    redirect_link: `/${activeDao}/forum`,
                 },
                 type: NotificationsEnums.SocketEventsToServiceForum.DISCUSSION_CLOSED,
             });
@@ -173,14 +166,14 @@ export const useFetchDiscussion = (postId?: string, noFetch?: boolean) => {
         if (pinned && pinnedCount >= 4) {
             toast('Failure', 5000, 'Cannot bookmark more than 4 forums', '')();
             return;
-        };
+        }
         try {
             await bookmarkForum({
                 discussion: {
                     discussion_id: postId!,
                     pinned,
                     updated_by: getMemberId(),
-                }
+                },
             }).unwrap();
             if (pinned) {
                 toast('Success', 5000, 'Bookmarked successfully', '')();
@@ -189,7 +182,9 @@ export const useFetchDiscussion = (postId?: string, noFetch?: boolean) => {
             }
             const updatedCount = pinned ? pinnedCount + 1 : pinnedCount - 1;
             dispatch(updateBookmarkCount(updatedCount));
-            const newPinnedDiscussion = pinned ? [...pinnedDiscussions, postId!] : pinnedDiscussions.filter(item => item !== postId!);
+            const newPinnedDiscussion = pinned
+                ? [...pinnedDiscussions, postId!]
+                : pinnedDiscussions.filter((item) => item !== postId!);
             dispatch(updateBookmarkedDiscussions([...newPinnedDiscussion]));
             callback?.();
         } catch (error: any) {
@@ -203,7 +198,7 @@ export const useFetchDiscussion = (postId?: string, noFetch?: boolean) => {
                 participants: {
                     discussion_id: postId!,
                     participants: members,
-                }
+                },
             }).unwrap();
             toast('Success', 5000, 'Participants added successfully', '')();
             sendNotification({
@@ -213,7 +208,7 @@ export const useFetchDiscussion = (postId?: string, noFetch?: boolean) => {
                 by: NotificationsEnums.NotificationCreatedby.MEMBER,
                 metadata: {
                     id: postId!,
-                    redirect_link: `/${activeDao}/forum/${postId}`
+                    redirect_link: `/${activeDao}/forum/${postId}`,
                 },
                 type: NotificationsEnums.SocketEventsToServiceForum.ADDED_TO_DISCUSSION,
             });
@@ -223,7 +218,9 @@ export const useFetchDiscussion = (postId?: string, noFetch?: boolean) => {
     };
 
     const handlePrivateForum = async (isPrivate: boolean) => {
-        const visibility = isPrivate ? DiscussionEnums.Visibility.PRIVATE : DiscussionEnums.Visibility.PUBLIC;
+        const visibility = isPrivate
+            ? DiscussionEnums.Visibility.PRIVATE
+            : DiscussionEnums.Visibility.PUBLIC;
         const payload = {
             discussion: {
                 dao_id: discussion.dao_id,
@@ -238,19 +235,21 @@ export const useFetchDiscussion = (postId?: string, noFetch?: boolean) => {
                 visibility: visibility,
             },
             participants: discussion.participants?.map((m) => m.member_id!),
-        }
+        };
 
-        const oldDiscussions = {...discussionItems};
+        const oldDiscussions = { ...discussionItems };
 
-        dispatch(updateDiscussions(
-            discussionItems.map(item => {
-                if (item.discussion_id === postId) {
-                    return {...item, visibility: visibility}
-                } else {
-                    return item;
-                }
-            })
-        ))
+        dispatch(
+            updateDiscussions(
+                discussionItems.map((item) => {
+                    if (item.discussion_id === postId) {
+                        return { ...item, visibility: visibility };
+                    } else {
+                        return item;
+                    }
+                })
+            )
+        );
 
         await updateDiscussion(payload)
             .then(() => {
@@ -258,9 +257,9 @@ export const useFetchDiscussion = (postId?: string, noFetch?: boolean) => {
             })
             .catch(() => {
                 toast('Success', 5000, `Failed to update Forum`, '')();
-                dispatch(updateDiscussions(oldDiscussions))
-            })
-    }
+                dispatch(updateDiscussions(oldDiscussions));
+            });
+    };
 
     useEffect(() => {
         if (!noFetch) {

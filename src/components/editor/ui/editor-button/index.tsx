@@ -27,11 +27,7 @@ export const EditorButton: React.FC<EditorButtonProps> = ({
     const editor = useSlate();
 
     const isActive = isElement
-        ? isBlockActive(
-              editor,
-              format,
-              alignTypes.includes(format) ? 'align' : 'type'
-          )
+        ? isBlockActive(editor, format, alignTypes.includes(format) ? 'align' : 'type')
         : isActiveMark(editor, format);
 
     const onMouseDown = (ev: React.MouseEvent<HTMLButtonElement>) => {

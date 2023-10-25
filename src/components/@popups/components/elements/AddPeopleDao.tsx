@@ -1,22 +1,17 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import Select from 'react-select';
-import data from '../../EventCreate/data';
 import { addPeopleStyles } from '../utils/addPeopleStyles';
 import { IMember } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
-import { members } from 'root/members';
-import { mockup_users } from 'root/mockup/users';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useLazySearchMemberByDaoQuery } from 'store/services/Search/Search';
 import useDelayedSearch from 'hooks/useDelayedSearch';
 import { useTypedSelector } from 'hooks/useStore';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import Button from 'ui/@buttons/Button/Button';
-import Input from 'ui/@form/Input/Input';
 import Highlighter from 'ui/Highlighter/Highlighter';
 import Members from 'ui/Members/Members';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import { IUser } from 'utils/types/User';
 import styles from '../styles/AddPeople.module.scss';
 
 // interface IMember {
@@ -55,7 +50,7 @@ const AddPeopleSearch: React.FC<AddPeopleProps> = ({
     const [searchDaoMember] = useLazySearchMemberByDaoQuery();
 
     const searchDelay = useDelayedSearch(async (value: string) => {
-        let search = value.toLowerCase().trim();
+        const search = value.toLowerCase().trim();
         if (search !== '') {
             const res = await searchDaoMember({ daoId: activeDAO, value: search }).unwrap();
             setList(res?.data || ([] as IMember[]));
@@ -91,10 +86,7 @@ const AddPeopleSearch: React.FC<AddPeopleProps> = ({
     };
 
     return (
-        <div
-            className={clsx(styles.root, className)}
-            style={{ marginRight: !!right ? '15px' : '' }}
-        >
+        <div className={clsx(styles.root, className)} style={{ marginRight: right ? '15px' : '' }}>
             <PopupSubtitle text={title} className={styles.subtitle} />
             <div className={styles.body} data-role="ap-body">
                 {users.length > 0 && <Members users={users} className={styles.members} max={3} />}

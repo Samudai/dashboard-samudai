@@ -1,7 +1,6 @@
-import { Key, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { MembersEnums } from '@samudai_xyz/gateway-consumer-types';
-import clsx from 'clsx';
 import { setMemberData } from 'store/features/common/slice';
 import {
     useGetMemberByIdMutation,
@@ -10,13 +9,11 @@ import {
 } from 'store/services/userProfile/userProfile';
 import { useTypedDispatch } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
-import Select from 'ui/@form/Select/Select';
 import BookIcon from 'ui/SVG/BookIcon';
 import RoundedDollarIcon from 'ui/SVG/RoundedDollarIcon';
 import UserInfo from 'ui/UserInfo/ConnectionUserInfo';
 import UserSkill from 'ui/UserSkill/UserSkill';
 import { toast } from 'utils/toast';
-import { IConnection } from 'utils/types/Connections';
 import { getMemberId } from 'utils/utils';
 import styles1 from 'styles/pages/connections.module.scss';
 import styles from './connection-item.module.scss';
@@ -174,14 +171,16 @@ const ConnectionItem: React.FC<DiscoverySelectProps> = ({
                         {
                             <li className={styles.infoItem}>
                                 <ul className={styles.infoSkills}>
-                                    {data?.skills?.slice(0, 2).map((skill: any) => (
-                                        <UserSkill
-                                            className={styles.infoSkillsItem}
-                                            skill={skill}
-                                            key={skill}
-                                            hideCross
-                                        />
-                                    ))}
+                                    {data?.skills
+                                        ?.slice(0, 2)
+                                        .map((skill: any) => (
+                                            <UserSkill
+                                                className={styles.infoSkillsItem}
+                                                skill={skill}
+                                                key={skill}
+                                                hideCross
+                                            />
+                                        ))}
                                 </ul>
                             </li>
                         }

@@ -1,4 +1,3 @@
-import React from 'react';
 import { useProfile } from 'components/@pages/new-profile/providers';
 import { DaosSkeleton } from '../../profile-skeleton';
 import css from './profile-prev-daos.module.scss';
@@ -10,7 +9,7 @@ export const ProfilePrevDaos = () => {
 
     const dao_worked_with = userData?.member.dao_worked_with || [];
 
-    if(loading) {
+    if (loading) {
         return <DaosSkeleton />;
     }
 
@@ -18,9 +17,7 @@ export const ProfilePrevDaos = () => {
         return (
             <div className={css.skel_root}>
                 <h3 className={css.title}>
-                    <span className={css.title_text}>
-                            DAOs previously worked with
-                    </span>
+                    <span className={css.title_text}>DAOs previously worked with</span>
                     <button className={css.title_btn}>
                         <Sprite url="/img/sprite.svg#arrow-send" />
                     </button>
@@ -28,10 +25,7 @@ export const ProfilePrevDaos = () => {
 
                 <div className={css.skel_content}>
                     <div className={css.skel_container}>
-                        <p className={css.skel_text}>
-                            Hasn't worked with any DAO
-                            currently.
-                        </p>
+                        <p className={css.skel_text}>Hasn't worked with any DAO currently.</p>
                     </div>
                 </div>
             </div>
@@ -41,9 +35,7 @@ export const ProfilePrevDaos = () => {
     return (
         <div className={css.root}>
             <h3 className={css.title}>
-                <span className={css.title_text}>
-                        DAOs previously worked with
-                </span>
+                <span className={css.title_text}>DAOs previously worked with</span>
                 <button className={css.title_btn}>
                     <Sprite url="/img/sprite.svg#arrow-send" />
                 </button>
@@ -58,4 +50,4 @@ export const ProfilePrevDaos = () => {
             </ul>
         </div>
     );
-}
+};

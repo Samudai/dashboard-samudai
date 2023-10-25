@@ -1,8 +1,6 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import Confetti from 'react-confetti';
 import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
-import { NFTClaim } from '@samudai_xyz/web3-sdk';
-import { ethers } from 'ethers';
 import {
     changeContributorProgress,
     selectContributorProgress,
@@ -118,7 +116,9 @@ export const ClaimNFTModal: React.FC<ClaimNFTModalProps> = ({ onClose }) => {
                 Claim NFT
             </button>
 
-            <span className={css.screen_message}>We disperse NFTs weekly to all our users. We are working on it to make it faster</span>
+            <span className={css.screen_message}>
+                We disperse NFTs weekly to all our users. We are working on it to make it faster
+            </span>
         </Popup>
     );
 };

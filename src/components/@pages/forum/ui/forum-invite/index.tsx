@@ -32,18 +32,29 @@ export const ForumInvite: React.FC<ForumInviteProps> = ({
     const [searchDaoMember] = useLazySearchMemberByDaoQuery();
     const activeDAO = useTypedSelector(selectActiveDao);
     const [searchValue, setSearchValue] = useState('');
-    const [list, setList] = useState<IMember[]>([]); 
+    const [list, setList] = useState<IMember[]>([]);
     const { ref, isScrollbar } = useScrollbar<HTMLUListElement>();
 
     const searchDelay = useDelayedSearch(async (input: string) => {
-        let value = input.toLowerCase().trim();
+        const value = input.toLowerCase().trim();
         if (disabled) {
-            const currMembers = members.filter(item => item.name?.toLowerCase()?.includes(value) || item.username?.toLowerCase()?.includes(value))
+            const currMembers = members.filter(
+                (item) =>
+                    item.name?.toLowerCase()?.includes(value) ||
+                    item.username?.toLowerCase()?.includes(value)
+            );
             setList([...currMembers]);
         } else {
             const res = await searchDaoMember({ daoId: activeDAO, value }).unwrap();
-            const otherMembers = res?.data?.filter(item => !members.map(m => m.member_id).includes(item.member_id)) || [];
-            const currMembers = members.filter(item => item.name?.toLowerCase()?.includes(value) || item.username?.toLowerCase()?.includes(value))
+            const otherMembers =
+                res?.data?.filter(
+                    (item) => !members.map((m) => m.member_id).includes(item.member_id)
+                ) || [];
+            const currMembers = members.filter(
+                (item) =>
+                    item.name?.toLowerCase()?.includes(value) ||
+                    item.username?.toLowerCase()?.includes(value)
+            );
             setList([...currMembers, ...otherMembers]);
         }
     }, 250);

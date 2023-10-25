@@ -42,7 +42,13 @@ export const ProfileProvider = ({ children }: { children: React.ReactNode }) => 
 };
 
 export const withProfile = (component: React.ReactNode) => () => {
-    return <ProfileProvider>{component}</ProfileProvider>;
+    const WrappedComponent = () => {
+        return <ProfileProvider>{component}</ProfileProvider>;
+    };
+
+    WrappedComponent.displayName = `new-profile`;
+
+    return WrappedComponent();
 };
 
 export const useProfile = () => {

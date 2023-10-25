@@ -8,7 +8,6 @@ import { useLazyUpdateViewQuery } from 'store/services/Discussion/discussion';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
 import {
-    ForumCommentsPanel,
     ForumInvite,
     ForumPost,
     ForumPostCard,
@@ -28,7 +27,8 @@ import { getMemberId } from 'utils/utils';
 
 const Buzzing: React.FC = () => {
     const { daoid, discussionId } = useParams<{ daoid: string; discussionId: string }>();
-    const { loading, fetchComments, addParticipants, handlePrivateForum } = useFetchDiscussion(discussionId);
+    const { loading, fetchComments, addParticipants, handlePrivateForum } =
+        useFetchDiscussion(discussionId);
     const { loaded, fetchDiscussions } = useForum();
     const [participants, setParticipants] = useState<IMember[]>([]);
     const inviteModal = usePopup();
@@ -50,10 +50,12 @@ const Buzzing: React.FC = () => {
         return discussionItems.filter((item) => item.discussion_id !== discussionId);
     }, [discussionItems]);
 
-    const access = useMemo(() => (
-        daoAccess?.includes(AccessEnums.AccessType.MANAGE_DAO) ||
-        discussion?.created_by?.member_id === getMemberId()
-    ), [daoAccess, discussion])
+    const access = useMemo(
+        () =>
+            daoAccess?.includes(AccessEnums.AccessType.MANAGE_DAO) ||
+            discussion?.created_by?.member_id === getMemberId(),
+        [daoAccess, discussion]
+    );
 
     useEffect(() => {
         if (discussion?.participants) setParticipants(discussion?.participants);
@@ -64,11 +66,11 @@ const Buzzing: React.FC = () => {
         // updateView(discussionId!);
     }, [discussionId]);
 
-     useEffect(() => {
+    useEffect(() => {
         if (!discussionItems.length) {
             fetchDiscussions();
             updateView(discussionId!);
-        };
+        }
     }, [discussionItems]);
 
     console.log(messages);
@@ -89,7 +91,7 @@ const Buzzing: React.FC = () => {
                     >
                         <div className={css.post_head}>
                             <Head.Title title={discussion.topic} />
-                            {(
+                            {
                                 <Button
                                     className={css.post_head_addBtn}
                                     onClick={inviteModal.open}
@@ -98,7 +100,7 @@ const Buzzing: React.FC = () => {
                                     <UserAddIcon />
                                     <span>Forum Members</span>
                                 </Button>
-                            )}
+                            }
                         </div>
                     </Head>
 
@@ -122,7 +124,9 @@ const Buzzing: React.FC = () => {
                                     comments={messages.length}
                                     lastUpdatedBy={messages[messages.length - 1]?.sender}
                                     lastUpdated={discussion.updated_at}
-                                    isPrivate={discussion.visibility === DiscussionEnums.Visibility.PRIVATE}
+                                    isPrivate={
+                                        discussion.visibility === DiscussionEnums.Visibility.PRIVATE
+                                    }
                                     access={access}
                                     onChange={handlePrivateForum}
                                 />

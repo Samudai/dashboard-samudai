@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { AccessEnums, FormEnums } from '@samudai_xyz/gateway-consumer-types';
-import { selectAccess, selectAccessList, selectActiveDao } from 'store/features/common/slice';
+import { selectAccessList, selectActiveDao } from 'store/features/common/slice';
 import {
     useLazyGetFormQuery,
     useLazyResponsesByDaoIDQuery,
-    useLazyResponsesByFormIDQuery,
 } from 'store/services/Dashboard/dashboard';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
@@ -37,8 +36,9 @@ export const DealPipeline: React.FC<DealPipelineProps> = (props) => {
     const [formId, setFormId] = useState<string>('');
     const [type, setType] = useState<FormEnums.FormType>();
     const [responseId, setResponseId] = useState<string>('');
-    const access =
-        useTypedSelector(selectAccessList)?.[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
+    const access = useTypedSelector(selectAccessList)?.[daoid!]?.includes(
+        AccessEnums.AccessType.MANAGE_DAO
+    );
     const editFormClick = async () => {
         try {
             const res = await getForm(activeDao, true);
@@ -60,9 +60,9 @@ export const DealPipeline: React.FC<DealPipelineProps> = (props) => {
                     selected: false,
                 })),
             }));
-            setFormId(res?.data?.data?.form?.form_id! || '');
+            setFormId(res?.data?.data?.form?.form_id || '');
             setData(modifiedData as GetFormDataItemType[]);
-            setType(res?.data?.data?.form?.type!);
+            setType(res?.data?.data?.form?.type);
         } catch (err: any) {
             toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
         }
@@ -117,13 +117,13 @@ export const DealPipeline: React.FC<DealPipelineProps> = (props) => {
                         <Button
                             color="orange"
                             className={styles.applyBtn}
-                            onClick={!!formId ? updateFormPopup.open : createFormPopup.open}
+                            onClick={formId ? updateFormPopup.open : createFormPopup.open}
                             data-analytics-click="deal_pipeline_create_button"
                         >
                             <div className={styles.markIcon}>
                                 <MarkIcon />
                             </div>
-                            <span>{!!formId ? 'Edit' : 'Create'} Form</span>
+                            <span>{formId ? 'Edit' : 'Create'} Form</span>
                         </Button>
                     )}
                 </div>

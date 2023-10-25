@@ -1,7 +1,6 @@
 import clsx from 'clsx';
 import Sprite from 'components/sprite';
-import { useClickOutside } from 'hooks/useClickOutside';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import css from './settings-item.module.scss';
 
 interface SettingsItemProps {
@@ -10,11 +9,7 @@ interface SettingsItemProps {
     children: React.ReactNode;
 }
 
-export const SettingsItem: React.FC<SettingsItemProps> = ({
-    children,
-    description,
-    title,
-}) => {
+export const SettingsItem: React.FC<SettingsItemProps> = ({ children, description, title }) => {
     const [active, setActive] = useState(false);
     // const clickRef = useClickOutside<HTMLDivElement>(() => setActive(false));
     const contentRef = useRef<HTMLDivElement>(null);
@@ -27,8 +22,8 @@ export const SettingsItem: React.FC<SettingsItemProps> = ({
     // });
 
     return (
-        <div 
-            className={clsx(css.root, active && css.rootActive)} 
+        <div
+            className={clsx(css.root, active && css.rootActive)}
             // ref={clickRef}
         >
             <div className={css.btn} onClick={() => setActive(!active)}>
@@ -36,21 +31,13 @@ export const SettingsItem: React.FC<SettingsItemProps> = ({
                     <h3 className={css.title}>{title}</h3>
                     <p className={css.description}>{description}</p>
                 </div>
-                <Sprite 
-                    className={css.arrow} 
-                    url="/img/sprite.svg#arrow-down" 
-                />
+                <Sprite className={css.arrow} url="/img/sprite.svg#arrow-down" />
             </div>
             {active && (
-                <div 
-                    className={css.content} 
-                    ref={contentRef}
-                >
-                    <div className={css.content_inner}>
-                        {children}
-                    </div>
+                <div className={css.content} ref={contentRef}>
+                    <div className={css.content_inner}>{children}</div>
                 </div>
             )}
         </div>
     );
-}
+};

@@ -13,7 +13,7 @@ export const useMembers = (daoId?: string) => {
     const [list, setList] = useState<IMember[]>([]);
 
     const searchDelay = useDelayedSearch(async (input: string) => {
-        let value = input.toLowerCase().trim();
+        const value = input.toLowerCase().trim();
         const res = await searchDaoMember({ daoId: daoId || activeDAO, value }).unwrap();
         setList(res?.data || []);
         // if (value !== '') {
@@ -31,12 +31,12 @@ export const useMembers = (daoId?: string) => {
 
     useEffect(() => {
         searchDelay('');
-    }, [])
-    
+    }, []);
+
     const clearData = () => {
         setList([]);
         clearInputValue();
-    }
+    };
 
     return {
         list,
@@ -44,6 +44,6 @@ export const useMembers = (daoId?: string) => {
         setInputValue,
         inputValue,
         handleChange,
-        clearData
+        clearData,
     };
 };

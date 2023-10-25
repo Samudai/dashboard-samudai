@@ -1,6 +1,6 @@
 export enum OnboardingWidgets {
-  CHART = "Chart",
-  ABOUT = "About",
-  CALENDAR = "Calendar",
-  REVIEWS = "Reviews"
+    CHART = 'Chart',
+    ABOUT = 'About',
+    CALENDAR = 'Calendar',
+    REVIEWS = 'Reviews',
 }

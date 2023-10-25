@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 
 export const ProfilesItem: React.FC<any> = ({ member_id, profile_picture, name, rating }) => {
     return (

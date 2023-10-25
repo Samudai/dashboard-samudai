@@ -23,7 +23,6 @@ import SelectRole from 'components/@pages/settings/SelectRole1';
 import Loader from 'components/Loader/Loader';
 import Button from 'ui/@buttons/Button/Button';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
-import { RequestType } from 'utils/activity/sendActivityUpdate';
 import { updateActivity } from 'utils/activity/updateActivity';
 import sendNotification from 'utils/notification/sendNotification';
 import { getMemberId } from 'utils/utils';
@@ -75,9 +74,7 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
     const parsedData = JSON.parse(localData || '{}');
     const { member_id } = parsedData;
 
-    const disabled =
-        formData.project.roles.length === 0 ||
-        formData.view.roles.length === 0;
+    const disabled = formData.project.roles.length === 0 || formData.view.roles.length === 0;
 
     const handleSave = () => {
         const payload = {
@@ -164,7 +161,7 @@ const ProjectSettingsManagment: React.FC<ManagmentProps> = ({ project }) => {
             try {
                 const roles = await getRoles(daoid!);
                 setRoles(roles?.data?.data?.roles || []);
-                const access = await getAccess(project?.project_id!);
+                const access = await getAccess(project.project_id!);
                 setLoad(true);
                 setFormData((prev: any) => ({
                     ...prev,

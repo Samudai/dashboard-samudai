@@ -8,7 +8,11 @@ import { ActivityEnums, NotificationsEnums } from '@samudai_xyz/gateway-consumer
 import { selectTrialDashboard } from 'store/features/Onboarding/slice';
 import { useAddDiscoveryViewMutation } from 'store/services/Discovery/Discovery';
 import { DiscoveryViewRequest } from 'store/services/Discovery/model';
-import { useCreateConnectionMutation, useLazyGetConnectionsBySenderIdQuery, useUpdateContributorProgressMutation } from 'store/services/userProfile/userProfile';
+import {
+    useCreateConnectionMutation,
+    useLazyGetConnectionsBySenderIdQuery,
+    useUpdateContributorProgressMutation,
+} from 'store/services/userProfile/userProfile';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
@@ -21,7 +25,6 @@ import sendNotification from 'utils/notification/sendNotification';
 import { toast } from 'utils/toast';
 import { ensureHttpsProtocol, getMemberId } from 'utils/utils';
 import css from './discovery-card.module.scss';
-import Sprite from 'components/sprite';
 import { changeContributorProgress, selectContributorProgress } from 'store/features/common/slice';
 
 const enum DaoStatus {
@@ -133,25 +136,37 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                 message,
             };
             const res = await createConnection({ connection: payload });
-            if (!!memberId && memberType === 'contributor' && !contributorProgress.connect_with_contributors) {
+            if (
+                !!memberId &&
+                memberType === 'contributor' &&
+                !contributorProgress.connect_with_contributors
+            ) {
                 getConnectionsBySenderId(memberId)
                     .unwrap()
-                    .then(res => {
+                    .then((res) => {
                         if (res.data?.connections && res.data?.connections.length >= 2) {
-                            updateContributorProgress({ memberId: getMemberId(), itemId: ActivityEnums.ContributorItems.CONNECT_WITH_CONTRIBUTORS })
+                            updateContributorProgress({
+                                memberId: getMemberId(),
+                                itemId: ActivityEnums.ContributorItems.CONNECT_WITH_CONTRIBUTORS,
+                            })
                                 .unwrap()
                                 .then(() => {
-                                    dispatch(changeContributorProgress({
-                                        contributorProgress: { ...contributorProgress, connect_with_contributors: true }
-                                    }))
+                                    dispatch(
+                                        changeContributorProgress({
+                                            contributorProgress: {
+                                                ...contributorProgress,
+                                                connect_with_contributors: true,
+                                            },
+                                        })
+                                    );
                                     mixpanel.track('contributor_connect_with_contributors', {
                                         member_id: getMemberId(),
                                         timestamp: new Date().toUTCString(),
                                     });
                                 })
-                                .catch((err) => console.log(err))
+                                .catch((err) => console.log(err));
                         }
-                    })
+                    });
             }
             sendNotification({
                 to: [id!],
@@ -318,13 +333,22 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                     {isMember && memberId !== id && !connect && (
                         <div
                             onClick={(e) => {
-                                if (type === 'dao' && isMember === DaoStatus.NOT_JOINED && !joinDaoLink)
+                                if (
+                                    type === 'dao' &&
+                                    isMember === DaoStatus.NOT_JOINED &&
+                                    !joinDaoLink
+                                )
                                     e.stopPropagation();
-                                return toast('Attention', 3000, 'DAO is currently not looking for new participants', '')();
+                                return toast(
+                                    'Attention',
+                                    3000,
+                                    'DAO is currently not looking for new participants',
+                                    ''
+                                )();
                             }}
                             style={
                                 (isMember === DaoStatus.NOT_JOINED && !!joinDaoLink) ||
-                                    isMember === ContributorStatus.NOT_CONNECTED
+                                isMember === ContributorStatus.NOT_CONNECTED
                                     ? {}
                                     : { cursor: 'default' }
                             }
@@ -334,30 +358,36 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                                 color={buttonColor}
                                 style={
                                     (isMember === DaoStatus.NOT_JOINED && !!joinDaoLink) ||
-                                        isMember === ContributorStatus.NOT_CONNECTED
+                                    isMember === ContributorStatus.NOT_CONNECTED
                                         ? {}
                                         : { cursor: 'default' }
                                 }
                                 onClick={(e) => {
-                                    e.stopPropagation()
+                                    e.stopPropagation();
                                     if (trialDashboard) {
-                                        discordModal.open()
-                                    }
-                                    else if (type === 'contributor' && isMember === ContributorStatus.NOT_CONNECTED) {
-                                        connectionModal.open()
-                                    }
-
-                                    else if (type === 'dao' && isMember === DaoStatus.NOT_JOINED) {
+                                        discordModal.open();
+                                    } else if (
+                                        type === 'contributor' &&
+                                        isMember === ContributorStatus.NOT_CONNECTED
+                                    ) {
+                                        connectionModal.open();
+                                    } else if (
+                                        type === 'dao' &&
+                                        isMember === DaoStatus.NOT_JOINED
+                                    ) {
                                         mixpanel.track('join_dao_clicked', {
                                             dao_id: id,
                                             member_id: getMemberId(),
                                             timestamp: new Date().toUTCString(),
                                         });
                                         window.open(ensureHttpsProtocol(joinDaoLink!), '_blank');
-
                                     }
                                 }}
-                                disabled={type === 'dao' && !joinDaoLink && isMember === DaoStatus.NOT_JOINED}
+                                disabled={
+                                    type === 'dao' &&
+                                    !joinDaoLink &&
+                                    isMember === DaoStatus.NOT_JOINED
+                                }
                                 data-analytics-click={buttonName + '_button'}
                             >
                                 <span>{buttonName}</span>

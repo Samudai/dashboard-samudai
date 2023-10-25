@@ -8,30 +8,25 @@ import { useTypedSelector } from 'hooks/useStore';
 import { selectNewNotification } from 'store/features/notifications/slice';
 
 interface HeaderNotificationsProps {
-    activeDao: string
+    activeDao: string;
 }
 
-export const HeaderNotifications: React.FC<HeaderNotificationsProps> = ({
-    activeDao
-}) => {
+export const HeaderNotifications: React.FC<HeaderNotificationsProps> = ({ activeDao }) => {
     const [active, setActive] = useState(false);
     const ref = useClickOutside<HTMLDivElement>(() => setActive(false));
     const newNotificationStatus = useTypedSelector(selectNewNotification);
 
     return (
-        <div 
-            className={css.ntf}
-            ref={ref}
-        >
-            <button 
-                // to={`/${activeDao}/notifications`} 
+        <div className={css.ntf} ref={ref}>
+            <button
+                // to={`/${activeDao}/notifications`}
                 className={clsx(css.ntf_btn, newNotificationStatus && css.ntf_btn_active)}
                 onClick={setActive.bind(null, !active)}
             >
                 <NotificationIcon />
             </button>
             {active && (
-                <NotificationsModal 
+                <NotificationsModal
                     openLink={`/${activeDao}/notifications`}
                     onClose={setActive.bind(null, false)}
                 />

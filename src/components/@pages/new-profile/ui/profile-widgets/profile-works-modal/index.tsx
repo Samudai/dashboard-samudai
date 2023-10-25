@@ -33,7 +33,7 @@ export const ProfileWorksModal: React.FC<ProfileWorksModalProps> = ({
     };
 
     const validate = (text: string) => {
-        let reg = /^[A-Za-z- ]+$/; // valid alphabet with space
+        const reg = /^[A-Za-z- ]+$/; // valid alphabet with space
         return reg.test(text);
     };
 
@@ -61,12 +61,7 @@ export const ProfileWorksModal: React.FC<ProfileWorksModalProps> = ({
             {/* {works.length === 0 ? (
                 <p className={css.empty}>Simply Search and add what you’re open to work for.</p>
             ) : ( */}
-                <SetupSkillsSelected 
-                    isOpenWork 
-                    skills={works}
-                    onRemoveSkill={onRemoveTags} 
-                    hideCross
-                />
+            <SetupSkillsSelected isOpenWork skills={works} onRemoveSkill={onRemoveTags} hideCross />
             {/* )} */}
 
             <PopupSubtitle text="Add new roles" className={css.subtitle} />

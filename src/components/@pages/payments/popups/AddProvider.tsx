@@ -4,7 +4,6 @@ import {
     GnosisChainValues,
     IChainList,
     IProviderList,
-    ParcelChainValues,
     providerValues,
 } from '../utils/providerConstants';
 import { paymentsSelectStyles } from '../utils/selectStyles';
@@ -15,7 +14,6 @@ import { useGetParcelSafesMutation } from 'store/services/payments/payments';
 import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
-import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
@@ -41,7 +39,9 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
     const [provider, setProvider] = useState<IProviderList>(providerValues[0]);
     const [chain, setChain] = useState<IChainList>(GnosisChainValues[0]);
     const [complete, setComplete] = useState<boolean>(false);
-    const [addressValue, setAddressValue] = useState<{ label: string; value: string } | undefined>(undefined);
+    const [addressValue, setAddressValue] = useState<{ label: string; value: string } | undefined>(
+        undefined
+    );
     const [name, setName, nameValue] = useInput('');
     const [chainId, setChainId] = useState<number | null>(null);
     const [safes, setSafes] = useState<{ label: string; value: string }[]>([]);
@@ -58,7 +58,7 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
         setAddressValue(undefined);
         setSafes([]);
         const funGnosis = async () => {
-            let chainId: number = await providerEth!
+            const chainId: number = await providerEth!
                 .getNetwork()
                 .then((network) => network.chainId);
             setChainId(chainId);

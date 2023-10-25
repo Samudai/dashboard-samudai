@@ -5,7 +5,7 @@ import MeetingCalendarSkeleton from './elements/MeetingCalendarSkeleton';
 import { getCurrentProjects, getCurrentWeeks, titleDays } from './utils/utils';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
-import { selectEventPopUp, setEventPopUp } from 'store/features/common/slice';
+import { selectEventPopUp } from 'store/features/common/slice';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
@@ -63,7 +63,7 @@ const MeetingCalendar: React.FC<MeetingCalendarProps> = ({
 
         if (bodyEl && titleEl) {
             titleEl.style.display = 'none';
-            let yPos = getYPosition();
+            const yPos = getYPosition();
             titleEl.style.display = '';
             bodyRef.current.scrollTop = yPos;
         }

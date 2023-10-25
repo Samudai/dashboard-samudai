@@ -1,6 +1,9 @@
 import { ActivityEnums, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { selectActiveDao } from 'store/features/common/slice';
-import { useCreateDiscussionMutation, useUpdateDiscussionMutation } from 'store/services/Discussion/discussion';
+import {
+    useCreateDiscussionMutation,
+    useUpdateDiscussionMutation,
+} from 'store/services/Discussion/discussion';
 import store from 'store/store';
 import { useTypedSelector } from 'hooks/useStore';
 import { updateActivity } from 'utils/activity/updateActivity';
@@ -39,32 +42,34 @@ export const useDiscussionCreate = (callback?: () => void, postId?: string) => {
         JSON.parse(localData!) && JSON.parse(localStorage.getItem('signUp')!).member_id;
 
     const getResponse = (edit: boolean, data: creatDiscussionRequest) => {
-        return edit ? updateDiscussion(data) : createDiscussion(data)
-    }
+        return edit ? updateDiscussion(data) : createDiscussion(data);
+    };
 
     const handleCreate = async (formData: Inputs, edit: boolean) => {
-        const data = edit ? {
-            dao_id: activeDao,
-            discussion_id: postId!,
-            topic: formData.title.trim(),
-            description: formData.description.trim(),
-            description_raw: formData.description_raw,
-            updated_by: member_id,
-            category: formData.category!,
-            closed: formData.closed!,
-            tags: formData.tags,
-            visibility: formData.visibility,
-        } : {
-            dao_id: activeDao,
-            topic: formData.title.trim(),
-            description: formData.description.trim(),
-            description_raw: formData.description_raw,
-            created_by: member_id,
-            category: DiscussionType.Community,
-            closed: false,
-            tags: formData.tags,
-            visibility: 'public',
-        };
+        const data = edit
+            ? {
+                  dao_id: activeDao,
+                  discussion_id: postId!,
+                  topic: formData.title.trim(),
+                  description: formData.description.trim(),
+                  description_raw: formData.description_raw,
+                  updated_by: member_id,
+                  category: formData.category!,
+                  closed: formData.closed!,
+                  tags: formData.tags,
+                  visibility: formData.visibility,
+              }
+            : {
+                  dao_id: activeDao,
+                  topic: formData.title.trim(),
+                  description: formData.description.trim(),
+                  description_raw: formData.description_raw,
+                  created_by: member_id,
+                  category: DiscussionType.Community,
+                  closed: false,
+                  tags: formData.tags,
+                  visibility: 'public',
+              };
         if (data.topic === '') {
             toast('Failure', 5000, 'Title Field cannot be empty', '')();
             return;
@@ -88,7 +93,12 @@ export const useDiscussionCreate = (callback?: () => void, postId?: string) => {
             })
                 .unwrap()
                 .then((res) => {
-                    toast('Success', 5000, `Forum ${edit ? 'updated' : 'created'} successfully`, '')();
+                    toast(
+                        'Success',
+                        5000,
+                        `Forum ${edit ? 'updated' : 'created'} successfully`,
+                        ''
+                    )();
                     mixpanel.track(edit ? 'update_discussion' : 'create_discussion', {
                         discussion_id: res.data.discussion_id,
                         dao_id: activeDao,
@@ -108,7 +118,7 @@ export const useDiscussionCreate = (callback?: () => void, postId?: string) => {
                             by: NotificationsEnums.NotificationCreatedby.MEMBER,
                             metadata: {
                                 id: res?.data?.discussion_id,
-                                redirect_link: `/${activeDao}/forum/${res?.data?.discussion_id}`
+                                redirect_link: `/${activeDao}/forum/${res?.data?.discussion_id}`,
                             },
                             type: NotificationsEnums.SocketEventsToServiceForum.DISCUSSION_CREATED,
                         });
@@ -121,7 +131,7 @@ export const useDiscussionCreate = (callback?: () => void, postId?: string) => {
                             by: NotificationsEnums.NotificationCreatedby.MEMBER,
                             metadata: {
                                 id: res?.data?.discussion_id,
-                                redirect_link: `/${activeDao}/forum/${res?.data?.discussion_id}`
+                                redirect_link: `/${activeDao}/forum/${res?.data?.discussion_id}`,
                             },
                             type: NotificationsEnums.SocketEventsToServiceForum.ADDED_TO_DISCUSSION,
                         });
@@ -135,9 +145,9 @@ export const useDiscussionCreate = (callback?: () => void, postId?: string) => {
                         job_id: '',
                         payment_id: '',
                         bounty_id: '',
-                        action_type: !edit ? 
-                            ActivityEnums.ActionType.DISCUSSION_ADDED : 
-                            ActivityEnums.ActionType.DISCUSSION_UPDATED,
+                        action_type: !edit
+                            ? ActivityEnums.ActionType.DISCUSSION_ADDED
+                            : ActivityEnums.ActionType.DISCUSSION_UPDATED,
                         visibility: ActivityEnums.Visibility.PUBLIC,
                         member: {
                             username: store.getState().commonReducer?.member?.data.username || '',

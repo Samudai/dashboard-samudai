@@ -5,7 +5,6 @@ import { selectProvider } from 'store/features/common/slice';
 import { useLazyGetDiscussionsByProposalQuery } from 'store/services/Discussion/discussion';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
-import data from 'components/@popups/EventCreate/data';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import CreateDiscussionPopUp from 'components/UserProfile/CreateDiscussionPopUp';
@@ -37,7 +36,7 @@ export const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
     console.log('proposalData', data);
     const getENS = async () => {
         const name = await providerEth!.lookupAddress(data.author);
-        var address = await providerEth!.resolveName('alice.eth');
+        const address = await providerEth!.resolveName('alice.eth');
         if (address === data.author) setAuthor(name);
         console.log(name);
         console.log(address, data.author);
@@ -47,29 +46,36 @@ export const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
     const goToDiscussion = async () => {
         const response = await getDiscussionId(data.id).unwrap();
 
-        !!response?.data?.discussion_id
+        response?.data?.discussion_id
             ? navigate(`/${response?.data?.dao_id}/forum/${response?.data?.discussion_id}`)
             : createPopUp.open();
     };
-    const handleClick = async () => {
-        window.open(
-            `https://snapshot.org/#/${data.space.id}/proposal/${data.id}`,
-            '_blank' // <- This is what makes it open in a new window.
-        );
+    const handleClick = async (item: number) => {
+        try {
+            window.open(
+                `https://snapshot.org/#/${data.space.id}/proposal/${data.id}`,
+                '_blank' // <- This is what makes it open in a new window.
+            );
+            // const snap = new Snapshot(data.space.id || '');
 
-        // const signer = providerEth!.getSigner();
-        // const address = await signer.getAddress();
+            // const signer = providerEth!.getSigner();
+            // const address = await signer.getAddress();
 
-        // const result = await castVote(
-        //   data.space.id,
-        //   providerEth!,
-        //   address,
-        //   data.id,
-        //   data.type,
-        //   1,
-        //   'Voted on Samudai'
-        // );
-        // console.log('proposal response', result);
+            // const result = await snap.castVote(
+            //     data.id,
+            //     item,
+            //     address,
+            //     providerEth!,
+            //     'Voted on Samudai'
+            // );
+
+            // if (result) {
+            //     toast('Success', 2000, 'Successfully Voted On the Proposal', '')();
+            // }
+        } catch (err: any) {
+            // toast('Failure', 5000, err.message, '')();
+            console.log(err);
+        }
     };
 
     useEffect(() => {
@@ -211,7 +217,9 @@ export const ProposalsDetails: React.FC<ProposalsDetailsProps> = ({
                             {data.state === 'active' ? (
                                 <Button
                                     className={styles.voteBtn}
-                                    onClick={handleClick}
+                                    onClick={() => {
+                                        handleClick(id + 1);
+                                    }}
                                     data-analytics-click="vote_on_proposal_button"
                                     style={{
                                         minWidth: '100px',

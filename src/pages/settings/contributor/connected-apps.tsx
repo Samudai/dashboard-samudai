@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useLazyGetConnectedContributorQuery } from 'store/services/Settings/settings';
 import GcalIntegration from 'components/@pages/settings/GcalIntegration';
-import IntegrationsCeramic from 'components/@pages/settings/IntegrationsCeramic';
 import IntegrationsConnectItem from 'components/@pages/settings/IntegrationsConnectItem';
 import TelegramIntegration from 'components/@pages/settings/TelegramIntegration';
 import Loader from 'components/Loader/Loader';
@@ -134,7 +133,7 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
             const connectedApp = 'rediscord';
             const localData = localStorage.getItem(connectedApp);
             const localDataValue = localStorage.getItem(connectedApp + 'value');
-            if (!!localData) {
+            if (localData) {
                 setDiscordConnected(localData === 'true');
                 setDiscordValue(localDataValue!);
                 localStorage.removeItem(connectedApp);
@@ -150,7 +149,7 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
         function checkUserData() {
             const connectedApp = 'notion';
             const localData = localStorage.getItem(connectedApp);
-            if (!!localData) {
+            if (localData) {
                 setNotionConnected(localData === 'true');
                 localStorage.removeItem(connectedApp);
             }
@@ -204,7 +203,7 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
 
             <div className={styles.notification}>
                 <div>
-                    <p className={styles.heading} >Instant Notification</p>
+                    <p className={styles.heading}>Instant Notification</p>
                     <p className={styles.text}>Have all your notification instantly on Telegram</p>
                 </div>
                 {/* <IntegrationsConnectItem

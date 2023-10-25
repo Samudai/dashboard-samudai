@@ -2,12 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import ReactSelect, { components } from 'react-select';
 import Modal from '../Modal/Modal';
-import Discord from '../icons/Discord';
-import Github from '../icons/Github';
-import Notion from '../icons/Notion';
-import Snapshot from '../icons/Snapshot';
 import { Gnosis } from '@samudai_xyz/web3-sdk';
-import clsx from 'clsx';
 import styles from 'root/components/@popups/ProjectCreate/ProjectCreate.module.scss';
 import { selectStyles } from 'root/constants/selectStyles';
 import {
@@ -21,7 +16,6 @@ import {
     changeGnosis,
     changeSnapshot,
     selectProvider,
-    selectSnapshot,
 } from 'store/features/common/slice';
 import {
     useConnectAppsSendMutation,
@@ -34,13 +28,10 @@ import {
 import { onboardingUpdateRequest } from 'store/services/Login/model';
 import useInput from 'hooks/useInput';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import Loader from 'components/Loader/Loader';
-import TextArea from 'ui/@form/TextArea/TextArea';
 import * as SocialIcons from 'ui/SVG/socials';
-import { gcaldao, gcaluser } from 'utils/gcalUrl';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
-import { discordBot, discordOAuth, gitHubContributor, notionAuth } from 'utils/urls';
+import { discordBot, discordOAuth } from 'utils/urls';
 import { getMemberId } from 'utils/utils';
 import { ConnectList, ControlButton, ModalTitle } from '../elements';
 import { ConnectAppsProps } from '../types';
@@ -66,7 +57,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
     const [content, setContent] = useState<string>('');
     let timer: ReturnType<typeof setTimeout>;
     const [daoData] = useLazyGetLatestDaoForMemberQuery();
-    const [connected, setConnected] = useState<boolean>(!!dbot ? true : false);
+    const [connected, setConnected] = useState<boolean>(dbot ? true : false);
     const [botsConnected, setBotsConnected] = useState<boolean>(false);
     const [snapshot, setSnapshot] = useState<boolean>(false);
     const [gnosis, setGnosis] = useState<boolean>(false);
@@ -87,7 +78,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
             .unwrap()
             .then(async (res) => {
                 console.log('res:', res.data);
-                if (!!res?.data?.dao?.dao_id) {
+                if (res?.data?.dao?.dao_id) {
                     clearTimeout(timer);
                     setDaoId(res.data?.dao?.dao_id);
                     await connectApps({
@@ -148,7 +139,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
             try {
                 const gnosis = new Gnosis(providerEth!, 1);
                 const res = await gnosis.verifySafe(gtext.trim());
-                if (!!res) {
+                if (res) {
                     await gnosisAuth({
                         provider: {
                             dao_id: selectedDiscordInfo.dao_id! || daoId,
@@ -217,7 +208,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
     };
 
     useEffect(() => {
-        if (!!discordSelected.value) {
+        if (discordSelected.value) {
             sessionStorage.setItem(
                 'apps',
                 JSON.stringify(selectedDiscordInfo.onboardingIntegration)
@@ -270,7 +261,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
     useEffect(() => {
         function checkUserData() {
             const localData = localStorage.getItem('discord');
-            if (!!localData) {
+            if (localData) {
                 setConnected(localData === 'true');
             }
         }
@@ -282,7 +273,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
 
     useEffect(() => {
         function checkUserData() {
-            let localData = localStorage.getItem('discordId');
+            const localData = localStorage.getItem('discordId');
             setDiscordId(localData || '');
         }
         window.addEventListener('storage', checkUserData);
@@ -293,7 +284,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
 
     useEffect(() => {
         function checkUserData() {
-            let localData = localStorage.getItem('discordGuilds');
+            const localData = localStorage.getItem('discordGuilds');
             dispatch(changeDiscordData({ discord: JSON.parse(localData!) }));
         }
         window.addEventListener('storage', checkUserData);

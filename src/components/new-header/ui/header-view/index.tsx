@@ -6,13 +6,9 @@ import { useClickOutside } from 'hooks/useClickOutside';
 import usePopup from 'hooks/usePopup';
 import DeleteView from 'components/@popups/DeleteView/DeleteView';
 import { useView } from 'components/new-header/lib/hooks';
-import CloseButton from 'ui/@buttons/Close/Close';
-import Radio from 'ui/@form/Radio/Radio';
 import Select from 'ui/@form/Select/Select';
-import TextInput from 'ui/@form/TextInput/TextInput';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import TrashIcon from 'ui/SVG/TrashIcon';
 import { IView } from 'utils/types/DAO';
 import css from './header-view.module.scss';
 

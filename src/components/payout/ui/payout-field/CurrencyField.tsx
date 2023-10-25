@@ -40,8 +40,8 @@ const styles: StylesConfig<any> = {
     }),
     valueContainer: (base, props) => ({
         ...selectStyles.valueContainer?.(base, props),
-        display: 'flex'
-    })
+        display: 'flex',
+    }),
 };
 
 const CurrencyField: React.FC<CurrencyFieldProps> = (props) => {
@@ -54,7 +54,7 @@ const CurrencyField: React.FC<CurrencyFieldProps> = (props) => {
 
     const handleChange = (item: any) => {
         console.log(item.data);
-        
+
         onChange?.(item.data);
     };
 
@@ -62,7 +62,7 @@ const CurrencyField: React.FC<CurrencyFieldProps> = (props) => {
         const getCurrency = async () => {
             setCurrencyList([] as IPaymentCurrency[]);
             let value;
-            let currencyVal: IPaymentCurrency[] = [];
+            const currencyVal: IPaymentCurrency[] = [];
             if (provider.provider_type === 'gnosis') {
                 if (!!providerEth && !!provider.chain_id) {
                     value = new Gnosis(providerEth, provider.chain_id);
@@ -73,34 +73,32 @@ const CurrencyField: React.FC<CurrencyFieldProps> = (props) => {
                     if (res.length > 0) {
                         res.forEach((item: GnosisTypes.SafeBalanceUsdResponse, id: number) => {
                             currencyVal.push({
-                                currency: !!item.token
+                                currency: item.token
                                     ? item.token.name
                                     : provider.chain_id === 1 || provider.chain_id === 5
                                     ? 'ETH'
                                     : 'MATIC',
-                                symbol: !!item.token
+                                symbol: item.token
                                     ? item.token.name
                                     : provider.chain_id === 1 || provider.chain_id === 5
                                     ? 'ETH'
                                     : 'MATIC',
                                 balance: item.balance,
                                 token_address: item.tokenAddress,
-                                name: !!item.token
+                                name: item.token
                                     ? item.token.name
                                     : provider.chain_id === 1 || provider.chain_id === 5
                                     ? 'ETH'
                                     : 'MATIC',
-                                decimal: !!item.token
-                                    ? item.token.decimals : 0,
-                                logo_uri: !!item.token
-                                    ? item.token.logoUri : "",
+                                decimal: item.token ? item.token.decimals : 0,
+                                logo_uri: item.token ? item.token.logoUri : '',
                             });
                         });
                         setCurrencyList(currencyVal);
                     }
                 }
             } else if (provider.provider_type === 'parcel') {
-                if (!!provider.chain_id) {
+                if (provider.chain_id) {
                     // setCurrency({} as IPaymentCurrency);
                     setCurrencyList([] as IPaymentCurrency[]);
                     const auth: Auth = await parcelSign(providerEth!);
@@ -119,27 +117,25 @@ const CurrencyField: React.FC<CurrencyFieldProps> = (props) => {
                                 res.data?.balances.forEach(
                                     (item: GnosisTypes.SafeBalanceUsdResponse) => {
                                         currencyVal.push({
-                                            currency: !!item.token
+                                            currency: item.token
                                                 ? item.token.name
                                                 : provider.chain_id === 1 || provider.chain_id === 5
                                                 ? 'ETH'
                                                 : 'MATIC',
-                                            symbol: !!item.token
+                                            symbol: item.token
                                                 ? item.token.name
                                                 : provider.chain_id === 1 || provider.chain_id === 5
                                                 ? 'ETH'
                                                 : 'MATIC',
                                             balance: item.balance,
                                             token_address: item.tokenAddress,
-                                            name: !!item.token
+                                            name: item.token
                                                 ? item.token.name
                                                 : provider.chain_id === 1 || provider.chain_id === 5
                                                 ? 'ETH'
                                                 : 'MATIC',
-                                            decimal: !!item.token
-                                                ? item.token.decimals : 0,
-                                            logo_uri: !!item.token
-                                                ? item.token.logoUri : "",
+                                            decimal: item.token ? item.token.decimals : 0,
+                                            logo_uri: item.token ? item.token.logoUri : '',
                                         });
                                     }
                                 );
@@ -158,7 +154,7 @@ const CurrencyField: React.FC<CurrencyFieldProps> = (props) => {
         <ReactSelect
             className={className}
             options={currencyList.map((currency) => ({
-                data : currency,
+                data: currency,
                 value: currency.name,
                 label: currency.name,
             }))}

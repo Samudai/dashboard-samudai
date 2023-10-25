@@ -1,17 +1,9 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
 import EventCreate from '../EventCreate/EventCreate';
 import Popup from '../components/Popup/Popup';
-import PopupBox from '../components/PopupBox/PopupBox';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
-import axios from 'axios';
 import dayjs from 'dayjs';
-import {
-    createEventPopUp,
-    selectAccess,
-    selectAccessList,
-    selectCreateEvent,
-} from 'store/features/common/slice';
+import { createEventPopUp, selectAccess, selectCreateEvent } from 'store/features/common/slice';
 import usePopup from 'hooks/usePopup';
 import useRequest, { useRequestPropsCallback } from 'hooks/useRequest';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
@@ -19,8 +11,6 @@ import { EventList, EventSchedule } from 'components/events';
 import Button from 'ui/@buttons/Button/Button';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import { gcalDataArrange } from 'utils/calendar/googleCal';
-import { IEvent } from 'utils/types/Event';
 import './EventPopup.scss';
 
 export interface PopupShowProps {

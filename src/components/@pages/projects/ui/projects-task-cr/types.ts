@@ -1,4 +1,4 @@
-import { IMember } from "utils/types/User";
+import { IMember } from 'utils/types/User';
 
 export interface ISubtask {
     title: string;

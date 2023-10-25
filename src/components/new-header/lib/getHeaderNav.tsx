@@ -13,7 +13,7 @@ export type HeaderNavSubLink = {
     type: 'link' | 'dashboard-dash' | 'jobs-applicants';
     name: string;
     daoType?: 'Admin' | 'Contributor';
-    subType?: string; 
+    subType?: string;
     exact?: boolean;
     getHref: (payload?: HeaderNavSubLinkPayload) => string;
 };
@@ -74,7 +74,7 @@ export const getHeaderNav = (): HeaderNavItem[] => [
                 getHref: (payload) => `/${payload?.daoId}/team`,
             },
             {
-                subType : 'Payments',
+                subType: 'Payments',
                 daoType: 'Admin',
                 type: 'link',
                 name: 'Payments',
@@ -114,10 +114,10 @@ export const getHeaderNav = (): HeaderNavItem[] => [
         icon: () => <SettingsIcon />,
         onlyNav: true,
         sublinks: [
-            { 
+            {
                 type: 'link',
-                name: 'DAO', 
-                getHref: (payload) => `/${payload?.currentDaoId}/settings/dao` 
+                name: 'DAO',
+                getHref: (payload) => `/${payload?.currentDaoId}/settings/dao`,
             },
             {
                 type: 'link',

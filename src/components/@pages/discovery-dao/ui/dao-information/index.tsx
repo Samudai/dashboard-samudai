@@ -27,23 +27,23 @@ export const DaoInformation: React.FC<DaoInformationProps> = (props) => {
 
     const handlePocContact = () => {
         if (daoData?.poc_member?.member_id) {
-            assigneesState.open({member: daoData.poc_member});
+            assigneesState.open({ member: daoData.poc_member });
         } else {
             toast('Failure', 5000, 'No POC assigned', '')();
         }
-    }
+    };
 
-    if(loading) {
+    if (loading) {
         return (
             <div className={css.dao}>
-                <Skeleton 
+                <Skeleton
                     styles={{
                         height: 98,
                         borderRadius: 8,
                     }}
                 />
 
-                <Skeleton 
+                <Skeleton
                     styles={{
                         height: 150,
                         borderRadius: 8,
@@ -51,7 +51,7 @@ export const DaoInformation: React.FC<DaoInformationProps> = (props) => {
                     }}
                 />
 
-                <Skeleton 
+                <Skeleton
                     styles={{
                         height: 56,
                         borderRadius: 8,
@@ -59,7 +59,7 @@ export const DaoInformation: React.FC<DaoInformationProps> = (props) => {
                     }}
                 />
 
-                <Skeleton 
+                <Skeleton
                     styles={{
                         height: 81,
                         borderRadius: 8,
@@ -67,7 +67,7 @@ export const DaoInformation: React.FC<DaoInformationProps> = (props) => {
                     }}
                 />
 
-                <Skeleton 
+                <Skeleton
                     styles={{
                         height: 56,
                         borderRadius: 8,
@@ -77,7 +77,7 @@ export const DaoInformation: React.FC<DaoInformationProps> = (props) => {
 
                 <div className={css.item}>
                     <div className={css.item_row}>
-                        <Skeleton 
+                        <Skeleton
                             styles={{
                                 height: 56,
                                 borderRadius: 20,
@@ -85,9 +85,9 @@ export const DaoInformation: React.FC<DaoInformationProps> = (props) => {
                             }}
                         />
 
-                        <Skeleton 
+                        <Skeleton
                             styles={{
-                                marginLeft: "auto",
+                                marginLeft: 'auto',
                                 height: 56,
                                 borderRadius: 20,
                                 maxWidth: 257,
@@ -96,7 +96,7 @@ export const DaoInformation: React.FC<DaoInformationProps> = (props) => {
                     </div>
                 </div>
             </div>
-        )
+        );
     }
 
     return (
@@ -104,7 +104,7 @@ export const DaoInformation: React.FC<DaoInformationProps> = (props) => {
             <header className={css.head}>
                 <div className={css.head_img}>
                     <img
-                        src={daoData?.profile_picture || "/mockup/img/clan-logo-1.png"}
+                        src={daoData?.profile_picture || '/mockup/img/clan-logo-1.png'}
                         alt="dao avatar"
                         className="img-cover"
                     />
@@ -117,7 +117,14 @@ export const DaoInformation: React.FC<DaoInformationProps> = (props) => {
                         {!isMember && (
                             <button className={css.aboutUsBtn} onClick={handlePocContact}>
                                 <span className={css.aboutUsBtn_img}>
-                                    <img src={daoData?.poc_member?.profile_picture || "/img/icons/user-4.png"} alt="user" className="img-cover" />
+                                    <img
+                                        src={
+                                            daoData?.poc_member?.profile_picture ||
+                                            '/img/icons/user-4.png'
+                                        }
+                                        alt="user"
+                                        className="img-cover"
+                                    />
                                 </span>
 
                                 <span className={css.aboutUsBtn_text}>Get to know us</span>
@@ -132,11 +139,17 @@ export const DaoInformation: React.FC<DaoInformationProps> = (props) => {
                 </div>
             </header>
 
-            {isMember && ( 
+            {isMember && (
                 <div className={css.controls}>
                     <button className={css.aboutUsBtn} onClick={handlePocContact}>
                         <span className={css.aboutUsBtn_img}>
-                            <img src={daoData?.poc_member?.profile_picture || "/img/icons/user-4.png"} alt="user" className="img-cover" />
+                            <img
+                                src={
+                                    daoData?.poc_member?.profile_picture || '/img/icons/user-4.png'
+                                }
+                                alt="user"
+                                className="img-cover"
+                            />
                         </span>
 
                         <span className={css.aboutUsBtn_text}>Get to know us</span>
@@ -170,9 +183,7 @@ export const DaoInformation: React.FC<DaoInformationProps> = (props) => {
 
             <div className={css.item}>
                 <h4 className={css.subtitle}>BIO</h4>
-                <p className={css.description}>
-                    {daoData?.about}
-                </p>
+                <p className={css.description}>{daoData?.about}</p>
             </div>
 
             <div className={css.item}>
@@ -235,14 +246,19 @@ export const DaoInformation: React.FC<DaoInformationProps> = (props) => {
             <PopupBox active={share.active} onClose={share.toggle}>
                 <SharePopUp onClose={share.close} />
             </PopupBox>
-            <PopupBox 
-                active={assigneesState.active}
-                onClose={assigneesState.close}
-                effect="side"
-                children={
-                    <JobsChat member={assigneesState.payload?.member!} onClose={assigneesState.close} />
-                }
-            />
+            {assigneesState.payload?.member && (
+                <PopupBox
+                    active={assigneesState.active}
+                    onClose={assigneesState.close}
+                    effect="side"
+                    children={
+                        <JobsChat
+                            member={assigneesState.payload.member}
+                            onClose={assigneesState.close}
+                        />
+                    }
+                />
+            )}
         </div>
     );
 };

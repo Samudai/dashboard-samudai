@@ -5,10 +5,8 @@ import clsx from 'clsx';
 import dayjs from 'dayjs';
 import SwiperCore, { Navigation } from 'swiper';
 import { Swiper, SwiperProps, SwiperSlide } from 'swiper/react';
-import { mockup_projectFiles } from 'root/mockup/files';
 import { folderRes } from 'store/services/projects/model';
 import {
-    useCreateFileInFolderMutation,
     useDeleteFileinFolderMutation,
     useLazyGetFoldersByPIDQuery,
 } from 'store/services/projects/totalProjects';
@@ -19,18 +17,14 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Loader from 'components/Loader/Loader';
 import AddNewFolder from 'components/project/ProjectAttachments/AddNewFolder';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
-import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import FileInput from 'ui/@form/FileInput/FileInput';
 import Input from 'ui/@form/Input/Input';
-import DatePeriod, { DatePeriodPeriod } from 'ui/@form/date-period/date-period';
+import { DatePeriodPeriod } from 'ui/@form/date-period/date-period';
 import { File } from 'ui/Attachment';
-import CalendarSearch from 'ui/SVG/CalendarSearch';
-import DownloadIcon from 'ui/SVG/DownloadIcon';
 import Magnifier from 'ui/SVG/Magnifier';
 import PlusIcon from 'ui/SVG/PlusIcon';
-import TrashIcon from 'ui/SVG/TrashIcon';
 import UploadIcon from 'ui/SVG/UploadIcon';
-import { downloadFile, uploadFile } from 'utils/fileupload/fileupload';
+import { uploadFile } from 'utils/fileupload/fileupload';
 import { toast } from 'utils/toast';
 import { FileUploadType, StorageType } from 'utils/types/FileUpload';
 import ProjectAttachmentsItem from './ProjectAttachmentsItem';
@@ -70,8 +64,9 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose, projec
     const fun = async () => {
         try {
             setLoad(true);
-            const res = await getFolders(project?.project_id!, true).unwrap();
-            setFolders(!!res?.data ? res.data : ([] as folderRes[]));
+            if (!project?.project_id) return;
+            const res = await getFolders(project.project_id, true).unwrap();
+            setFolders(res?.data ? res.data : ([] as folderRes[]));
             setLoad(false);
         } catch (err) {
             setLoad(false);
@@ -109,7 +104,7 @@ const ProjectAttachments: React.FC<ProjectAttachmentsProps> = ({ onClose, projec
     };
 
     const handleNavPage = (next: number) => {
-        let nextPage = page + next;
+        const nextPage = page + next;
         const check = Math.ceil((foldersFilter || [])?.length / MAX_ELEMENTS_PER_PAGE);
         if (nextPage <= 0 || nextPage >= check) return;
 

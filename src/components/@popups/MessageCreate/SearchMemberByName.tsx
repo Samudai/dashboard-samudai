@@ -15,7 +15,11 @@ interface SearchMemberByNameProps {
     setMemberId: (value: string) => void;
 }
 
-const SearchMemberByName: React.FC<SearchMemberByNameProps> = ({ value, setValue, setMemberId }) => {
+const SearchMemberByName: React.FC<SearchMemberByNameProps> = ({
+    value,
+    setValue,
+    setMemberId,
+}) => {
     const [searchResults, setSearchResults] = useState<MemberResponse[]>([]);
     const [activeSelect, setActiveSelect] = useState<boolean>(false);
     const wrapperRef = useRef<HTMLDivElement>(null);
@@ -45,12 +49,12 @@ const SearchMemberByName: React.FC<SearchMemberByNameProps> = ({ value, setValue
     };
 
     const delayedSearch = useDelayedSearch((search: string) => {
-        let value = search.trim().toLowerCase();
+        const value = search.trim().toLowerCase();
         handleSearch(value);
     }, 500);
 
     const handleChangeValue = (e: React.ChangeEvent<HTMLInputElement>) => {
-        let value = e.target.value;
+        const value = e.target.value;
         setValue(value);
         delayedSearch(value);
     };
@@ -74,7 +78,7 @@ const SearchMemberByName: React.FC<SearchMemberByNameProps> = ({ value, setValue
         } else {
             setActiveSelect(true);
         }
-    }, [searchResults])
+    }, [searchResults]);
 
     return (
         <div

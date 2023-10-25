@@ -13,12 +13,9 @@ import {
     useJobs,
     useSubmissions,
 } from 'components/@pages/new-jobs';
-import { FilterIcon } from 'components/@pages/new-jobs/ui/icons';
 import { JobsViewModal } from 'components/@pages/new-jobs/ui/jobs-view-modal';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Loader from 'components/Loader/Loader';
-import Sprite from 'components/sprite';
-import EyeIcon from 'ui/SVG/EyeIcon';
 import SidebarIcons from 'ui/SVG/sidebar';
 import { getMemberId } from 'utils/utils';
 import css from './applicants.module.scss';
@@ -193,13 +190,8 @@ const Applicants: React.FC = () => {
                                 </ul>
                             ) : (
                                 <div className={css.empty}>
-                                    <JobsEmpty 
-                                        title="You have no tasks created! Create a Task."
-                                    />
-                                    <Button 
-                                        className={css.empty_btn}
-                                        color="orange-outlined"
-                                    >
+                                    <JobsEmpty title="You have no tasks created! Create a Task." />
+                                    <Button className={css.empty_btn} color="orange-outlined">
                                         <span>Post a Job</span>
                                     </Button>
                                 </div>
@@ -258,13 +250,8 @@ const Applicants: React.FC = () => {
                                 </ul>
                             ) : (
                                 <div className={css.empty}>
-                                    <JobsEmpty 
-                                        title="You have no tasks created! Create a Task."
-                                    />
-                                    <Button 
-                                        className={css.empty_btn}
-                                        color="orange-outlined"
-                                    >
+                                    <JobsEmpty title="You have no tasks created! Create a Task." />
+                                    <Button className={css.empty_btn} color="orange-outlined">
                                         <span>Post a Job</span>
                                     </Button>
                                 </div>
@@ -273,36 +260,40 @@ const Applicants: React.FC = () => {
                     )}
                 </div>
             </div>
-            <PopupBox
-                active={editModal.active}
-                onClose={editModal.close}
-                effect="side"
-                children={
-                    <JobsAddModal
-                        type={editModal.payload?.type!}
-                        jobData={editModal.payload?.data}
-                        onClose={editModal.close}
-                    />
-                }
-            />
-            <PopupBox
-                active={viewModal.active}
-                onClose={viewModal.close}
-                effect="side"
-                children={
-                    <JobsViewModal
-                        type={viewModal.payload?.type!}
-                        apply_tab={viewModal.payload?.apply_tab!}
-                        data={viewModal.payload?.data!}
-                        applicantStatus={viewModal.payload?.status}
-                        onClose={viewModal.close}
-                        callback={() => {
-                            if (viewModal.payload?.type === 'task') fetchApplicants();
-                            else fetchSubmissions();
-                        }}
-                    />
-                }
-            />
+            {editModal.payload && (
+                <PopupBox
+                    active={editModal.active}
+                    onClose={editModal.close}
+                    effect="side"
+                    children={
+                        <JobsAddModal
+                            type={editModal.payload.type}
+                            jobData={editModal.payload?.data}
+                            onClose={editModal.close}
+                        />
+                    }
+                />
+            )}
+            {viewModal.payload && (
+                <PopupBox
+                    active={viewModal.active}
+                    onClose={viewModal.close}
+                    effect="side"
+                    children={
+                        <JobsViewModal
+                            type={viewModal.payload.type}
+                            apply_tab={viewModal.payload.apply_tab}
+                            data={viewModal.payload.data}
+                            applicantStatus={viewModal.payload?.status}
+                            onClose={viewModal.close}
+                            callback={() => {
+                                if (viewModal.payload?.type === 'task') fetchApplicants();
+                                else fetchSubmissions();
+                            }}
+                        />
+                    }
+                />
+            )}
         </div>
     );
 };

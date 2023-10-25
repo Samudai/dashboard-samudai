@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-export const useClickOutside = function <T extends HTMLElement>(handler: Function) {
+export const useClickOutside = function <T extends HTMLElement>(handler: () => void) {
     const ref = useRef<T>(null);
 
     const onClickOutside = (ev: MouseEvent) => {

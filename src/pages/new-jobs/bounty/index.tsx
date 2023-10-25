@@ -79,8 +79,8 @@ const Bounty: React.FC = () => {
                 currentLink="Bounty"
                 title="Bounty"
                 onCreator={() => {
-                    if (trialDashboard) discordModal.open()
-                    else addModal.open()
+                    if (trialDashboard) discordModal.open();
+                    else addModal.open();
                 }}
                 filter={filter}
                 setFilter={setFilter}
@@ -91,7 +91,7 @@ const Bounty: React.FC = () => {
                     {getFilteredList(filter).map((bounty) => (
                         <li className={css.jobs_item} key={bounty.bounty_id}>
                             <JobsCard
-                                type='bounty'
+                                type="bounty"
                                 title={bounty.title}
                                 projectName={bounty?.project_name}
                                 daoName={bounty?.dao_name}
@@ -101,7 +101,9 @@ const Bounty: React.FC = () => {
                                     return {
                                         currency: payout.payout_currency,
                                         value: payout.payout_amount,
-                                        icon: payout.payout_currency.logo_uri || '/img/tokens/ethereum-blue.png',
+                                        icon:
+                                            payout.payout_currency.logo_uri ||
+                                            '/img/tokens/ethereum-blue.png',
                                     };
                                 })}
                                 tags={bounty.skills}
@@ -121,7 +123,9 @@ const Bounty: React.FC = () => {
                                         status: getSubmissionDetails(bounty.bounty_id)?.status,
                                     })
                                 }
-                                isSaved={favBountyList.some(item => item.bounty_id === bounty.bounty_id)}
+                                isSaved={favBountyList.some(
+                                    (item) => item.bounty_id === bounty.bounty_id
+                                )}
                                 settings={{
                                     onArchive: () => archiveBounty(bounty.bounty_id),
                                     onSave: () => FavouriteBounty(bounty.bounty_id),
@@ -155,34 +159,36 @@ const Bounty: React.FC = () => {
                     />
                 }
             />
-            <PopupBox
-                active={viewModal.active}
-                onClose={viewModal.close}
-                effect="side"
-                children={
-                    <JobsViewModal
-                        type={viewModal.payload?.type!}
-                        apply_tab={viewModal.payload?.apply_tab!}
-                        data={viewModal.payload?.data!}
-                        applicantStatus={viewModal.payload?.status}
-                        onClose={viewModal.close}
-                        callback={(id) => {
-                            const newSubmission: Submission = {
-                                submission_id: '',
-                                bounty_id: id!,
-                                submission: '',
-                                file: '',
-                                status: JobsEnums.ApplicantStatusType.APPLIED,
-                                rank: 0,
-                                feedback: '',
-                            };
-                            setSubmissions([...submissions, newSubmission]);
-                        }}
-                    />
-                }
-            />
+            {viewModal?.payload && (
+                <PopupBox
+                    active={viewModal.active}
+                    onClose={viewModal.close}
+                    effect="side"
+                    children={
+                        <JobsViewModal
+                            type={viewModal.payload.type}
+                            apply_tab={viewModal.payload.apply_tab}
+                            data={viewModal.payload.data}
+                            applicantStatus={viewModal.payload?.status}
+                            onClose={viewModal.close}
+                            callback={(id) => {
+                                const newSubmission: Submission = {
+                                    submission_id: '',
+                                    bounty_id: id!,
+                                    submission: '',
+                                    file: '',
+                                    status: JobsEnums.ApplicantStatusType.APPLIED,
+                                    rank: 0,
+                                    feedback: '',
+                                };
+                                setSubmissions([...submissions, newSubmission]);
+                            }}
+                        />
+                    }
+                />
+            )}
             <PopupBox active={discordModal.active} onClose={discordModal.toggle}>
-                <ConnectDiscordModal onClose={discordModal.close}/>
+                <ConnectDiscordModal onClose={discordModal.close} />
             </PopupBox>
         </div>
     );

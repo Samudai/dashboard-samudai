@@ -1,16 +1,23 @@
 import { useCallback, useEffect, useState } from 'react';
 import React from 'react';
-import { useParams } from 'react-router-dom';
 import { ProjectsMember } from '../../../projects-member';
 import { createSubTaskRequest } from 'store/services/projects/model';
-import { useUpdateSubTaskColumnMutation, useUpdateSubTaskMutation } from 'store/services/projects/totalProjects';
+import {
+    useUpdateSubTaskColumnMutation,
+    useUpdateSubTaskMutation,
+} from 'store/services/projects/totalProjects';
 import { useObjectState } from 'hooks/use-object-state';
 import { useSubTasks } from 'components/tasks-board/lib/hooks/use-subTasks';
 import Button from 'ui/@buttons/Button/Button';
 import CloseButton from 'ui/@buttons/Close/Close';
 import Input from 'ui/@form/Input/Input';
 import PersonAddIcon from 'ui/SVG/PersonAddIcon';
-import { ProjectColumn, SubTask, SubTaskResponse, TaskResponse } from '@samudai_xyz/gateway-consumer-types';
+import {
+    ProjectColumn,
+    SubTask,
+    SubTaskResponse,
+    TaskResponse,
+} from '@samudai_xyz/gateway-consumer-types';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import { toast } from 'utils/toast';
 import { IMember } from 'utils/types/User';
@@ -33,7 +40,11 @@ interface ISubtaskCreation {
 }
 
 export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
-    values, onChange, columns, taskData, access
+    values,
+    onChange,
+    columns,
+    taskData,
+    access,
 }) => {
     const [state, setState] = useObjectState<ISubtaskCreation>({
         title: '',
@@ -42,8 +53,12 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
     const [subTasks, setSubTasks] = useState<SubTaskResponse[]>(values);
 
     const member_id = getMemberId();
-    const { createSubTask, subTasks: newSubTasks, deleteSubTask } = useSubTasks(taskData?.task_id!);
-    const [updateSubTask] = useUpdateSubTaskMutation()
+    const {
+        createSubTask,
+        subTasks: newSubTasks,
+        deleteSubTask,
+    } = useSubTasks(taskData?.task_id || '');
+    const [updateSubTask] = useUpdateSubTaskMutation();
     const [updateColumn] = useUpdateSubTaskColumnMutation();
 
     const onClear = () => {
@@ -58,20 +73,22 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
 
         const payload: createSubTaskRequest = {
             subtask: {
-                    project_id: taskData.project_id!,
-                    task_id: taskData.task_id!,
-                    title: state.title,
-                    created_by: member_id as string,
-                    poc_member_id: member_id as string,
-                    col: columns[0].column_id,
-                    position: currSubTasks.length ? currSubTasks[currSubTasks.length - 1].position + 65536 : 65536,
+                project_id: taskData.project_id!,
+                task_id: taskData.task_id!,
+                title: state.title,
+                created_by: member_id as string,
+                poc_member_id: member_id as string,
+                col: columns[0].column_id,
+                position: currSubTasks.length
+                    ? currSubTasks[currSubTasks.length - 1].position + 65536
+                    : 65536,
             },
         };
 
-        if (!!state.title.trim()) {
+        if (state.title.trim()) {
             createSubTask(payload);
-            onChange([ ...subTasks, payload.subtask]);
-            setSubTasks([ ...subTasks, payload.subtask]);
+            onChange([...subTasks, payload.subtask]);
+            setSubTasks([...subTasks, payload.subtask]);
             onClear();
         }
     };
@@ -107,31 +124,36 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
             });
     };
 
-    const getColumnName = useCallback((col: number) => {
-        return (columns || []).find(column => column.column_id === col)?.name
-    }, [columns])
+    const getColumnName = useCallback(
+        (col: number) => {
+            return (columns || []).find((column) => column.column_id === col)?.name;
+        },
+        [columns]
+    );
 
     const getColor = (col: number) => {
         if (col % 3 === 1) return css.label_lavender;
         if (col % 3 === 2) return css.label_yellow;
         return css.label_green;
-    }
+    };
 
     const getSelectColor = (col: number) => {
         if (col % 3 === 1) return css.select_label_lavender;
         if (col % 3 === 2) return css.select_label_yellow;
         return css.select_label_green;
-    }
+    };
 
     const handleColumnChange = useCallback((subtask: SubTaskResponse, columnId: number) => {
         if (subtask.col === columnId) {
             return;
         }
         const oldSubtasks = [...subTasks];
-        setSubTasks((subtasks) => subtasks.map((item) => {
-            if (subtask.subtask_id === item.subtask_id) return {...item, col: columnId}
-            else return item;
-        }))
+        setSubTasks((subtasks) =>
+            subtasks.map((item) => {
+                if (subtask.subtask_id === item.subtask_id) return { ...item, col: columnId };
+                else return item;
+            })
+        );
         updateColumn({
             subtaskId: subtask.subtask_id!,
             col: columnId,
@@ -144,17 +166,17 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
             .catch((err) => {
                 toast('Failure', 3000, 'Failed to update status', '')();
                 setSubTasks(oldSubtasks);
-                console.log(err)
-            })
-    }, [])
+                console.log(err);
+            });
+    }, []);
 
     useEffect(() => {
         if (newSubTasks.length) {
             setSubTasks(newSubTasks);
         }
-    }, [newSubTasks])
+    }, [newSubTasks]);
 
-    console.log(subTasks, columns)
+    console.log(subTasks, columns);
 
     return (
         <div className={css.subtasks}>
@@ -176,16 +198,32 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
                         </div> */}
 
                         <div className={css.subtasks_col_2}>
-                            <Select className={`${css.col} ${css.col_5}`} closeClickOuside closeClickItem>
-                                <Select.Button className={clsx(css.label, css.select_button, getColor(subtask.col!))}>
+                            <Select
+                                className={`${css.col} ${css.col_5}`}
+                                closeClickOuside
+                                closeClickItem
+                            >
+                                <Select.Button
+                                    className={clsx(
+                                        css.label,
+                                        css.select_button,
+                                        getColor(subtask.col!)
+                                    )}
+                                >
                                     {getColumnName(subtask.col!)}
                                 </Select.Button>
-                                
+
                                 <Select.List className={css.select_list}>
-                                    {(columns || []).map(column => (
+                                    {(columns || []).map((column) => (
                                         <Select.Item
-                                            className={clsx(css.select_label, css.select_item, getSelectColor(column.column_id))}
-                                            onClick={() => handleColumnChange(subtask, column.column_id)}
+                                            className={clsx(
+                                                css.select_label,
+                                                css.select_item,
+                                                getSelectColor(column.column_id)
+                                            )}
+                                            onClick={() =>
+                                                handleColumnChange(subtask, column.column_id)
+                                            }
                                             key={column.column_id}
                                         >
                                             {column.name}
@@ -204,7 +242,7 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
                                 values={subtask.assignees || []}
                                 onChange={(members) => onMember(idx, members)}
                                 data-analytics-click="task_details_subtask_add_contributor"
-                                closeOnClick 
+                                closeOnClick
                             />
                         </div>
 
@@ -213,9 +251,13 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
                                 className={css.deleteBtn}
                                 onClick={() => {
                                     if (!subtask.subtask_id) {
-                                        toast('Failure', 5000, 'Failed to delete subtask. Please Try Again', '')();
-                                    }
-                                    else deleteSubTask(subtask.subtask_id)
+                                        toast(
+                                            'Failure',
+                                            5000,
+                                            'Failed to delete subtask. Please Try Again',
+                                            ''
+                                        )();
+                                    } else deleteSubTask(subtask.subtask_id);
                                 }}
                             >
                                 <Sprite url="/img/sprite.svg#cross-box" />

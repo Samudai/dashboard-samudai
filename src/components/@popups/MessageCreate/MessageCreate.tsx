@@ -63,7 +63,11 @@ const MessageCreate: React.FC<MessageCreateProps> = ({ sendRequest, onClose }) =
 
     const createForm = (
         <>
-            <SearchMember value={walletAddress} setValue={setWalletAddress} setMemberId={setMemberId} />
+            <SearchMember
+                value={walletAddress}
+                setValue={setWalletAddress}
+                setMemberId={setMemberId}
+            />
             <>
                 <PopupSubtitle className={styles.subtitle} text="Message" />
                 <TextArea
@@ -100,7 +104,11 @@ const MessageCreate: React.FC<MessageCreateProps> = ({ sendRequest, onClose }) =
     }
 
     return (
-        <Popup className={styles.root} onClose={onClose} dataParentId="create_message_request_modal">
+        <Popup
+            className={styles.root}
+            onClose={onClose}
+            dataParentId="create_message_request_modal"
+        >
             <PopupTitle
                 icon="/img/icons/line-star.png"
                 className={styles.mainTitle}

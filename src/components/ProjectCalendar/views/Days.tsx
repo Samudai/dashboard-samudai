@@ -8,7 +8,6 @@ import { ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { Dayjs } from 'dayjs';
 import { getCells } from 'utils/calendar';
-import { IProject } from 'utils/types/Project';
 import { CalendarHandlerScroll } from '../ProjectCalendar';
 import styles from '../styles/Days.module.scss';
 
@@ -26,7 +25,7 @@ const Days: React.FC<DaysProps> = ({ projects, month, handleScroll }) => {
     const blocks = getBlocks(projects, month, { minCols: 2.8 });
     const cells = getCells({ month, onlyMonth: true }).flat();
 
-    console.log(blocks)
+    console.log(blocks);
 
     return (
         <React.Fragment>

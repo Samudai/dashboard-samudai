@@ -10,33 +10,21 @@ interface OnboardingStartasProps {
     onChange: (val: OnboardingStarsAs) => void;
 }
 
-export const OnboardingStartas: React.FC<OnboardingStartasProps> = ({
-    value,
-    onChange,
-}) => {
+export const OnboardingStartas: React.FC<OnboardingStartasProps> = ({ value, onChange }) => {
     const [active, setActive] = useState(false);
     const ref = useClickOutside<HTMLDivElement>(() => setActive(false));
-
 
     const handleClick = (item: OnboardingStarsAs) => {
         onChange(item);
         setActive(false);
-    }
+    };
 
     return (
-        <div 
+        <div
             ref={ref}
-            className={clsx(
-                css.select,
-                !value && css.selectEmpty,
-                active && css.selectActive,
-            )}
+            className={clsx(css.select, !value && css.selectEmpty, active && css.selectActive)}
         >
-
-            <button 
-                className={css.select_btn}
-                onClick={() => setActive(!active)}
-            >
+            <button className={css.select_btn} onClick={() => setActive(!active)}>
                 <span>{value ?? 'DAO/Contributor'}</span>
                 <Sprite url="/img/sprite.svg#arrow-down" />
             </button>
@@ -45,11 +33,11 @@ export const OnboardingStartas: React.FC<OnboardingStartasProps> = ({
                 <div className={css.dropdown}>
                     <ul className={css.dropdown_list}>
                         {Object.values(OnboardingStarsAs).map((item) => (
-                            <li 
+                            <li
                                 className={clsx(
                                     css.dropdown_item,
                                     item === value && css.dropdown_itemActive
-                                )} 
+                                )}
                                 onClick={() => handleClick(item)}
                                 key={item}
                             >
@@ -59,7 +47,6 @@ export const OnboardingStartas: React.FC<OnboardingStartasProps> = ({
                     </ul>
                 </div>
             )}
-        
         </div>
     );
-}
+};

@@ -1,5 +1,5 @@
 import React from 'react';
-import { DiscussionResponse, IMember } from '@samudai_xyz/gateway-consumer-types';
+import { IMember } from '@samudai_xyz/gateway-consumer-types';
 import dayjs from 'dayjs';
 import CommentsIcon from 'ui/SVG/CommentsIcon';
 import EyeIcon from 'ui/SVG/EyeIcon';
@@ -26,9 +26,8 @@ export const ForumPostInfo: React.FC<ForumPostInfoProps> = ({
     lastUpdated,
     isPrivate,
     access,
-    onChange
+    onChange,
 }) => {
-
     return (
         <div className={css.info}>
             <ul className={css.info_list}>
@@ -39,9 +38,14 @@ export const ForumPostInfo: React.FC<ForumPostInfoProps> = ({
                             className={css.list_block_radio}
                             onClick={() => {
                                 if (!access) {
-                                    toast('Attention', 5000, `You don't have access for this action`, '')();
+                                    toast(
+                                        'Attention',
+                                        5000,
+                                        `You don't have access for this action`,
+                                        ''
+                                    )();
                                 } else {
-                                    onChange(!isPrivate)
+                                    onChange(!isPrivate);
                                 }
                             }}
                             active={isPrivate}

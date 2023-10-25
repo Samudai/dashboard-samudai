@@ -18,7 +18,7 @@ export interface RequiredFields {
     position: number;
     col?: number;
     assignees?: IMember[];
-    tags?: string[]
+    tags?: string[];
 }
 
 // export interface RequiredFieldsMember extends RequiredFields {
@@ -37,19 +37,19 @@ export interface SortByStatus<T extends RequiredFields> {
     items: T[];
 }
 
-export interface GroupByContributor<T extends RequiredFields>  {
+export interface GroupByContributor<T extends RequiredFields> {
     contributor?: IMember;
     type: 'contributor';
     data: T[];
 }
 
-export interface GroupByDepartment<T extends RequiredFields>  {
+export interface GroupByDepartment<T extends RequiredFields> {
     department: string;
     type: 'department';
     data: T[];
 }
 
-export interface GroupByStatus<T extends RequiredFields>  {
+export interface GroupByStatus<T extends RequiredFields> {
     type: 'status';
     data: T[];
 }
@@ -68,11 +68,11 @@ export function sortTasksByStatus<T extends RequiredFields>(columns: ProjectColu
         items: [],
     }));
 
-    for (let item of arr) {
-        let group = groups.find((g) => g.column.column_id === item.col);
+    for (const item of arr) {
+        const group = groups.find((g) => g.column.column_id === item.col);
         if (group) {
             group.items.push(item);
-        } 
+        }
         // else {
         //     groups.push({
         //         column: item.col,
@@ -81,15 +81,16 @@ export function sortTasksByStatus<T extends RequiredFields>(columns: ProjectColu
         // }
     }
 
-    return groups.map((item) => ({ ...item, items: sortTasksByOrder(item.items) }))
+    return groups
+        .map((item) => ({ ...item, items: sortTasksByOrder(item.items) }))
         .sort((item1, item2) => item1.column.column_id - item2.column.column_id);
 }
 
 export function getDynamicColumns<T extends RequiredFields>(arr: T[]) {
     const columns: Omit<SortByStatus<T>, 'type'>[] = [];
 
-    for (let item of arr) {
-        let group = columns.find((g) => g.column.column_id === item.col);
+    for (const item of arr) {
+        const group = columns.find((g) => g.column.column_id === item.col);
         // if (!group) {
         //     columns.push({ column: item.status, items: [] });
         // }
@@ -114,16 +115,16 @@ export function groupByContributor<T extends RequiredFields>(columns: ProjectCol
             profile_picture: '',
         },
         type: 'contributor',
-        data: []
+        data: [],
     };
 
-    for (let item of arr) {
+    for (const item of arr) {
         if (!item.assignees?.length) {
             unassignedGroup.data.push(item);
             continue;
-        };
-        item.assignees.forEach(assignee => {
-            let group = groups.find((g) => g.contributor?.member_id === assignee.member_id);
+        }
+        item.assignees.forEach((assignee) => {
+            const group = groups.find((g) => g.contributor?.member_id === assignee.member_id);
             if (group) {
                 group.data.push(item);
             } else {
@@ -133,12 +134,12 @@ export function groupByContributor<T extends RequiredFields>(columns: ProjectCol
                     type: 'contributor',
                 });
             }
-        })
+        });
     }
 
     unassignedGroup.data.length && groups.push(unassignedGroup);
 
-    return groups.map((item) => ({ ...item, data: sortTasksByStatus(columns, item.data)}));
+    return groups.map((item) => ({ ...item, data: sortTasksByStatus(columns, item.data) }));
 }
 
 export function groupByDepartment<T extends RequiredFields>(columns: ProjectColumn[], arr: T[]) {
@@ -147,13 +148,13 @@ export function groupByDepartment<T extends RequiredFields>(columns: ProjectColu
     const unassignedGroup: GroupByDepartment<T> = {
         department: 'Unassigned',
         type: 'department',
-        data: []
-    }
+        data: [],
+    };
 
-    for (let item of arr) {
+    for (const item of arr) {
         if (!item.tags?.length) unassignedGroup.data.push(item);
-        for (let tag of (item.tags || [])) {
-            let group = groups.find((g) => g.department === tag);
+        for (const tag of item.tags || []) {
+            const group = groups.find((g) => g.department === tag);
             if (group) {
                 group.data.push(item);
             } else {
@@ -168,5 +169,5 @@ export function groupByDepartment<T extends RequiredFields>(columns: ProjectColu
 
     unassignedGroup.data.length && groups.push(unassignedGroup);
 
-    return groups.map((item) => ({ ...item, data: sortTasksByStatus(columns, item.data)}));
+    return groups.map((item) => ({ ...item, data: sortTasksByStatus(columns, item.data) }));
 }

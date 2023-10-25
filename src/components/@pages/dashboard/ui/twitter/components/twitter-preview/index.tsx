@@ -25,14 +25,14 @@ export const TwitterPreview: React.FC<TwitterPreviewProps> = ({ className }) => 
                 d="M48.1341 62.3995C48.0508 62.3911 47.9508 62.3911 47.8591 62.3995C45.8758 62.3328 44.3008 60.7078 44.3008 58.7078C44.3008 56.6661 45.9508 55.0078 48.0008 55.0078C50.0424 55.0078 51.7008 56.6661 51.7008 58.7078C51.6924 60.7078 50.1174 62.3328 48.1341 62.3995Z"
                 stroke="#52585E"
                 strokeWidth="1.5"
-                stroke-linecap="round"
+                strokeLinecap="round"
                 strokeLinejoin="round"
             />
             <path
                 d="M43.9656 65.4797C41.949 66.8297 41.949 69.0297 43.9656 70.3714C46.2573 71.9047 50.0156 71.9047 52.3073 70.3714C54.324 69.0214 54.324 66.8214 52.3073 65.4797C50.024 63.9547 46.2656 63.9547 43.9656 65.4797Z"
                 stroke="#52585E"
                 strokeWidth="1.5"
-                stroke-linecap="round"
+                strokeLinecap="round"
                 strokeLinejoin="round"
             />
             <path

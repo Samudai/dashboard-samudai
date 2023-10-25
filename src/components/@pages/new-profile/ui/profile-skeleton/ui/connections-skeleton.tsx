@@ -1,10 +1,9 @@
 import { Skeleton } from 'components/new-skeleton';
-import React from 'react';
 
 export const ConnectionsSkeleton = () => {
     return (
         <div>
-            <Skeleton 
+            <Skeleton
                 styles={{
                     maxWidth: 248,
                     height: 44,
@@ -12,16 +11,16 @@ export const ConnectionsSkeleton = () => {
                 }}
             />
 
-            {[1,2,3,4,5].map((index) => (
-                <Skeleton 
+            {[1, 2, 3, 4, 5].map((index) => (
+                <Skeleton
                     styles={{
                         marginTop: 12,
                         height: 72,
-                        borderRadius: 12
+                        borderRadius: 12,
                     }}
                     key={index}
                 />
             ))}
         </div>
     );
-}
+};

@@ -30,7 +30,6 @@ import { IMember } from 'utils/types/User';
 import { getMemberId } from 'utils/utils';
 import css from './projects-board.module.scss';
 import dayjs from 'dayjs';
-import { TaskCompletedModal } from 'components/@pages/projects';
 
 const ProjectsBoard: React.FC = () => {
     const [groupBy, setGroupBy] = useState(BoardGroupByEnum.STATUS);
@@ -111,7 +110,10 @@ const ProjectsBoard: React.FC = () => {
                     },
                 ]}
                 breadcrumbsComp={
-                    <p className={css.lastUpdated}>Last Updated <span>{dayjs(projectData?.project?.updated_at).fromNow()}</span></p>
+                    <p className={css.lastUpdated}>
+                        Last Updated{' '}
+                        <span>{dayjs(projectData?.project?.updated_at).fromNow()}</span>
+                    </p>
                 }
             >
                 <div className={css.board_head} data-analytics-parent="project_board_header">
@@ -209,7 +211,7 @@ const ProjectsBoard: React.FC = () => {
                     </div>
                 </div>
             </Head>
-            <div className={css.board_tasks} data-analytics-parent='dao_projects_task_board'>
+            <div className={css.board_tasks} data-analytics-parent="dao_projects_task_board">
                 <div className="container">
                     {projectData?.project && (
                         <TasksBoard

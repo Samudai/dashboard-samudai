@@ -11,7 +11,7 @@ interface ReviewsProps {}
 const Reviews: React.FC<ReviewsProps> = (props) => {
     const [getNotifications] = useLazyFetchNotificationsQuery();
     const [data, setData] = useState<WebNotification[]>([] as WebNotification[]);
-    
+
     useEffect(() => {
         const fun = async () => {
             try {

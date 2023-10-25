@@ -184,7 +184,7 @@ const GroupCreateForm: React.FC<GroupCreateFormProps> = ({ onClose }) => {
             <>
                 <PopupSubtitle className={styles.subtitle} text="Group Members" />
                 {wallets.map((wallet, index) => (
-                    <div className={styles.addWallet}>
+                    <div key={wallet.wallet} className={styles.addWallet}>
                         <SearchMember
                             value={wallets[index].wallet}
                             setValue={(value) => handleChange(value, index)}

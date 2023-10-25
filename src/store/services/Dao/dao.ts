@@ -1,7 +1,6 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { DAO, TeamMember, TeamMemberResponse } from '@samudai_xyz/gateway-consumer-types';
+import { DAO, TeamMemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import { DAOItems } from '@samudai_xyz/gateway-consumer-types/dist/types/activity/enums';
-import { string } from 'yup';
 import store from 'store/store';
 import {
     addDaoResponse,
@@ -19,23 +18,28 @@ import {
 
 require('dotenv').config();
 
-const jwt = localStorage.getItem('jwt');
 export const daoApi = createApi({
     reducerPath: 'daoApi',
     baseQuery: fetchBaseQuery({
         baseUrl: process.env.REACT_APP_GATEWAY,
-        prepareHeaders: (headers, { getState }) => {
-            if (true) {
+        prepareHeaders: (headers) => {
+            if (!headers.has('authorization')) {
                 headers.set('authorization', `Bearer ${localStorage.getItem('jwt')}`);
-                headers.set('daoId', store.getState().commonReducer.activeDao);
             }
+            headers.set('daoId', store.getState().commonReducer.activeDao);
             return headers;
         },
     }),
     tagTypes: ['dao', 'member', 'progress', 'collaborate'],
     endpoints: (builder) => ({
         getDao: builder.query<getDaoResponse, string>({
-            query: (memberId) => `/api/dao/getformember/${memberId}`,
+            query: (memberId) => ({
+                url: `/api/dao/getformember/${memberId}`,
+                method: 'GET',
+                headers: {
+                    authorization: `Bearer ${process.env.REACT_APP_AUTH_TOKEN}`,
+                },
+            }),
             providesTags: ['dao'],
         }),
         getDaoMembers: builder.query<getDaoMembersResponse, string>({
@@ -119,7 +123,7 @@ export const daoApi = createApi({
         }),
         fetchCollaborations: builder.query<fetchCollaborationResponse, string>({
             query: (daoId) => `/api/dao/collaboration/get/${daoId}`,
-            providesTags: ['collaborate']
+            providesTags: ['collaborate'],
         }),
         createCollaboration: builder.mutation<any, createCollaborationRequest>({
             query: (body) => ({
@@ -127,7 +131,7 @@ export const daoApi = createApi({
                 method: 'POST',
                 body,
             }),
-            invalidatesTags: ['collaborate']
+            invalidatesTags: ['collaborate'],
         }),
         updateCollaboration: builder.mutation<any, updateCollaborationRequest>({
             query: (body) => ({
@@ -135,7 +139,7 @@ export const daoApi = createApi({
                 method: 'POST',
                 body,
             }),
-            invalidatesTags: ['collaborate']
+            invalidatesTags: ['collaborate'],
         }),
     }),
 });
@@ -158,5 +162,5 @@ export const {
     useClaimSubdomainDaoMutation,
     useCreateCollaborationMutation,
     useFetchCollaborationsQuery,
-    useUpdateCollaborationMutation
+    useUpdateCollaborationMutation,
 } = daoApi;

@@ -19,7 +19,6 @@ import { JobsFilterModal } from '../jobs-filter-modal';
 import usePopup from 'hooks/usePopup';
 import { getMemberId } from 'utils/utils';
 import { useLazyDiscoveryDaoQuery } from 'store/services/Discovery/Discovery';
-import { PointAnimation } from 'ui/point-animation';
 import { useProgress } from 'hooks/use-progress';
 
 interface JobsHeaderProps {
@@ -73,17 +72,17 @@ export const JobsHeader: React.FC<JobsHeaderProps> = ({
     const fetchDao = async () => {
         await getDiscoveryDao({
             memberId: getMemberId(),
-            filter: ''
+            filter: '',
         })
             .unwrap()
-            .then(res => {
-                setDaoList(res?.data?.daos.map(dao => dao.name) || []);
-            })
+            .then((res) => {
+                setDaoList(res?.data?.daos.map((dao) => dao.name) || []);
+            });
     };
 
     useEffect(() => {
-        fetchDao()
-    }, [])
+        fetchDao();
+    }, []);
 
     return (
         <Head breadcrumbs={[{ name: 'Jobs' }, ...breadcrumbs]}>
@@ -91,7 +90,7 @@ export const JobsHeader: React.FC<JobsHeaderProps> = ({
                 <Head.Title title={title} />
                 <Input
                     value={filter?.search}
-                    onChange={(e) => setFilter?.({search: e.target.value})}
+                    onChange={(e) => setFilter?.({ search: e.target.value })}
                     className={css.header_input}
                     icon={<Magnifier className={css.header_input_magnifier} />}
                     placeholder="Search Job"

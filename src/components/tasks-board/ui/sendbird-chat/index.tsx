@@ -20,22 +20,20 @@ interface SendBirdChatProps {
 }
 
 interface State {
-    channel: GroupChannel | null,
-    messages: CommonMessage[],
-    userData: IMember | null,
-    messageInputValue: string,
-    messageCollection: MessageCollection | null,
-    loading: boolean,
+    channel: GroupChannel | null;
+    messages: CommonMessage[];
+    userData: IMember | null;
+    messageInputValue: string;
+    messageCollection: MessageCollection | null;
+    loading: boolean;
 }
 
-export const SendBirdChat: React.FC<SendBirdChatProps> = ({
-    data, onClose
-}) => {
+export const SendBirdChat: React.FC<SendBirdChatProps> = ({ data, onClose }) => {
     const [state, updateState] = useState<State>({
         channel: null,
         messages: [],
         userData: null,
-        messageInputValue: "",
+        messageInputValue: '',
         messageCollection: null,
         loading: false,
     });
@@ -47,7 +45,9 @@ export const SendBirdChat: React.FC<SendBirdChatProps> = ({
 
     const { isScrollbar, ref: channelRef } = useScrollbar<HTMLUListElement>();
 
-    const {SendBird, loadMessages, fetchChannel, createUsers, getUser} = useSendBirdChat(memberId!);
+    const { SendBird, loadMessages, fetchChannel, createUsers, getUser } = useSendBirdChat(
+        memberId!
+    );
 
     const messageHandlers = {
         onMessagesAdded: (context: any, channel: GroupChannel, messages: CommonMessage[]) => {
@@ -55,13 +55,12 @@ export const SendBirdChat: React.FC<SendBirdChatProps> = ({
             const updatedMessages = [...messages, ...stateRef.current.messages];
 
             updateState({ ...stateRef.current, messages: updatedMessages });
-
         },
         onMessagesUpdated: (context: any, channel: GroupChannel, messages: CommonMessage[]) => {
             const updatedMessages = [...stateRef.current.messages];
-            for (let i in messages) {
+            for (const i in messages) {
                 const incomingMessage = messages[i];
-                const indexOfExisting = stateRef.current.messages.findIndex(message => {
+                const indexOfExisting = stateRef.current.messages.findIndex((message) => {
                     return incomingMessage.reqId === message.reqId;
                 });
 
@@ -73,7 +72,6 @@ export const SendBirdChat: React.FC<SendBirdChatProps> = ({
                 }
             }
 
-
             updateState({ ...stateRef.current, messages: updatedMessages });
         },
         onMessagesDeleted: (context: any, channel: GroupChannel, messageIds: number[]) => {
@@ -81,28 +79,29 @@ export const SendBirdChat: React.FC<SendBirdChatProps> = ({
                 return !messageIds.includes(message.messageId);
             });
             updateState({ ...stateRef.current, messages: updateMessages });
-
         },
-    }
+    };
 
     const getActiveMembers = useMemo(() => {
         const members: {
-            userId: string,
-            name: string,
-            image: string
+            userId: string;
+            name: string;
+            image: string;
         }[] = [];
         const { channel } = state;
         if (channel && channel.members) {
-            const memberData = channel.members.find(member => member.userId === state.userData?.member_id);
-            members.push({
-                userId: memberData?.userId!,
-                name: state.userData?.name || memberData?.nickname!,
-                image: state.userData?.profile_picture || memberData?.profileUrl!,
-            })
+            const memberData = channel.members.find(
+                (member) => member.userId === state.userData?.member_id
+            );
+            memberData &&
+                members.push({
+                    userId: memberData.userId,
+                    name: state.userData?.name || memberData.nickname,
+                    image: state.userData?.profile_picture || memberData.profileUrl,
+                });
         }
         return members;
     }, [state.channel, state.userData]);
-
 
     const fetchConversation = async (userId: string) => {
         const groupChannel = await fetchChannel(userId);
@@ -116,14 +115,28 @@ export const SendBirdChat: React.FC<SendBirdChatProps> = ({
             }
             updateState({ ...state, loading: true });
             const onCacheResult = (err: any, messages: CommonMessage[]) => {
-                updateState({ ...stateRef.current, channel: groupChannel!, messages: messages, loading: false })
-
-            }
+                updateState({
+                    ...stateRef.current,
+                    channel: groupChannel!,
+                    messages: messages,
+                    loading: false,
+                });
+            };
 
             const onApiResult = (err: any, messages: CommonMessage[]) => {
-                updateState({ ...stateRef.current, channel: groupChannel!, messages: messages, loading: false })
-            }
-            const collection = loadMessages(groupChannel!, messageHandlers, onCacheResult, onApiResult);
+                updateState({
+                    ...stateRef.current,
+                    channel: groupChannel!,
+                    messages: messages,
+                    loading: false,
+                });
+            };
+            const collection = loadMessages(
+                groupChannel!,
+                messageHandlers,
+                onCacheResult,
+                onApiResult
+            );
 
             updateState({ ...state, messageCollection: collection });
         }
@@ -146,47 +159,51 @@ export const SendBirdChat: React.FC<SendBirdChatProps> = ({
                     await fetchConversation(userId);
                     break;
                 } else {
-                    await new Promise(resolve => setTimeout(resolve, 1000));
+                    await new Promise((resolve) => setTimeout(resolve, 1000));
                     retries++;
                 }
             }
         } else await fetchConversation(userId);
-    }
+    };
 
     const onMessageInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
         const messageInputValue = e.currentTarget.value;
         updateState({ ...state, messageInputValue });
-    }
+    };
 
     const sendMessage = async () => {
         const { channel, messageInputValue } = state;
         if (channel) {
             if (channel?.data) {
                 const metadata = JSON.parse(channel.data);
-                if (metadata.find((d: any) => d.userId === memberId && d.status !== StatusType.Accepted)) {
+                if (
+                    metadata.find(
+                        (d: any) => d.userId === memberId && d.status !== StatusType.Accepted
+                    )
+                ) {
                     const updatedMetadata = metadata.map((d: any) => {
                         if (d.userId === memberId) {
                             return {
                                 userId: memberId,
                                 status: StatusType.Accepted,
-                                }
+                            };
                         } else return d;
-                    })
+                    });
                     await channel.updateChannel({
                         data: JSON.stringify(updatedMetadata),
-                    })
+                    });
                 }
             }
             const userMessageParams: UserMessageCreateParams = {
-                message: messageInputValue
+                message: messageInputValue,
             };
-            channel.sendUserMessage(userMessageParams)
+            channel
+                .sendUserMessage(userMessageParams)
                 .onSucceeded((message) => {
-
-                    updateState({ ...stateRef.current, messageInputValue: "" });
+                    updateState({ ...stateRef.current, messageInputValue: '' });
                 })
                 .onFailed((error) => {
-                    console.log(error)
+                    console.log(error);
                 });
         }
     };
@@ -197,19 +214,20 @@ export const SendBirdChat: React.FC<SendBirdChatProps> = ({
             const fileMessageParams: FileMessageCreateParams = {
                 file: e.currentTarget.files[0],
             };
-            channel.sendFileMessage(fileMessageParams)
+            channel
+                .sendFileMessage(fileMessageParams)
                 .onSucceeded((message) => {
-                    updateState({ ...stateRef.current, messageInputValue: "" });
+                    updateState({ ...stateRef.current, messageInputValue: '' });
                 })
                 .onFailed((error) => {
-                    console.log(error)
-                    console.log("failed")
+                    console.log(error);
+                    console.log('failed');
                 });
         }
-    }
+    };
 
     useEffect(() => {
-        if(data.member_id && SendBird) {
+        if (data.member_id && SendBird) {
             updateState({ ...stateRef.current, userData: data });
             handleFetchConversations(data.member_id);
         }
@@ -218,17 +236,17 @@ export const SendBirdChat: React.FC<SendBirdChatProps> = ({
     const scrollToBottom = (item: any, smooth: string) => {
         item?.scrollTo({
             top: item.scrollHeight,
-            behavior: smooth
-        })
-    }
+            behavior: smooth,
+        });
+    };
 
     useEffect(() => {
-        scrollToBottom(channelRef.current, 'smooth')
-    }, [state.channel])
+        scrollToBottom(channelRef.current, 'smooth');
+    }, [state.channel]);
 
     useEffect(() => {
-        scrollToBottom(channelRef.current, 'smooth')
-    }, [state.messages])
+        scrollToBottom(channelRef.current, 'smooth');
+    }, [state.messages]);
 
     return (
         <div className={css.chat}>
@@ -252,12 +270,17 @@ export const SendBirdChat: React.FC<SendBirdChatProps> = ({
 
             <div className={css.chat_content} data-role="content">
                 <div className={css.chat_messagesWrapper}>
-                    {!state.channel ? <Loader /> : (
-                        <ul ref={channelRef} className={clsx(
-                            "orange-scrollbar",
-                            css.chat_messagesList,
-                            isScrollbar && css.chat_messagesListScrollbar,
-                        )}>
+                    {!state.channel ? (
+                        <Loader />
+                    ) : (
+                        <ul
+                            ref={channelRef}
+                            className={clsx(
+                                'orange-scrollbar',
+                                css.chat_messagesList,
+                                isScrollbar && css.chat_messagesListScrollbar
+                            )}
+                        >
                             {state.messages.map((message, id) => (
                                 <Message
                                     showAvatar

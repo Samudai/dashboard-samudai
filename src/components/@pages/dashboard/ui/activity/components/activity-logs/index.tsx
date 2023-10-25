@@ -37,9 +37,9 @@ export const ActivityLogs: React.FC<ActivityLogsProps> = (activity) => {
             {activity?.activity?.length > 0 ? (
                 Object.keys(data)?.map((day) => {
                     return (
-                        <PeriodList date={day}>
+                        <PeriodList key={day} date={day}>
                             {data[day].map((item: any) => {
-                                return <LogMerge data={item} />;
+                                return <LogMerge key={item} data={item} />;
                             })}
                         </PeriodList>
                     );

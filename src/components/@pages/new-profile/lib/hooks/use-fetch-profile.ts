@@ -2,7 +2,10 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { changeContributorProgress, changeProfilePicture } from 'store/features/common/slice';
 import { getMemberByIdResponse } from 'store/services/userProfile/model';
-import { useGetContributorProgressQuery, useGetMemberByIdMutation, useUpdateContributorProgressMutation } from 'store/services/userProfile/userProfile';
+import {
+    useGetContributorProgressQuery,
+    useGetMemberByIdMutation,
+} from 'store/services/userProfile/userProfile';
 import { useTypedDispatch } from 'hooks/useStore';
 import { getMemberId } from 'utils/utils';
 import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
@@ -13,7 +16,9 @@ export const useFetchProfile = () => {
     const [fetchUserProfile, { data: memberData, isLoading }] = useGetMemberByIdMutation({
         fixedCacheKey: memberid,
     });
-    const {data: ContributorProgressResponse} = useGetContributorProgressQuery(memberid!, {skip: !memberid});
+    const { data: ContributorProgressResponse } = useGetContributorProgressQuery(memberid!, {
+        skip: !memberid,
+    });
     const [loading, setLoading] = useState(false);
     const [getDao] = useLazyGetDaoQuery();
     const dispatch = useTypedDispatch();
@@ -27,9 +32,9 @@ export const useFetchProfile = () => {
     const updateData = (data: getMemberByIdResponse['data']) => {
         setUserData({
             ...userData,
-            data
+            data,
         });
-    }
+    };
 
     const AfterFetch = (res: any) => {
         setLoading(true);
@@ -46,12 +51,12 @@ export const useFetchProfile = () => {
         setUserData(res);
         setLoading(false);
     };
-    
+
     const fetchDao = async () => {
         const localData = localStorage.getItem('signUp');
         const parsedData = !!localData && JSON.parse(localData);
         const member_id = !!parsedData && parsedData.member_id;
-        if (!!member_id) {
+        if (member_id) {
             try {
                 const response = await getDao(member_id).unwrap();
                 const dao = response?.data?.length;
@@ -84,14 +89,14 @@ export const useFetchProfile = () => {
     useEffect(() => {
         const contributorProgress = ContributorProgressResponse?.data?.items;
         if (contributorProgress) {
-            dispatch(changeContributorProgress({contributorProgress}))
+            dispatch(changeContributorProgress({ contributorProgress }));
         }
-    }, [ContributorProgressResponse])
+    }, [ContributorProgressResponse]);
 
     useEffect(() => {
         if (memberData) {
             AfterFetch(memberData);
-        } else {
+        } else if (memberid) {
             fetchUserProfile({
                 member: { type: 'member_id', value: memberid! },
             })
@@ -117,6 +122,6 @@ export const useFetchProfile = () => {
         count,
         totalDaos,
         contributorProgress: ContributorProgressResponse?.data?.items,
-        loading: loading || isLoading
-    }
+        loading: loading || isLoading,
+    };
 };

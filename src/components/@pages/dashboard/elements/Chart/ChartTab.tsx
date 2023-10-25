@@ -1,5 +1,4 @@
 import React from 'react';
-import { ChartData } from 'chart.js';
 import clsx from 'clsx';
 import { ChartTabType } from './types';
 import Sprite from 'components/sprite';
@@ -26,13 +25,9 @@ const ChartTab: React.FC<ChartTabProps> = ({
                     <Sprite url={`/img/sprites/chart.svg${tab.icon}`} />
                 </div>
                 <div className="chart-tab__content">
-                    <h4 className="chart-tab__name">
-                        {tab.name}
-                    </h4>
+                    <h4 className="chart-tab__name">{tab.name}</h4>
                     <p className="chart-tab__value">
-                        {!isNaN(values1?.[0]?.value)
-                            ? values1?.[0]?.value
-                            : '....'}
+                        {!isNaN(values1?.[0]?.value) ? values1?.[0]?.value : '....'}
                     </p>
                 </div>
             </button>

@@ -75,12 +75,15 @@ export const JobsApplicant: React.FC<JobsApplicantProps> = ({
                     </button>
                 )}
             </div>
-            <PopupBox
-                active={assigneesState.active}
-                onClose={assigneesState.close}
-                effect="side"
-                children={<JobsChat member={assigneesState.payload?.member!} />}
-            />
+            {assigneesState.payload?.member && (
+                <PopupBox
+                    active={assigneesState.active}
+                    onClose={assigneesState.close}
+                    effect="side"
+                >
+                    <JobsChat member={assigneesState.payload.member} />
+                </PopupBox>
+            )}
         </div>
     );
 };

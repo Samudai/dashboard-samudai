@@ -1,24 +1,19 @@
 import { useEffect, useState } from 'react';
 import { NavLink, useParams } from 'react-router-dom';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types/';
-import routes from 'root/router/routes';
 import { selectAccessList, selectActiveDaoName } from 'store/features/common/slice';
 import { selectDaoViewActive, togglePrivateView } from 'store/features/dao/slice';
 import { useLazyGetDaoByDaoIdQuery } from 'store/services/Dao/dao';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AddWidget from 'components/@popups/AddWidget/AddWidget';
-import CollaborateRequest from 'components/@popups/CollaborateRequest/CollaborateRequest';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import SharePopUp from 'components/UserProfile/InviteMembersPopUp';
 import Button from 'ui/@buttons/Button/Button';
-import RouteHeader from 'ui/RouteHeader/RouteHeader';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
 import PersonAddIcon from 'ui/SVG/PersonAddIcon';
 import SettingsIcon from 'ui/SVG/SettingsV2Icon';
-import Switch from 'ui/Switch/Switch';
 import Head from 'ui/head';
-import { getMemberId } from 'utils/utils';
 import './DaoHead.scss';
 import { useProgress } from 'hooks/use-progress';
 import { PointAnimation } from 'ui/point-animation';
@@ -51,8 +46,9 @@ const DaoHead: React.FC = () => {
         fn();
     }, [daoid]);
 
-    const access =
-        useTypedSelector(selectAccessList)?.[daoid!]?.includes(AccessEnums.AccessType.MANAGE_DAO);
+    const access = useTypedSelector(selectAccessList)?.[daoid!]?.includes(
+        AccessEnums.AccessType.MANAGE_DAO
+    );
 
     return (
         <>
@@ -79,7 +75,7 @@ const DaoHead: React.FC = () => {
                         </div>
                     )} */}
                     <div className="page-dao__header-right">
-                        { memberType === 'admin' && manageDaoAccess && daoProgress === 3 && (
+                        {memberType === 'admin' && manageDaoAccess && daoProgress === 3 && (
                             <PointAnimation className="page-dao__header-point" />
                         )}
                         {access && (
@@ -119,9 +115,12 @@ const DaoHead: React.FC = () => {
                             <span data-analytics-click="go_to_profile_button">Go to Profile</span>
                             <ArrowLeftIcon />
                         </NavLink>
-                        {memberType === 'admin' && manageDaoAccess && daoProgress === 1 && !trialDashboard && (
-                            <PointAnimation className="page-dao__header-point" />
-                        )}
+                        {memberType === 'admin' &&
+                            manageDaoAccess &&
+                            daoProgress === 1 &&
+                            !trialDashboard && (
+                                <PointAnimation className="page-dao__header-point" />
+                            )}
                     </div>
                 </div>
             </Head>
