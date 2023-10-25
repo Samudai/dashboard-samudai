@@ -33,7 +33,7 @@ import { getMemberId } from 'utils/utils';
 import css from './claim-subdomain-modal.module.scss';
 import { useNavigate } from 'react-router-dom';
 import sendNotification from 'utils/notification/sendNotification';
-import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types/dist/types';
+import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 interface ClaimSubdomainModalProps {
     type?: 'dao' | 'contributor';
     onClose?: () => void;
