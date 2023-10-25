@@ -37,6 +37,7 @@ import {
     useGetContributorDomainTagsQuery,
     useGetContributorSkillsQuery,
 } from 'store/services/Discovery/Discovery';
+import { ClaimSubdomainModal } from 'components/@pages/new-onboarding';
 
 interface ProfileProps {}
 
@@ -92,6 +93,10 @@ const Profile: React.FC<ProfileProps> = (props) => {
     const [userLinks, setUserLinks] = useState(getDefaultLinks());
     const [subDomain, setSubDomain] = useState<string>('');
     const [btnLoading, setBtnLoading] = useState(false);
+    const [buttonDisabled, setButtonDisabled] = useState(true);
+    const subdomainModal = usePopup<{
+        type: 'dao' | 'contributor';
+    }>();
 
     interface IData {
         id: number;
@@ -190,6 +195,16 @@ const Profile: React.FC<ProfileProps> = (props) => {
         };
         fun();
     }, []);
+
+    useEffect(() => {
+        if (
+            !subDomain &&
+            contributorProgress.complete_profile &&
+            contributorProgress.invite_members
+        ) {
+            setButtonDisabled(false);
+        }
+    }, [contributorProgress, subDomain]);
 
     const handleChange = (name: keyof Omit<FormDataType, 'links'>) => {
         return (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -477,16 +492,29 @@ const Profile: React.FC<ProfileProps> = (props) => {
                     </div>
                 </div>
 
-                {subDomain && (
-                    <div className={css.item}>
-                        <div className={css.inputWrapper}>
-                            <h3 className={css.inputTitle}>Subdomain</h3>
-                            <p className={css.subdomain} style={{ color: '#b2ffc3' }}>
-                                {subDomain}
-                            </p>
-                        </div>
+                <div className={css.item}>
+                    <div className={css.inputWrapper}>
+                        <h3 className={css.inputTitle}>Subdomain</h3>
+                        <p className={css.subdomain} style={{ color: '#b2ffc3' }}>
+                            {subDomain === null || subDomain === '' ? (
+                                <button
+                                    style={{
+                                        color: buttonDisabled ? '#52585E' : '#b2ffc3',
+                                        fontWeight: '500',
+                                        lineHeight: '20px',
+                                        textDecorationLine: 'underline',
+                                    }}
+                                    disabled={buttonDisabled}
+                                    onClick={() => subdomainModal.open({ type: 'contributor' })}
+                                >
+                                    Claim Subdomain
+                                </button>
+                            ) : (
+                                subDomain + '.samudai.eth'
+                            )}
+                        </p>
                     </div>
-                )}
+                </div>
 
                 <div className={css.item} id="links">
                     <h3 className={css.inputTitle}>
@@ -588,6 +616,16 @@ const Profile: React.FC<ProfileProps> = (props) => {
             <PopupBox active={discordModal.active} onClose={discordModal.toggle}>
                 <ConnectDiscordModal onClose={discordModal.close} />
             </PopupBox>
+            <PopupBox
+                active={subdomainModal.active}
+                onClose={subdomainModal.close}
+                children={
+                    <ClaimSubdomainModal
+                        type={subdomainModal.payload?.type}
+                        onClose={subdomainModal.close}
+                    />
+                }
+            />
         </div>
     );
 };
