@@ -159,7 +159,7 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
                     .then(() => {
                         // toast('Success', 2000, 'Subdomain Created Successfully', '')();
                         sendNotification({
-                            to: memberId,
+                            to: [memberId],
                             for: NotificationsEnums.NotificationFor.MEMBER,
                             from: getMemberId(),
                             origin: '/subdomain',
