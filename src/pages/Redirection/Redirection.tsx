@@ -11,9 +11,10 @@ function Redirection() {
 
     const member_id = searchParams.get('id');
     const type = searchParams.get('type');
+    const value = searchParams.get('value');
     useEffect(() => {
         if (!!member_id && type === 'subdomain') {
-            getSubdomain(member_id)
+            getSubdomain({ memberId: member_id, subdomain: value! })
                 .unwrap()
                 .then((res) => {
                     console.log(res.data.subdomain);

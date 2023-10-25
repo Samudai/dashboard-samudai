@@ -240,8 +240,8 @@ export const userProfileApi = createApi({
         fetchSubdomainInfoForMember: builder.query<fetchSubdomainInfoResponse, string>({
             query: (memberId) => `/api/member/fetchsubdomainbymemberid/${memberId}`,
         }),
-        getCID: builder.query<getCID, string>({
-            query: (memberId) => `/api/member/getCID/${memberId}`,
+        getCID: builder.query<getCID, { memberId: string; subdomain: string }>({
+            query: ({ memberId, subdomain }) => `/api/member/getCID/${memberId}/${subdomain}`,
         }),
         createSubdomain: builder.mutation<any, { subdomain: Subdomain }>({
             query: (body) => ({
@@ -250,8 +250,9 @@ export const userProfileApi = createApi({
                 body,
             }),
         }),
-        getSubdomain: builder.query<any, string>({
-            query: (memberId) => `/api/member/subdomain/get/${memberId}`,
+        getSubdomain: builder.query<any, { memberId: string; subdomain: string }>({
+            query: ({ memberId, subdomain }) =>
+                `/api/member/subdomain/get/${memberId}/${subdomain}`,
         }),
         checkSubdomainAccessForMember: builder.query<checkSubdomainAccessResponse, string>({
             query: (memberId) => `/api/member/subdomain/checksubdomaincreate/${memberId}`,
