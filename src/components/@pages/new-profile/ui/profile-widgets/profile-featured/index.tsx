@@ -135,7 +135,9 @@ export const ProfileFeatured: React.FC = () => {
                             <div className={css.item}>
                                 <div className={css.item_img}>
                                     <img
-                                        src={'/mockup/img/project.jpg'}
+                                        src={
+                                            item.metadata?.ogImage?.url || '/mockup/img/project.jpg'
+                                        }
                                         alt="img"
                                         className="img-cover"
                                     />
