@@ -35,7 +35,7 @@
     "chart.js": "^3.8.0",
     "clsx": "^1.2.1",
     "craco-sass-resources-loader": "^1.1.0",
-    "crypto-js": "^4.1.1",
+    "crypto-js": "^4.2.0",
     "dayjs": "^1.11.4",
     "dids": "^3.4.0",
     "dotenv": "^16.0.2",
