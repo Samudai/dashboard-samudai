@@ -89,6 +89,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
     const trialDashboard = useTypedSelector(selectTrialDashboard);
     const discordModal = usePopup();
     const connections = useTypedSelector(selectMemberConnections);
+    const accountType = localStorage.getItem('account_type');
 
     const [userLinks, setUserLinks] = useState(getDefaultLinks());
     const [subDomain, setSubDomain] = useState<string>('');
@@ -199,8 +200,8 @@ const Profile: React.FC<ProfileProps> = (props) => {
     useEffect(() => {
         if (
             !subDomain &&
-            contributorProgress.complete_profile &&
-            contributorProgress.invite_members
+            (accountType === 'admin' ||
+                (contributorProgress.complete_profile && contributorProgress.invite_members))
         ) {
             setButtonDisabled(false);
         }
@@ -505,7 +506,17 @@ const Profile: React.FC<ProfileProps> = (props) => {
                                         textDecorationLine: 'underline',
                                     }}
                                     disabled={buttonDisabled}
-                                    onClick={() => subdomainModal.open({ type: 'contributor' })}
+                                    onClick={() => {
+                                        if (buttonDisabled) {
+                                            toast(
+                                                'Failure',
+                                                5000,
+                                                'Complete your progress bar till Invite Members to unlock subdomain claim',
+                                                ''
+                                            )();
+                                        }
+                                        subdomainModal.open({ type: 'contributor' });
+                                    }}
                                 >
                                     Claim Subdomain
                                 </button>
