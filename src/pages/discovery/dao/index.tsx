@@ -1,5 +1,4 @@
 import { useNavigate } from 'react-router-dom';
-import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import {
     selectAccess,
     selectAccessList,
@@ -27,6 +26,7 @@ import CollaborateRequest from 'components/@popups/CollaborateRequest/Collaborat
 import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { getMemberId } from 'utils/utils';
 import Settings from 'ui/SVG/Settings';
+import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 
 const Dao = () => {
     const { daoData, isMember } = useFetchDao();
@@ -34,11 +34,10 @@ const Dao = () => {
     const currDao = useTypedSelector(selectActiveDao);
     const currAccess = useTypedSelector(selectAccess);
     const daoProgressStatus = useTypedSelector(selectDaoProgress);
+    const accessList = useTypedSelector(selectAccessList);
     const access =
         !!daoData?.dao_id &&
-        useTypedSelector(selectAccessList)[daoData.dao_id]?.includes(
-            AccessEnums.AccessType.MANAGE_DAO
-        );
+        accessList[daoData.dao_id]?.includes(AccessEnums.AccessType.MANAGE_DAO);
 
     const handleClickOnJoinDao = () => {
         mixpanel.track('join_dao_clicked', {
