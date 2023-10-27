@@ -199,8 +199,8 @@ const Profile: React.FC<ProfileProps> = (props) => {
     useEffect(() => {
         if (
             !subDomain &&
-            contributorProgress.complete_profile &&
-            contributorProgress.invite_members
+            (!contributorProgress ||
+                (contributorProgress.complete_profile && contributorProgress.invite_members))
         ) {
             setButtonDisabled(false);
         }
