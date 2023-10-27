@@ -109,6 +109,7 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
                 ...newSubTasks[index],
                 assignee_member: members.map((m) => m.member_id),
                 payout: undefined,
+                updated_by: member_id,
             },
         };
 
@@ -282,6 +283,11 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
                                 <Input
                                     value={state.title}
                                     onChange={(ev) => setState({ title: ev.target.value })}
+                                    onKeyDown={(e) => {
+                                        if (e.key === 'Enter') {
+                                            onSubmit();
+                                        }
+                                    }}
                                     className={css.subtasks_titleinput}
                                     placeholder="Enter a title for this card..."
                                     data-analytics-click="task_details_add_subtask_title"
