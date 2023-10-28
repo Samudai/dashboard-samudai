@@ -10,6 +10,8 @@ import css from './sidebar-controls.module.scss';
 import { useTypedSelector } from 'hooks/useStore';
 import { selectActiveDao, selectAccess } from 'store/features/common/slice';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import LogoutIcon from 'ui/SVG/logout.icon';
+import { useNavigate } from 'react-router-dom';
 
 interface SidebarControlsProps {
     extended: boolean;
@@ -55,8 +57,15 @@ export const SidebarControls: React.FC<SidebarControlsProps> = ({
     const helpMenuRef = useRef<HTMLDivElement>(null);
     const activeDao = useTypedSelector(selectActiveDao);
     const accessDao = useTypedSelector(selectAccess);
+    const navigate = useNavigate();
 
     const toggleActive = () => setHelpActive(!helpActive);
+
+    const handleLogout = () => {
+        localStorage.clear();
+        sessionStorage.clear();
+        navigate('/signup');
+    };
 
     useEffect(() => {
         if (!extended) {
@@ -119,6 +128,16 @@ export const SidebarControls: React.FC<SidebarControlsProps> = ({
                         <span>Settings</span>
                     </NavLink>
                 )}
+                <div>
+                    <button
+                        className={css.controls_btn}
+                        onClick={handleLogout}
+                        style={{ marginTop: '9px' }}
+                    >
+                        <LogoutIcon />
+                        <span>Logout</span>
+                    </button>
+                </div>
             </div>
         </div>
     );
