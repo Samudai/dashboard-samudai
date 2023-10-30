@@ -70,7 +70,7 @@ export const Reviews: React.FC<ReviewsProps> = ({ className }) => {
             {data.length > 0 && (
                 <Block.Header className={styles.header}>
                     <Block.Title>Reviews</Block.Title>
-                    {data.length > 0 && !access && (
+                    {data.length > 0 && (
                         <Button
                             onClick={() => {
                                 if (trialDashboard) discordModal.open();
