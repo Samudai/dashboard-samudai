@@ -35,7 +35,11 @@ const MemberDao = () => {
                             url: `/${res?.data?.dao_id}/dashboard/1`,
                         })
                     );
-                    navigate(`/${res?.data?.dao_id}/dashboard/1`);
+                    localStorage.setItem('daoInviteUrl', `/${res?.data?.dao_id}/dashboard/1`);
+                    const isOnboarded = localStorage.getItem('isOnboarded');
+                    if (isOnboarded === 'true') {
+                        navigate(`/${res?.data?.dao_id}/dashboard/1`);
+                    }
                 } else {
                     toast(
                         'Failure',
