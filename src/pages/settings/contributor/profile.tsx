@@ -505,17 +505,17 @@ const Profile: React.FC<ProfileProps> = (props) => {
                                         lineHeight: '20px',
                                         textDecorationLine: 'underline',
                                     }}
-                                    disabled={buttonDisabled}
                                     onClick={() => {
-                                        if (buttonDisabled) {
+                                        if (buttonDisabled === true) {
                                             toast(
                                                 'Failure',
                                                 5000,
                                                 'Complete your progress bar till Invite Members to unlock subdomain claim',
                                                 ''
                                             )();
+                                        } else {
+                                            subdomainModal.open({ type: 'contributor' });
                                         }
-                                        subdomainModal.open({ type: 'contributor' });
                                     }}
                                 >
                                     Claim Subdomain

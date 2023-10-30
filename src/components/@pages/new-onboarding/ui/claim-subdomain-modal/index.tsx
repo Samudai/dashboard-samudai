@@ -134,6 +134,7 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
             return;
         }
         try {
+            setIsButtonDisabled(true);
             setPopop(2);
             const res = await getCID({ memberId, subdomain });
             claimSubdomainInstance.setCID(res.data?.data?.cid as string);
@@ -158,6 +159,7 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
                     .unwrap()
                     .then(() => {
                         // toast('Success', 2000, 'Subdomain Created Successfully', '')();
+                        setIsButtonDisabled(false);
                         sendNotification({
                             to: [memberId],
                             for: NotificationsEnums.NotificationFor.MEMBER,
