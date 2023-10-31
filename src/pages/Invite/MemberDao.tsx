@@ -65,6 +65,10 @@ const MemberDao = () => {
             }
         };
         if (!getMemberId()) {
+            const path = window.location.pathname.split('/');
+            const inviteCode = path[path.length - 1] || path[path.length - 2];
+            localStorage.setItem('daoInviteCode', inviteCode);
+            console.log('Invite Code', inviteCode);
             toast(
                 'Failure',
                 5000,
