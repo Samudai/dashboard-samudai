@@ -28,6 +28,7 @@ export const Calendar: React.FC = () => {
     const parsedData = !!localData && JSON.parse(localData);
     const member_id = !!parsedData && parsedData.member_id;
     const [data, setData] = useState<any[]>([]);
+    const [isCalendarData, setIsCalendarData] = useState<boolean>(false);
     const [currentMonth, setCurrentMonth] = useState<dayjs.Dayjs>(dayjs());
     const activeDAO = useTypedSelector(selectActiveDao);
     const access = useTypedSelector(selectAccess);
@@ -39,6 +40,9 @@ export const Calendar: React.FC = () => {
             new Date(new Date().setDate(new Date().getDate() - 30)).toISOString(),
             new Date(new Date().setDate(new Date().getDate() + 30)).toISOString()
         );
+        if (!(data instanceof Error)) {
+            setIsCalendarData(true);
+        }
         const output = gcalDataArrange(data);
         setData(output);
     });
@@ -69,7 +73,7 @@ export const Calendar: React.FC = () => {
                     data-analytics-click="calender_widget_expand_link"
                 />
             </Block.Header>
-            {data.length ? (
+            {isCalendarData ? (
                 <MeetingCalendar
                     data={data}
                     month={currentMonth}
