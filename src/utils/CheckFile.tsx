@@ -169,9 +169,14 @@ const ConnectWalletComp: React.FC = () => {
                             'isOnboarded',
                             !res?.data?.isOnboarded ? 'false' : 'true'
                         );
+                        const daoInviteUrl = localStorage.getItem('daoInviteUrl');
+                        console.log(daoInviteUrl);
                         if (!res?.data?.isOnboarded) {
                             dispatch(changeGoTo({ goTo: res?.data?.goTo?.step }));
                             navigate('/signup');
+                        } else if (daoInviteUrl) {
+                            navigate(daoInviteUrl);
+                            localStorage.removeItem('daoInviteUrl');
                         } else if (
                             url === '' ||
                             url === '/' ||

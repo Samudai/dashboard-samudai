@@ -2,6 +2,7 @@ import { useTypedDispatch } from 'hooks/useStore';
 import { changeDiscordData, changeGoTo } from 'store/features/Onboarding/slice';
 import { changeAccount, changeJwt, changeProvider, changeUrl } from 'store/features/common/slice';
 import { useLoginMutation } from 'store/services/Login/login';
+import { useAddMemberToDaoMutation } from 'store/services/Dao/dao';
 import { useNavigate } from 'react-router-dom';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { getMemberId } from 'utils/utils';
@@ -12,12 +13,13 @@ export const samudaiLogin = () => {
     const dispatch = useTypedDispatch();
     const navigate = useNavigate();
     const [login] = useLoginMutation();
+    const [createMember] = useAddMemberToDaoMutation();
 
     const loginUtil = (accounts: string, chainId: number, did: string) => {
         try {
             login({
                 walletAddress: accounts,
-                chainId: chainId,
+                chainId: 10,
                 member: {
                     did: did!,
                 },
@@ -73,6 +75,14 @@ export const samudaiLogin = () => {
                     }
                     mixpanel.time_event('signup');
                     mixpanel.time_event('connect_wallet');
+                    const daoInviteCode = localStorage.getItem('daoInviteCode');
+                    if (daoInviteCode) {
+                        createMember({
+                            invite_code: daoInviteCode,
+                            member_id: res?.data?.member?.member_id as string,
+                        }).unwrap();
+                        localStorage.removeItem('daoInviteCode');
+                    }
                 })
                 .catch((err) => {
                     navigate(`/login`);

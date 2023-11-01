@@ -35,7 +35,11 @@ const MemberDao = () => {
                             url: `/${res?.data?.dao_id}/dashboard/1`,
                         })
                     );
-                    navigate(`/${res?.data?.dao_id}/dashboard/1`);
+                    localStorage.setItem('daoInviteUrl', `/${res?.data?.dao_id}/dashboard/1`);
+                    const isOnboarded = localStorage.getItem('isOnboarded');
+                    if (isOnboarded === 'true') {
+                        navigate(`/${res?.data?.dao_id}/dashboard/1`);
+                    }
                 } else {
                     toast(
                         'Failure',
@@ -61,6 +65,10 @@ const MemberDao = () => {
             }
         };
         if (!getMemberId()) {
+            const path = window.location.pathname.split('/');
+            const inviteCode = path[path.length - 1] || path[path.length - 2];
+            localStorage.setItem('daoInviteCode', inviteCode);
+            console.log('Invite Code', inviteCode);
             toast(
                 'Failure',
                 5000,

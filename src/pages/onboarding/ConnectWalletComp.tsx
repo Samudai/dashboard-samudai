@@ -6,6 +6,7 @@ import Web3Modal from 'web3modal';
 import { changeDiscordData, changeGoTo } from 'store/features/Onboarding/slice';
 import { changeAccount, changeJwt, changeProvider, changeUrl } from 'store/features/common/slice';
 import { useLoginMutation } from 'store/services/Login/login';
+import { useAddMemberToDaoMutation } from 'store/services/Dao/dao';
 import { useTypedDispatch } from 'hooks/useStore';
 import { ceramicInit } from 'utils/ceramic/ceramic';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
@@ -26,6 +27,7 @@ const ConnectWalletComp: React.FC = () => {
     const { loginUtil } = samudaiLogin();
 
     const [login] = useLoginMutation();
+    const [createMember] = useAddMemberToDaoMutation();
 
     const ConnectWalletHandler = async (provider: ethers.providers.Web3Provider) => {
         localStorage.removeItem('discord bot');
