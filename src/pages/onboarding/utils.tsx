@@ -52,6 +52,9 @@ export const PrivyLogin = () => {
             const chainId = embeddedWallet?.chainId;
             const signer = provider?.getSigner();
             const accounts = await signer?.getAddress();
+            console.log(user?.id);
+            console.log('ACCOUNTS', accounts);
+            console.log('LOGIN');
             loginUtil(accounts!, 10, user?.id);
         },
         onError: (error) => {
@@ -61,12 +64,14 @@ export const PrivyLogin = () => {
 
     const ConnectPrivyWalletHandler = async () => {
         try {
-            if (!authenticated) {
+            if (ready && !authenticated) {
                 login();
             } else {
                 const privyUserDetails = await getUserDetails();
                 const signer = privyUserDetails.provider?.getSigner();
                 const accounts = await signer?.getAddress();
+                console.log('ACCOUNTS', accounts);
+                console.log('PRIVYEXISTING');
                 loginUtil(accounts!, 10, privyUserDetails.userId!);
             }
         } catch (err) {

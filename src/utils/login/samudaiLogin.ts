@@ -19,7 +19,7 @@ export const samudaiLogin = () => {
         try {
             login({
                 walletAddress: accounts,
-                chainId: 10,
+                chainId: chainId,
                 member: {
                     did: did!,
                 },

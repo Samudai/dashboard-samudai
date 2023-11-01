@@ -40,6 +40,7 @@ const ConnectWalletComp: React.FC = () => {
                 if (ceramic.did?.id) {
                     dispatch(changeProvider({ provider: provider }));
                     dispatch(changeAccount({ account: accounts }));
+                    console.log('ConnetWalletComp');
                     loginUtil(accounts, 10, did!);
                 }
             }
