@@ -253,6 +253,21 @@
         margin-top: 10px;
     }
 
+    &_privy{
+        font-weight: 100;
+        font-size: 16px;
+        text-align: center;
+        letter-spacing: 0.07em;
+        color: #f9f9f9;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        padding: 10px 10px;
+        width: 100%;
+        margin-top: 10px;
+    }
+
     &_btn {
         box-sizing: border-box;
         display: flex;

@@ -11,9 +11,10 @@ import { ceramicInit } from 'utils/ceramic/ceramic';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
-import { LoginComp, walletClientToSigner } from './utils';
+import { LoginComp, walletClientToSigner, PrivyLogin } from './utils';
 import css from './onboarding.module.scss';
 import EyeIcon from 'ui/SVG/EyeIcon';
+import { samudaiLogin } from 'utils/login/samudaiLogin';
 
 const ConnectWalletComp: React.FC = () => {
     const { connector: activeConnector, isConnected } = useAccount();
@@ -22,6 +23,7 @@ const ConnectWalletComp: React.FC = () => {
     const web3modal = new Web3Modal({ cacheProvider: true });
     const navigate = useNavigate();
     const inviteCode = localStorage.getItem('inviteCode');
+    const { loginUtil } = samudaiLogin();
 
     const [login] = useLoginMutation();
 
@@ -36,79 +38,7 @@ const ConnectWalletComp: React.FC = () => {
                 if (ceramic.did?.id) {
                     dispatch(changeProvider({ provider: provider }));
                     dispatch(changeAccount({ account: accounts }));
-                    login({
-                        walletAddress: accounts,
-                        chainId: 10,
-                        member: {
-                            did: did!,
-                        },
-                        inviteCode: inviteCode ? inviteCode : undefined,
-                    })
-                        .unwrap()
-                        .then((res) => {
-                            localStorage.setItem(
-                                'signUp',
-                                JSON.stringify({
-                                    walletAddress: accounts,
-                                    member_id: res?.data?.member?.member_id,
-                                })
-                            );
-                            localStorage.setItem('account_type', res?.data?.member_type || '');
-                            localStorage.setItem(
-                                'isOnboarded',
-                                !res?.data?.isOnboarded ? 'false' : 'true'
-                            );
-                            localStorage.setItem('access_token', Date.now().toString());
-                            if (!res?.data?.isOnboarded) {
-                                sessionStorage.setItem('new', JSON.stringify(res?.data?.member));
-                                localStorage.removeItem('google calendar');
-                                localStorage.removeItem('discord bot');
-                                localStorage.removeItem('discordId');
-                                localStorage.removeItem('discord');
-                                localStorage.removeItem('github');
-                                localStorage.removeItem('invitecode');
-                                localStorage.removeItem('daomember');
-                                sessionStorage.setItem(
-                                    'apps',
-                                    JSON.stringify(res?.data?.onboardingIntegration || [])
-                                );
-                                const discordGuilds = {
-                                    guildsInfo: res?.data?.guildInfo || [],
-                                    memberGuilds: res?.data?.memberGuilds || {},
-                                };
-                                dispatch(changeDiscordData({ discord: discordGuilds }));
-                                dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
-                                localStorage.setItem('jwt', `${res?.data?.jwt}`);
-                                sessionStorage.setItem(
-                                    'memberInfo',
-                                    JSON.stringify(res?.data?.member)
-                                );
-                                if (res?.data?.goTo?.step && res.data.goTo.step >= 2) {
-                                    dispatch(changeGoTo({ goTo: res?.data?.goTo?.step }));
-                                    navigate('/signup');
-                                }
-                            } else {
-                                const isContributor = res?.data?.member_type === 'contributor';
-                                dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
-                                localStorage.setItem('jwt', `${res?.data?.jwt}`);
-                                dispatch(
-                                    changeUrl({
-                                        url: !isContributor
-                                            ? '/dashboard/1'
-                                            : `/${getMemberId()}/profile`,
-                                    })
-                                );
-                                navigate(
-                                    !isContributor ? '/dashboard/1' : `/${getMemberId()}/profile`
-                                );
-                            }
-                            mixpanel.time_event('signup');
-                            mixpanel.time_event('connect_wallet');
-                        })
-                        .catch((err) => {
-                            navigate(`/login`);
-                            toast('Failure', 5000, err?.data?.message, '')();
-                        });
+                    loginUtil(accounts, 10, did!);
                 }
             }
         } catch (err) {
@@ -131,6 +61,7 @@ const ConnectWalletComp: React.FC = () => {
             <div className={css.connect_title}>SIGN UP OR LOGIN</div>
             <div className={css.connect_subtitle}>Glad you’re here!</div>
             <LoginComp />
+            <PrivyLogin />
             <div className={css.connect_message}>
                 <EyeIcon />
                 <span>We will never do anything without your approval.</span>
