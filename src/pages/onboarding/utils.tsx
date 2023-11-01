@@ -45,17 +45,15 @@ export const PrivyLogin = () => {
     };
 
     const { login } = useLogin({
-        onComplete: async (user) => {
-            const embeddedWallet = wallets.find((wallet) => wallet.walletClientType === 'privy');
-            const embeddedWalletAddress = embeddedWallet?.address;
-            const provider = await embeddedWallet?.getEthersProvider();
-            const chainId = embeddedWallet?.chainId;
-            const signer = provider?.getSigner();
-            const accounts = await signer?.getAddress();
-            console.log(user?.id);
-            console.log('ACCOUNTS', accounts);
-            console.log('LOGIN');
-            loginUtil(accounts!, 10, user?.id);
+        onComplete: async (user, isNewUser, wasAlreadyAuthenticated) => {
+            console.log(user, isNewUser, wasAlreadyAuthenticated);
+            // const privyUserDetails = await getUserDetails();
+            // const signer = privyUserDetails.provider?.getSigner();
+            // const accounts = await signer?.getAddress();
+            // console.log('Account', accounts);
+            // loginUtil(accounts!, 10, user?.id);
+            // console.log(user?.id);
+            // console.log('LOGIN');
         },
         onError: (error) => {
             console.log('Error: ', error);
@@ -79,12 +77,21 @@ export const PrivyLogin = () => {
             navigate(`/login`);
         }
     };
+    useEffect(() => {
+        if (!authenticated || !wallets.length) return;
+        (async () => {
+            await ConnectPrivyWalletHandler();
+        })();
+    }, [wallets]);
     if (!ready) {
         return null;
     }
     return (
         <div>
-            <button className={css.connect_privy} onClick={ConnectPrivyWalletHandler}>
+            <button
+                className={css.connect_privy}
+                onClick={!authenticated ? login : ConnectPrivyWalletHandler}
+            >
                 Connect with your Email
             </button>
         </div>
