@@ -5,6 +5,7 @@ import clsx from 'clsx';
 import { ethers } from 'ethers';
 import {
     changeDaoSubdomainClaimed,
+    changeMemberSubdomainClaimed,
     selectAccount,
     selectActiveDao,
     selectProvider,
@@ -136,6 +137,7 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
             return;
         }
         try {
+            dispatch(changeMemberSubdomainClaimed({ memberSubdomainClaimed: false }));
             setIsButtonDisabled(true);
             setPopop(2);
             const res = await getCID({ memberId, subdomain });
@@ -179,6 +181,7 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
             } else {
                 toast('Failure', 5000, 'Something went wrong', 'Try again later!')();
             }
+            dispatch(changeMemberSubdomainClaimed({ memberSubdomainClaimed: true }));
         } catch (err: any) {
             //Address already claimed subdomain
             toast('Failure', 5000, 'Something went wrong', err?.reason || err?.message)();

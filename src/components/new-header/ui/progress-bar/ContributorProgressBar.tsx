@@ -92,7 +92,7 @@ export const ContributorProgressBar: React.FC<ContributorProgressBarProps> = ({
                         </button>
                         <button
                             className={daoCss.progress_link}
-                            onClick={subdomainOnClick}
+                            onClick={memberSubdomainClaimed ? subdomainOnClick : () => {}}
                             disabled={(contributorProgress as any) < 3}
                             style={(contributorProgress as any) < 3 ? { cursor: 'default' } : {}}
                         >
