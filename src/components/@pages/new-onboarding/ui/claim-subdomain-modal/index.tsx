@@ -70,6 +70,8 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
     const [isButtonDisabled, setIsButtonDisabled] = useState(true);
     const navigate = useNavigate();
 
+    console.log('subdomain', subdomain);
+
     useEffect(() => {
         // getSafes();
         setSafes([]);
@@ -333,7 +335,10 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
                         <Input
                             className={css.input}
                             value={subdomain}
-                            onChange={(ev) => setSubdomain(ev.target.value)}
+                            onChange={(ev) => {
+                                const subdomain = ev.target.value.toLowerCase();
+                                setSubdomain(subdomain);
+                            }}
                             placeholder={type === 'dao' ? 'Your DAO Name' : 'Your Name'}
                             redOrGreen={errorColor}
                             error={errorMessage}
