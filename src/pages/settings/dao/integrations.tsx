@@ -14,7 +14,7 @@ import { useTypedSelector } from 'hooks/useStore';
 import GcalIntegration from 'components/@pages/settings/GcalIntegration';
 import IntegrationsConnectItem from 'components/@pages/settings/IntegrationsConnectItem';
 import ConnectSnapshot from 'components/@pages/settings/connects/ConnectSnapshot';
-import ConnectTwitter from 'components/@pages/settings/connects/ConnectTwitter';
+// import ConnectTwitter from 'components/@pages/settings/connects/ConnectTwitter';
 import Loader from 'components/Loader/Loader';
 import styles from 'styles/pages/integrations.module.scss';
 import { getSettingsRoutes } from '../utils/settings-routes';
@@ -257,14 +257,14 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
                                 isConnected={list.gcal.connected || gcalConnected}
                                 value={list.gcal.value}
                             />
-                            <IntegrationsConnectItem
+                            {/* <IntegrationsConnectItem
                                 name="Twitter"
                                 icon="/img/socials/twitter.svg"
                                 contentModal={<ConnectTwitter />}
                                 isConnected={list.twitter.connected || twitterData.connected}
                                 value={list.twitter.value || twitterData.value}
                                 getConnections={getConnectedApps}
-                            />
+                            /> */}
                         </ul>
                     )}
                 </React.Fragment>

@@ -122,11 +122,8 @@ const Payments: React.FC = (props) => {
 
     return (
         <div className="page-payments" data-analytics-page="payments">
-            <Head
-                breadcrumbs={[{ name: 'Workspace' }, { name: 'Payments' }]}
-                data-analytics-parent="payments_parent"
-            >
-                <div className="page-payments__head">
+            <Head breadcrumbs={[{ name: 'Workspace' }, { name: 'Payments' }]}>
+                <div className="page-payments__head" data-analytics-parent="payments_header">
                     <Head.Title title="Payments" />
 
                     <Button
@@ -140,11 +137,13 @@ const Payments: React.FC = (props) => {
                 </div>
             </Head>
             <div className="container page-payments__container">
-                <div className="page-payments__hr">
+                <div className="page-payments__hr" data-analytics-parent="payments_provider">
                     <PaymentsProviders />
                     {/* <PaymentsWallets /> */}
                 </div>
-                <PaymentsHistory />
+                <div data-analytics-parent="payments_history">
+                    <PaymentsHistory />
+                </div>
             </div>
 
             <PopupBox active={addPayment.active} onClose={addPayment.toggle}>

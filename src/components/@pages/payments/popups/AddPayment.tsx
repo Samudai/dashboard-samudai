@@ -626,6 +626,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                             </div>
                         </div>
                         <Button
+                            data-analytics-click="new_payment_created"
                             className={styles.submitBtn}
                             disabled={!allowButton}
                             type="submit"
