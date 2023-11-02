@@ -153,7 +153,11 @@ const PaymentsProviders: React.FC = () => {
                     <h3 className="payments-desk__header-title">
                         Added {data.length === 0 ? 'Wallets' : 'Providers'}
                     </h3>
-                    <Button className="payments-desk__header-btn" onClick={addProvider.open}>
+                    <Button
+                        className="payments-desk__header-btn"
+                        onClick={addProvider.open}
+                        data-analytics-click="create_new_provider_btn"
+                    >
                         <PlusIcon />
                         <span>{data.length === 0 ? 'Add Wallet' : 'Add Provider'}</span>
                     </Button>
@@ -198,6 +202,10 @@ const PaymentsProviders: React.FC = () => {
                                                     <SettingsDropdown.Item className="payments-desk__settings-item">
                                                         <span>Default</span>
                                                         <div
+                                                            data-analytics-click={
+                                                                `default_provider_changed_to` +
+                                                                item.provider_id!
+                                                            }
                                                             onClick={() => {
                                                                 changeDefaultProvider(
                                                                     item.provider_id!
@@ -215,6 +223,10 @@ const PaymentsProviders: React.FC = () => {
                                                     </SettingsDropdown.Item>
                                                     <SettingsDropdown.Item className="payments-desk__settings-item">
                                                         <span
+                                                            data-analytics-click={
+                                                                `delete_provider` +
+                                                                item.provider_id!
+                                                            }
                                                             onClick={() =>
                                                                 deleteProvider(
                                                                     item.provider_id!.toString()
@@ -232,6 +244,7 @@ const PaymentsProviders: React.FC = () => {
                                                     </SettingsDropdown.Item>
                                                     <SettingsDropdown.Item className="payments-desk__settings-item">
                                                         <span
+                                                            data-analytics-click="provider's_address_change"
                                                             style={{ cursor: 'pointer' }}
                                                             onClick={() => {
                                                                 setIs_default(

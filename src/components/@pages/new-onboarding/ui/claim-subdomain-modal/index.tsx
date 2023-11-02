@@ -71,8 +71,6 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
     const [isButtonDisabled, setIsButtonDisabled] = useState(true);
     const navigate = useNavigate();
 
-    console.log('subdomain', subdomain);
-
     useEffect(() => {
         // getSafes();
         setSafes([]);
@@ -99,7 +97,6 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
     useEffect(() => {
         const specialChar = /[`!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~]/;
         const validSubdomain = specialChar.test(subdomain);
-        console.log(validSubdomain);
         if (subdomain === '') {
             setErrorMessage('');
             setErrorColor('');
