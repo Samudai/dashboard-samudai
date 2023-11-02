@@ -42,7 +42,7 @@ const ConnectWalletComp: React.FC = () => {
     const inviteCode = new URLSearchParams(search).get('invite');
     localStorage.setItem('inviteCode', inviteCode || '');
     const [url, setUrl] = useState(window.location.href.replace(window.location.origin, ''));
-    const { authenticated } = usePrivy();
+    const { authenticated, ready } = usePrivy();
     const { wallets } = useWallets();
 
     const routesFun = async () => {
@@ -245,16 +245,16 @@ const ConnectWalletComp: React.FC = () => {
             connectWallet();
             const member_id = getMemberId();
             if (member_id) connectSocket(member_id);
-        } else if (authenticated) {
+        } else if (authenticated && wallets.length) {
             console.log('PRIVYY');
             connectPrivyWallet();
             const member_id = getMemberId();
             if (member_id) connectSocket(member_id);
-        } else if (isConnected === false) {
+        } else if (isConnected === false && ready && !authenticated) {
             navigate('/login');
         }
         // if (member_id) store.dispatch({ type: 'socket/connect' });
-    }, [walletClient, isConnected, authenticated]);
+    }, [walletClient, isConnected, wallets, ready, authenticated]);
 
     return (
         <>

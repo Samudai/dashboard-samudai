@@ -1,6 +1,6 @@
 import { useTypedDispatch } from 'hooks/useStore';
 import { changeDiscordData, changeGoTo } from 'store/features/Onboarding/slice';
-import { changeAccount, changeJwt, changeProvider, changeUrl } from 'store/features/common/slice';
+import { changeJwt, changeUrl } from 'store/features/common/slice';
 import { useLoginMutation } from 'store/services/Login/login';
 import { useAddMemberToDaoMutation } from 'store/services/Dao/dao';
 import { useNavigate } from 'react-router-dom';
@@ -16,6 +16,7 @@ export const samudaiLogin = () => {
     const [createMember] = useAddMemberToDaoMutation();
 
     const loginUtil = (accounts: string, chainId: number, did: string) => {
+        if (!accounts) return;
         try {
             console.log('LoginUtilsAccounts:  ', accounts);
             login({
