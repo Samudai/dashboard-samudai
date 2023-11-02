@@ -12,7 +12,7 @@
 }
 
 .content {
-    margin: auto;
+    // margin: auto;
     // max-width: 555px;
     width: 100%;
 
@@ -28,6 +28,10 @@
     &_third {
         max-width: 703px;
         width: 100%;
+        margin: 30px 60px 20px 155px;
+        position: absolute;
+        top: 50%;
+        transform: translate(0, -50%);
     }
 }
 
@@ -331,5 +335,12 @@
         font: 400 14px/1.5 $lato;
         color: $clr-white;
     }
+}
+
+.heading {
+    padding: 40px 60px 24px 150px;
+    font: 700 33px/1 $lato;
+    color: $clr-white;
+    border-bottom: 1px solid $clr-black;
 }
 

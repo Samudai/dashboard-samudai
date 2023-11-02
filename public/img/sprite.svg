@@ -977,4 +977,9 @@
   <symbol id="heart" viewBox="0 0 22 19" xmlns="http://www.w3.org/2000/svg">
     <path d="M11.62 17.8272C11.28 17.9365 10.72 17.9365 10.38 17.8272C7.48 16.9252 1 13.1623 1 6.78452C1 3.96918 3.49 1.69141 6.56 1.69141C8.38 1.69141 9.99 2.49318 11 3.7323C12.01 2.49318 13.63 1.69141 15.44 1.69141C18.51 1.69141 21 3.96918 21 6.78452C21 13.1623 14.52 16.9252 11.62 17.8272Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
+
+  <symbol id="square-left" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M2 9.5L2 15.5C2 20.5 4 22.5 9 22.5L15 22.5C20 22.5 22 20.5 22 15.5L22 9.5C22 4.5 20 2.5 15 2.5L9 2.5C4 2.5 2 4.5 2 9.5Z" stroke="#52585E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M13.3594 8.96875L9.83938 12.4987L13.3594 16.0287" stroke="#52585E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
 </svg>

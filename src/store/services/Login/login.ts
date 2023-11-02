@@ -15,6 +15,7 @@ import {
     TrialDashboardReq,
     submitFeedbackReq,
     BotAddedReq,
+    changeNameReq,
 } from './model';
 
 require('dotenv').config();
@@ -194,6 +195,13 @@ export const loginApi = createApi({
                 body,
             }),
         }),
+        changeName: builder.mutation<any, changeNameReq>({
+            query: (body) => ({
+                url: `/api/member/update/userorignialname`,
+                method: 'POST',
+                body,
+            }),
+        }),
     }),
 });
 
@@ -218,4 +226,5 @@ export const {
     useCompleteTrialDashboardMutation,
     useSubmitFeedbackMutation,
     useCompleteBotAddedMutation,
+    useChangeNameMutation,
 } = loginApi;
