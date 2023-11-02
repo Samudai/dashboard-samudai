@@ -6,7 +6,6 @@ import { selectStyles } from 'root/constants/selectStyles';
 import {
     changeDiscordData,
     changeSlectedDiscord,
-    changeTrailDashboard,
     selectDiscord,
     selectGoTo,
 } from 'store/features/Onboarding/slice';
@@ -17,24 +16,19 @@ import {
     useTypeOfMemberMutation,
 } from 'store/services/Login/login';
 import { useLazyGetDiscordGuildsQuery } from 'store/services/userProfile/userProfile';
-import { useObjectState } from 'hooks/use-object-state';
 import useLogin from 'hooks/useLogin';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import { OnboardingStarsAs, OnboardingStartas } from 'components/@pages/new-onboarding';
 import Sprite from 'components/sprite';
-import Input from 'ui/@form/Input/Input';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { discordBot } from 'utils/urls';
 import { getMemberId } from 'utils/utils';
-import DiscordConnectButton from './DiscordConnectButton';
 import css from './onboarding.module.scss';
 import { profileImages } from 'components/@popups/MessageCreate/constants';
-
-interface Inputs {
-    name: string;
-    startAs: OnboardingStarsAs | null;
-}
+import Sidebar from 'components/new-sidebar';
+import Page1 from './pages/page1';
+import Page2 from './pages/page2';
+import Page3 from './pages/page3';
 
 interface dropdown {
     value: string;
@@ -42,12 +36,7 @@ interface dropdown {
 }
 
 const Onboarding = () => {
-    const [tab, setTab] = useState<'introduce' | 'discord' | 'bot'>('introduce');
-    const [state, setState] = useObjectState<Inputs>({
-        name: '',
-        startAs: null,
-    });
-    const [trialCheck, setTrialCheck] = useState(false);
+    const [tab, setTab] = useState<'introduce' | 'discord' | 'connected' | 'bot'>('bot');
     const [discordSelected, setDiscordSelected] = useState<dropdown>({} as dropdown);
 
     let timer: ReturnType<typeof setTimeout>;
@@ -57,6 +46,7 @@ const Onboarding = () => {
     const discordData = useTypedSelector(selectDiscord);
     const { checkAuth } = useLogin();
     const member_type = localStorage.getItem('account_type');
+    const isDiscordConnected = localStorage.getItem('discord-connected');
 
     const [typeOfMember] = useTypeOfMemberMutation();
     const [getDiscordGuilds] = useLazyGetDiscordGuildsQuery();
@@ -64,43 +54,31 @@ const Onboarding = () => {
     const [completeBotAdded] = useCompleteBotAddedMutation();
     const [onboardingUpdate] = useOnboardingUpdateAdminMutation();
 
-    const changeStartAs = (startAs: OnboardingStarsAs) => {
-        setState({ startAs });
-    };
+    // const handleTrialClick = () => {
+    //     const trialDao = process.env.REACT_APP_TRIAL_DAO_ID!;
+    //     localStorage.setItem('daoid', trialDao);
+    //     dispatch(changeTrailDashboard({ trial_dashboard: true }));
+    //     localStorage.setItem('enablesType', 'trial');
+    //     navigate(`/loading`);
+    //     // setTimeout(() => {
+    //     //     navigate(`/${trialDao}/dashboard/1`);
+    //     //     localStorage.removeItem('enablesType');
+    //     // }, 3000);
+    // };
 
-    const handleTrialClick = () => {
-        const trialDao = process.env.REACT_APP_TRIAL_DAO_ID!;
-        localStorage.setItem('daoid', trialDao);
-        dispatch(changeTrailDashboard({ trial_dashboard: true }));
-        localStorage.setItem('enablesType', 'trial');
-        navigate(`/loading`);
-        // setTimeout(() => {
-        //     navigate(`/${trialDao}/dashboard/1`);
-        //     localStorage.removeItem('enablesType');
-        // }, 3000);
-    };
-
-    const handleStartAs = async () => {
-        if (!state.name) {
-            return toast('Attention', 5000, 'Please enter your name', '')();
-        }
-        if (!state.startAs) {
-            return toast('Attention', 5000, 'Please select type', '')();
-        }
-        const member_type =
-            state.startAs === OnboardingStarsAs.Contributor ? 'contributor' : 'admin';
-        localStorage.setItem('account_type', member_type);
+    const handleStartAs = async (type: 'contributor' | 'admin') => {
         try {
             await typeOfMember({
                 linkId: getMemberId(),
                 stepId: 'TYPE_OF_MEMBER',
                 value: {
-                    user: member_type,
-                    name: state.name,
+                    user: type,
                     profile_picture:
                         profileImages[Math.floor(Math.random() * profileImages.length)],
                 },
             });
+
+            localStorage.setItem('account_type', type);
 
             mixpanel.track('connect_wallet', {
                 member_id: getMemberId(),
@@ -171,7 +149,6 @@ const Onboarding = () => {
         if (goto && goto === 3) {
             setTab('discord');
         } else if (goto && goto === 4) {
-            setTrialCheck(true);
             setTab('discord');
         } else if (goto && goto === 5) {
             fetchDiscordGuilds();
@@ -180,13 +157,20 @@ const Onboarding = () => {
     }, [goto]);
 
     useEffect(() => {
+        if (isDiscordConnected) {
+            setTab('connected');
+            localStorage.removeItem('discord-connected');
+        }
+    }, []);
+
+    useEffect(() => {
         checkAuth();
     }, []);
 
     return (
         <div className={css.root} data-analytics-page="onboarding">
             <div className={css.wrapper}>
-                <div className={css.logos}>
+                {/* <div className={css.logos}>
                     <img src="/img/graphic.png" alt="logo" />
                 </div>
 
@@ -194,61 +178,72 @@ const Onboarding = () => {
                     <img src={require('images/logo.png')} alt="logo" />
 
                     <Sprite url="/img/sprite.svg#samudai" />
-                </a>
+                </a> */}
+
+                <Sidebar hideDao />
+
+                <div className={css.heading}>Welcome to Samudai!</div>
 
                 <div className={css.content} data-analytics-parent="introduction">
                     {tab === 'introduce' && (
-                        <div className={css.content_first}>
-                            <h1 className={css.title}>INTRODUCE YOURSELF</h1>
-                            <div className={css.form}>
-                                My name is{' '}
-                                <Input
-                                    className={css.form_name}
-                                    value={state.name}
-                                    onChange={(ev) => setState({ name: ev.target.value })}
-                                    placeholder="enter your name"
-                                    data-analytics-click="name_input"
-                                />
-                                , I want to get onboarded as a
-                                <OnboardingStartas
-                                    value={state.startAs}
-                                    onChange={(startAs) => changeStartAs(startAs)}
-                                />
-                                .
-                            </div>
-                            <div className={css.controls}>
-                                <button
-                                    className={css.controls_discordBtn}
-                                    onClick={handleStartAs}
-                                    data-analytics-click="all_set_button"
-                                >
-                                    <span>I am all set!</span>
-                                </button>
-                            </div>
-                        </div>
+                        // <div className={css.content_first}>
+                        //     <h1 className={css.title}>INTRODUCE YOURSELF</h1>
+                        //     <div className={css.form}>
+                        //         My name is{' '}
+                        //         <Input
+                        //             className={css.form_name}
+                        //             value={state.name}
+                        //             onChange={(ev) => setState({ name: ev.target.value })}
+                        //             placeholder="enter your name"
+                        //             data-analytics-click="name_input"
+                        //         />
+                        //         , I want to get onboarded as a
+                        //         <OnboardingStartas
+                        //             value={state.startAs}
+                        //             onChange={(startAs) => changeStartAs(startAs)}
+                        //         />
+                        //         .
+                        //     </div>
+                        //     <div className={css.controls}>
+                        //         <button
+                        //             className={css.controls_discordBtn}
+                        //             onClick={handleStartAs}
+                        //             data-analytics-click="all_set_button"
+                        //         >
+                        //             <span>I am all set!</span>
+                        //         </button>
+                        //     </div>
+                        // </div>
+                        <Page1 callback={handleStartAs} />
                     )}
 
                     {tab === 'discord' && (
-                        <div className={css.content_second}>
-                            <h1 className={css.title}>CONNECT DISCORD</h1>
-                            <p className={css.text}>Get your DAO onboarded to Samudai.</p>
+                        // <div className={css.content_second}>
+                        //     <h1 className={css.title}>CONNECT DISCORD</h1>
+                        //     <p className={css.text}>Get your DAO onboarded to Samudai.</p>
 
-                            <div className={css.controls}>
-                                <DiscordConnectButton />
+                        //     <div className={css.controls}>
+                        //         <DiscordConnectButton />
 
-                                {!trialCheck && (
-                                    <button
-                                        className={css.controls_tryBtn}
-                                        onClick={handleTrialClick}
-                                        disabled={trialCheck}
-                                        data-analytics-click="trial_button"
-                                    >
-                                        <span>I want to try</span>
-                                    </button>
-                                )}
-                            </div>
-                        </div>
+                        //         {!trialCheck && (
+                        //             <button
+                        //                 className={css.controls_tryBtn}
+                        //                 onClick={handleTrialClick}
+                        //                 disabled={trialCheck}
+                        //                 data-analytics-click="trial_button"
+                        //             >
+                        //                 <span>I want to try</span>
+                        //             </button>
+                        //         )}
+                        //     </div>
+                        // </div>
+                        <Page2
+                            type={member_type === 'admin' ? 'admin' : 'contributor'}
+                            callback={() => setTab('introduce')}
+                        />
                     )}
+
+                    {tab === 'connected' && <Page3 callback={() => setTab('bot')} />}
 
                     {tab === 'bot' && (
                         <div className={css.content_third}>

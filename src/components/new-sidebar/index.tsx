@@ -10,7 +10,11 @@ import { selectActiveDao } from 'store/features/common/slice';
 import { useNavigate } from 'react-router-dom';
 import { getMemberId } from 'utils/utils';
 
-const Sidebar: React.FC = () => {
+interface SidebarProps {
+    hideDao?: boolean;
+}
+
+const Sidebar: React.FC<SidebarProps> = ({ hideDao }) => {
     const [isExpanded, setIsExpanded] = useState(false);
     const sidebarRef = useClickOutside<HTMLElement>(() => setIsExpanded(false));
     const activeDao = useTypedSelector(selectActiveDao);
@@ -58,13 +62,19 @@ const Sidebar: React.FC = () => {
                     </span>
                 </button>
 
-                <SidebarDaos
-                    className={css.sidebar_daos}
+                {!hideDao && (
+                    <SidebarDaos
+                        className={css.sidebar_daos}
+                        extended={isExpanded}
+                        onShrinkMenu={() => setIsExpanded(false)}
+                    />
+                )}
+
+                <SidebarControls
+                    noSettings={hideDao}
                     extended={isExpanded}
                     onShrinkMenu={() => setIsExpanded(false)}
                 />
-
-                <SidebarControls extended={isExpanded} onShrinkMenu={() => setIsExpanded(false)} />
             </div>
         </aside>
     );

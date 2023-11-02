@@ -47,18 +47,21 @@ const DiscordConnectButton: React.FC<DiscordConnectButtonProps> = ({
                         stepId: 'TRIAL_DASHBOARD',
                     }).catch((err) => console.log(err));
                 }
-                if (isContributor) {
-                    localStorage.setItem('enablesType', 'contributor');
-                    window.location.reload();
-                    window.location.href = `/loading`;
-                    // setTimeout(() => {
-                    //     window.location.href = `/${memberId}/profile`;
-                    //     localStorage.removeItem('enablesType');
-                    // }, 3000);
-                } else {
-                    window.location.reload();
-                    window.location.href = `/signup`;
-                }
+                localStorage.setItem('discord-connected', 'true');
+                window.location.reload();
+                window.location.href = `/signup`;
+                // if (isContributor) {
+                //     localStorage.setItem('discord-connected', 'true');
+                //     window.location.reload();
+                //     window.location.href = `/signup`;
+                //     // setTimeout(() => {
+                //     //     window.location.href = `/${memberId}/profile`;
+                //     //     localStorage.removeItem('enablesType');
+                //     // }, 3000);
+                // } else {
+                //     window.location.reload();
+                //     window.location.href = `/signup`;
+                // }
             }
         }
         window.addEventListener('storage', checkUserData);

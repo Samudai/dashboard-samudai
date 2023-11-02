@@ -1,0 +1,114 @@
+import React from 'react';
+import css from './page2.module.scss';
+import Sprite from 'components/sprite';
+import { OnboardingCarousel } from 'components/@pages/new-onboarding/ui/onboarding-carousel';
+import { ContributorScreens } from 'components/@pages/new-onboarding/ui/contributor-screens';
+import { DaoScreens } from 'components/@pages/new-onboarding/ui/dao-screens';
+import DiscordConnectButton from 'pages/onboarding/DiscordConnectButton';
+import Button from 'ui/@buttons/Button/Button';
+
+interface Page2Props {
+    type: 'contributor' | 'admin';
+    callback: () => void;
+}
+
+const DaoAdminPage = (
+    <div className={css.wrapper}>
+        <div className={css.carousel}>
+            <OnboardingCarousel
+                items={[
+                    <DaoScreens key="screen-0" screen={0} />,
+                    <DaoScreens key="screen-1" screen={1} />,
+                    <DaoScreens key="screen-2" screen={2} />,
+                    <DaoScreens key="screen-3" screen={3} />,
+                    <DaoScreens key="screen-4" screen={4} />,
+                    <DaoScreens key="screen-5" screen={5} />,
+                ]}
+            />
+        </div>
+        <div className={css.description}>
+            <span className={css.header1}>Put your DAO on the ecosystem!</span>
+            <span className={css.header2}>
+                Set up your DAO easily on Samudai. Here’s what all you can do. If you want we can
+                set up your DAO too!
+            </span>
+            <ul>
+                <li className={css.info}>Collaborate with other DAOs</li>
+                <li className={css.info}>Get noticed by top contributors</li>
+                <li className={css.info}>
+                    Manage bounties, discussions, proposals everything here.
+                </li>
+                <li className={css.info}>Send and Manage payouts all here.</li>
+            </ul>
+            <div className={css.footer}>
+                <div className={css.footer_wrapper}>
+                    {/* <button className={css.footer_button}>Setup a Call</button> */}
+                    <Button className={css.footer_button} color="green">
+                        Setup a Call
+                    </Button>
+                    <span className={css.footer_text2}>
+                        We will get on a call to set up things for you - well we’d need a few
+                        details from you guys!
+                    </span>
+                </div>
+                <DiscordConnectButton />
+            </div>
+        </div>
+    </div>
+);
+
+const ContributorPage = (
+    <div className={css.wrapper}>
+        <div className={css.carousel}>
+            <OnboardingCarousel
+                items={[
+                    <ContributorScreens key="screen-0" screen={0} />,
+                    <ContributorScreens key="screen-1" screen={1} />,
+                    <ContributorScreens key="screen-2" screen={2} />,
+                    <ContributorScreens key="screen-3" screen={3} />,
+                ]}
+            />
+        </div>
+        <div className={css.description}>
+            <span className={css.header1}>Welcome to Samudai</span>
+            <span className={css.header2}>
+                Samudai’s Erudte DAO is an NFT gated community of Web3 folks which are diversely
+                distributed in Product Management, Design, Development. A community of avid Web3
+                Community.
+            </span>
+            <ul>
+                <li className={css.info}>All Web3 and World Discussions happen here at Samudai</li>
+                <li className={css.info}>Find like minded folks and connect with them</li>
+                <li className={css.info}>
+                    Be a part of DAO and closely experience while you work as a contributor
+                </li>
+                <li className={css.info}>
+                    Get instant access to all the latest bounties and tasks
+                </li>
+            </ul>
+            <div className={css.footer}>
+                <span className={css.footer_text1}>
+                    Set up your profile and Claim the NFT to be a part of the Erudite DAO
+                </span>
+                <DiscordConnectButton />
+            </div>
+        </div>
+    </div>
+);
+
+const Page2: React.FC<Page2Props> = ({ type, callback }) => {
+    return (
+        <div className={css.container}>
+            <button className={css.back_button} onClick={callback}>
+                <Sprite
+                    style={{ width: '24px', height: '24px' }}
+                    url="/img/sprite.svg#square-left"
+                />{' '}
+                Go Back
+            </button>
+            {type === 'contributor' ? ContributorPage : DaoAdminPage}
+        </div>
+    );
+};
+
+export default Page2;
