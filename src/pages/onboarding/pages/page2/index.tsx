@@ -43,7 +43,13 @@ const DaoAdminPage = (
             <div className={css.footer}>
                 <div className={css.footer_wrapper}>
                     {/* <button className={css.footer_button}>Setup a Call</button> */}
-                    <Button className={css.footer_button} color="green">
+                    <Button
+                        className={css.footer_button}
+                        color="green"
+                        onClick={() =>
+                            window.open('https://calendly.com/samudai/feedback', '_blank')
+                        }
+                    >
                         Setup a Call
                     </Button>
                     <span className={css.footer_text2}>
