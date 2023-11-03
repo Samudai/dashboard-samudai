@@ -40,20 +40,12 @@ export const PrivyLogin = () => {
             chainId: chainId,
             provider: provider,
         };
-        console.log(privyUserDetails);
         return privyUserDetails;
     };
 
     const { login } = useLogin({
-        onComplete: async (user, isNewUser, wasAlreadyAuthenticated) => {
-            console.log(user, isNewUser, wasAlreadyAuthenticated);
-            // const privyUserDetails = await getUserDetails();
-            // const signer = privyUserDetails.provider?.getSigner();
-            // const accounts = await signer?.getAddress();
-            // console.log('Account', accounts);
-            // loginUtil(accounts!, 10, user?.id);
-            // console.log(user?.id);
-            // console.log('LOGIN');
+        onComplete: () => {
+            console.log('User logged in!');
         },
         onError: (error) => {
             console.log('Error: ', error);
@@ -68,8 +60,6 @@ export const PrivyLogin = () => {
                 const privyUserDetails = await getUserDetails();
                 const signer = privyUserDetails.provider?.getSigner();
                 const accounts = await signer?.getAddress();
-                console.log('ACCOUNTS', accounts);
-                console.log('PRIVYEXISTING');
                 loginUtil(accounts!, 10, privyUserDetails.userId!);
             }
         } catch (err) {

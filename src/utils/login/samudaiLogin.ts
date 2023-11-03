@@ -18,7 +18,6 @@ export const samudaiLogin = () => {
     const loginUtil = (accounts: string, chainId: number, did: string) => {
         if (!accounts) return;
         try {
-            console.log('LoginUtilsAccounts:  ', accounts);
             login({
                 walletAddress: accounts,
                 chainId: chainId,
