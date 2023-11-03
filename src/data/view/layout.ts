@@ -187,9 +187,9 @@ const layout: IWidget[] = [
         active: true,
         draggable: false,
         col_id: 1,
-        row_id: 2,
-        order: 0,
-        popup_id: 15,
+        row_id: 0,
+        order: 5,
+        popup_id: 8,
     },
     {
         id: WidgetList.DealPipeline,
