@@ -12,6 +12,7 @@ import { selectActiveDao, selectAccess } from 'store/features/common/slice';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import LogoutIcon from 'ui/SVG/logout.icon';
 import { useNavigate } from 'react-router-dom';
+import { usePrivy, useLogout } from '@privy-io/react-auth';
 
 interface SidebarControlsProps {
     extended: boolean;
@@ -58,10 +59,20 @@ export const SidebarControls: React.FC<SidebarControlsProps> = ({
     const activeDao = useTypedSelector(selectActiveDao);
     const accessDao = useTypedSelector(selectAccess);
     const navigate = useNavigate();
+    const { ready, authenticated } = usePrivy();
 
     const toggleActive = () => setHelpActive(!helpActive);
 
+    const { logout } = useLogout({
+        onSuccess: () => {
+            console.log('User logged out');
+        },
+    });
+
     const handleLogout = () => {
+        if (ready && authenticated) {
+            logout();
+        }
         localStorage.clear();
         sessionStorage.clear();
         navigate('/signup');
