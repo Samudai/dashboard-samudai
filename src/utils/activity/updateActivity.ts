@@ -1,5 +1,4 @@
-import { Activity } from '@samudai_xyz/gateway-consumer-types';
-import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
+import { Activity, ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import store from 'store/store';
 import { sendActivityUpdate } from './sendActivityUpdate';
 
@@ -65,12 +64,12 @@ const getAction = (data: Activity) => {
         }`;
     }
 
-    if (data.action_type === ActivityEnums.ActionType.TWITTER_ADDED) {
-        return `${username} updated Twitter connection `;
-    }
-    if (data.action_type === ActivityEnums.ActionType.TWITTER_UPDATED) {
-        return `${username} updated Twitter connection `;
-    }
+    // if (data.action_type === ActivityEnums.ActionType.TWITTER_ADDED) {
+    //     return `${username} updated Twitter connection `;
+    // }
+    // if (data.action_type === ActivityEnums.ActionType.TWITTER_UPDATED) {
+    //     return `${username} updated Twitter connection `;
+    // }
 
     // similarly for Gcal, twitter, etc
 

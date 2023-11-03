@@ -9,11 +9,10 @@ import {
     ExpectedEvents as Events,
     Profiles,
     Projects,
+    Proposals,
     Reviews,
     Tokens,
-    Proposals,
     Transactions,
-    Twitter,
 } from 'components/@pages/dashboard';
 import Chart from 'components/@pages/dashboard/elements/Chart/Chart';
 import { WidgetList } from 'utils/types/DAO';
@@ -34,7 +33,7 @@ export const widgets: WidgetComponent[] = [
     { id: WidgetList.Reviews, component: Reviews },
     { id: WidgetList.ExpectedEvents, component: Events },
     { id: WidgetList.RecentActivity, component: Activity },
-    { id: WidgetList.Twitter, component: Twitter },
+    // { id: WidgetList.Twitter, component: Twitter },
     // { id: WidgetList.MonthlyPlan, component: MonthlyPlan },
     { id: WidgetList.TotalBalance, component: Balance },
     { id: WidgetList.Tokens, component: Tokens },

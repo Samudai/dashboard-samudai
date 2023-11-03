@@ -1,28 +1,25 @@
+import { AccessEnums, ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
+import Popup from 'components/@popups/components/Popup/Popup';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import usePopup from 'hooks/usePopup';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { updateActivity } from '../../../utils/activity/updateActivity';
-import { AccessEnums, ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
-import { changeTwitterData, selectAccess, selectActiveDao } from 'store/features/common/slice';
+import { selectAccess, selectActiveDao } from 'store/features/common/slice';
 import { useSnapshotAuthMutation } from 'store/services/Login/login';
 import {
     useDeleteDiscordMutation,
     useDeleteGitHubMutation,
     useDeleteNotionMutation,
-    useDeleteTwitterMutation,
 } from 'store/services/Settings/settings';
 import store from 'store/store';
-import usePopup from 'hooks/usePopup';
-import { useTypedSelector } from 'hooks/useStore';
-import { useTypedDispatch } from 'hooks/useStore';
-import Popup from 'components/@popups/components/Popup/Popup';
-import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import ConnectIcon from 'ui/SVG/ConnectIcon';
 import DisconnectIcon from 'ui/SVG/DisconnectIcon';
 import { cutText } from 'utils/format';
 import { toast } from 'utils/toast';
-import { gitHubContributor, notionAuth } from 'utils/urls';
-import { discordOAuth } from 'utils/urls';
+import { discordOAuth, gitHubContributor, notionAuth } from 'utils/urls';
 import { getMemberId } from 'utils/utils';
+import { updateActivity } from '../../../utils/activity/updateActivity';
 import styles from './styles/IntegrationsConnectItem.module.scss';
 
 interface IntegrationsConnectItemProps {
@@ -46,7 +43,7 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
 }) => {
     const [deleteNotion] = useDeleteNotionMutation();
     const [deleteGitHub] = useDeleteGitHubMutation();
-    const [deleteTwitter] = useDeleteTwitterMutation();
+    // const [deleteTwitter] = useDeleteTwitterMutation();
     const [deleteDiscord] = useDeleteDiscordMutation();
 
     // Only used for deleting the snapshot auth
@@ -163,26 +160,26 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
                     .catch((err: any) => {
                         console.log('err:', err);
                     });
-            } else if (name === 'Twitter') {
-                deleteTwitter(activeDao!)
-                    .unwrap()
-                    .then(() => {
-                        setIsConnectedState(false);
-                        dispatch(
-                            changeTwitterData({
-                                twitterData: {
-                                    connected: false,
-                                    value: '',
-                                },
-                            })
-                        );
-                        toast(
-                            'Success',
-                            5000,
-                            'Twitter Disconnected',
-                            'Successfully disconnected Twitter.'
-                        )();
-                    });
+                // } else if (name === 'Twitter') {
+                //     deleteTwitter(activeDao!)
+                //         .unwrap()
+                //         .then(() => {
+                //             setIsConnectedState(false);
+                //             dispatch(
+                //                 changeTwitterData({
+                //                     twitterData: {
+                //                         connected: false,
+                //                         value: '',
+                //                     },
+                //                 })
+                //             );
+                //             toast(
+                //                 'Success',
+                //                 5000,
+                //                 'Twitter Disconnected',
+                //                 'Successfully disconnected Twitter.'
+                //             )();
+                //         });
             } else if (name === 'Discord') {
                 if (component === 'contributor') {
                     await deleteDiscord(getMemberId()).unwrap();

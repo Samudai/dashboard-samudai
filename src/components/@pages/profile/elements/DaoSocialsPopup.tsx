@@ -1,12 +1,12 @@
-import { Dispatch, useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import * as Socials from 'UI/SVG/socials';
-import { selectAccess } from 'store/features/common/slice';
-import { useUpdateDaoSocialsMutation } from 'store/services/Dashboard/dashboard';
-import { useTypedSelector } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
+import { useTypedSelector } from 'hooks/useStore';
+import { Dispatch, useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { selectAccess } from 'store/features/common/slice';
+import { useUpdateDaoSocialsMutation } from 'store/services/Dashboard/dashboard';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import { toast } from 'utils/toast';
@@ -19,7 +19,7 @@ interface PorfolioLinksProps {
     dataParentId?: string;
 }
 interface FormDataLinksType {
-    twitter: string;
+    // twitter: string;
     discord: string;
     mirror: string;
     website: string;

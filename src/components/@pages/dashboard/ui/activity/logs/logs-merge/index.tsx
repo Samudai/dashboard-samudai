@@ -125,20 +125,20 @@ export const returnData = (data: any, username: string) => {
         );
     }
 
-    if (data.action_type === ActivityEnums.ActionType.TWITTER_ADDED) {
-        return (
-            <>
-                <span data-lavender>{username}</span> updated Twitter connection
-            </>
-        );
-    }
-    if (data.action_type === ActivityEnums.ActionType.TWITTER_UPDATED) {
-        return (
-            <>
-                <span data-lavender>{username}</span> updated Twitter connection
-            </>
-        );
-    }
+    // if (data.action_type === ActivityEnums.ActionType.TWITTER_ADDED) {
+    //     return (
+    //         <>
+    //             <span data-lavender>{username}</span> updated Twitter connection
+    //         </>
+    //     );
+    // }
+    // if (data.action_type === ActivityEnums.ActionType.TWITTER_UPDATED) {
+    //     return (
+    //         <>
+    //             <span data-lavender>{username}</span> updated Twitter connection
+    //         </>
+    //     );
+    // }
 
     // similarly for Gcal, twitter, etc
 

@@ -1,7 +1,7 @@
-import React from 'react';
-import Sprite from 'components/sprite';
-import css from './dao-socials.module.scss';
 import { DAOSocial } from '@samudai_xyz/gateway-consumer-types';
+import Sprite from 'components/sprite';
+import React from 'react';
+import css from './dao-socials.module.scss';
 
 interface DaoSocialsProps {
     socials: DAOSocial[];
@@ -9,7 +9,7 @@ interface DaoSocialsProps {
 
 export const DaoSocials: React.FC<DaoSocialsProps> = ({ socials }) => {
     const website = socials.find((social) => social.type === 'website');
-    const twitter = socials.find((social) => social.type === 'twitter');
+    // const twitter = socials.find((social) => social.type === 'twitter');
     const discord = socials.find((social) => social.type === 'discord');
 
     return (
@@ -28,7 +28,7 @@ export const DaoSocials: React.FC<DaoSocialsProps> = ({ socials }) => {
                 />
             </a>
 
-            <a
+            {/* <a
                 className={css.socials_link}
                 href={twitter?.url ? twitter.url : undefined}
                 target="_blank"
@@ -40,7 +40,7 @@ export const DaoSocials: React.FC<DaoSocialsProps> = ({ socials }) => {
                     style={{ fill: '#AED4FF' }}
                     url="/img/sprite.svg#twitter"
                 />
-            </a>
+            </a> */}
 
             <a
                 className={css.socials_link}

@@ -1,5 +1,4 @@
-import { AccessEnums, MemberResponse } from '@samudai_xyz/gateway-consumer-types';
-import { WebNotification } from '@samudai_xyz/gateway-consumer-types';
+import { AccessEnums, MemberResponse, WebNotification } from '@samudai_xyz/gateway-consumer-types';
 import {
     ContributorItems,
     DAOItems,
@@ -54,10 +53,10 @@ export interface CommonSliceState {
     createEvent: boolean;
     reviewsData: WebNotification[];
     paymentsData: WebNotification[];
-    twitterdata: {
-        connected: boolean;
-        value: string;
-    };
+    // twitterdata: {
+    //     connected: boolean;
+    //     value: string;
+    // };
     pinnedProjects: string[];
     accessList: {
         [key: string]: AccessEnums.AccessType[];
@@ -117,10 +116,10 @@ export const initialState: CommonSliceState = {
     createEvent: false,
     reviewsData: [] as WebNotification[],
     paymentsData: [] as WebNotification[],
-    twitterdata: {
-        connected: false,
-        value: '',
-    },
+    // twitterdata: {
+    //     connected: false,
+    //     value: '',
+    // },
     pinnedProjects: [],
     accessList: {},
     tokenCurrency: null,

@@ -7,10 +7,10 @@ export { Activity } from './activity';
 export * from './activity/components';
 
 export { Balance } from './balance';
-export { Calendar } from './calendar';
 export { Blogs } from './blogs';
-export { Tokens } from './tokens';
+export { Calendar } from './calendar';
 export { Profiles } from './profiles';
+export { Tokens } from './tokens';
 
 export { ExpectedEvents } from './events';
 export * from './events/components';
@@ -22,11 +22,11 @@ export { Projects } from './projects';
 export { Proposals } from './proposals';
 export * from './proposals/components';
 
+export { MonthlyPlan } from './monthly-plan';
 export { Portfolio } from './portfolio';
 export { Transactions } from './transactions';
-export { MonthlyPlan } from './monthly-plan';
 
-export { Twitter } from './twitter';
-export * from './twitter/components';
+// export { Twitter } from './twitter';
+// export * from './twitter/components';
 
 export { NotificationsCenter } from './notifications';

@@ -49,7 +49,7 @@ export const selectGnosis = (state: RootState) => state.commonReducer.gnosis;
 export const selectEventPopUp = (state: RootState) => state.commonReducer.eventPopUp;
 export const selectReviewsData = (state: RootState) => state.commonReducer.reviewsData;
 export const selectPaymentsData = (state: RootState) => state.commonReducer.paymentsData;
-export const selectTwitterData = (state: RootState) => state.commonReducer.twitterdata;
+// export const selectTwitterData = (state: RootState) => state.commonReducer.twitterdata;
 export const selectPinnedProjects = (state: RootState) => state.commonReducer.pinnedProjects;
 export const selectAccessList = (state: RootState) => state.commonReducer.accessList;
 export const selectCreateEvent = (state: RootState) => state.commonReducer.createEvent;
@@ -98,7 +98,7 @@ export const {
     setEventPopUp,
     changeReviewsData,
     changePaymentsData,
-    changeTwitterData,
+    // changeTwitterData,
     addPinnedProject,
     removePinnedProject,
     changeAccessList,

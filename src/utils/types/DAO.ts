@@ -4,7 +4,7 @@ export enum WidgetList {
     Calendar,
     Reviews,
     Projects,
-    Twitter,
+    // Twitter,
     RecentActivity,
     ContributorProfiles,
     MonthlyPlan,
