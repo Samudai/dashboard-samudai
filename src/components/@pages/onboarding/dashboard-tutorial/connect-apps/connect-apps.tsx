@@ -1,6 +1,6 @@
 import React from 'react';
-import Board from '../../board/board';
 import Button from 'ui/@buttons/Button/Button';
+import Board from '../../board/board';
 import styles from './connect-apps.module.scss';
 
 interface ConnectAppsProps {
@@ -29,7 +29,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onClose }) => {
                     <span className={styles.apps_btn_name}>Snapchat</span>
                     <span className={styles.apps_btn_lbl}>Connect</span>
                 </button>
-                <button className={styles.apps_btn}>
+                {/* <button className={styles.apps_btn}>
                     <img
                         className={styles.apps_btn_img}
                         src="/img/icons/twitter.svg"
@@ -37,7 +37,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onClose }) => {
                     />
                     <span className={styles.apps_btn_name}>Twitter</span>
                     <span className={styles.apps_btn_lbl}>Connect</span>
-                </button>
+                </button> */}
             </div>
             <Button className={styles.apps_next} color="orange" onClick={onClose}>
                 <span>Connect</span>

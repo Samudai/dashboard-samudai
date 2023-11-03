@@ -1,16 +1,16 @@
-import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
-import { selectAccessList, selectActiveDao } from 'store/features/common/slice';
-import { useLazyGetDaoSocialsQuery } from 'store/services/Dashboard/dashboard';
-import usePopup from 'hooks/usePopup';
-import { useTypedSelector } from 'hooks/useStore';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Block from 'components/Block/Block';
 import Socials from 'components/Socials/DAOSocials';
+import usePopup from 'hooks/usePopup';
+import { useTypedSelector } from 'hooks/useStore';
+import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { selectAccessList, selectActiveDao } from 'store/features/common/slice';
+import { useLazyGetDaoSocialsQuery } from 'store/services/Dashboard/dashboard';
 import { ISkill } from 'utils/types/User';
-import DaoSocialsPopup from './DaoSocialsPopup';
 import '../styles/DaoSocials.scss';
+import DaoSocialsPopup from './DaoSocialsPopup';
 
 interface IProps {
     social?: {
@@ -29,7 +29,7 @@ interface FormDataType {
 }
 
 interface FormDataLinksType {
-    twitter: string;
+    // twitter: string;
     discord: string;
     mirror: string;
     website: string;
@@ -50,7 +50,7 @@ const SocialPortfolio: React.FC<IProps> = () => {
     const [formData, setFormData] = useState<any>({
         links: {
             discord: '',
-            twitter: '',
+            // twitter: '',
             mirror: '',
             website: '',
         },

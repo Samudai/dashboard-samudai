@@ -20,7 +20,8 @@ declare global {
             'em-emoji': {
                 shortcodes?: string;
                 native?: string;
-                set?: 'native' | 'apple' | 'facebook' | 'google' | 'twitter';
+                // set?: 'native' | 'apple' | 'facebook' | 'google' | 'twitter';
+                set?: 'native' | 'apple' | 'facebook' | 'google';
                 size?: string;
                 skin?: 1 | 2 | 3 | 4 | 5 | 6;
                 fallback?: string;

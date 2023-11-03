@@ -1,14 +1,14 @@
 import { PayloadAction } from '@reduxjs/toolkit';
 import { WebNotification } from '@samudai_xyz/gateway-consumer-types';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types/';
-import { ethers } from 'ethers';
-import { Socket } from 'socket.io-client';
-import { CommonSliceState } from './state';
-import { DAOType } from 'root/mockup/daos';
 import {
     ContributorItems,
     DAOItems,
 } from '@samudai_xyz/gateway-consumer-types/dist/types/activity/enums';
+import { ethers } from 'ethers';
+import { DAOType } from 'root/mockup/daos';
+import { Socket } from 'socket.io-client';
+import { CommonSliceState } from './state';
 
 const reducers = {
     changeActiveDao: (
@@ -188,12 +188,12 @@ const reducers = {
     ) => {
         state.paymentsData = payload.paymentsData;
     },
-    changeTwitterData: (
-        state: CommonSliceState,
-        { payload }: PayloadAction<{ twitterData: { connected: boolean; value: string } }>
-    ) => {
-        state.twitterdata = payload.twitterData;
-    },
+    // changeTwitterData: (
+    //     state: CommonSliceState,
+    //     { payload }: PayloadAction<{ twitterData: { connected: boolean; value: string } }>
+    // ) => {
+    //     state.twitterdata = payload.twitterData;
+    // },
     addPinnedProject: (state: CommonSliceState, { payload }: PayloadAction<{ pinned: string }>) => {
         if (state.pinnedProjects.indexOf(payload.pinned) === -1) {
             state.pinnedProjects = [...state.pinnedProjects, payload.pinned];

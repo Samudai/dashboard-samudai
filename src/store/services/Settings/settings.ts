@@ -1,19 +1,18 @@
-import store from '../../store';
-import { departmentRequest, departmentRequestBulk } from '../Login/model';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import store from '../../store';
+import { departmentRequest, departmentRequestBulk, discordRequest } from '../Login/model';
 import {
+    Telegram,
     createAccessRequest,
     createAccessRequestAll,
     getAccessResponse,
     getConnectionResponse,
     getDepartmentsRes,
-    getRolesResponse,
-    getTokenTesponse,
-    Telegram,
     getOtpResponse,
+    getRolesResponse,
     getTelegramExistResponse,
+    getTokenTesponse,
 } from './model';
-import { discordRequest } from '../Login/model';
 
 require('dotenv').config();
 
@@ -124,23 +123,23 @@ export const settingsApi = createApi({
             }),
             invalidatesTags: ['access'],
         }),
-        verifyTwitter: builder.mutation<any, { username: string; linkId: string; address: string }>(
-            {
-                query: (body) => ({
-                    url: `/api/twitter/verify`,
-                    method: 'POST',
-                    body,
-                }),
-                invalidatesTags: ['connection'],
-            }
-        ),
-        deleteTwitter: builder.mutation<any, string>({
-            query: (linkId) => ({
-                url: `/api/twitter/delete/${linkId}`,
-                method: 'DELETE',
-            }),
-            invalidatesTags: ['connection'],
-        }),
+        // verifyTwitter: builder.mutation<any, { username: string; linkId: string; address: string }>(
+        //     {
+        //         query: (body) => ({
+        //             url: `/api/twitter/verify`,
+        //             method: 'POST',
+        //             body,
+        //         }),
+        //         invalidatesTags: ['connection'],
+        //     }
+        // ),
+        // deleteTwitter: builder.mutation<any, string>({
+        //     query: (linkId) => ({
+        //         url: `/api/twitter/delete/${linkId}`,
+        //         method: 'DELETE',
+        //     }),
+        //     invalidatesTags: ['connection'],
+        // }),
         reconnectDiscord: builder.mutation<any, discordRequest>({
             query: (body) => ({
                 url: `/api/discord/reconnect`,
@@ -190,8 +189,8 @@ export const {
     useLazyGetAccessQuery,
     useLazyGetConnectedQuery,
     useLazyGetConnectedContributorQuery,
-    useVerifyTwitterMutation,
-    useDeleteTwitterMutation,
+    // useVerifyTwitterMutation,
+    // useDeleteTwitterMutation,
     useReconnectDiscordMutation,
     useDeleteDiscordMutation,
     useDeleteNotionMutation,

@@ -46,10 +46,10 @@ export const dashboardApi = createApi({
         'responses',
     ],
     endpoints: (builder) => ({
-        getTweet: builder.query<any, string>({
-            query: (daoId) => `/api/twitter/get/featured/${daoId}`,
-            providesTags: ['tweets'],
-        }),
+        // getTweet: builder.query<any, string>({
+        //     query: (daoId) => `/api/twitter/get/featured/${daoId}`,
+        //     providesTags: ['tweets'],
+        // }),
         getDashboardId: builder.query<dashboardIdResponse, string>({
             query: (daoId) => `/api/dashboard/list/${daoId}`,
         }),
@@ -118,14 +118,14 @@ export const dashboardApi = createApi({
             }),
             invalidatesTags: ['blog'],
         }),
-        addTweet: builder.mutation<any, { linkId: string; tweetId: string }>({
-            query: (body) => ({
-                url: `/api/twitter/add/featured`,
-                method: 'POST',
-                body,
-            }),
-            invalidatesTags: ['tweets'],
-        }),
+        // addTweet: builder.mutation<any, { linkId: string; tweetId: string }>({
+        //     query: (body) => ({
+        //         url: `/api/twitter/add/featured`,
+        //         method: 'POST',
+        //         body,
+        //     }),
+        //     invalidatesTags: ['tweets'],
+        // }),
         getUserReview: builder.query<{ data?: { reviews: MemberReviewResponse[] } }, string>({
             query: (memberId) => ({
                 url: `/api/member/review/get/${memberId}`,
@@ -214,11 +214,11 @@ export const dashboardApi = createApi({
 });
 
 export const {
-    useGetTweetQuery,
-    useLazyGetTweetQuery,
+    // useGetTweetQuery,
+    // useLazyGetTweetQuery,
     useLazyGetActivityQuery,
     useLazyGetProjectActivityQuery,
-    useAddTweetMutation,
+    // useAddTweetMutation,
     // useLazyGetDefaultProviderQuery,
     useAddBlogMutation,
     useLazyGetBlogQuery,

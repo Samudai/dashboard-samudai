@@ -1,19 +1,13 @@
-import { useEffect, useState } from 'react';
-import React from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
-import SettingsLayout from 'root/layouts/settings/settings.layout';
-import {
-    selectAccessList,
-    selectActiveDao,
-    selectGcal,
-    selectTwitterData,
-} from 'store/features/common/slice';
-import { useLazyGetConnectedQuery } from 'store/services/Settings/settings';
-import { useTypedSelector } from 'hooks/useStore';
 import GcalIntegration from 'components/@pages/settings/GcalIntegration';
 import IntegrationsConnectItem from 'components/@pages/settings/IntegrationsConnectItem';
 import ConnectSnapshot from 'components/@pages/settings/connects/ConnectSnapshot';
+import { useTypedSelector } from 'hooks/useStore';
+import React, { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import SettingsLayout from 'root/layouts/settings/settings.layout';
+import { selectAccessList, selectActiveDao, selectGcal } from 'store/features/common/slice';
+import { useLazyGetConnectedQuery } from 'store/services/Settings/settings';
 // import ConnectTwitter from 'components/@pages/settings/connects/ConnectTwitter';
 import Loader from 'components/Loader/Loader';
 import styles from 'styles/pages/integrations.module.scss';
@@ -26,10 +20,10 @@ interface connectedList {
         connected: boolean;
         value: string;
     };
-    twitter: {
-        connected: boolean;
-        value: string;
-    };
+    // twitter: {
+    //     connected: boolean;
+    //     value: string;
+    // };
     snapshot: {
         connected: boolean;
         value: string;
@@ -50,10 +44,10 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
             connected: false,
             value: '',
         },
-        twitter: {
-            connected: false,
-            value: '',
-        },
+        // twitter: {
+        //     connected: false,
+        //     value: '',
+        // },
         snapshot: {
             connected: false,
             value: '',
@@ -72,7 +66,7 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
     const [notionConnected, setNotionConnected] = useState(false);
     const [getConnections, { isLoading }] = useLazyGetConnectedQuery();
     const gcalConnected = useTypedSelector(selectGcal);
-    const twitterData = useTypedSelector(selectTwitterData);
+    // const twitterData = useTypedSelector(selectTwitterData);
     const { daoid } = useParams();
     const access = useTypedSelector(selectAccessList)[daoid!]?.includes(
         AccessEnums.AccessType.MANAGE_DAO
@@ -110,15 +104,15 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
                                 },
                             }));
                             break;
-                        case 'twitter':
-                            setList((prev) => ({
-                                ...prev,
-                                twitter: {
-                                    connected: item.connected,
-                                    value: item.connected ? item.value! : '',
-                                },
-                            }));
-                            break;
+                        // case 'twitter':
+                        //     setList((prev) => ({
+                        //         ...prev,
+                        //         twitter: {
+                        //             connected: item.connected,
+                        //             value: item.connected ? item.value! : '',
+                        //         },
+                        //     }));
+                        //     break;
                         case 'snapshot':
                             setList((prev) => ({
                                 ...prev,
@@ -170,15 +164,15 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
                                 },
                             }));
                             break;
-                        case 'twitter':
-                            setList((prev) => ({
-                                ...prev,
-                                twitter: {
-                                    connected: item.connected,
-                                    value: item.connected ? item.value! : '',
-                                },
-                            }));
-                            break;
+                        // case 'twitter':
+                        //     setList((prev) => ({
+                        //         ...prev,
+                        //         twitter: {
+                        //             connected: item.connected,
+                        //             value: item.connected ? item.value! : '',
+                        //         },
+                        //     }));
+                        //     break;
                         case 'snapshot':
                             setList((prev) => ({
                                 ...prev,

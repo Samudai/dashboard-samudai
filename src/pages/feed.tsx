@@ -1,4 +1,3 @@
-import React from 'react';
 import ExpectedEvents from 'components/@pages/feed/expected-events';
 import FeatureDao from 'components/@pages/feed/feature-dao';
 import FeatureUser from 'components/@pages/feed/feature-user';
@@ -6,7 +5,7 @@ import FeedNotifications from 'components/@pages/feed/feed-notifications';
 import JoinSamudai from 'components/@pages/feed/join-samudai';
 import LatestJobs from 'components/@pages/feed/latest-jobs';
 import TokenStatistic from 'components/@pages/feed/token-statistic';
-import WhatsGoing from 'components/@pages/feed/whats-going';
+import React from 'react';
 import styles from 'styles/pages/feed.module.scss';
 
 const Feed: React.FC = () => {
@@ -28,9 +27,9 @@ const Feed: React.FC = () => {
                         </div>
                     </div>
                     {/* Twitter */}
-                    <div className={styles.row}>
+                    {/* <div className={styles.row}>
                         <WhatsGoing />
-                    </div>
+                    </div> */}
                     {/* Notifications */}
                     <div className={styles.row}>
                         <FeedNotifications />
