@@ -17,6 +17,7 @@ import checkIfValidUUID from 'utils/checkIfValidUUID';
 import { parseTime } from 'utils/format';
 import routes from 'root/router/routes';
 import { fetchUser } from 'store/features/user/async';
+import { usePrivy, useLogout } from '@privy-io/react-auth';
 
 const BotsTemp = React.lazy(() => import('pages/DiscordTemp/BotsTemp'));
 const DiscordTemp = React.lazy(() => import('pages/DiscordTemp/DiscordTemp'));
@@ -47,10 +48,18 @@ const Routing = () => {
     const dispatch = useTypedDispatch();
     const [URL, setURL] = useState<string>(urlLoad!);
     const { connector: activeConnector, isConnected } = useAccount();
+    const { ready, authenticated } = usePrivy();
 
     const token = localStorage.getItem('access_token');
     const isTimeoutToken = token && Date.now() - +token > parseTime('3d');
     const isRequestAuth = !token;
+
+    const { logout } = useLogout({
+        onSuccess: () => {
+            console.log('User logged out');
+            navigate('/login');
+        },
+    });
 
     useEffect(() => {
         const locationCheck = [
@@ -84,7 +93,10 @@ const Routing = () => {
         if (isRequestAuth || isTimeoutToken) {
             console.log('check');
             localStorage.removeItem('access_token');
-            if (checkIfValidUUID(path[1]) && path[2] === 'profile') {
+
+            if (ready && authenticated) {
+                logout();
+            } else if (checkIfValidUUID(path[1]) && path[2] === 'profile') {
                 navigate(`/${path[1]}/profile/public`);
             } else if (path[1].includes('redirect')) {
                 navigate(window.location.pathname);
