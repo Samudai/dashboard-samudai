@@ -1,9 +1,10 @@
 import React, { useState, useRef, useEffect } from 'react';
 import css from './page3.module.scss';
 import PenIcon from 'ui/SVG/PenIcon';
-import { useChangeNameMutation } from 'store/services/Login/login';
+import { useAddNameMutation } from 'store/services/Login/login';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
+import { profileImages } from 'components/@popups/MessageCreate/constants';
 
 interface Page3Props {
     callback: () => void;
@@ -15,7 +16,7 @@ const Page3: React.FC<Page3Props> = ({ callback }) => {
     const member_type = localStorage.getItem('account_type');
     const discordName = localStorage.getItem('discord_name');
 
-    const [changeName] = useChangeNameMutation();
+    const [addName] = useAddNameMutation();
 
     const handleEdit = () => {
         ref.current?.focus();
@@ -23,9 +24,14 @@ const Page3: React.FC<Page3Props> = ({ callback }) => {
 
     const handleClick = async () => {
         try {
-            await changeName({
-                memberId: getMemberId(),
-                name: name,
+            await addName({
+                linkId: getMemberId(),
+                stepId: 'ADD_NAME',
+                value: {
+                    name: name,
+                    profile_picture:
+                        profileImages[Math.floor(Math.random() * profileImages.length)],
+                },
             });
             if (member_type === 'admin') {
                 callback();

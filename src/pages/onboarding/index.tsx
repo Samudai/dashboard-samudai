@@ -24,7 +24,6 @@ import { toast } from 'utils/toast';
 import { discordBot } from 'utils/urls';
 import { getMemberId } from 'utils/utils';
 import css from './onboarding.module.scss';
-import { profileImages } from 'components/@popups/MessageCreate/constants';
 import Sidebar from 'components/new-sidebar';
 import Page1 from './pages/page1';
 import Page2 from './pages/page2';
@@ -72,8 +71,6 @@ const Onboarding = () => {
                 stepId: 'TYPE_OF_MEMBER',
                 value: {
                     user: type,
-                    profile_picture:
-                        profileImages[Math.floor(Math.random() * profileImages.length)],
                 },
             });
 
