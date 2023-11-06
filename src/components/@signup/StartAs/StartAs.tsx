@@ -38,7 +38,6 @@ const StartAs: React.FC<StartAsProps> = ({ state, setState, onNextModal }) => {
                 stepId: 'TYPE_OF_MEMBER',
                 value: {
                     user: state.account_type!,
-                    profile_picture: '',
                 },
             });
             console.log(res);
