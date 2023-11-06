@@ -11,7 +11,7 @@ interface Page3Props {
 }
 
 const Page3: React.FC<Page3Props> = ({ callback }) => {
-    const [name, setName] = useState<string>('rachitxdesign');
+    const [name, setName] = useState<string>('');
     const ref = useRef<HTMLInputElement>(null);
     const member_type = localStorage.getItem('account_type');
     const discordName = localStorage.getItem('discord_name');
