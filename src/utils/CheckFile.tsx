@@ -243,7 +243,7 @@ const ConnectWalletComp: React.FC = () => {
             connectWallet();
             const member_id = getMemberId();
             if (member_id) connectSocket(member_id);
-        } else if (authenticated && wallets.length) {
+        } else if (ready && authenticated && wallets.length) {
             connectPrivyWallet();
             const member_id = getMemberId();
             if (member_id) connectSocket(member_id);

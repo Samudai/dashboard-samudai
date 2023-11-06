@@ -41,8 +41,8 @@ root.render(
         config={{
             loginMethods: ['email', 'github', 'google'],
             appearance: {
-                theme: 'dark',
-                accentColor: '#b2ffc3',
+                theme: '#17191A',
+                accentColor: '#C0EFCA',
             },
             embeddedWallets: {
                 createOnLogin: 'users-without-wallets',

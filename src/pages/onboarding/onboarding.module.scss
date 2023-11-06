@@ -254,18 +254,25 @@
     }
 
     &_privy{
-        font-weight: 100;
-        font-size: 16px;
-        text-align: center;
-        letter-spacing: 0.07em;
-        color: #f9f9f9;
+        box-sizing: border-box;
         display: flex;
         flex-direction: row;
         justify-content: center;
         align-items: center;
-        padding: 10px 10px;
+        padding: 14px 20px;
+        gap: 8px;
         width: 100%;
-        margin-top: 10px;
+        height: 72px;
+        border: 1px solid #b2ffc3;
+        border-radius: 52px;
+        background: #1f2123;
+        margin-top: 40px;
+        color: var(--text-text-color-primary, #F9F9F9);
+        font-family: Lato;
+        font-size: 24px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 20px;
     }
 
     &_btn {

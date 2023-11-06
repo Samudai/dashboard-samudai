@@ -68,7 +68,7 @@ export const PrivyLogin = () => {
         }
     };
     useEffect(() => {
-        if (!authenticated || !wallets.length) return;
+        if ((ready && !authenticated) || !wallets.length) return;
         (async () => {
             await ConnectPrivyWalletHandler();
         })();
@@ -82,7 +82,7 @@ export const PrivyLogin = () => {
                 className={css.connect_privy}
                 onClick={!authenticated ? login : ConnectPrivyWalletHandler}
             >
-                Connect with your Email
+                Connect with E-Mail
             </button>
         </div>
     );
