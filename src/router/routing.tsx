@@ -57,6 +57,7 @@ const Routing = () => {
     const { logout } = useLogout({
         onSuccess: () => {
             console.log('User logged out');
+            navigate('/login');
         },
     });
 
