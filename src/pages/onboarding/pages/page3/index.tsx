@@ -31,6 +31,7 @@ const Page3: React.FC<Page3Props> = ({ callback }) => {
                     name: name,
                     profile_picture:
                         profileImages[Math.floor(Math.random() * profileImages.length)],
+                    type_of_member: member_type!,
                 },
             });
             if (member_type === 'admin') {

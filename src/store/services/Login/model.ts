@@ -147,5 +147,6 @@ export interface addNameReq {
     value: {
         name: string;
         profile_picture: string;
+        type_of_member: string;
     };
 }
