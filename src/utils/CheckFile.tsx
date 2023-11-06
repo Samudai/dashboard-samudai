@@ -167,6 +167,7 @@ const ConnectWalletComp: React.FC = () => {
                             'isOnboarded',
                             !res?.data?.isOnboarded ? 'false' : 'true'
                         );
+                        localStorage.setItem('discord_name', res?.data?.member?.discord?.username);
                         const daoInviteUrl = localStorage.getItem('daoInviteUrl');
                         console.log(daoInviteUrl);
                         if (!res?.data?.isOnboarded) {

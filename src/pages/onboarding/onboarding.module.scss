@@ -12,7 +12,7 @@
 }
 
 .content {
-    margin: auto;
+    // margin: auto;
     // max-width: 555px;
     width: 100%;
 
@@ -28,6 +28,10 @@
     &_third {
         max-width: 703px;
         width: 100%;
+        margin: 30px 60px 20px 155px;
+        position: absolute;
+        top: 50%;
+        transform: translate(0, -50%);
     }
 }
 
@@ -232,7 +236,11 @@
         border: 1px solid #2b2e31;
         box-shadow: 0px 36px 36px rgba(15, 16, 17, 0.35);
         border-radius: 25px;
-        padding: 40px 80px;
+        padding: 8px 48px;
+    }
+
+    &_wrapper {
+        margin: 32px;
     }
 
     &_title {
@@ -302,6 +310,17 @@
         text-align: center;
         color: #ffffff;
     }
+
+    &_footer_members {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 14px;
+    }
+
+    &_footer_text {
+        font: 600 18px/1.5 $lato;
+        color: $clr-green;
+    }
 }
 
 .connect_message {
@@ -333,3 +352,14 @@
     }
 }
 
+.heading {
+    padding: 40px 60px 24px 150px;
+    font: 700 33px/1 $lato;
+    color: $clr-white;
+    border-bottom: 1px solid $clr-black;
+}
+
+.divider {
+    height: 1px;
+    background: $clr-gray-dark;
+}
