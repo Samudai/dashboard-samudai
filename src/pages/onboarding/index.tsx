@@ -36,7 +36,7 @@ interface dropdown {
 }
 
 const Onboarding = () => {
-    const [tab, setTab] = useState<'introduce' | 'discord' | 'connected' | 'bot'>('bot');
+    const [tab, setTab] = useState<'introduce' | 'discord' | 'connected' | 'bot'>('introduce');
     const [discordSelected, setDiscordSelected] = useState<dropdown>({} as dropdown);
 
     let timer: ReturnType<typeof setTimeout>;
