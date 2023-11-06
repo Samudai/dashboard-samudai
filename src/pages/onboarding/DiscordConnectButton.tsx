@@ -47,7 +47,6 @@ const DiscordConnectButton: React.FC<DiscordConnectButtonProps> = ({
                         stepId: 'TRIAL_DASHBOARD',
                     }).catch((err) => console.log(err));
                 }
-                localStorage.setItem('discord-connected', 'true');
                 window.location.reload();
                 window.location.href = `/signup`;
                 // if (isContributor) {

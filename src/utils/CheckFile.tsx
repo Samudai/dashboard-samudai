@@ -168,12 +168,9 @@ const ConnectWalletComp: React.FC = () => {
                             !res?.data?.isOnboarded ? 'false' : 'true'
                         );
                         localStorage.setItem('discord_name', res?.data?.member?.discord?.username);
-                        const isDiscordConnected = localStorage.getItem('discord-connected');
                         const daoInviteUrl = localStorage.getItem('daoInviteUrl');
                         console.log(daoInviteUrl);
-                        if (isDiscordConnected) {
-                            navigate('/signup');
-                        } else if (!res?.data?.isOnboarded) {
+                        if (!res?.data?.isOnboarded) {
                             dispatch(changeGoTo({ goTo: res?.data?.goTo?.step }));
                             navigate('/signup');
                         } else if (daoInviteUrl) {

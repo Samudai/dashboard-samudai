@@ -46,7 +46,6 @@ const Onboarding = () => {
     const discordData = useTypedSelector(selectDiscord);
     const { checkAuth } = useLogin();
     const member_type = localStorage.getItem('account_type');
-    const isDiscordConnected = localStorage.getItem('discord-connected');
 
     const [typeOfMember] = useTypeOfMemberMutation();
     const [getDiscordGuilds] = useLazyGetDiscordGuildsQuery();
@@ -151,17 +150,12 @@ const Onboarding = () => {
         } else if (goto && goto === 4) {
             setTab('discord');
         } else if (goto && goto === 5) {
+            setTab('connected');
+        } else if (goto && goto === 6) {
             fetchDiscordGuilds();
             setTab('bot');
         }
     }, [goto]);
-
-    useEffect(() => {
-        if (isDiscordConnected) {
-            setTab('connected');
-            localStorage.removeItem('discord-connected');
-        }
-    }, []);
 
     useEffect(() => {
         checkAuth();

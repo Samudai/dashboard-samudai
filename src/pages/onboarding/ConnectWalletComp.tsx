@@ -3,19 +3,27 @@ import { useNavigate } from 'react-router-dom';
 import { ethers } from 'ethers';
 import { useAccount, useWalletClient } from 'wagmi';
 import Web3Modal from 'web3modal';
-import { changeDiscordData, changeGoTo } from 'store/features/Onboarding/slice';
-import { changeAccount, changeJwt, changeProvider, changeUrl } from 'store/features/common/slice';
+import { changeAccount, changeProvider } from 'store/features/common/slice';
 import { useLoginMutation } from 'store/services/Login/login';
 import { useAddMemberToDaoMutation } from 'store/services/Dao/dao';
 import { useTypedDispatch } from 'hooks/useStore';
 import { ceramicInit } from 'utils/ceramic/ceramic';
-import mixpanel from 'utils/mixpanel/mixpanelInit';
-import { toast } from 'utils/toast';
-import { getMemberId } from 'utils/utils';
 import { LoginComp, walletClientToSigner, PrivyLogin } from './utils';
 import css from './onboarding.module.scss';
 import EyeIcon from 'ui/SVG/EyeIcon';
 import { samudaiLogin } from 'utils/login/samudaiLogin';
+import { IconsList } from 'components/@pages/new-discovery';
+
+const profiles = [
+    'img/profiles/pp1.jpeg',
+    'img/profiles/pp2.jpeg',
+    'https://cdn.samudai.xyz/images/Frame%201321315308.png',
+    'https://cdn.samudai.xyz/images/Frame%201321315309.png',
+    'img/profiles/pp3.png',
+    'img/profiles/pp4.jpeg',
+    'https://cdn.samudai.xyz/images/Frame%201321315311.png',
+    'img/profiles/pp5.jpeg',
+];
 
 const ConnectWalletComp: React.FC = () => {
     const { connector: activeConnector, isConnected } = useAccount();
@@ -61,13 +69,27 @@ const ConnectWalletComp: React.FC = () => {
 
     return (
         <>
-            <div className={css.connect_title}>SIGN UP OR LOGIN</div>
-            <div className={css.connect_subtitle}>Glad you’re here!</div>
-            <LoginComp />
-            <PrivyLogin />
-            <div className={css.connect_message}>
-                <EyeIcon />
-                <span>We will never do anything without your approval.</span>
+            <div className={css.connect_wrapper}>
+                <div className={css.connect_title}>SIGN UP OR LOGIN</div>
+                <div className={css.connect_subtitle}>Glad you’re here!</div>
+                <LoginComp />
+                <PrivyLogin />
+                <div className={css.connect_message}>
+                    <EyeIcon />
+                    <span>We will never do anything without your approval.</span>
+                </div>
+            </div>
+            <div className={css.divider} />
+            <div className={css.connect_wrapper}>
+                <IconsList
+                    className={css.connect_footer_members}
+                    values={profiles}
+                    length={600}
+                    maxShow={8}
+                />
+                <span className={css.connect_footer_text}>
+                    Join 500+ others contributors and admins
+                </span>
             </div>
             {/* <button className={css.connect_btn} onClick={ConnectWalletHandler}>
                         <img src="/img/onboarding/metamask.png" alt="icon" />
