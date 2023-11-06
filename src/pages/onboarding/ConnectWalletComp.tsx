@@ -2,10 +2,7 @@ import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ethers } from 'ethers';
 import { useAccount, useWalletClient } from 'wagmi';
-import Web3Modal from 'web3modal';
 import { changeAccount, changeProvider } from 'store/features/common/slice';
-import { useLoginMutation } from 'store/services/Login/login';
-import { useAddMemberToDaoMutation } from 'store/services/Dao/dao';
 import { useTypedDispatch } from 'hooks/useStore';
 import { ceramicInit } from 'utils/ceramic/ceramic';
 import { LoginComp, walletClientToSigner, PrivyLogin } from './utils';
@@ -26,16 +23,11 @@ const profiles = [
 ];
 
 const ConnectWalletComp: React.FC = () => {
-    const { connector: activeConnector, isConnected } = useAccount();
+    const { isConnected } = useAccount();
     const { data: walletClient, isError, isLoading } = useWalletClient({ chainId: 1 });
     const dispatch = useTypedDispatch();
-    const web3modal = new Web3Modal({ cacheProvider: true });
     const navigate = useNavigate();
-    const inviteCode = localStorage.getItem('inviteCode');
     const { loginUtil } = samudaiLogin();
-
-    const [login] = useLoginMutation();
-    const [createMember] = useAddMemberToDaoMutation();
 
     const ConnectWalletHandler = async (provider: ethers.providers.Web3Provider) => {
         localStorage.removeItem('discord bot');
@@ -91,10 +83,6 @@ const ConnectWalletComp: React.FC = () => {
                     Join 500+ others contributors and admins
                 </span>
             </div>
-            {/* <button className={css.connect_btn} onClick={ConnectWalletHandler}>
-                        <img src="/img/onboarding/metamask.png" alt="icon" />
-                        <span className={css.connect_text}>Login with Metamask</span>
-                    </button> */}
         </>
     );
 };
