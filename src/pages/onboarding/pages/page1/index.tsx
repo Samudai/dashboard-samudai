@@ -3,6 +3,7 @@ import { ContributorScreens } from 'components/@pages/new-onboarding/ui/contribu
 import { DaoScreens } from 'components/@pages/new-onboarding/ui/dao-screens';
 import { OnboardingCarousel } from 'components/@pages/new-onboarding/ui/onboarding-carousel';
 import css from './page1.module.scss';
+import Sprite from 'components/sprite';
 
 interface Page1Props {
     callback: (type: 'contributor' | 'admin') => Promise<void>;
@@ -37,9 +38,16 @@ const Page1: React.FC<Page1Props> = ({ callback }) => {
                     />
                 </div>
                 <ul>
-                    <li className={css.info}>Get your Web3 Profile</li>
-                    <li className={css.info}>Track your personal projects</li>
                     <li className={css.info}>
+                        <Sprite url="/img/sprite.svg#global" />
+                        Get your Web3 Profile
+                    </li>
+                    <li className={css.info}>
+                        <Sprite url="/img/sprite.svg#graph" />
+                        Track your personal projects
+                    </li>
+                    <li className={css.info}>
+                        <Sprite url="/img/sprite.svg#money" />
                         Get instant access to all the latest bounties and tasks
                     </li>
                 </ul>
@@ -68,12 +76,17 @@ const Page1: React.FC<Page1Props> = ({ callback }) => {
                 </div>
                 <ul>
                     <li className={css.info}>
+                        <Sprite url="/img/sprite.svg#format-square" />
                         Put your DAO on the ecosystem and collaborate with other DAOs
                     </li>
                     <li className={css.info}>
+                        <Sprite url="/img/sprite.svg#flash" />
                         Bounties, Discussions, Proposals everything in one place
                     </li>
-                    <li className={css.info}>Manage and Send Payments from Samudai itself</li>
+                    <li className={css.info}>
+                        <Sprite url="/img/sprite.svg#money-send" />
+                        Manage and Send Payments from Samudai itself
+                    </li>
                 </ul>
                 <button
                     disabled={isDisabled}

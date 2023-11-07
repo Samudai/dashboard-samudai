@@ -65,7 +65,7 @@ const ConnectWalletComp: React.FC = () => {
                 <div className={css.connect_title}>SIGN UP OR LOGIN</div>
                 <div className={css.connect_subtitle}>Glad you’re here!</div>
                 <LoginComp />
-                <PrivyLogin />
+                {/* <PrivyLogin /> */}
                 <div className={css.connect_message}>
                     <EyeIcon />
                     <span>We will never do anything without your approval.</span>
