@@ -54,14 +54,22 @@ export const PrivyLogin = () => {
 
     const ConnectPrivyWalletHandler = async () => {
         try {
+            console.log('START');
+            console.log('ready:', ready);
+            console.log('authenticated: ', authenticated);
             if (ready && !authenticated) {
+                console.log('NEW USER STARTED LOGIN');
                 login();
-            } else {
-                const privyUserDetails = await getUserDetails();
-                const signer = privyUserDetails.provider?.getSigner();
-                const accounts = await signer?.getAddress();
-                loginUtil(accounts!, 10, privyUserDetails.userId!);
+                console.log('LOGGED IN SUCCESSFULLY');
             }
+            console.log('ELSE....');
+            const privyUserDetails = await getUserDetails();
+            const signer = privyUserDetails.provider?.getSigner();
+            const accounts = await signer?.getAddress();
+            console.log('privyUser: ', privyUserDetails);
+            console.log('accounts: ', accounts);
+            await loginUtil(accounts!, 10, privyUserDetails.provider!);
+            console.log('END');
         } catch (err) {
             console.error(err);
             navigate(`/login`);
@@ -80,7 +88,7 @@ export const PrivyLogin = () => {
         <div>
             <button
                 className={css.connect_privy}
-                onClick={!authenticated ? login : ConnectPrivyWalletHandler}
+                onClick={ready && !authenticated ? login : ConnectPrivyWalletHandler}
             >
                 Connect with E-Mail
             </button>

@@ -33,17 +33,8 @@ const ConnectWalletComp: React.FC = () => {
         localStorage.removeItem('discord bot');
         try {
             const signer = provider.getSigner();
-            const ceramic = await ceramicInit(signer);
-            if (ceramic !== null) {
-                const did = ceramic?.did?.id;
-                const accounts = await signer.getAddress();
-                if (ceramic.did?.id) {
-                    dispatch(changeProvider({ provider: provider }));
-                    dispatch(changeAccount({ account: accounts }));
-                    console.log('ConnetWalletComp');
-                    loginUtil(accounts, 10, did!);
-                }
-            }
+            const accounts = await signer.getAddress();
+            await loginUtil(accounts, 10, provider);
         } catch (err) {
             console.error(err);
             navigate(`/login`);
@@ -65,7 +56,7 @@ const ConnectWalletComp: React.FC = () => {
                 <div className={css.connect_title}>SIGN UP OR LOGIN</div>
                 <div className={css.connect_subtitle}>Glad you’re here!</div>
                 <LoginComp />
-                {/* <PrivyLogin /> */}
+                <PrivyLogin />
                 <div className={css.connect_message}>
                     <EyeIcon />
                     <span>We will never do anything without your approval.</span>
