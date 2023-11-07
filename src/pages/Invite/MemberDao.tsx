@@ -68,6 +68,7 @@ const MemberDao = () => {
             const path = window.location.pathname.split('/');
             const inviteCode = path[path.length - 1] || path[path.length - 2];
             localStorage.setItem('daoInviteCode', inviteCode);
+            localStorage.setItem('daoInviteUrl', `/dashboard/1`);
             console.log('Invite Code', inviteCode);
             toast(
                 'Failure',
