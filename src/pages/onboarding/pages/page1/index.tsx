@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ContributorScreens } from 'components/@pages/new-onboarding/ui/contributor-screens';
 import { DaoScreens } from 'components/@pages/new-onboarding/ui/dao-screens';
 import { OnboardingCarousel } from 'components/@pages/new-onboarding/ui/onboarding-carousel';
@@ -9,6 +9,17 @@ interface Page1Props {
 }
 
 const Page1: React.FC<Page1Props> = ({ callback }) => {
+    const daoInviteUrl = localStorage.getItem('daoInviteUrl');
+    const [isDisabled, setIsDisabled] = useState(false);
+
+    useEffect(() => {
+        if (daoInviteUrl) {
+            setIsDisabled(true);
+        } else {
+            setIsDisabled(false);
+        }
+    });
+
     return (
         <div className={css.container}>
             <div>
@@ -64,7 +75,12 @@ const Page1: React.FC<Page1Props> = ({ callback }) => {
                     </li>
                     <li className={css.info}>Manage and Send Payments from Samudai itself</li>
                 </ul>
-                <button className={css.button} onClick={() => callback('admin')}>
+                <button
+                    disabled={isDisabled}
+                    className={css.button}
+                    style={{ background: isDisabled ? '#52585E' : '' }}
+                    onClick={() => callback('admin')}
+                >
                     Continue as DAO Admin
                 </button>
             </div>
