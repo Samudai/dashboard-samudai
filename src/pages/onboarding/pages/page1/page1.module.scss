@@ -39,7 +39,8 @@
 
 .info {
     padding: 8px 16px;
-    align-items: flex-start;
+    display: flex;
+    align-items: center;
     gap: 8px;
     border-radius: 7px;
     border: 1px solid $clr-black;
@@ -47,6 +48,11 @@
     font: 400 14px/1.4 $lato;
     color: $clr-white;
     margin-bottom: 16px;
+
+    svg {
+        width: 24px;
+        height: 24px;
+    }
 }
 
 .button {

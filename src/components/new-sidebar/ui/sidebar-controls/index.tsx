@@ -75,8 +75,9 @@ export const SidebarControls: React.FC<SidebarControlsProps> = ({
         sessionStorage.clear();
         if (ready && authenticated) {
             logout();
+        } else {
+            navigate('/login');
         }
-        navigate('/login');
     };
 
     useEffect(() => {

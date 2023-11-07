@@ -33,12 +33,22 @@ const DaoAdminPage = (
                 set up your DAO too!
             </span>
             <ul>
-                <li className={css.info}>Collaborate with other DAOs</li>
-                <li className={css.info}>Get noticed by top contributors</li>
                 <li className={css.info}>
+                    <Sprite url="/img/sprite.svg#format-square" />
+                    Collaborate with other DAOs
+                </li>
+                <li className={css.info}>
+                    <Sprite url="/img/sprite.svg#eye" />
+                    Get noticed by top contributors
+                </li>
+                <li className={css.info}>
+                    <Sprite url="/img/sprite.svg#flash" />
                     Manage bounties, discussions, proposals everything here.
                 </li>
-                <li className={css.info}>Send and Manage payouts all here.</li>
+                <li className={css.info}>
+                    <Sprite url="/img/sprite.svg#money-send" />
+                    Send and Manage payouts all here.
+                </li>
             </ul>
             <div className={css.footer}>
                 <div className={css.footer_wrapper}>
@@ -83,12 +93,20 @@ const ContributorPage = (
                 Community.
             </span>
             <ul>
-                <li className={css.info}>All Web3 and World Discussions happen here at Samudai</li>
-                <li className={css.info}>Find like minded folks and connect with them</li>
                 <li className={css.info}>
+                    <Sprite url="/img/sprite.svg#global" />
+                    All Web3 and World Discussions happen here at Samudai
+                </li>
+                <li className={css.info}>
+                    <Sprite url="/img/sprite.svg#graph" />
+                    Find like minded folks and connect with them
+                </li>
+                <li className={css.info}>
+                    <Sprite url="/img/sprite.svg#eye" />
                     Be a part of DAO and closely experience while you work as a contributor
                 </li>
                 <li className={css.info}>
+                    <Sprite url="/img/sprite.svg#money" />
                     Get instant access to all the latest bounties and tasks
                 </li>
             </ul>
