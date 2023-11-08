@@ -58,7 +58,7 @@ function DiscordTemp() {
                                 localStorage.setItem('signUp', JSON.stringify(storedData));
                                 localStorage.setItem('jwt', jwt!);
                                 window.opener = null;
-                                window.open('', '_self');
+                                // window.open('', '_self');
                                 window.close();
                             })
                             .catch((err) => {
@@ -72,7 +72,7 @@ function DiscordTemp() {
                         localStorage.setItem('signUp', JSON.stringify(storedData));
                         localStorage.setItem('jwt', jwt!);
                         window.opener = null;
-                        window.open('', '_self');
+                        // window.open('', '_self');
                         window.close();
                         mixpanel.track('contributor_discord_connect', {
                             member_id: getMemberId(),
