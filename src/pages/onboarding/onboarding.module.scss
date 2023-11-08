@@ -20,6 +20,8 @@
     flex-direction: column;
     align-items: center;
 
+    overflow: auto;
+
     &_first {
         max-width: 1172px;
         width: 100%;
