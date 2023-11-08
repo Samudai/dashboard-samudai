@@ -33,8 +33,8 @@
 }
 
 .carousel {
-    width: 500px;
-    margin: 33px 0px;
+    width: 475px;
+    margin: 24px 0px;
 }
 
 .info {
@@ -47,7 +47,7 @@
     background: $clr-black-main;
     font: 400 14px/1.4 $lato;
     color: $clr-white;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
 
     svg {
         width: 24px;
@@ -60,7 +60,7 @@
     border-radius: 56px;
     background: linear-gradient(90deg, #6cffb1 -0.05%, #ffc266 99.99%);
     margin-left: auto;
-    margin-top: 28px;
+    margin-top: 18px;
     font: 600 16px/1.2 $lato;
     color: $clr-black;
 }
