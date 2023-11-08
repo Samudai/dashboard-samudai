@@ -62,7 +62,7 @@ export const ReviewsAddPopup: React.FC<AddReviewProps> = ({
         !user &&
             addReview({
                 review: {
-                    dao_id: id!,
+                    dao_id: activeDAO!,
                     content: computedForm.linkValue,
                     member_id: getMemberId(),
                     rating: computedForm.starsValue,
