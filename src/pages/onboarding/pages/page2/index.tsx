@@ -16,6 +16,7 @@ const DaoAdminPage = (
     <div className={css.wrapper}>
         <div className={css.carousel}>
             <OnboardingCarousel
+                height={370}
                 items={[
                     <DaoScreens key="screen-0" screen={0} />,
                     <DaoScreens key="screen-1" screen={1} />,
@@ -77,6 +78,7 @@ const ContributorPage = (
     <div className={css.wrapper}>
         <div className={css.carousel}>
             <OnboardingCarousel
+                height={370}
                 items={[
                     <ContributorScreens key="screen-0" screen={0} />,
                     <ContributorScreens key="screen-1" screen={1} />,
