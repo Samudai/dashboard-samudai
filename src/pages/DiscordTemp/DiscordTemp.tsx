@@ -49,7 +49,6 @@ function DiscordTemp() {
                                 }api/discord/get/guilds/${getMemberId()}`
                             )
                             .then((res) => {
-                                console.log(res?.data?.data);
                                 localStorage.setItem(
                                     'discordGuilds',
                                     JSON.stringify(res?.data?.data)
@@ -82,11 +81,11 @@ function DiscordTemp() {
                         ''
                     )();
                     console.log(err);
-                    // setTimeout(() => {
-                    //   window.opener = null;
-                    //   window.open('', '_self');
-                    //   window.close();
-                    // }, 10000);
+                    setTimeout(() => {
+                        window.opener = null;
+                        window.open('', '_self');
+                        window.close();
+                    }, 10000);
                 });
         }
     }, []);
