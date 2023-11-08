@@ -57,22 +57,28 @@ export const PrivyLogin = () => {
             console.log('START');
             console.log('ready:', ready);
             console.log('authenticated: ', authenticated);
-            if (ready && !authenticated) {
-                console.log('NEW USER STARTED LOGIN');
-                login();
-                console.log('LOGGED IN SUCCESSFULLY');
-            }
-            console.log('ELSE....');
+            // if (ready && !authenticated) {
+            //     console.log('NEW USER STARTED LOGIN');
+            //     login();
+            //     console.log('LOGGED IN SUCCESSFULLY');
+            // }
             const privyUserDetails = await getUserDetails();
             const signer = privyUserDetails.provider?.getSigner();
             const accounts = await signer?.getAddress();
             console.log('privyUser: ', privyUserDetails);
             console.log('accounts: ', accounts);
-            await loginUtil(accounts!, 10, privyUserDetails.provider!);
+            await loginUtil(
+                accounts!,
+                10,
+                privyUserDetails.provider!,
+                signer!,
+                privyUserDetails.userId
+            );
             console.log('END');
         } catch (err) {
+            console.log('CATCHHHH');
             console.error(err);
-            navigate(`/login`);
+            // navigate(`/login`);
         }
     };
     useEffect(() => {

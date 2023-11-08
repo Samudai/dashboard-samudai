@@ -34,7 +34,7 @@ const ConnectWalletComp: React.FC = () => {
         try {
             const signer = provider.getSigner();
             const accounts = await signer.getAddress();
-            await loginUtil(accounts, 10, provider);
+            await loginUtil(accounts, 10, provider, signer);
         } catch (err) {
             console.error(err);
             navigate(`/login`);

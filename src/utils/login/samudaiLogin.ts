@@ -21,23 +21,25 @@ export const samudaiLogin = () => {
     const loginUtil = async (
         accounts: string,
         chainId: number,
-        provider: ethers.providers.Web3Provider
+        provider: ethers.providers.Web3Provider,
+        signer: ethers.providers.JsonRpcSigner,
+        privyDid?: string
     ) => {
-        if (!accounts) return;
+        if (!accounts || !signer || !provider) return;
         try {
             console.log('LOGIN_UTIL');
-            const signer = provider.getSigner();
+            // const signer = provider.getSigner();
             console.log('PROROROR:', provider);
             console.log('signer:', signer);
             setTimeout(() => {
                 console.log(10);
             }, 1000);
-            const ceramic = await ceramicInit(signer);
-            console.log('Ceramic: ', ceramic);
-            if (ceramic !== null) {
-                const did = ceramic?.did?.id;
-                console.log('did', did);
-                if (ceramic.did?.id) {
+            // const ceramic = await ceramicInit(signer);
+            // console.log('Ceramic: ', ceramic);
+            if (true) {
+                // const did = ceramic?.did?.id;
+                // console.log('did', did);
+                if (true) {
                     console.log('ACCOUNTS_LOGINUTIL: ', accounts);
                     console.log('Provider_LOGINUTIL: ', provider);
                     dispatch(changeProvider({ provider: provider }));
@@ -46,7 +48,7 @@ export const samudaiLogin = () => {
                         walletAddress: accounts,
                         chainId: chainId,
                         member: {
-                            did: did!,
+                            did: privyDid!,
                         },
                         inviteCode: inviteCode ? inviteCode : undefined,
                     })
