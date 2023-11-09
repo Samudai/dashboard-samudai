@@ -14,7 +14,9 @@ import {
     getSingleDaoResponse,
     inviteDaoResponse,
     updateCollaborationRequest,
+    Subdomain,
 } from './model';
+import { checkSubdomainAccessResponse } from '../userProfile/model';
 
 require('dotenv').config();
 
@@ -141,6 +143,19 @@ export const daoApi = createApi({
             }),
             invalidatesTags: ['collaborate'],
         }),
+        createSubdomainDao: builder.mutation<any, { subdomain: Subdomain }>({
+            query: (body) => ({
+                url: `/api/dao/subdomain/create`,
+                method: 'POST',
+                body,
+            }),
+        }),
+        getSubdomainDao: builder.query<any, { daoId: string; subdomain: string }>({
+            query: ({ daoId, subdomain }) => `/api/dao/subdomain/get/${daoId}/${subdomain}`,
+        }),
+        checkSubdomainAccessForDao: builder.query<checkSubdomainAccessResponse, string>({
+            query: (daoId) => `/api/dao/subdomain/checksubdomaincreate/${daoId}`,
+        }),
     }),
 });
 
@@ -163,4 +178,7 @@ export const {
     useCreateCollaborationMutation,
     useFetchCollaborationsQuery,
     useUpdateCollaborationMutation,
+    useCreateSubdomainDaoMutation,
+    useLazyGetSubdomainDaoQuery,
+    useLazyCheckSubdomainAccessForDaoQuery,
 } = daoApi;
