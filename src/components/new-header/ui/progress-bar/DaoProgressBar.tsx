@@ -114,7 +114,7 @@ export const DaoProgressBar: React.FC<DaoProgressBarProps> = ({
                         </button>
                         <button
                             className={daoCss.progress_link}
-                            onClick={subdomainOnClick}
+                            onClick={daoSubdomainClaimed ? subdomainOnClick : () => {}}
                             disabled={(daoProgress as any) < 3}
                             style={(daoProgress as any) < 3 ? { cursor: 'pointer' } : {}}
                         >
