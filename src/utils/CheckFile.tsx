@@ -237,6 +237,22 @@ const ConnectWalletComp: React.FC = () => {
         }
     };
 
+    // useEffect(() => {
+    //     if (window.location.pathname.split('/')[2] === 'form') {
+    //         navigate(window.location.pathname);
+    //     } else if (isConnected && walletClient) {
+    //         connectWallet();
+    //         const member_id = getMemberId();
+    //         if (member_id) connectSocket(member_id);
+    //     } else if (ready && authenticated && wallets.length) {
+    //         connectPrivyWallet();
+    //         const member_id = getMemberId();
+    //         if (member_id) connectSocket(member_id);
+    //     } else if (isConnected === false && ready && !authenticated) {
+    //         navigate('/login');
+    //     }
+    //     // if (member_id) store.dispatch({ type: 'socket/connect' });
+    // }, [walletClient, isConnected, wallets, ready, authenticated]);
     useEffect(() => {
         if (window.location.pathname.split('/')[2] === 'form') {
             navigate(window.location.pathname);
@@ -244,15 +260,11 @@ const ConnectWalletComp: React.FC = () => {
             connectWallet();
             const member_id = getMemberId();
             if (member_id) connectSocket(member_id);
-        } else if (ready && authenticated && wallets.length) {
-            connectPrivyWallet();
-            const member_id = getMemberId();
-            if (member_id) connectSocket(member_id);
-        } else if (isConnected === false && ready && !authenticated) {
+        } else if (isConnected === false) {
             navigate('/login');
         }
         // if (member_id) store.dispatch({ type: 'socket/connect' });
-    }, [walletClient, isConnected, wallets, ready, authenticated]);
+    }, [walletClient, isConnected]);
 
     return (
         <>
