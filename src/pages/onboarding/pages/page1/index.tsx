@@ -62,7 +62,7 @@ const Page1: React.FC<Page1Props> = ({ callback }) => {
                 </button>
             </div>
             <div className={css.seperator} />
-            <div>
+            <div style={isDisabled ? { opacity: 0.3 } : {}}>
                 <div className={css.header2}>
                     Login as a <strong>DAO Admin</strong>
                 </div>
