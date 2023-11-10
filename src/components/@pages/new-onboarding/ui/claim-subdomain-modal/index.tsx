@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import { ClaimSubdomain } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
-import { ethers } from 'ethers';
 import {
     changeDaoSubdomainClaimed,
     changeMemberSubdomainClaimed,
@@ -13,8 +12,8 @@ import {
 import {
     useClaimSubdomainDaoMutation,
     useLazyCheckSubdomainExistsQuery,
-    useLazyFetchSubdomainInfoQuery,
     useCreateSubdomainDaoMutation,
+    useLazyCheckSubdomainAccessForDaoQuery,
 } from 'store/services/Dao/dao';
 import { useGetProviderQuery } from 'store/services/payments/payments';
 import {
@@ -29,7 +28,6 @@ import { GnosisChainValues, IChainList } from 'components/@pages/payments/utils/
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import Input from 'ui/@form/Input/Input';
-import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import css from './claim-subdomain-modal.module.scss';
@@ -57,7 +55,7 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
     const [createSubdomainDao] = useCreateSubdomainDaoMutation();
     const [claimSubdomainDao] = useClaimSubdomainDaoMutation();
     const [checkSubdomainExists] = useLazyCheckSubdomainExistsQuery();
-    const [fetchSubdomain] = useLazyFetchSubdomainInfoQuery();
+    const [checkSubdomainAccessForDao] = useLazyCheckSubdomainAccessForDaoQuery();
     const [checkSubdomainAccessForMember] = useLazyCheckSubdomainAccessForMemberQuery();
     const [getCID] = useLazyGetCIDQuery();
     const [addressValue, setAddressValue] = useState<string>('');
@@ -233,8 +231,7 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
                                 id: '',
                                 redirect_link: `/${getMemberId()}/profile`,
                             },
-                            type: NotificationsEnums.SocketEventsToServiceDaoProfile
-                                .DAO_SUBDOMAIN_CLAIMED_SUCCESS,
+                            type: 'dao_subdomain_claimed_success',
                         });
                     });
             } else {
@@ -353,11 +350,11 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
     useEffect(() => {
         if (type === 'dao') {
             const fn = async () => {
-                const res = await fetchSubdomain(daoid!).unwrap();
-                if (res.data?.data) {
-                    setDaoClaimed(true);
-                } else if (res.data) {
+                const res = await checkSubdomainAccessForDao(daoid!).unwrap();
+                if (res.data?.access) {
                     setDaoClaimed(false);
+                } else if (res.data) {
+                    setDaoClaimed(true);
                 }
             };
             fn();
