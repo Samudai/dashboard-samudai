@@ -115,13 +115,3 @@ export interface updateCollaborationRequest {
     replyingMemberId: string;
     status: InviteStatus;
 }
-export declare type Subdomain = {
-    subdomain_id?: string;
-    dao_id: string;
-    subdomain: string;
-    redirection_link?: string;
-    access?: string;
-    wallet_address?: string;
-    created_at?: string;
-    updated_at?: string | null;
-};
