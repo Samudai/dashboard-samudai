@@ -6,9 +6,11 @@ import css from './onboarding-carousel.module.scss';
 
 interface OnboardingCarouselProps {
     items: React.ReactNode[];
+    height?: number;
+    width?: number;
 }
 
-export const OnboardingCarousel: React.FC<OnboardingCarouselProps> = ({ items }) => {
+export const OnboardingCarousel: React.FC<OnboardingCarouselProps> = ({ items, height, width }) => {
     const [activeIndex, setActiveIndex] = useState(0);
     const [intervalId, setIntervalId] = useState<NodeJS.Timeout | null>(null);
 
@@ -61,7 +63,7 @@ export const OnboardingCarousel: React.FC<OnboardingCarouselProps> = ({ items })
 
     return (
         <div className={css.root} data-analytics-parent="onboarding_carousel">
-            <div className={css.carousel}>
+            <div className={css.carousel} style={{ height: `${height}px`, width: `${width}px` }}>
                 <SwitchTransition>
                     <CSSTransition
                         timeout={400}

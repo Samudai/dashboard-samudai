@@ -29,6 +29,8 @@ const Page1: React.FC<Page1Props> = ({ callback }) => {
                 </div>
                 <div className={css.carousel}>
                     <OnboardingCarousel
+                        height={250}
+                        width={475}
                         items={[
                             <ContributorScreens key="screen-0" screen={0} />,
                             <ContributorScreens key="screen-1" screen={1} />,
@@ -51,18 +53,24 @@ const Page1: React.FC<Page1Props> = ({ callback }) => {
                         Get instant access to all the latest bounties and tasks
                     </li>
                 </ul>
-                <button className={css.button} onClick={() => callback('contributor')}>
+                <button
+                    data-analytics-click="onboarding-contributor-button"
+                    className={css.button}
+                    onClick={() => callback('contributor')}
+                >
                     Continue as a Contributor
                 </button>
             </div>
             <div className={css.seperator} />
-            <div>
+            <div style={isDisabled ? { opacity: 0.3 } : {}}>
                 <div className={css.header2}>
                     Login as a <strong>DAO Admin</strong>
                 </div>
                 <div>
                     <div className={css.carousel}>
                         <OnboardingCarousel
+                            height={250}
+                            width={475}
                             items={[
                                 <DaoScreens key="screen-0" screen={0} />,
                                 <DaoScreens key="screen-1" screen={1} />,
@@ -89,9 +97,10 @@ const Page1: React.FC<Page1Props> = ({ callback }) => {
                     </li>
                 </ul>
                 <button
+                    data-analytics-click="onboarding-dao-admin-button"
                     disabled={isDisabled}
                     className={css.button}
-                    style={{ background: isDisabled ? '#52585E' : '' }}
+                    style={isDisabled ? { background: '#52585E', cursor: 'default' } : {}}
                     onClick={() => callback('admin')}
                 >
                     Continue as DAO Admin

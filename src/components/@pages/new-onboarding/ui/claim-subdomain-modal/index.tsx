@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import { ClaimSubdomain } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
-import { ethers } from 'ethers';
 import {
     changeDaoSubdomainClaimed,
     changeMemberSubdomainClaimed,
@@ -13,7 +12,8 @@ import {
 import {
     useClaimSubdomainDaoMutation,
     useLazyCheckSubdomainExistsQuery,
-    useLazyFetchSubdomainInfoQuery,
+    useCreateSubdomainDaoMutation,
+    useLazyCheckSubdomainAccessForDaoQuery,
 } from 'store/services/Dao/dao';
 import { useGetProviderQuery } from 'store/services/payments/payments';
 import {
@@ -28,7 +28,6 @@ import { GnosisChainValues, IChainList } from 'components/@pages/payments/utils/
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import Input from 'ui/@form/Input/Input';
-import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import css from './claim-subdomain-modal.module.scss';
@@ -53,9 +52,10 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
     const [updateSubDomain] = useUpdateSubDomainMutation();
     const [claimSubdomainMember] = useUpdateClaimSubdomainRequestMutation();
     const [createSubdomain] = useCreateSubdomainMutation();
+    const [createSubdomainDao] = useCreateSubdomainDaoMutation();
     const [claimSubdomainDao] = useClaimSubdomainDaoMutation();
     const [checkSubdomainExists] = useLazyCheckSubdomainExistsQuery();
-    const [fetchSubdomain] = useLazyFetchSubdomainInfoQuery();
+    const [checkSubdomainAccessForDao] = useLazyCheckSubdomainAccessForDaoQuery();
     const [checkSubdomainAccessForMember] = useLazyCheckSubdomainAccessForMemberQuery();
     const [getCID] = useLazyGetCIDQuery();
     const [addressValue, setAddressValue] = useState<string>('');
@@ -184,6 +184,65 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
             toast('Failure', 5000, 'Something went wrong', err?.reason || err?.message)();
         }
     };
+    const handleDaoClaim = async () => {
+        if (!subdomain) {
+            toast('Attention', 5000, 'Enter subdomain name', '')();
+            return;
+        }
+        if (daoClaimed) {
+            toast('Attention', 5000, 'You have already claimed a subdomain', '')();
+            return;
+        }
+        try {
+            dispatch(changeDaoSubdomainClaimed({ daoSubdomainClaimed: false }));
+            setIsButtonDisabled(true);
+            setPopop(2);
+            const res = await getCID({ memberId: daoid, subdomain });
+            claimSubdomainInstance.setCID(res.data?.data?.cid as string);
+            const subdomainClaimTX = await claimSubdomainInstance.claimSubdomain(
+                subdomain,
+                walletAddress!
+            );
+
+            console.log('subdomainClaimTX', subdomainClaimTX.transactionHash);
+
+            if (subdomainClaimTX.success) {
+                const payload = {
+                    subdomain: {
+                        dao_id: daoid,
+                        subdomain: subdomain,
+                        redirection_link: window.location.origin + '/discovery/dao/' + daoid,
+                        wallet_address: walletAddress!,
+                        transaction_hash: subdomainClaimTX.transactionHash,
+                    },
+                };
+                createSubdomainDao(payload)
+                    .unwrap()
+                    .then(() => {
+                        // toast('Success', 2000, 'Subdomain Created Successfully', '')();
+                        setIsButtonDisabled(false);
+                        sendNotification({
+                            to: [daoid],
+                            for: NotificationsEnums.NotificationFor.ADMIN,
+                            from: getMemberId(),
+                            origin: '/subdomain',
+                            by: NotificationsEnums.NotificationCreatedby.DAO,
+                            metadata: {
+                                id: '',
+                                redirect_link: `/${getMemberId()}/profile`,
+                            },
+                            type: 'dao_subdomain_claimed_success',
+                        });
+                    });
+            } else {
+                toast('Failure', 5000, 'Something went wrong', 'Try again later!')();
+            }
+            dispatch(changeDaoSubdomainClaimed({ daoSubdomainClaimed: true }));
+        } catch (err: any) {
+            //Address already claimed subdomain
+            toast('Failure', 5000, 'Something went wrong', err?.reason || err?.message)();
+        }
+    };
 
     // const handleMemberClaim = async () => {
     //     if (!subdomain) {
@@ -230,72 +289,72 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
     //     }
     // };
 
-    const handleDaoClaim = async () => {
-        if (!subdomain) {
-            toast('Attention', 5000, 'Enter subdomain name', '')();
-            return;
-        }
-        if (!addressValue) {
-            toast('Attention', 5000, 'Enter a SAFE Address', '')();
-            return;
-        }
-        if (!ethers.utils.isAddress(addressValue)) {
-            toast('Attention', 5000, 'Enter a valid SAFE Address', '')();
-            return;
-        }
-        if (daoClaimed) {
-            toast('Attention', 5000, 'You have already requested a subdomain', '')();
-            return;
-        }
-        try {
-            setPopop(2);
-            const res = await checkSubdomainExists(subdomain).unwrap();
-            if (res?.data?.exists === false) {
-                const r = await claimSubdomainDao({
-                    daoId: daoid!,
-                    subdomain: `${subdomain}`,
-                    providerAddress: addressValue,
-                }).unwrap();
-                if (r.data?.message === 'success') {
-                    toast(
-                        'Success',
-                        50000,
-                        'Subdomain successfully requested',
-                        'You will recieve an airdrop soon if approved'
-                    )();
-                    dispatch(changeDaoSubdomainClaimed({ daoSubdomainClaimed: true }));
-                    mixpanel.track('admin_subdomain_claim', {
-                        dao_id: daoid!,
-                        member_id: getMemberId(),
-                        timestamp: new Date().toUTCString(),
-                        subdomain: `${subdomain}.samudai.eth`,
-                    });
-                    onClose?.();
-                } else {
-                    toast('Failure', 5000, 'Something went wrong', 'False')();
-                }
-            } else {
-                toast(
-                    'Failure',
-                    7000,
-                    'Something went wrong',
-                    'This subdomain has already been claimed. If you want to raise a query, please raise a ticket on our discord channel.'
-                )();
-            }
-        } catch (err: any) {
-            //Address already claimed subdomain
-            toast('Failure', 5000, 'Something went wrong', err?.reason || err?.message)();
-        }
-    };
+    // const handleDaoClaim = async () => {
+    //     if (!subdomain) {
+    //         toast('Attention', 5000, 'Enter subdomain name', '')();
+    //         return;
+    //     }
+    //     if (!addressValue) {
+    //         toast('Attention', 5000, 'Enter a SAFE Address', '')();
+    //         return;
+    //     }
+    //     if (!ethers.utils.isAddress(addressValue)) {
+    //         toast('Attention', 5000, 'Enter a valid SAFE Address', '')();
+    //         return;
+    //     }
+    //     if (daoClaimed) {
+    //         toast('Attention', 5000, 'You have already requested a subdomain', '')();
+    //         return;
+    //     }
+    //     try {
+    //         setPopop(2);
+    //         const res = await checkSubdomainExists(subdomain).unwrap();
+    //         if (res?.data?.exists === false) {
+    //             const r = await claimSubdomainDao({
+    //                 daoId: daoid!,
+    //                 subdomain: `${subdomain}`,
+    //                 providerAddress: addressValue,
+    //             }).unwrap();
+    //             if (r.data?.message === 'success') {
+    //                 toast(
+    //                     'Success',
+    //                     50000,
+    //                     'Subdomain successfully requested',
+    //                     'You will recieve an airdrop soon if approved'
+    //                 )();
+    //                 dispatch(changeDaoSubdomainClaimed({ daoSubdomainClaimed: true }));
+    //                 mixpanel.track('admin_subdomain_claim', {
+    //                     dao_id: daoid!,
+    //                     member_id: getMemberId(),
+    //                     timestamp: new Date().toUTCString(),
+    //                     subdomain: `${subdomain}.samudai.eth`,
+    //                 });
+    //                 onClose?.();
+    //             } else {
+    //                 toast('Failure', 5000, 'Something went wrong', 'False')();
+    //             }
+    //         } else {
+    //             toast(
+    //                 'Failure',
+    //                 7000,
+    //                 'Something went wrong',
+    //                 'This subdomain has already been claimed. If you want to raise a query, please raise a ticket on our discord channel.'
+    //             )();
+    //         }
+    //     } catch (err: any) {
+    //         //Address already claimed subdomain
+    //         toast('Failure', 5000, 'Something went wrong', err?.reason || err?.message)();
+    //     }
+    // };
 
     useEffect(() => {
         if (type === 'dao') {
             const fn = async () => {
-                const res = await fetchSubdomain(daoid!).unwrap();
-                if (res.data?.data) {
-                    setDaoClaimed(true);
-                } else if (res.data) {
+                const res = await checkSubdomainAccessForDao(daoid!).unwrap();
+                if (res.data?.access) {
                     setDaoClaimed(false);
+                } else if (res.data) {
+                    setDaoClaimed(true);
                 }
             };
             fn();
@@ -346,7 +405,7 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
                         <div className={clsx(css.text, css.input_text)}>.samudai.eth</div>
                     </div>
 
-                    {type === 'dao' && (
+                    {/* {type === 'dao' && (
                         <div className={css.input_container}>
                             <Input
                                 className={clsx(css.input, css.input_wallet)}
@@ -354,7 +413,7 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
                                 onChange={(ev) => setAddressValue(ev.target.value)}
                                 placeholder={'Wallet Address'}
                             />
-                            {/* <Select
+                            <Select
                         className={clsx(css.select)}
                         classNamePrefix="rs"
                         // defaultValue={
@@ -378,9 +437,9 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
                             setAddressValue(value as { label: string; value: string });
                         }}
                         data-analytics-click="safe_select"
-                    /> */}
+                    />
                         </div>
-                    )}
+                    )} */}
 
                     <button
                         data-analytics-click="subdomaim_claim"
