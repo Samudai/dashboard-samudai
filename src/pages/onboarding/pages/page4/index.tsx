@@ -19,7 +19,7 @@ const Page4: React.FC<Page4Props> = ({ discordSelected, setDiscordSelected, call
     const dispatch = useTypedDispatch();
     let discordData = useTypedSelector(selectDiscord) || [];
 
-    if (discordData?.guildsInfo?.length === 0) {
+    if (discordData?.guildsInfo?.length === 0 && localStorage.getItem('discordGuilds')) {
         discordData = JSON.parse(localStorage.getItem('discordGuilds')!);
     }
 
