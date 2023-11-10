@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ContributorScreens } from 'components/@pages/new-onboarding/ui/contributor-screens';
 import { DaoScreens } from 'components/@pages/new-onboarding/ui/dao-screens';
 import { OnboardingCarousel } from 'components/@pages/new-onboarding/ui/onboarding-carousel';
@@ -10,6 +10,17 @@ interface Page1Props {
 }
 
 const Page1: React.FC<Page1Props> = ({ callback }) => {
+    const daoInviteUrl = localStorage.getItem('daoInviteUrl');
+    const [isDisabled, setIsDisabled] = useState(false);
+
+    useEffect(() => {
+        if (daoInviteUrl) {
+            setIsDisabled(true);
+        } else {
+            setIsDisabled(false);
+        }
+    });
+
     return (
         <div className={css.container}>
             <div>
@@ -18,6 +29,8 @@ const Page1: React.FC<Page1Props> = ({ callback }) => {
                 </div>
                 <div className={css.carousel}>
                     <OnboardingCarousel
+                        height={250}
+                        width={475}
                         items={[
                             <ContributorScreens key="screen-0" screen={0} />,
                             <ContributorScreens key="screen-1" screen={1} />,
@@ -40,7 +53,11 @@ const Page1: React.FC<Page1Props> = ({ callback }) => {
                         Get instant access to all the latest bounties and tasks
                     </li>
                 </ul>
-                <button className={css.button} onClick={() => callback('contributor')}>
+                <button
+                    data-analytics-click="onboarding-contributor-button"
+                    className={css.button}
+                    onClick={() => callback('contributor')}
+                >
                     Continue as a Contributor
                 </button>
             </div>
@@ -52,6 +69,8 @@ const Page1: React.FC<Page1Props> = ({ callback }) => {
                 <div>
                     <div className={css.carousel}>
                         <OnboardingCarousel
+                            height={250}
+                            width={475}
                             items={[
                                 <DaoScreens key="screen-0" screen={0} />,
                                 <DaoScreens key="screen-1" screen={1} />,
@@ -77,7 +96,13 @@ const Page1: React.FC<Page1Props> = ({ callback }) => {
                         Manage and Send Payments from Samudai itself
                     </li>
                 </ul>
-                <button className={css.button} onClick={() => callback('admin')}>
+                <button
+                    data-analytics-click="onboarding-dao-admin-button"
+                    disabled={isDisabled}
+                    className={css.button}
+                    style={isDisabled ? { background: '#52585E', cursor: 'default' } : {}}
+                    onClick={() => callback('admin')}
+                >
                     Continue as DAO Admin
                 </button>
             </div>

@@ -16,6 +16,7 @@ const DaoAdminPage = (
     <div className={css.wrapper}>
         <div className={css.carousel}>
             <OnboardingCarousel
+                height={370}
                 items={[
                     <DaoScreens key="screen-0" screen={0} />,
                     <DaoScreens key="screen-1" screen={1} />,
@@ -54,10 +55,14 @@ const DaoAdminPage = (
                 <div className={css.footer_wrapper}>
                     {/* <button className={css.footer_button}>Setup a Call</button> */}
                     <Button
+                        data-analytics-click="onboarding-setup-call-button"
                         className={css.footer_button}
                         color="green"
                         onClick={() =>
-                            window.open('https://calendly.com/samudai/feedback', '_blank')
+                            window.open(
+                                'https://calendly.com/kushagra_agarwal/talk-to-us',
+                                '_blank'
+                            )
                         }
                     >
                         Setup a Call
@@ -77,6 +82,7 @@ const ContributorPage = (
     <div className={css.wrapper}>
         <div className={css.carousel}>
             <OnboardingCarousel
+                height={370}
                 items={[
                     <ContributorScreens key="screen-0" screen={0} />,
                     <ContributorScreens key="screen-1" screen={1} />,
@@ -88,9 +94,8 @@ const ContributorPage = (
         <div className={css.description}>
             <span className={css.header1}>Welcome to Samudai</span>
             <span className={css.header2}>
-                Samudai’s Erudte DAO is an NFT gated community of Web3 folks which are diversely
-                distributed in Product Management, Design, Development. A community of avid Web3
-                Community.
+                Samudai offers a wide range of tools to manage your daily tasks and keep a track of
+                your earnings
             </span>
             <ul>
                 <li className={css.info}>
