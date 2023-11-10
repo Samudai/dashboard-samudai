@@ -6,6 +6,9 @@ import { useAccount, useConnect } from 'wagmi';
 import { type WalletClient } from 'wagmi';
 import { mainnet } from 'wagmi/chains';
 import css from './onboarding.module.scss';
+import { usePrivy, useWallets, useLogin } from '@privy-io/react-auth';
+import { useNavigate } from 'react-router-dom';
+import { samudaiLogin } from 'utils/login/samudaiLogin';
 
 export function walletClientToSigner(walletClient: WalletClient) {
     const { account, chain, transport } = walletClient;
@@ -18,6 +21,72 @@ export function walletClientToSigner(walletClient: WalletClient) {
     trackCustomWallet(account.address);
     return provider;
 }
+
+export const PrivyLogin = () => {
+    const navigate = useNavigate();
+    const { user, ready, authenticated } = usePrivy();
+    const { wallets } = useWallets();
+    const { loginUtil } = samudaiLogin();
+
+    const getUserDetails = async () => {
+        const embeddedWallet = wallets.find((wallet) => wallet.walletClientType === 'privy');
+        const embeddedWalletAddress = embeddedWallet?.address;
+        const provider = await embeddedWallet?.getEthersProvider();
+        const chainId = embeddedWallet?.chainId;
+        const privyUserDetails = {
+            userEmailAddress: user?.email?.address,
+            userId: user?.id,
+            walletAddress: embeddedWalletAddress,
+            chainId: chainId,
+            provider: provider,
+        };
+        return privyUserDetails;
+    };
+
+    const { login } = useLogin({
+        onComplete: () => {
+            console.log('User logged in!');
+        },
+        onError: (error) => {
+            console.log('Error: ', error);
+        },
+    });
+
+    const ConnectPrivyWalletHandler = async () => {
+        try {
+            if (ready && !authenticated) {
+                login();
+            } else {
+                const privyUserDetails = await getUserDetails();
+                const signer = privyUserDetails.provider?.getSigner();
+                const accounts = await signer?.getAddress();
+                loginUtil(accounts!, 10, privyUserDetails.userId!);
+            }
+        } catch (err) {
+            console.error(err);
+            navigate(`/login`);
+        }
+    };
+    useEffect(() => {
+        if ((ready && !authenticated) || !wallets.length) return;
+        (async () => {
+            await ConnectPrivyWalletHandler();
+        })();
+    }, [wallets]);
+    if (!ready) {
+        return null;
+    }
+    return (
+        <div>
+            <button
+                className={css.connect_privy}
+                onClick={!authenticated ? login : ConnectPrivyWalletHandler}
+            >
+                Connect with E-Mail
+            </button>
+        </div>
+    );
+};
 
 export const LoginComp = () => {
     const { connector: activeConnector, isConnected } = useAccount();

@@ -59,7 +59,7 @@ export const ContributorCarouselModal: React.FC<ContributorCarouselModalProps> =
                         <span>I don't feel like</span>
                     </button>
 
-                    <DiscordConnectButton isTrialComplete />
+                    <DiscordConnectButton />
                 </div>
             </Popup>
             <PopupBox active={surveyPopup.active} onClose={surveyPopup.close}>
