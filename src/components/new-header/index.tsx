@@ -23,13 +23,13 @@ import {
 } from 'store/features/common/slice';
 import {
     useGetDaoProgressQuery,
+    useLazyFetchSubdomainInfoQuery,
     useUpdateDaoProgressMutation,
-    useLazyCheckSubdomainAccessForDaoQuery,
 } from 'store/services/Dao/dao';
 import {
     useGetContributorProgressQuery,
+    useLazyFetchSubdomainInfoForMemberQuery,
     useUpdateContributorProgressMutation,
-    useLazyCheckSubdomainAccessForMemberQuery,
 } from 'store/services/userProfile/userProfile';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
@@ -88,8 +88,8 @@ const Header: React.FC = () => {
     const { data: contributorProgressResponse } = useGetContributorProgressQuery(memberid!, {
         skip: !memberid,
     });
-    const [checkSubdomainAccessForDao] = useLazyCheckSubdomainAccessForDaoQuery();
-    const [checkAccessSubdomainForMember] = useLazyCheckSubdomainAccessForMemberQuery();
+    const [fetchSubdomain] = useLazyFetchSubdomainInfoQuery();
+    const [fetchSubdomainForMember] = useLazyFetchSubdomainInfoForMemberQuery();
     const [updateContributorProgress] = useUpdateContributorProgressMutation();
     const [updateDaoProgress] = useUpdateDaoProgressMutation();
     const memberType = localStorage.getItem('account_type');
@@ -233,8 +233,8 @@ const Header: React.FC = () => {
 
     useEffect(() => {
         const fn = async () => {
-            const res = await checkSubdomainAccessForDao(activeDao!).unwrap();
-            if (res.data?.access) {
+            const res = await fetchSubdomain(activeDao!).unwrap();
+            if (res.data?.data) {
                 dispatch(changeDaoSubdomainClaimed({ daoSubdomainClaimed: true }));
             } else if (res.data) {
                 dispatch(changeDaoSubdomainClaimed({ daoSubdomainClaimed: false }));
@@ -245,8 +245,8 @@ const Header: React.FC = () => {
 
     useEffect(() => {
         const fn = async () => {
-            const res = await checkAccessSubdomainForMember(memberid!).unwrap();
-            if (res.data?.access) {
+            const res = await fetchSubdomainForMember(memberid!).unwrap();
+            if (res.data?.data) {
                 dispatch(changeMemberSubdomainClaimed({ memberSubdomainClaimed: true }));
             } else if (res.data) {
                 dispatch(changeMemberSubdomainClaimed({ memberSubdomainClaimed: false }));

@@ -53,16 +53,12 @@ const Page1: React.FC<Page1Props> = ({ callback }) => {
                         Get instant access to all the latest bounties and tasks
                     </li>
                 </ul>
-                <button
-                    data-analytics-click="onboarding-contributor-button"
-                    className={css.button}
-                    onClick={() => callback('contributor')}
-                >
+                <button className={css.button} onClick={() => callback('contributor')}>
                     Continue as a Contributor
                 </button>
             </div>
             <div className={css.seperator} />
-            <div style={isDisabled ? { opacity: 0.3 } : {}}>
+            <div>
                 <div className={css.header2}>
                     Login as a <strong>DAO Admin</strong>
                 </div>
@@ -97,10 +93,9 @@ const Page1: React.FC<Page1Props> = ({ callback }) => {
                     </li>
                 </ul>
                 <button
-                    data-analytics-click="onboarding-dao-admin-button"
                     disabled={isDisabled}
                     className={css.button}
-                    style={isDisabled ? { background: '#52585E', cursor: 'default' } : {}}
+                    style={{ background: isDisabled ? '#52585E' : '' }}
                     onClick={() => callback('admin')}
                 >
                     Continue as DAO Admin
