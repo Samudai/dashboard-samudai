@@ -95,7 +95,7 @@ const Page1: React.FC<Page1Props> = ({ callback }) => {
                 <button
                     disabled={isDisabled}
                     className={css.button}
-                    style={{ background: isDisabled ? '#52585E' : '' }}
+                    style={isDisabled ? { background: '#52585E', cursor: 'default' } : {}}
                     onClick={() => callback('admin')}
                 >
                     Continue as DAO Admin
