@@ -10,7 +10,6 @@ import 'styles/style.scss';
 import App from './App';
 import 'swiper/css';
 import Loader from 'components/Loader/Loader';
-import { PrivyProvider } from '@privy-io/react-auth';
 
 require('dotenv').config();
 
@@ -30,31 +29,13 @@ if (!rootElement) {
 }
 
 const root = ReactDOM.createRoot(rootElement);
-const handleLogin = (user: any) => {
-    console.log(`User ${user.id} logged in!`);
-};
 
 root.render(
-    <PrivyProvider
-        appId={'clo49k9hm01vlmb0fdq21b1k6'}
-        onSuccess={handleLogin}
-        config={{
-            loginMethods: ['email', 'github', 'google'],
-            appearance: {
-                theme: '#17191A',
-                accentColor: '#C0EFCA',
-            },
-            embeddedWallets: {
-                createOnLogin: 'users-without-wallets',
-            },
-        }}
-    >
-        <Suspense fallback={<Loader />}>
-            <Provider store={store}>
-                <Router>
-                    <App />
-                </Router>
-            </Provider>
-        </Suspense>
-    </PrivyProvider>
+    <Suspense fallback={<Loader />}>
+        <Provider store={store}>
+            <Router>
+                <App />
+            </Router>
+        </Provider>
+    </Suspense>
 );

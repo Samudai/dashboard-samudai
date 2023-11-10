@@ -118,6 +118,8 @@ export interface typeOfMemberReq {
     stepId: 'TYPE_OF_MEMBER';
     value: {
         user: 'admin' | 'contributor';
+        name: string;
+        profile_picture: string;
     };
 }
 
@@ -139,14 +141,4 @@ export interface BotAddedReq {
 
 export interface submitFeedbackReq {
     feedback: Feedback;
-}
-
-export interface addNameReq {
-    linkId: string;
-    stepId: 'ADD_NAME';
-    value: {
-        name: string;
-        profile_picture: string;
-        type_of_member: string;
-    };
 }

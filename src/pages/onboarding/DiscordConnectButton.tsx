@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { changeDiscordData } from 'store/features/Onboarding/slice';
+import { useCompleteTrialDashboardMutation } from 'store/services/Login/login';
 import { useTypedDispatch } from 'hooks/useStore';
 import Sprite from 'components/sprite';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
@@ -9,14 +10,20 @@ import { getMemberId } from 'utils/utils';
 import css from './onboarding.module.scss';
 
 interface DiscordConnectButtonProps {
+    isTrialComplete?: boolean;
     type?: 'default' | 'new';
 }
 
-const DiscordConnectButton: React.FC<DiscordConnectButtonProps> = ({ type = 'default' }) => {
+const DiscordConnectButton: React.FC<DiscordConnectButtonProps> = ({
+    isTrialComplete,
+    type = 'default',
+}) => {
     const dispatch = useTypedDispatch();
     const navigate = useNavigate();
     const memberType = localStorage.getItem('account_type');
     const memberId = getMemberId();
+
+    const [completeTrial] = useCompleteTrialDashboardMutation();
 
     const handleClick = () => {
         mixpanel.track('connect_discord', {
@@ -33,8 +40,25 @@ const DiscordConnectButton: React.FC<DiscordConnectButtonProps> = ({ type = 'def
         function checkUserData() {
             const localData = localStorage.getItem('discord');
             if (!!localData && memberType) {
-                window.location.reload();
-                window.location.href = `/signup`;
+                const isContributor = memberType === 'contributor';
+                if (!isTrialComplete) {
+                    completeTrial({
+                        linkId: getMemberId(),
+                        stepId: 'TRIAL_DASHBOARD',
+                    }).catch((err) => console.log(err));
+                }
+                if (isContributor) {
+                    localStorage.setItem('enablesType', 'contributor');
+                    window.location.reload();
+                    window.location.href = `/loading`;
+                    // setTimeout(() => {
+                    //     window.location.href = `/${memberId}/profile`;
+                    //     localStorage.removeItem('enablesType');
+                    // }, 3000);
+                } else {
+                    window.location.reload();
+                    window.location.href = `/signup`;
+                }
             }
         }
         window.addEventListener('storage', checkUserData);
