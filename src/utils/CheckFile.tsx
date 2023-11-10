@@ -18,6 +18,8 @@ import { walletClientToSigner } from 'pages/onboarding/utils';
 import Loader from 'components/Loader/Loader';
 import checkIfValidUUID from './checkIfValidUUID';
 import { getMemberId } from './utils';
+import { usePrivy, useWallets } from '@privy-io/react-auth';
+import { ethers } from 'ethers';
 
 require('dotenv').config();
 
@@ -40,6 +42,8 @@ const ConnectWalletComp: React.FC = () => {
     const inviteCode = new URLSearchParams(search).get('invite');
     localStorage.setItem('inviteCode', inviteCode || '');
     const [url, setUrl] = useState(window.location.href.replace(window.location.origin, ''));
+    const { authenticated, ready } = usePrivy();
+    const { wallets } = useWallets();
 
     const routesFun = async () => {
         const path = loadUrl!.split('/');
@@ -83,17 +87,11 @@ const ConnectWalletComp: React.FC = () => {
         }
     };
 
-    const connectWallet = async () => {
+    const connectWalletUtil = async (provider: ethers.providers.Web3Provider) => {
         try {
-            console.log(isError, isLoading, walletClient);
-            const provider = !isWalletLoading && walletClientToSigner(walletClient!);
-            console.log(provider);
-            // const web3Provider = await web3modal.connect();
-            // dispatch(changeWeb3ModalProvider({ web3ModalProvider: web3Provider }));
-            // const provider = new ethers.providers.Web3Provider(web3Provider);
-            if (!provider) return;
             const signer = provider.getSigner();
             const account = await signer.getAddress();
+            console.log('ACCOUNTSSSS', account);
             console.log('provider:', provider);
             store.dispatch(changeProvider({ provider: provider }));
             store.dispatch(changeAccount({ account: account }));
@@ -169,6 +167,7 @@ const ConnectWalletComp: React.FC = () => {
                             'isOnboarded',
                             !res?.data?.isOnboarded ? 'false' : 'true'
                         );
+                        localStorage.setItem('discord_name', res?.data?.member?.discord?.username);
                         const daoInviteUrl = localStorage.getItem('daoInviteUrl');
                         console.log(daoInviteUrl);
                         if (!res?.data?.isOnboarded) {
@@ -202,6 +201,36 @@ const ConnectWalletComp: React.FC = () => {
                         navigate('/login');
                     });
         } catch (err) {
+            console.error(err);
+            navigate('/login');
+        }
+    };
+
+    const connectWallet = async () => {
+        try {
+            console.log(isError, isLoading, walletClient);
+            const provider = !isWalletLoading && walletClientToSigner(walletClient!);
+            console.log(provider);
+            // const web3Provider = await web3modal.connect();
+            // dispatch(changeWeb3ModalProvider({ web3ModalProvider: web3Provider }));
+            // const provider = new ethers.providers.Web3Provider(web3Provider);
+            if (!provider) return;
+            connectWalletUtil(provider);
+        } catch (err) {
+            // console.log(res);
+            console.error(err);
+            navigate('/login');
+        }
+    };
+
+    const connectPrivyWallet = async () => {
+        try {
+            const embeddedWallet = wallets.find((wallet) => wallet.walletClientType === 'privy');
+            const embeddedWalletAddress = embeddedWallet?.address;
+            const provider = await embeddedWallet?.getEthersProvider();
+            if (!provider) return;
+            connectWalletUtil(provider);
+        } catch (err) {
             // console.log(res);
             console.error(err);
             navigate('/login');
@@ -215,11 +244,15 @@ const ConnectWalletComp: React.FC = () => {
             connectWallet();
             const member_id = getMemberId();
             if (member_id) connectSocket(member_id);
-        } else if (isConnected === false) {
+        } else if (ready && authenticated && wallets.length) {
+            connectPrivyWallet();
+            const member_id = getMemberId();
+            if (member_id) connectSocket(member_id);
+        } else if (isConnected === false && ready && !authenticated) {
             navigate('/login');
         }
         // if (member_id) store.dispatch({ type: 'socket/connect' });
-    }, [walletClient, isConnected]);
+    }, [walletClient, isConnected, wallets, ready, authenticated]);
 
     return (
         <>

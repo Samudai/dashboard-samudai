@@ -338,7 +338,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
                                     value={discordSelected}
                                     classNamePrefix="rs"
                                     isSearchable={false}
-                                    options={discordData.guildsInfo}
+                                    options={discordData?.guildsInfo}
                                     onChange={(e: any) => {
                                         dispatch(
                                             changeSlectedDiscord({

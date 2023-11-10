@@ -34,11 +34,13 @@ function DiscordTemp() {
             discordUpdate(payload)
                 .unwrap()
                 .then((res) => {
-                    const storedData = localData
-                        ? { ...JSON.parse(localData), discord: res?.data?.discord }
-                        : navigate('/signup');
-                    console.log(storedData);
-                    localStorage.setItem('signUp', JSON.stringify(storedData));
+                    if (localData) {
+                        const storedData = {
+                            ...JSON.parse(localData),
+                            discord: res?.data?.discord,
+                        };
+                        localStorage.setItem('signUp', JSON.stringify(storedData));
+                    }
                     if (localStorage.getItem('account_type') === 'admin') {
                         axios
                             .get(
@@ -47,38 +49,28 @@ function DiscordTemp() {
                                 }api/discord/get/guilds/${getMemberId()}`
                             )
                             .then((res) => {
-                                console.log(res?.data?.data);
                                 localStorage.setItem(
                                     'discordGuilds',
                                     JSON.stringify(res?.data?.data)
                                 );
-                                console.log(res);
-                                localStorage.setItem('discordId', 'true');
-                                localStorage.setItem('discord', 'true');
-                                localStorage.setItem('signUp', JSON.stringify(storedData));
-                                localStorage.setItem('jwt', jwt!);
-                                window.opener = null;
-                                window.open('', '_self');
-                                window.close();
                             })
                             .catch((err) => {
                                 console.error(err);
                                 toast('Failure', 10000, 'Failed to fetch guilds', 'error')();
                             });
                     } else {
-                        console.log(res);
-                        localStorage.setItem('discordId', 'true');
-                        localStorage.setItem('discord', 'true');
-                        localStorage.setItem('signUp', JSON.stringify(storedData));
-                        localStorage.setItem('jwt', jwt!);
-                        window.opener = null;
-                        window.open('', '_self');
-                        window.close();
                         mixpanel.track('contributor_discord_connect', {
                             member_id: getMemberId(),
                             timestamp: new Date().toUTCString(),
                         });
                     }
+
+                    localStorage.setItem('discordId', 'true');
+                    localStorage.setItem('discord', 'true');
+                    localStorage.setItem('jwt', jwt!);
+                    window.opener = null;
+                    // window.open('', '_self');
+                    window.close();
                 })
                 .catch((err) => {
                     console.error(err);
@@ -89,11 +81,11 @@ function DiscordTemp() {
                         ''
                     )();
                     console.log(err);
-                    // setTimeout(() => {
-                    //   window.opener = null;
-                    //   window.open('', '_self');
-                    //   window.close();
-                    // }, 10000);
+                    setTimeout(() => {
+                        window.opener = null;
+                        window.open('', '_self');
+                        window.close();
+                    }, 10000);
                 });
         }
     }, []);
