@@ -55,6 +55,7 @@ const DaoAdminPage = (
                 <div className={css.footer_wrapper}>
                     {/* <button className={css.footer_button}>Setup a Call</button> */}
                     <Button
+                        data-analytics-click="onboarding-setup-call-button"
                         className={css.footer_button}
                         color="green"
                         onClick={() =>

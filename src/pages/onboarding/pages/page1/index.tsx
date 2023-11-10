@@ -53,7 +53,11 @@ const Page1: React.FC<Page1Props> = ({ callback }) => {
                         Get instant access to all the latest bounties and tasks
                     </li>
                 </ul>
-                <button className={css.button} onClick={() => callback('contributor')}>
+                <button
+                    data-analytics-click="onboarding-contributor-button"
+                    className={css.button}
+                    onClick={() => callback('contributor')}
+                >
                     Continue as a Contributor
                 </button>
             </div>
@@ -93,6 +97,7 @@ const Page1: React.FC<Page1Props> = ({ callback }) => {
                     </li>
                 </ul>
                 <button
+                    data-analytics-click="onboarding-dao-admin-button"
                     disabled={isDisabled}
                     className={css.button}
                     style={isDisabled ? { background: '#52585E', cursor: 'default' } : {}}
