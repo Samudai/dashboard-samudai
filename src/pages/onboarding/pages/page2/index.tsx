@@ -58,7 +58,10 @@ const DaoAdminPage = (
                         className={css.footer_button}
                         color="green"
                         onClick={() =>
-                            window.open('https://calendly.com/samudai/feedback', '_blank')
+                            window.open(
+                                'https://calendly.com/kushagra_agarwal/talk-to-us',
+                                '_blank'
+                            )
                         }
                     >
                         Setup a Call
@@ -90,9 +93,8 @@ const ContributorPage = (
         <div className={css.description}>
             <span className={css.header1}>Welcome to Samudai</span>
             <span className={css.header2}>
-                Samudai’s Erudte DAO is an NFT gated community of Web3 folks which are diversely
-                distributed in Product Management, Design, Development. A community of avid Web3
-                Community.
+                Samudai offers a wide range of tools to manage your daily tasks and keep a track of
+                your earnings
             </span>
             <ul>
                 <li className={css.info}>
