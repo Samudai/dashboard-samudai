@@ -26,20 +26,26 @@ interface SidebarControlsProps {
     onShrinkMenu: () => void;
 }
 
-const ControlsBox = () => {
+interface ControlsBoxProps {
+    noTutorial?: boolean;
+}
+
+const ControlsBox: React.FC<ControlsBoxProps> = ({ noTutorial }) => {
     const activeDao = useTypedSelector(selectActiveDao);
     const dispatch = useTypedDispatch();
 
     return (
         <div className={css.controls_help_box} data-anlytics-click="control_box_menu">
-            <NavLink
-                className={css.controls_help_item}
-                to={''}
-                onClick={() => dispatch(changeTutorialStep({ step: 1 }))}
-                data-analytics-click="FAQ"
-            >
-                Tutorial
-            </NavLink>
+            {!noTutorial && (
+                <NavLink
+                    className={css.controls_help_item}
+                    to={''}
+                    onClick={() => dispatch(changeTutorialStep({ step: 1 }))}
+                    data-analytics-click="FAQ"
+                >
+                    Tutorial
+                </NavLink>
+            )}
             <NavLink
                 className={css.controls_help_item}
                 to="https://samudai.gitbook.io/samudai-playbook/"
@@ -139,11 +145,11 @@ export const SidebarControls: React.FC<SidebarControlsProps> = ({
                         ref={helpMenuRef}
                         data-analytics-parent="controls_box"
                     >
-                        <ControlsBox />
+                        <ControlsBox noTutorial={noSettings} />
                     </div>
                     {!extended && (
                         <div className={css.controls_help_standard}>
-                            <ControlsBox />
+                            <ControlsBox noTutorial={noSettings} />
                         </div>
                     )}
                 </div>
