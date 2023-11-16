@@ -1,5 +1,5 @@
 import React from 'react';
-import { MemberResponse } from '@samudai_xyz/gateway-consumer-types';
+import { ActivityEnums, MemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import { IMember } from '@samudai_xyz/gateway-consumer-types';
 import usePopup from 'hooks/usePopup';
 import { DaoTags, IconsList, getDiscoveryStatus } from 'components/@pages/new-discovery';
@@ -11,6 +11,10 @@ import Button from 'ui/@buttons/Button/Button';
 import discoveryCss from '../../../new-discovery/ui/discovery-card/discovery-card.module.scss';
 import css from './connections-item.module.scss';
 import { useNavigate } from 'react-router-dom';
+import { useTypedSelector, useTypedDispatch } from 'hooks/useStore';
+import { selectContributorProgress, changeContributorProgress } from 'store/features/common/slice';
+import { useUpdateContributorProgressMutation } from 'store/services/userProfile/userProfile';
+import { getMemberId } from 'utils/utils';
 
 interface ConnectionsItemProps {
     data: MemberResponse;
@@ -33,14 +37,35 @@ export const ConnectionsItem: React.FC<ConnectionsItemProps> = ({
         member: IMember;
     }>();
     const navigate = useNavigate();
+    const currContributorProgress = useTypedSelector(selectContributorProgress);
+    const dispatch = useTypedDispatch();
+
+    const [updateContributorProgress] = useUpdateContributorProgressMutation();
 
     const handleAccept = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
         e.stopPropagation();
         const oldData = [...memberRequests];
         setData?.([...memberRequests.filter((member) => member.member_id !== data.member_id)]);
-        acceptConnection(data.member_id).catch(() => {
-            setData?.(oldData);
-        });
+        acceptConnection(data.member_id)
+            .then(() => {
+                if (!currContributorProgress.accept_pending_requests)
+                    updateContributorProgress({
+                        memberId: getMemberId(),
+                        itemId: ActivityEnums.NewContributorItems.ACCEPT_PENDING_REQUESTS,
+                    }).then(() => {
+                        dispatch(
+                            changeContributorProgress({
+                                contributorProgress: {
+                                    ...currContributorProgress,
+                                    accept_pending_requests: true,
+                                },
+                            })
+                        );
+                    });
+            })
+            .catch(() => {
+                setData?.(oldData);
+            });
     };
 
     return (

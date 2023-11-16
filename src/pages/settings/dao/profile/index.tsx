@@ -28,8 +28,6 @@ import Switch from 'ui/Switch/Switch';
 import { toast } from 'utils/toast';
 import { IMember } from 'utils/types/User';
 import css from './profile.module.scss';
-import mixpanel from 'utils/mixpanel/mixpanelInit';
-import { getMemberId } from 'utils/utils';
 import EditProfileSkills from 'components/@pages/profile/popups/EditProfileSkills';
 import { useGetDaoTagsQuery } from 'store/services/Discovery/Discovery';
 
@@ -79,12 +77,13 @@ const Profile: React.FC = () => {
     const [getDaoDetails, { data: daoData }] = useLazyGetDaoByDaoIdQuery();
     const [updateDaoDetails] = useUpdateDaoMutation();
     const [uploadProfilePic] = useUpdateDaoProfilePicMutation();
-    const [updateDaoProgress] = useUpdateDaoProgressMutation();
     const { data: allTags } = useGetDaoTagsQuery();
     const navigate = useNavigate();
-    const dispatch = useTypedDispatch();
-    const daoProgress = useTypedSelector(selectDaoProgress);
     const currentDaoId = useTypedSelector(selectActiveDao);
+    const currDaoProgress = useTypedSelector(selectDaoProgress);
+    const dispatch = useTypedDispatch();
+
+    const [updateDaoProgress] = useUpdateDaoProgressMutation();
 
     useEffect(() => {
         if (!access && !!currentDaoId) {
@@ -180,26 +179,20 @@ const Profile: React.FC = () => {
                 .unwrap()
                 .then(() => {
                     toast('Success', 5000, 'Updated Successfuly', '')();
-                    if (!daoProgress.complete_profile) {
+                    if (!currDaoProgress.setup_dao_profile)
                         updateDaoProgress({
                             daoId: daoid!,
-                            itemId: ActivityEnums.DAOItems.COMPLETE_PROFILE,
-                        })
-                            .unwrap()
-                            .then(() => {
-                                dispatch(
-                                    changeDaoProgress({
-                                        daoProgress: { ...daoProgress, complete_profile: true },
-                                    })
-                                );
-                                mixpanel.track('admin_complete_profile', {
-                                    dao_id: daoid!,
-                                    member_id: getMemberId(),
-                                    timestamp: new Date().toUTCString(),
-                                });
-                            })
-                            .catch((err) => console.log(err));
-                    }
+                            itemId: ActivityEnums.NewDAOItems.SETUP_DAO_PROFILE,
+                        }).then(() => {
+                            dispatch(
+                                changeDaoProgress({
+                                    daoProgress: {
+                                        ...currDaoProgress,
+                                        setup_dao_profile: true,
+                                    },
+                                })
+                            );
+                        });
                 })
                 .catch(() => {
                     toast('Failure', 5000, 'Failed to update DAO details', '')();

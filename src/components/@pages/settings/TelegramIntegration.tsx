@@ -1,12 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { selectActiveDao } from 'store/features/common/slice';
+import {
+    changeContributorProgress,
+    selectActiveDao,
+    selectContributorProgress,
+} from 'store/features/common/slice';
 import {
     useGenerateOtpMutation,
     useDeleteTelegramMutation,
     useLazyGetTelegramExistsQuery,
 } from 'store/services/Settings/settings';
 import usePopup from 'hooks/usePopup';
-import { useTypedSelector } from 'hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import ConnectIcon from 'ui/SVG/ConnectIcon';
@@ -19,6 +23,8 @@ import Button from 'ui/@buttons/Button/Button';
 import CopyIcon from 'ui/SVG/CopyIcon';
 import { toast } from 'utils/toast';
 import OTPInput from 'ui/@form/OTPInput/OTPInput';
+import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
+import { useUpdateContributorProgressMutation } from 'store/services/userProfile/userProfile';
 
 enum PopupPage {
     GENERATE_LINK = 'generate_link',
@@ -48,6 +54,10 @@ const TelegramIntegration: React.FC<IntegrationsConnectItemProps> = ({
     const connectModal = usePopup();
     const memberId = getMemberId();
     const activeDAO = useTypedSelector(selectActiveDao);
+    const currContributorProgress = useTypedSelector(selectContributorProgress);
+    const dispatch = useTypedDispatch();
+
+    const [updateContributorProgress] = useUpdateContributorProgressMutation();
     const [generateOtp] = useGenerateOtpMutation();
     const [deleteTelegram] = useDeleteTelegramMutation();
     const [getTelegramExists] = useLazyGetTelegramExistsQuery();
@@ -109,6 +119,20 @@ const TelegramIntegration: React.FC<IntegrationsConnectItemProps> = ({
                         setIsConnectedState(true);
                         toast('Success', 2000, 'Telegram Successfully Connected', '')();
                         connectModal.close();
+                        if (!currContributorProgress.connect_telegram)
+                            updateContributorProgress({
+                                memberId: getMemberId(),
+                                itemId: ActivityEnums.NewContributorItems.CONNECT_TELEGRAM,
+                            }).then(() => {
+                                dispatch(
+                                    changeContributorProgress({
+                                        contributorProgress: {
+                                            ...currContributorProgress,
+                                            connect_telegram: true,
+                                        },
+                                    })
+                                );
+                            });
                     } else {
                         toast(
                             'Failure',

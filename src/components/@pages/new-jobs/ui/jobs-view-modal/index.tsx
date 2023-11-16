@@ -1,10 +1,10 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useBounty, useJobs } from '../../libs/hooks';
 import { JobsSkills } from '../jobs-skills';
 import {
+    ActivityEnums,
     BountyResponse,
     JobsEnums,
-    NotificationsEnums,
     OpportunityResponse,
 } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
@@ -30,7 +30,6 @@ import { useTypedSelector } from 'hooks/useStore';
 import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
 import usePopup from 'hooks/usePopup';
 import { selectContributorProgress } from 'store/features/common/slice';
-import sendNotification from 'utils/notification/sendNotification';
 import isURL from 'validator/lib/isURL';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
 
@@ -59,6 +58,7 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
         description: deserialize(''),
     });
     const [btnLoading, setBtnLoading] = useState<boolean>(false);
+    const [buttonDisabled, setButtonDisabled] = useState(true);
 
     const memberId = getMemberId();
     const { createApplicant } = useJobs();
@@ -152,6 +152,22 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                 .finally(() => setBtnLoading(false));
         }
     };
+
+    useEffect(() => {
+        let level = 0;
+        for (const key in ActivityEnums.NewContributorItems) {
+            const value =
+                ActivityEnums.NewContributorItems[
+                    key as keyof typeof ActivityEnums.NewContributorItems
+                ];
+            if (contributorProgress[value]) {
+                level++;
+            }
+        }
+        if (level === Object.keys(ActivityEnums.NewContributorItems).length) {
+            setButtonDisabled(false);
+        }
+    }, [contributorProgress]);
 
     return (
         <Popup className={css.view} dataParentId="jobs_view_modal">
@@ -314,21 +330,13 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                                 className={css.foot_applyBtn}
                                 onClick={() => {
                                     if (trialDashboard) discordModal.open();
-                                    else if (!contributorProgress.complete_profile) {
-                                        sendNotification({
-                                            to: [memberId],
-                                            for: NotificationsEnums.NotificationFor.MEMBER,
-                                            from: memberId,
-                                            origin: '',
-                                            by: NotificationsEnums.NotificationCreatedby.MEMBER,
-                                            metadata: {
-                                                id: '',
-                                                redirect_link: `/${memberId}/settings/contributor`,
-                                            },
-                                            type: NotificationsEnums
-                                                .SocketEventsToServiceContributorProfile
-                                                .CONTRIBUTOR_COMPlETE_PROFILE_TO_APPLY_JOB,
-                                        });
+                                    else if (buttonDisabled) {
+                                        toast(
+                                            'Attention',
+                                            3000,
+                                            'Please complete your progress bar to apply for the jobs.',
+                                            ''
+                                        )();
                                     } else setIsApply(true);
                                 }}
                                 color="green"

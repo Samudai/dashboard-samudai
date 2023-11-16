@@ -6,7 +6,6 @@ import {
 } from '../projects/model';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { Project, Subdomain } from '@samudai_xyz/gateway-consumer-types';
-import { ContributorItems } from '@samudai_xyz/gateway-consumer-types/dist/types/activity/enums';
 import store from 'store/store';
 import {
     claimNFTResponse,
@@ -25,6 +24,7 @@ import {
     getCID,
     checkSubdomainAccessResponse,
 } from './model';
+import { NewContributorItems } from '@samudai_xyz/gateway-consumer-types/dist/types/activity/enums';
 
 require('dotenv').config();
 
@@ -201,7 +201,7 @@ export const userProfileApi = createApi({
         }),
         updateContributorProgress: builder.mutation<
             getContributorProgressResponse,
-            { memberId: string; itemId: ContributorItems }
+            { memberId: string; itemId: NewContributorItems }
         >({
             query: (body) => ({
                 url: `/api/progressbar/contributor/update`,

@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { JobsCardPayout } from '../jobs-card-payout';
 import { JobsTags } from '../jobs-tags';
-import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { AccessEnums, ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import { IMember } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
 import { selectTrialDashboard } from 'store/features/Onboarding/slice';
@@ -73,6 +73,7 @@ export const JobsCard: React.FC<JobsCardProps> = ({
     isSaved = false,
 }) => {
     const [saved, setSaved] = useState(isSaved);
+    const [buttonDisabled, setButtonDisabled] = useState(true);
 
     const daoAccessList = useTypedSelector(selectAccessList);
     const memberId = getMemberId();
@@ -97,6 +98,22 @@ export const JobsCard: React.FC<JobsCardProps> = ({
     useEffect(() => {
         setSaved(isSaved);
     }, [isSaved]);
+
+    useEffect(() => {
+        let level = 0;
+        for (const key in ActivityEnums.NewContributorItems) {
+            const value =
+                ActivityEnums.NewContributorItems[
+                    key as keyof typeof ActivityEnums.NewContributorItems
+                ];
+            if (contributorProgress[value]) {
+                level++;
+            }
+        }
+        if (level === Object.keys(ActivityEnums.NewContributorItems).length) {
+            setButtonDisabled(false);
+        }
+    }, [contributorProgress]);
 
     return (
         <div
@@ -202,23 +219,11 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                     className={css.big_button}
                     onClick={() => {
                         if (trialDashboard) discordModal.open();
-                        else if (!contributorProgress.complete_profile) {
-                            // sendNotification({
-                            //     to: [memberId],
-                            //     for: NotificationsEnums.NotificationFor.MEMBER,
-                            //     from: memberId,
-                            //     origin: '',
-                            //     by: NotificationsEnums.NotificationCreatedby.MEMBER,
-                            //     metadata: {
-                            //         id: '',
-                            //         redirect_link: `/${memberId}/settings/contributor`
-                            //     },
-                            //     type: NotificationsEnums.SocketEventsToServiceContributorProfile.CONTRIBUTOR_COMPlETE_PROFILE_TO_APPLY_JOB,
-                            // });
+                        else if (buttonDisabled) {
                             toast(
                                 'Attention',
                                 3000,
-                                'Please complete your profile to apply for the jobs.',
+                                'Please complete your progress bar to apply for the jobs.',
                                 ''
                             )();
                         } else onApply();
