@@ -6,7 +6,7 @@ import {
     SubdomainInfo,
     TeamMember,
 } from '@samudai_xyz/gateway-consumer-types';
-import { DAOItems } from '@samudai_xyz/gateway-consumer-types/dist/types/activity/enums';
+import { NewDAOItems } from '@samudai_xyz/gateway-consumer-types/dist/types/activity/enums';
 import { InviteStatus } from '@samudai_xyz/gateway-consumer-types/dist/types/dao/enums';
 
 export interface getDaoResponse {
@@ -70,7 +70,7 @@ export interface getDaoProgressResponse {
     message: string;
     data?: {
         items: {
-            [key in DAOItems]: boolean;
+            [key in NewDAOItems]: boolean;
         };
     };
     error?: string;

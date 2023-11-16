@@ -43,7 +43,12 @@ export const HeaderView: React.FC<HeaderViewProps> = ({ name, href }) => {
     };
 
     return (
-        <div className={css.view} ref={clickRef} data-analytics-click="header_nav_dashboard">
+        <div
+            className={css.view}
+            ref={clickRef}
+            data-analytics-click="header_nav_dashboard"
+            id={`header_nav_dashboard`}
+        >
             <NavLink
                 className={clsx(css.view_btn, menuActive && css.view_btnActive)}
                 to={href}

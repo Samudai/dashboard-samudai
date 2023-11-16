@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { MemberResponse } from '@samudai_xyz/gateway-consumer-types';
-import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
+import { ActivityEnums, MemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import { selectTrialDashboard } from 'store/features/Onboarding/slice';
 import {
     changeContributorProgress,
@@ -32,7 +31,6 @@ import Switch from 'ui/Switch/Switch';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import css from 'scss/pages/settings-profile.module.scss';
-import mixpanel from 'utils/mixpanel/mixpanelInit';
 import {
     useGetContributorDomainTagsQuery,
     useGetContributorSkillsQuery,
@@ -75,7 +73,6 @@ const Profile: React.FC<ProfileProps> = (props) => {
     });
     const [memberUpdate] = useUpdateMemberMutation();
     const [checkUserName] = useLazyCheckUserNameQuery();
-    const [updateContributorProgress] = useUpdateContributorProgressMutation();
     const { data: allSkills } = useGetContributorSkillsQuery();
     const { data: allDomainTags } = useGetContributorDomainTagsQuery();
     const [isValid, setIsValid] = useState<boolean>(true);
@@ -98,6 +95,9 @@ const Profile: React.FC<ProfileProps> = (props) => {
     const subdomainModal = usePopup<{
         type: 'dao' | 'contributor';
     }>();
+    const currContributorProgress = useTypedSelector(selectContributorProgress);
+
+    const [updateContributorProgress] = useUpdateContributorProgressMutation();
 
     interface IData {
         id: number;
@@ -198,14 +198,20 @@ const Profile: React.FC<ProfileProps> = (props) => {
     }, []);
 
     useEffect(() => {
-        if (
-            !subDomain &&
-            (accountType === 'admin' ||
-                (contributorProgress.complete_profile && contributorProgress.invite_members))
-        ) {
+        let level = 0;
+        for (const key in ActivityEnums.NewContributorItems) {
+            const value =
+                ActivityEnums.NewContributorItems[
+                    key as keyof typeof ActivityEnums.NewContributorItems
+                ];
+            if (contributorProgress[value]) {
+                level++;
+            }
+        }
+        if (level === Object.keys(ActivityEnums.NewContributorItems).length) {
             setButtonDisabled(false);
         }
-    }, [contributorProgress, subDomain]);
+    }, [contributorProgress]);
 
     const handleChange = (name: keyof Omit<FormDataType, 'links'>) => {
         return (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -348,30 +354,49 @@ const Profile: React.FC<ProfileProps> = (props) => {
                 member: { type: 'member_id', value: memberId },
             }).unwrap();
             dispatch(setMemberData({ member: member.data!.member, connections: connections! }));
-
-            if (!contributorProgress.complete_profile) {
-                updateContributorProgress({
-                    memberId,
-                    itemId: ActivityEnums.ContributorItems.COMPLETE_PROFILE,
-                })
-                    .unwrap()
-                    .then(() => {
-                        dispatch(
-                            changeContributorProgress({
-                                contributorProgress: {
-                                    ...contributorProgress,
-                                    complete_profile: true,
-                                },
-                            })
-                        );
-                        mixpanel.track('contributor_complete_profile', {
-                            member_id: getMemberId(),
-                            timestamp: new Date().toUTCString(),
-                        });
-                    })
-                    .catch((err) => console.log(err));
-            }
             toast('Success', 5000, 'Updated Successfuly', '')();
+            if (!currContributorProgress.open_to_work && formData?.open_for_opportunity)
+                updateContributorProgress({
+                    memberId: getMemberId(),
+                    itemId: ActivityEnums.NewContributorItems.OPEN_TO_WORK,
+                }).then(() => {
+                    dispatch(
+                        changeContributorProgress({
+                            contributorProgress: {
+                                ...currContributorProgress,
+                                open_to_work: true,
+                            },
+                        })
+                    );
+                });
+            if (!currContributorProgress.add_techstack && formData?.skills.length)
+                updateContributorProgress({
+                    memberId: getMemberId(),
+                    itemId: ActivityEnums.NewContributorItems.ADD_TECHSTACK,
+                }).then(() => {
+                    dispatch(
+                        changeContributorProgress({
+                            contributorProgress: {
+                                ...currContributorProgress,
+                                add_techstack: true,
+                            },
+                        })
+                    );
+                });
+            if (!currContributorProgress.add_hourly_rate && formData?.hourly_rate)
+                updateContributorProgress({
+                    memberId: getMemberId(),
+                    itemId: ActivityEnums.NewContributorItems.ADD_HOURLY_RATE,
+                }).then(() => {
+                    dispatch(
+                        changeContributorProgress({
+                            contributorProgress: {
+                                ...currContributorProgress,
+                                add_hourly_rate: true,
+                            },
+                        })
+                    );
+                });
         } catch (err: any) {
             setLoad(true);
             toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
@@ -510,7 +535,7 @@ const Profile: React.FC<ProfileProps> = (props) => {
                                             toast(
                                                 'Failure',
                                                 5000,
-                                                'Complete your progress bar till Invite Members to unlock subdomain claim',
+                                                'Complete your progress bar to unlock subdomain claim',
                                                 ''
                                             )();
                                         } else {

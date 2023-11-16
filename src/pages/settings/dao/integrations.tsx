@@ -1,16 +1,18 @@
 import { useEffect, useState } from 'react';
 import React from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { AccessEnums, ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import SettingsLayout from 'root/layouts/settings/settings.layout';
 import {
+    changeDaoProgress,
     selectAccessList,
     selectActiveDao,
+    selectDaoProgress,
     selectGcal,
     selectTwitterData,
 } from 'store/features/common/slice';
 import { useLazyGetConnectedQuery } from 'store/services/Settings/settings';
-import { useTypedSelector } from 'hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import GcalIntegration from 'components/@pages/settings/GcalIntegration';
 import IntegrationsConnectItem from 'components/@pages/settings/IntegrationsConnectItem';
 import ConnectSnapshot from 'components/@pages/settings/connects/ConnectSnapshot';
@@ -18,6 +20,7 @@ import ConnectSnapshot from 'components/@pages/settings/connects/ConnectSnapshot
 import Loader from 'components/Loader/Loader';
 import styles from 'styles/pages/integrations.module.scss';
 import { getSettingsRoutes } from '../utils/settings-routes';
+import { useUpdateDaoProgressMutation } from 'store/services/Dao/dao';
 
 interface IntegrationsProps {}
 
@@ -77,6 +80,10 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
     const access = useTypedSelector(selectAccessList)[daoid!]?.includes(
         AccessEnums.AccessType.MANAGE_DAO
     );
+    const currDaoProgress = useTypedSelector(selectDaoProgress);
+    const dispatch = useTypedDispatch();
+
+    const [updateDaoProgress] = useUpdateDaoProgressMutation();
 
     const navigate = useNavigate();
 
@@ -219,6 +226,29 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
             window.removeEventListener('storage', checkUserData);
         };
     }, []);
+
+    useEffect(() => {
+        if (
+            !currDaoProgress.complete_integrations &&
+            list.discord.connected &&
+            list.gcal.connected &&
+            list.gnosis.connected &&
+            list.snapshot.connected
+        )
+            updateDaoProgress({
+                daoId: daoid!,
+                itemId: ActivityEnums.NewDAOItems.COMPLETE_INTEGRATIONS,
+            }).then(() => {
+                dispatch(
+                    changeDaoProgress({
+                        daoProgress: {
+                            ...currDaoProgress,
+                            complete_integrations: true,
+                        },
+                    })
+                );
+            });
+    }, [list]);
 
     return (
         <SettingsLayout routes={getSettingsRoutes}>

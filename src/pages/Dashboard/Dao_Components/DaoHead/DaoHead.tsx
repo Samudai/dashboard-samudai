@@ -1,7 +1,14 @@
 import { useEffect, useState } from 'react';
-import { NavLink, useParams } from 'react-router-dom';
+import { NavLink, useNavigate, useParams } from 'react-router-dom';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types/';
-import { selectAccessList, selectActiveDaoName } from 'store/features/common/slice';
+import {
+    changeTutorialStep,
+    selectAccess,
+    selectAccessList,
+    selectActiveDao,
+    selectActiveDaoName,
+    tutorialStep,
+} from 'store/features/common/slice';
 import { selectDaoViewActive, togglePrivateView } from 'store/features/dao/slice';
 import { useLazyGetDaoByDaoIdQuery } from 'store/services/Dao/dao';
 import usePopup from 'hooks/usePopup';
@@ -17,6 +24,8 @@ import Head from 'ui/head';
 import './DaoHead.scss';
 import { useProgress } from 'hooks/use-progress';
 import { PointAnimation } from 'ui/point-animation';
+import DaoProgress from 'ui/new-progress-bar/DaoProgress';
+import Tutorial from 'ui/tutorial';
 
 const DaoHead: React.FC = () => {
     const addWidget = usePopup();
@@ -26,13 +35,19 @@ const DaoHead: React.FC = () => {
     const activeDaoName = useTypedSelector(selectActiveDaoName);
     const [daoName, setDaoName] = useState('Dao');
     const dispatch = useTypedDispatch();
+    const memberType = localStorage.getItem('account_type');
+    const activeDao = useTypedSelector(selectActiveDao);
+    const accessDao = useTypedSelector(selectAccess);
+    const currTutorialStep = useTypedSelector(tutorialStep);
+    const navigate = useNavigate();
+
     const [daoData] = useLazyGetDaoByDaoIdQuery();
     const [loaded, setLoaded] = useState(false);
     const onTogglePrivate = () => {
         dispatch(togglePrivateView(id));
     };
     const share = usePopup();
-    const { daoProgress, memberType, manageDaoAccess, trialDashboard } = useProgress();
+    const { daoProgress, manageDaoAccess, trialDashboard } = useProgress();
     useEffect(() => {
         const fn = async () => {
             try {
@@ -64,9 +79,17 @@ const DaoHead: React.FC = () => {
                 ]}
                 data-analytics-page="dao_dashboard"
             >
-                <div className="page-dao__header" data-analytics-parent="dashboard_header">
-                    <Head.Title title={`${daoName} Activity Dashboard`} />
-                    {/* {access && (
+                <>
+                    {memberType === 'admin' &&
+                        !!activeDao &&
+                        accessDao?.includes(AccessEnums.AccessType.MANAGE_DAO) && (
+                            <div style={{ marginBottom: '24px' }}>
+                                <DaoProgress />
+                            </div>
+                        )}
+                    <div className="page-dao__header" data-analytics-parent="dashboard_header">
+                        <Head.Title title={`${daoName} Activity Dashboard`} />
+                        {/* {access && (
                         <div className="page-dao__header-left">
                             <button className="page-dao__header-private">
                                 <span>Private</span>
@@ -74,55 +97,81 @@ const DaoHead: React.FC = () => {
                             </button>
                         </div>
                     )} */}
-                    <div className="page-dao__header-right">
-                        {memberType === 'admin' && manageDaoAccess && daoProgress === 3 && (
-                            <PointAnimation className="page-dao__header-point" />
-                        )}
-                        {access && (
-                            <button
-                                className="page-dao-header-collaborate"
-                                onClick={share.open}
-                                data-analytics-click="invite_button"
-                            >
-                                <PersonAddIcon />
-                                <span>Invite</span>
-                            </button>
-                        )}
-                        <div className="page-dao__widget">
-                            {access && (
-                                <>
-                                    <Button
-                                        id="addwidget-btn"
-                                        className="page-dao__widget-btn"
-                                        onClick={addWidget.toggle}
-                                        data-analytics-click="customize_button"
-                                    >
-                                        <SettingsIcon />
-                                        Customize
-                                    </Button>
-                                    <AddWidget
-                                        active={addWidget.active}
-                                        onClose={addWidget.toggle}
-                                        className="page-dao__widget-popup"
-                                    />
-                                </>
-                            )}
-                        </div>
-                        {memberType === 'admin' && manageDaoAccess && daoProgress === 2 && (
-                            <PointAnimation className="page-dao__header-point" />
-                        )}
-                        <NavLink to={`/discovery/dao/${daoid}`} className="page-dao__go-to-profile">
-                            <span data-analytics-click="go_to_profile_button">Go to Profile</span>
-                            <ArrowLeftIcon />
-                        </NavLink>
-                        {memberType === 'admin' &&
-                            manageDaoAccess &&
-                            daoProgress === 1 &&
-                            !trialDashboard && (
+                        <div className="page-dao__header-right">
+                            {memberType === 'admin' && manageDaoAccess && daoProgress === 3 && (
                                 <PointAnimation className="page-dao__header-point" />
                             )}
+                            {access && (
+                                <button
+                                    className="page-dao-header-collaborate"
+                                    onClick={share.open}
+                                    data-analytics-click="invite_button"
+                                >
+                                    <PersonAddIcon />
+                                    <span>Invite</span>
+                                </button>
+                            )}
+                            <div className="page-dao__widget">
+                                {access && (
+                                    <>
+                                        <Button
+                                            id="addwidget-btn"
+                                            className="page-dao__widget-btn"
+                                            onClick={addWidget.toggle}
+                                            data-analytics-click="customize_button"
+                                        >
+                                            <SettingsIcon />
+                                            Customize
+                                        </Button>
+                                        <AddWidget
+                                            active={addWidget.active}
+                                            onClose={addWidget.toggle}
+                                            className="page-dao__widget-popup"
+                                        />
+                                    </>
+                                )}
+                            </div>
+                            {memberType === 'admin' && manageDaoAccess && daoProgress === 2 && (
+                                <PointAnimation className="page-dao__header-point" />
+                            )}
+                            <NavLink
+                                to={`/discovery/dao/${daoid}`}
+                                className="page-dao__go-to-profile"
+                                id="go-to-profile"
+                            >
+                                <span data-analytics-click="go_to_profile_button">
+                                    Go to Profile
+                                </span>
+                                <ArrowLeftIcon />
+                            </NavLink>
+                            <Tutorial
+                                id="go-to-profile"
+                                active={currTutorialStep === 11}
+                                step={{
+                                    name: 'Let’s head to Complete the DAO Profile!',
+                                    description:
+                                        'A complete DAO Profile enables you to connect with other DAOs and puts you DAO on the map.',
+                                    action: {
+                                        name: `Let's Go`,
+                                        onClick: () => {
+                                            navigate(`/discovery/dao/${daoid}`);
+                                            dispatch(changeTutorialStep({ step: -1 }));
+                                        },
+                                    },
+                                }}
+                                totalSteps={5}
+                                position="bottom-right"
+                                onClose={() => dispatch(changeTutorialStep({ step: -1 }))}
+                            />
+                            {memberType === 'admin' &&
+                                manageDaoAccess &&
+                                daoProgress === 1 &&
+                                !trialDashboard && (
+                                    <PointAnimation className="page-dao__header-point" />
+                                )}
+                        </div>
                     </div>
-                </div>
+                </>
             </Head>
 
             {/* <PopupBox active={disscussion.active} onClose={disscussion.toggle}>

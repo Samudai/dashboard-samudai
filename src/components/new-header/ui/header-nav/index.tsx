@@ -29,6 +29,7 @@ interface HeaderNavProps {
     accountId: string;
     links: HeaderNavSubLink[];
     currLink?: ReturnType<typeof getActiveNav>;
+    activeLink?: ReturnType<typeof getActiveNav>;
     isPublic?: boolean;
 }
 
@@ -37,6 +38,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
     accountId,
     links,
     currLink,
+    activeLink,
     isPublic,
 }) => {
     const [jobStats, setJobStats] = useState({
@@ -148,7 +150,11 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
                                     {link.type === 'dashboard-dash' && (
                                         <HeaderView
                                             name={link.name}
-                                            href={link.getHref({ daoId, accountId, currentDaoId })}
+                                            href={link.getHref({
+                                                daoId,
+                                                accountId,
+                                                currentDaoId,
+                                            })}
                                             data-analytics-click={`header_nav_dashboard`}
                                         />
                                     )}
@@ -158,6 +164,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
                                             className={css.nav_item}
                                             end={link.exact}
                                             data-analytics-click={`header_nav_${link.name}`}
+                                            id={`header_nav_${link.name}`}
                                         >
                                             <span>{link.name}</span>
                                             {currLink?.groupName === 'Workspace' &&

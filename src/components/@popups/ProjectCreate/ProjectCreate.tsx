@@ -8,7 +8,6 @@ import {
     selectRoles,
 } from 'store/features/common/slice';
 import { addSingleProject } from 'store/features/projects/projectSlice';
-import { useUpdateDaoProgressMutation } from 'store/services/Dao/dao';
 import { getProjectByMemberIdQRequest } from 'store/services/projects/model';
 import {
     useAddProjectsByMemberMutation,
@@ -25,6 +24,7 @@ import { getMemberId } from 'utils/utils';
 import styles from './ProjectCreate.module.scss';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { useState } from 'react';
+import { useUpdateDaoProgressMutation } from 'store/services/Dao/dao';
 
 interface ProjectCreateProps {
     fetch1?: (arg0: getProjectByMemberIdQRequest) => void;
@@ -38,10 +38,11 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ onClose }) => {
     const dispatch = useTypedDispatch();
     const activeDAO = useTypedSelector(selectActiveDao);
     const roles = useTypedSelector(selectRoles);
+    const currDaoProgress = useTypedSelector(selectDaoProgress);
+
+    const [updateDaoProgress] = useUpdateDaoProgressMutation();
     const [addProjectApi] = useAddProjectsByMemberMutation();
     const [getProjects] = useGetProjectByMemberIdMutation();
-    const [updateDaoProgress] = useUpdateDaoProgressMutation();
-    const daoProgress = useTypedSelector(selectDaoProgress);
 
     const handleAddProject = () => {
         const localData = localStorage.getItem('signUp');
@@ -110,27 +111,21 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ onClose }) => {
                     timestamp: new Date().toUTCString(),
                     dao_id: activeDAO,
                 });
-                getProjects(payload);
-                if (!daoProgress.start_new_project) {
+                if (!currDaoProgress.create_a_project)
                     updateDaoProgress({
                         daoId: activeDAO!,
-                        itemId: ActivityEnums.DAOItems.START_NEW_PROJECT,
-                    })
-                        .unwrap()
-                        .then(() => {
-                            dispatch(
-                                changeDaoProgress({
-                                    daoProgress: { ...daoProgress, start_new_project: true },
-                                })
-                            );
-                            mixpanel.track('admin_start_new_project', {
-                                dao_id: activeDAO,
-                                member_id: getMemberId(),
-                                timestamp: new Date().toUTCString(),
-                            });
-                        })
-                        .catch((err) => console.log(err));
-                }
+                        itemId: ActivityEnums.NewDAOItems.CREATE_A_PROJECT,
+                    }).then(() => {
+                        dispatch(
+                            changeDaoProgress({
+                                daoProgress: {
+                                    ...currDaoProgress,
+                                    create_a_project: true,
+                                },
+                            })
+                        );
+                    });
+                getProjects(payload);
                 onClose?.();
             })
             .catch((err) => {

@@ -1,8 +1,8 @@
 import { AccessEnums, MemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import { WebNotification } from '@samudai_xyz/gateway-consumer-types';
 import {
-    ContributorItems,
-    DAOItems,
+    NewContributorItems,
+    NewDAOItems,
 } from '@samudai_xyz/gateway-consumer-types/dist/types/activity/enums';
 import { ethers } from 'ethers';
 import { DAOType } from 'root/mockup/daos';
@@ -63,11 +63,12 @@ export interface CommonSliceState {
         [key: string]: AccessEnums.AccessType[];
     };
     tokenCurrency: number | null;
-    daoProgress: { [key in DAOItems]: boolean };
-    contributorProgress: { [key in ContributorItems]: boolean };
+    daoProgress: { [key in NewDAOItems]: boolean };
+    contributorProgress: { [key in NewContributorItems]: boolean };
     daoSubdomainClaimed: boolean;
     memberSubdomainClaimed: boolean;
     loginModal: boolean;
+    tutorialStep: number;
 }
 
 export const initialState: CommonSliceState = {
@@ -125,21 +126,20 @@ export const initialState: CommonSliceState = {
     accessList: {},
     tokenCurrency: null,
     daoProgress: {
-        complete_profile: false,
-        explore_dashboard: false,
-        invite_members: false,
-        start_new_project: false,
-        post_a_job: false,
-        collaboration_pass_claim: false,
+        setup_dao_profile: false,
+        complete_integrations: false,
+        create_a_project: false,
     },
     contributorProgress: {
-        complete_profile: false,
-        invite_members: false,
-        connect_with_contributors: false,
-        apply_for_job: false,
-        nft_claim: false,
+        open_to_work: false,
+        add_techstack: false,
+        featured_projects: false,
+        add_hourly_rate: false,
+        accept_pending_requests: false,
+        connect_telegram: false,
     },
     daoSubdomainClaimed: true,
-    memberSubdomainClaimed: true,
+    memberSubdomainClaimed: false,
     loginModal: false,
+    tutorialStep: -1,
 };
