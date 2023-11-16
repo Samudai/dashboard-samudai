@@ -16,7 +16,6 @@ import useFetchDao from 'components/@pages/new-discovery/lib/hooks/use-fetch-dao
 import Button from 'ui/@buttons/Button/Button';
 import Head from 'ui/head';
 import css from './dao.module.scss';
-import { PointAnimation } from 'ui/point-animation';
 import { useProgress } from 'hooks/use-progress';
 import { toast } from 'utils/toast';
 import usePopup from 'hooks/usePopup';
@@ -154,12 +153,6 @@ const Dao = () => {
                                 <Settings />
                             </button>
                         )}
-
-                        {access &&
-                            currDao === daoData?.dao_id &&
-                            memberType === 'admin' &&
-                            daoProgress === 1 &&
-                            !trialDashboard && <PointAnimation className={css.point} />}
                     </div>
                 </div>
             </Head>

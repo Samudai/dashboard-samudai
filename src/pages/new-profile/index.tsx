@@ -22,7 +22,6 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Invite from 'components/UserProfile/InvitePopUp';
 import { useNavigate } from 'react-router-dom';
 import { useProgress } from 'hooks/use-progress';
-import { PointAnimation } from 'ui/point-animation';
 import Settings from 'ui/SVG/Settings';
 
 const Profile: React.FC = () => {
@@ -50,9 +49,6 @@ const Profile: React.FC = () => {
                     ]}
                     breadcrumbsComp={
                         <div className={css.contributor_btn_container}>
-                            {memberType === 'contributor' && contributorProgress === 2 && (
-                                <PointAnimation className={css.point_left} />
-                            )}
                             {isMyProfile && (
                                 <>
                                     <button
@@ -73,11 +69,6 @@ const Profile: React.FC = () => {
                                         {/* <Sprite url="/img/sprite.svg#settings" /> */}
                                         <Settings />
                                     </button>
-                                    {memberType === 'contributor' &&
-                                        contributorProgress === 1 &&
-                                        !trialDashboard && (
-                                            <PointAnimation className={css.point_right} />
-                                        )}
                                 </>
                             )}
                         </div>
