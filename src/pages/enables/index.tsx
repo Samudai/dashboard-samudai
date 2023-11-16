@@ -22,7 +22,7 @@ const Enables: React.FC = () => {
             } else if (type === 'dao') {
                 window.location.href = `/dashboard/1`;
                 setTimeout(() => {
-                    dispatch(changeTutorialStep({ step: 1 }));
+                    dispatch(changeTutorialStep({ step: 11 }));
                 }, 5000);
             } else if (type === 'contributor') {
                 window.location.href = `/${getMemberId()}/profile`;

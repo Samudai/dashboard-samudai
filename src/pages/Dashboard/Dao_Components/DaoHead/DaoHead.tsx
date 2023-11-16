@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
-import { NavLink, useParams } from 'react-router-dom';
+import { NavLink, useNavigate, useParams } from 'react-router-dom';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types/';
 import {
+    changeTutorialStep,
     selectAccess,
     selectAccessList,
     selectActiveDao,
     selectActiveDaoName,
+    tutorialStep,
 } from 'store/features/common/slice';
 import { selectDaoViewActive, togglePrivateView } from 'store/features/dao/slice';
 import { useLazyGetDaoByDaoIdQuery } from 'store/services/Dao/dao';
@@ -23,6 +25,7 @@ import './DaoHead.scss';
 import { useProgress } from 'hooks/use-progress';
 import { PointAnimation } from 'ui/point-animation';
 import DaoProgress from 'ui/new-progress-bar/DaoProgress';
+import Tutorial from 'ui/tutorial';
 
 const DaoHead: React.FC = () => {
     const addWidget = usePopup();
@@ -35,6 +38,8 @@ const DaoHead: React.FC = () => {
     const memberType = localStorage.getItem('account_type');
     const activeDao = useTypedSelector(selectActiveDao);
     const accessDao = useTypedSelector(selectAccess);
+    const currTutorialStep = useTypedSelector(tutorialStep);
+    const navigate = useNavigate();
 
     const [daoData] = useLazyGetDaoByDaoIdQuery();
     const [loaded, setLoaded] = useState(false);
@@ -132,12 +137,32 @@ const DaoHead: React.FC = () => {
                             <NavLink
                                 to={`/discovery/dao/${daoid}`}
                                 className="page-dao__go-to-profile"
+                                id="go-to-profile"
                             >
                                 <span data-analytics-click="go_to_profile_button">
                                     Go to Profile
                                 </span>
                                 <ArrowLeftIcon />
                             </NavLink>
+                            <Tutorial
+                                id="go-to-profile"
+                                active={currTutorialStep === 11}
+                                step={{
+                                    name: 'Let’s head to Complete the DAO Profile!',
+                                    description:
+                                        'A complete DAO Profile enables you to connect with other DAOs and puts you DAO on the map.',
+                                    action: {
+                                        name: `Let's Go`,
+                                        onClick: () => {
+                                            navigate(`/discovery/dao/${daoid}`);
+                                            dispatch(changeTutorialStep({ step: -1 }));
+                                        },
+                                    },
+                                }}
+                                totalSteps={5}
+                                position="bottom-right"
+                                onClose={() => dispatch(changeTutorialStep({ step: -1 }))}
+                            />
                             {memberType === 'admin' &&
                                 manageDaoAccess &&
                                 daoProgress === 1 &&

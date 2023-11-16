@@ -403,7 +403,7 @@ const Header: React.FC = () => {
                                 name: 'Set Up',
                                 onClick: () => {
                                     navigate(`/${memberid}/profile`);
-                                    dispatch(changeTutorialStep({ step: 0 }));
+                                    dispatch(changeTutorialStep({ step: -1 }));
                                 },
                             },
                         }}

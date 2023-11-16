@@ -83,7 +83,6 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
 
     return (
         <div className={css.nav}>
-            {/* <Joyride steps={steps} run={true} continuous /> */}
             <div className={clsx('container', css.nav_container)}>
                 <div className={css.nav_list}>
                     {!!isPublic &&
