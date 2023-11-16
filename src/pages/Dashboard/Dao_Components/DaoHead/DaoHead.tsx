@@ -23,7 +23,6 @@ import SettingsIcon from 'ui/SVG/SettingsV2Icon';
 import Head from 'ui/head';
 import './DaoHead.scss';
 import { useProgress } from 'hooks/use-progress';
-import { PointAnimation } from 'ui/point-animation';
 import DaoProgress from 'ui/new-progress-bar/DaoProgress';
 import Tutorial from 'ui/tutorial';
 
@@ -98,9 +97,6 @@ const DaoHead: React.FC = () => {
                         </div>
                     )} */}
                         <div className="page-dao__header-right">
-                            {memberType === 'admin' && manageDaoAccess && daoProgress === 3 && (
-                                <PointAnimation className="page-dao__header-point" />
-                            )}
                             {access && (
                                 <button
                                     className="page-dao-header-collaborate"
@@ -131,9 +127,6 @@ const DaoHead: React.FC = () => {
                                     </>
                                 )}
                             </div>
-                            {memberType === 'admin' && manageDaoAccess && daoProgress === 2 && (
-                                <PointAnimation className="page-dao__header-point" />
-                            )}
                             <NavLink
                                 to={`/discovery/dao/${daoid}`}
                                 className="page-dao__go-to-profile"
@@ -163,12 +156,6 @@ const DaoHead: React.FC = () => {
                                 position="bottom-right"
                                 onClose={() => dispatch(changeTutorialStep({ step: -1 }))}
                             />
-                            {memberType === 'admin' &&
-                                manageDaoAccess &&
-                                daoProgress === 1 &&
-                                !trialDashboard && (
-                                    <PointAnimation className="page-dao__header-point" />
-                                )}
                         </div>
                     </div>
                 </>
