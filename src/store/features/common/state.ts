@@ -129,6 +129,7 @@ export const initialState: CommonSliceState = {
         setup_dao_profile: false,
         complete_integrations: false,
         create_a_project: false,
+        claim_subdomain: false,
     },
     contributorProgress: {
         open_to_work: false,
@@ -137,6 +138,8 @@ export const initialState: CommonSliceState = {
         add_hourly_rate: false,
         accept_pending_requests: false,
         connect_telegram: false,
+        claim_subdomain: false,
+        claim_nft: false,
     },
     daoSubdomainClaimed: true,
     memberSubdomainClaimed: false,

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ActivityEnums, MemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import { selectTrialDashboard } from 'store/features/Onboarding/slice';
 import {
@@ -21,7 +21,6 @@ import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
 import EditProfileSkills from 'components/@pages/profile/popups/EditProfileSkills';
 import PorfolioLinks, { FormDataLinksType } from 'components/@pages/profile/popups/PorfolioLinks';
 import ProfilePicture from 'components/@pages/profile/popups/ProfilePicture';
-import { ContributorTabs } from 'components/@pages/settings';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
@@ -65,39 +64,35 @@ const getDefaultLinks = () => ({
     website: '',
 });
 
-const Profile: React.FC<ProfileProps> = (props) => {
-    const [tab, setTab] = useState(ContributorTabs.ABOUT_YOU);
+const Profile: React.FC<ProfileProps> = () => {
     const memberId = getMemberId();
-    const [getMemberDetails, { data: memberData }] = useGetMemberByIdMutation({
-        fixedCacheKey: memberId,
-    });
-    const [memberUpdate] = useUpdateMemberMutation();
-    const [checkUserName] = useLazyCheckUserNameQuery();
-    const { data: allSkills } = useGetContributorSkillsQuery();
-    const { data: allDomainTags } = useGetContributorDomainTagsQuery();
     const [isValid, setIsValid] = useState<boolean>(true);
     const [load, setLoad] = useState<boolean>(true);
     const [defaultUserName, setDefaultUserName] = useState<string>('');
     const [picUrl, setPicUrl] = useState<string>('');
     const [data, setData] = useState<MemberResponse>();
-    const [uploadProfilePic] = useUpdateProfilePicMutation();
     const dispatch = useTypedDispatch();
-    const contributorProgress = useTypedSelector(selectContributorProgress);
+    const currContributorProgress = useTypedSelector(selectContributorProgress);
     const trialDashboard = useTypedSelector(selectTrialDashboard);
     const discordModal = usePopup();
     const connections = useTypedSelector(selectMemberConnections);
-    const accountType = localStorage.getItem('account_type');
 
     const [userLinks, setUserLinks] = useState(getDefaultLinks());
     const [subDomain, setSubDomain] = useState<string>('');
     const [btnLoading, setBtnLoading] = useState(false);
-    const [buttonDisabled, setButtonDisabled] = useState(true);
     const subdomainModal = usePopup<{
         type: 'dao' | 'contributor';
     }>();
-    const currContributorProgress = useTypedSelector(selectContributorProgress);
 
+    const [getMemberDetails, { data: memberData }] = useGetMemberByIdMutation({
+        fixedCacheKey: memberId,
+    });
+    const { data: allSkills } = useGetContributorSkillsQuery();
+    const { data: allDomainTags } = useGetContributorDomainTagsQuery();
     const [updateContributorProgress] = useUpdateContributorProgressMutation();
+    const [uploadProfilePic] = useUpdateProfilePicMutation();
+    const [memberUpdate] = useUpdateMemberMutation();
+    const [checkUserName] = useLazyCheckUserNameQuery();
 
     interface IData {
         id: number;
@@ -197,21 +192,14 @@ const Profile: React.FC<ProfileProps> = (props) => {
         fun();
     }, []);
 
-    useEffect(() => {
-        let level = 0;
-        for (const key in ActivityEnums.NewContributorItems) {
-            const value =
-                ActivityEnums.NewContributorItems[
-                    key as keyof typeof ActivityEnums.NewContributorItems
-                ];
-            if (contributorProgress[value]) {
-                level++;
-            }
-        }
-        if (level === Object.keys(ActivityEnums.NewContributorItems).length) {
-            setButtonDisabled(false);
-        }
-    }, [contributorProgress]);
+    const isClaimSubdomainActive = useMemo(() => {
+        return Object.entries(currContributorProgress).every(
+            ([key, value]) =>
+                key === ActivityEnums.NewContributorItems.CLAIM_SUBDOMAIN ||
+                key === ActivityEnums.NewContributorItems.CLAIM_NFT ||
+                value === true
+        );
+    }, [currContributorProgress]);
 
     const handleChange = (name: keyof Omit<FormDataType, 'links'>) => {
         return (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -525,13 +513,13 @@ const Profile: React.FC<ProfileProps> = (props) => {
                             {subDomain === null || subDomain === '' ? (
                                 <button
                                     style={{
-                                        color: buttonDisabled ? '#52585E' : '#b2ffc3',
+                                        color: !isClaimSubdomainActive ? '#52585E' : '#b2ffc3',
                                         fontWeight: '500',
                                         lineHeight: '20px',
                                         textDecorationLine: 'underline',
                                     }}
                                     onClick={() => {
-                                        if (buttonDisabled === true) {
+                                        if (!isClaimSubdomainActive) {
                                             toast(
                                                 'Failure',
                                                 5000,

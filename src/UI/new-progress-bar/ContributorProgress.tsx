@@ -26,7 +26,7 @@ const ContributorProgress: React.FC = () => {
 
     const subdomainModal = usePopup();
 
-    const total = Object.keys(ActivityEnums.NewContributorItems).length;
+    const total = Object.keys(ActivityEnums.NewContributorItems).length - 1;
 
     const currProgress = useMemo(() => {
         let level = 0;
@@ -36,24 +36,27 @@ const ContributorProgress: React.FC = () => {
                     ActivityEnums.NewContributorItems[
                         key as keyof typeof ActivityEnums.NewContributorItems
                     ];
-                if (progress[value]) {
+                if (progress[value] && value !== ActivityEnums.NewContributorItems.CLAIM_NFT) {
                     level++;
                 }
             }
         }
-        if (
-            level < Object.keys(ActivityEnums.NewContributorItems).length ||
-            !memberSubdomainClaimed
-        ) {
+        if (level < total) {
             setShowProgress(true);
         } else {
             setShowProgress(false);
         }
-        if (memberSubdomainClaimed) {
-            level++;
-        }
         return level;
-    }, [progress, memberSubdomainClaimed]);
+    }, [progress]);
+
+    const isClaimSubdomainActive = useMemo(() => {
+        return Object.entries(progress).every(
+            ([key, value]) =>
+                key === ActivityEnums.NewContributorItems.CLAIM_SUBDOMAIN ||
+                key === ActivityEnums.NewContributorItems.CLAIM_NFT ||
+                value === true
+        );
+    }, [progress]);
 
     if (!showProgess) {
         return <></>;
@@ -62,12 +65,9 @@ const ContributorProgress: React.FC = () => {
     return (
         <div className={css.progress}>
             <ul className={css.bar}>
-                {Array.from({ length: total + 2 }).map((_, id) => (
+                {Array.from({ length: total + 1 }).map((_, id) => (
                     <li
-                        className={clsx(
-                            css.bar_item,
-                            id + 1 <= currProgress + 1 && css.bar_itemActive
-                        )}
+                        className={clsx(css.bar_item, id <= currProgress && css.bar_itemActive)}
                         key={id}
                     />
                 ))}
@@ -75,7 +75,7 @@ const ContributorProgress: React.FC = () => {
 
             <div className={css.header_container}>
                 <h3 className={css.title}>Complete your Profile to Apply for Jobs and Bounties</h3>
-                <span>{total - currProgress + 1} more steps to get the NFT</span>
+                <span>{total - currProgress} more steps to get the NFT</span>
             </div>
 
             <p className={css.text}>
@@ -134,14 +134,14 @@ const ContributorProgress: React.FC = () => {
                         <span>Connect Telegram</span>
                     </button>
                 )}
-                {!memberSubdomainClaimed && (
+                {!progress?.claim_subdomain && (
                     <button
-                        disabled={currProgress !== total}
+                        disabled={!isClaimSubdomainActive}
                         className={css.controls_btn}
-                        style={currProgress !== total ? { opacity: '0.4' } : {}}
+                        style={!isClaimSubdomainActive ? { opacity: '0.4' } : {}}
                         onClick={subdomainModal.open}
                     >
-                        {currProgress !== total ? (
+                        {!isClaimSubdomainActive ? (
                             <Sprite url="/img/sprite.svg#lock" />
                         ) : (
                             <Sprite url="/img/sprite.svg#global" />
