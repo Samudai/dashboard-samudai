@@ -24,10 +24,12 @@ import {
 import {
     useGetDaoProgressQuery,
     useLazyCheckSubdomainAccessForDaoQuery,
+    useUpdateDaoProgressMutation,
 } from 'store/services/Dao/dao';
 import {
     useGetContributorProgressQuery,
     useLazyCheckSubdomainAccessForMemberQuery,
+    useUpdateContributorProgressMutation,
 } from 'store/services/userProfile/userProfile';
 import usePopup from 'hooks/usePopup';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
@@ -90,6 +92,8 @@ const Header: React.FC = () => {
     const { data: daoProgressResponse } = useGetDaoProgressQuery(activeDao!, {
         skip: !activeDao && !accessDao?.includes(AccessEnums.AccessType.MANAGE_DAO),
     });
+    const [updateDaoProgress] = useUpdateDaoProgressMutation();
+    const [updateContributorProgress] = useUpdateContributorProgressMutation();
 
     const joinDaoModal = usePopup();
     const feedModal = usePopup();
@@ -120,9 +124,23 @@ const Header: React.FC = () => {
         const fn = async () => {
             const res = await checkSubdomainAccessForDao(activeDao!).unwrap();
             if (res.data?.access) {
-                dispatch(changeDaoSubdomainClaimed({ daoSubdomainClaimed: true }));
-            } else if (res.data) {
                 dispatch(changeDaoSubdomainClaimed({ daoSubdomainClaimed: false }));
+            } else if (res.data) {
+                dispatch(changeDaoSubdomainClaimed({ daoSubdomainClaimed: true }));
+                if (!currDaoProgress.claim_subdomain)
+                    updateDaoProgress({
+                        daoId: daoid!,
+                        itemId: ActivityEnums.NewDAOItems.CLAIM_SUBDOMAIN,
+                    }).then(() => {
+                        dispatch(
+                            changeDaoProgress({
+                                daoProgress: {
+                                    ...currDaoProgress,
+                                    claim_subdomain: true,
+                                },
+                            })
+                        );
+                    });
             }
         };
         if (activeDao) fn();
@@ -132,12 +150,26 @@ const Header: React.FC = () => {
         const fn = async () => {
             const res = await checkAccessSubdomainForMember(memberid!).unwrap();
             if (res.data?.access) {
-                dispatch(changeMemberSubdomainClaimed({ memberSubdomainClaimed: true }));
-            } else if (res.data) {
                 dispatch(changeMemberSubdomainClaimed({ memberSubdomainClaimed: false }));
+            } else if (res.data) {
+                dispatch(changeMemberSubdomainClaimed({ memberSubdomainClaimed: true }));
+                if (!currContributorProgress.claim_subdomain)
+                    updateContributorProgress({
+                        memberId: getMemberId(),
+                        itemId: ActivityEnums.NewContributorItems.CLAIM_SUBDOMAIN,
+                    }).then(() => {
+                        dispatch(
+                            changeContributorProgress({
+                                contributorProgress: {
+                                    ...currContributorProgress,
+                                    claim_subdomain: true,
+                                },
+                            })
+                        );
+                    });
             }
         };
-        if (activeDao) fn();
+        if (memberid) fn();
     }, [memberid]);
 
     useEffect(() => {
@@ -188,18 +220,21 @@ const Header: React.FC = () => {
                     ActivityEnums.NewContributorItems[
                         key as keyof typeof ActivityEnums.NewContributorItems
                     ];
-                if (currContributorProgress[value]) {
+                if (
+                    currContributorProgress[value] &&
+                    value !== ActivityEnums.NewContributorItems.CLAIM_NFT
+                ) {
                     level++;
                 }
             }
         }
         if (
-            level === Object.keys(ActivityEnums.NewContributorItems).length &&
-            memberSubdomainClaimed
+            level === Object.keys(ActivityEnums.NewContributorItems).length - 1 &&
+            !currContributorProgress.claim_nft
         ) {
             nftModal.open();
         }
-    }, [currContributorProgress, memberSubdomainClaimed]);
+    }, [currContributorProgress]);
 
     useEffect(() => {
         let level = 0;
@@ -207,15 +242,18 @@ const Header: React.FC = () => {
             for (const key in ActivityEnums.NewDAOItems) {
                 const value =
                     ActivityEnums.NewDAOItems[key as keyof typeof ActivityEnums.NewDAOItems];
-                if (currDaoProgress[value]) {
+                if (currDaoProgress[value] && value !== ActivityEnums.NewDAOItems.CLAIM_SUBDOMAIN) {
                     level = level + 1;
                 }
             }
         }
-        if (level === Object.keys(ActivityEnums.NewDAOItems).length && !daoSubdomainClaimed) {
+        if (
+            level === Object.keys(ActivityEnums.NewDAOItems).length - 1 &&
+            !currDaoProgress.claim_subdomain
+        ) {
             subdomainModal.open({ type: 'dao' });
         }
-    }, [currDaoProgress, daoSubdomainClaimed]);
+    }, [currDaoProgress]);
 
     return (
         <header

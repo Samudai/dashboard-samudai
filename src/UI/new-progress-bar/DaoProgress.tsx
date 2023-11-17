@@ -18,7 +18,7 @@ const DaoProgress: React.FC = () => {
     const activeDao = useTypedSelector(selectActiveDao);
     const progress = useTypedSelector(selectDaoProgress);
 
-    const total = Object.keys(ActivityEnums.NewDAOItems).length;
+    const total = Object.keys(ActivityEnums.NewDAOItems).length - 1;
 
     const currProgress = useMemo(() => {
         let level = 0;
@@ -26,12 +26,12 @@ const DaoProgress: React.FC = () => {
             for (const key in ActivityEnums.NewDAOItems) {
                 const value =
                     ActivityEnums.NewDAOItems[key as keyof typeof ActivityEnums.NewDAOItems];
-                if (progress[value]) {
+                if (progress[value] && value !== ActivityEnums.NewDAOItems.CLAIM_SUBDOMAIN) {
                     level = level + 1;
                 }
             }
         }
-        if (level < Object.keys(ActivityEnums.NewDAOItems).length) {
+        if (level < total) {
             setShowProgress(true);
         } else {
             setShowProgress(false);
@@ -48,10 +48,7 @@ const DaoProgress: React.FC = () => {
             <ul className={css.bar}>
                 {Array.from({ length: total + 1 }).map((_, id) => (
                     <li
-                        className={clsx(
-                            css.bar_item,
-                            id + 1 <= currProgress + 1 && css.bar_itemActive
-                        )}
+                        className={clsx(css.bar_item, id <= currProgress && css.bar_itemActive)}
                         key={id}
                     />
                 ))}
