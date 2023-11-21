@@ -244,15 +244,20 @@ const ConnectWalletComp: React.FC = () => {
             connectWallet();
             const member_id = getMemberId();
             if (member_id) connectSocket(member_id);
-        } else if (ready && authenticated && wallets.length) {
+        } else if (isConnected === false) {
+            navigate('/login');
+        }
+    }, [walletClient, isConnected]);
+
+    useEffect(() => {
+        if (ready && authenticated && wallets.length) {
             connectPrivyWallet();
             const member_id = getMemberId();
             if (member_id) connectSocket(member_id);
-        } else if (isConnected === false && ready && !authenticated) {
+        } else if (ready && !authenticated) {
             navigate('/login');
         }
-        // if (member_id) store.dispatch({ type: 'socket/connect' });
-    }, [walletClient, isConnected, wallets, ready, authenticated]);
+    }, [wallets, ready, authenticated]);
 
     return (
         <>

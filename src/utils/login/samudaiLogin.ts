@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useTypedDispatch } from 'hooks/useStore';
 import { changeDiscordData, changeGoTo } from 'store/features/Onboarding/slice';
 import { changeJwt, changeUrl } from 'store/features/common/slice';
@@ -9,6 +10,7 @@ import { getMemberId } from 'utils/utils';
 import { toast } from 'utils/toast';
 import { ceramicInit } from 'utils/ceramic/ceramic';
 import { changeAccount, changeProvider } from 'store/features/common/slice';
+import { usePrivy } from '@privy-io/react-auth';
 import { ethers } from 'ethers';
 
 export const samudaiLogin = () => {
@@ -23,34 +25,27 @@ export const samudaiLogin = () => {
         chainId: number,
         provider: ethers.providers.Web3Provider,
         signer: ethers.providers.JsonRpcSigner,
-        privyDid?: string
+        isPrivy?: boolean,
+        signedTextRes?: string,
+        privyUserDetails?: any
     ) => {
         if (!accounts || !signer || !provider) return;
         try {
-            console.log('LOGIN_UTIL');
-            // const signer = provider.getSigner();
-            console.log('PROROROR:', provider);
-            console.log('signer:', signer);
-            setTimeout(() => {
-                console.log(10);
-            }, 1000);
-            // const ceramic = await ceramicInit(signer);
-            // console.log('Ceramic: ', ceramic);
-            if (true) {
-                // const did = ceramic?.did?.id;
-                // console.log('did', did);
-                if (true) {
-                    console.log('ACCOUNTS_LOGINUTIL: ', accounts);
-                    console.log('Provider_LOGINUTIL: ', provider);
+            const ceramic = await ceramicInit(signer, isPrivy, signedTextRes);
+            if (ceramic) {
+                const did = ceramic?.did?.id;
+                if (did) {
                     dispatch(changeProvider({ provider: provider }));
                     dispatch(changeAccount({ account: accounts }));
                     login({
                         walletAddress: accounts,
                         chainId: chainId,
                         member: {
-                            did: privyDid!,
+                            did: did!,
                         },
                         inviteCode: inviteCode ? inviteCode : undefined,
+                        isPrivy: isPrivy!,
+                        privyUserDetails: privyUserDetails,
                     })
                         .unwrap()
                         .then((res) => {
