@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import { ClaimSubdomain } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
-import { ethers } from 'ethers';
 import {
     changeDaoSubdomainClaimed,
     changeMemberSubdomainClaimed,
@@ -29,7 +28,6 @@ import { GnosisChainValues, IChainList } from 'components/@pages/payments/utils/
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import Input from 'ui/@form/Input/Input';
-import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import css from './claim-subdomain-modal.module.scss';

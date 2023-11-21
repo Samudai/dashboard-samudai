@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useTypedDispatch } from 'hooks/useStore';
 import { changeDiscordData, changeGoTo } from 'store/features/Onboarding/slice';
 import { changeJwt, changeUrl } from 'store/features/common/slice';
@@ -10,7 +9,6 @@ import { getMemberId } from 'utils/utils';
 import { toast } from 'utils/toast';
 import { ceramicInit } from 'utils/ceramic/ceramic';
 import { changeAccount, changeProvider } from 'store/features/common/slice';
-import { usePrivy } from '@privy-io/react-auth';
 import { ethers } from 'ethers';
 
 export const samudaiLogin = () => {
