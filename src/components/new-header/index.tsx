@@ -1,18 +1,17 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { HeaderNavItem, getProfileNav } from './lib/getHeaderNav';
 import { HeaderNav } from './ui/header-nav';
 import { HeaderNotifications } from './ui/header-notifications';
 import { HeaderSearch } from './ui/header-search';
 import { HeaderUser } from './ui/header-user';
-import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
-import { selectTrialDashboard } from 'store/features/Onboarding/slice';
 import {
     changeContributorProgress,
     changeDaoProgress,
     changeDaoSubdomainClaimed,
     changeMemberSubdomainClaimed,
+    changeTutorialStep,
     selectAccess,
     selectActiveDao,
     selectContributorProgress,
@@ -20,15 +19,16 @@ import {
     selectDaoSubdomainClaimed,
     selectMember,
     selectMemberSubdomainClaimed,
+    tutorialStep,
 } from 'store/features/common/slice';
 import {
     useGetDaoProgressQuery,
-    useLazyFetchSubdomainInfoQuery,
+    useLazyCheckSubdomainAccessForDaoQuery,
     useUpdateDaoProgressMutation,
 } from 'store/services/Dao/dao';
 import {
     useGetContributorProgressQuery,
-    useLazyFetchSubdomainInfoForMemberQuery,
+    useLazyCheckSubdomainAccessForMemberQuery,
     useUpdateContributorProgressMutation,
 } from 'store/services/userProfile/userProfile';
 import usePopup from 'hooks/usePopup';
@@ -44,19 +44,14 @@ import { selectNewMessage } from 'store/features/notifications/slice';
 import { JoinDaoModal } from 'components/@pages/new-onboarding/ui/join-dao-modal';
 import { CollaborationPassModal } from 'components/@pages/new-onboarding/ui/collaboration-pass-modal';
 import { ClaimNFTModal } from 'components/@pages/new-onboarding/ui/claim-nft-modal';
-import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
-import { DaoProgressBar } from './ui/progress-bar/DaoProgressBar';
-import { ContributorProgressBar } from './ui/progress-bar/ContributorProgressBar';
-import { PointAnimation } from 'ui/point-animation';
-import mixpanel from 'utils/mixpanel/mixpanelInit';
+import Tutorial from 'ui/tutorial';
+import { AccessEnums, ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 
 const nav = getHeaderNav();
 const profileNav = getProfileNav();
 
 const Header: React.FC = () => {
     const { daoid } = useParams();
-    const [showContributorProgress, setShowContributorProgress] = useState(false);
-    const [showDaoProgress, setShowDaoProgress] = useState(false);
 
     const activeDao = useTypedSelector(selectActiveDao);
     const accessDao = useTypedSelector(selectAccess);
@@ -82,21 +77,23 @@ const Header: React.FC = () => {
     const firstRender = useRef(false);
     const navigate = useNavigate();
     const memberid = getMemberId();
-    const { data: daoProgressResponse } = useGetDaoProgressQuery(activeDao!, {
-        skip: !activeDao && !accessDao?.includes(AccessEnums.AccessType.MANAGE_DAO),
-    });
+
+    const newMessageStatus = useTypedSelector(selectNewMessage);
+    const currTutorialStep = useTypedSelector(tutorialStep);
+
+    const currDaoProgress = useTypedSelector(selectDaoProgress);
+    const currContributorProgress = useTypedSelector(selectContributorProgress);
+
     const { data: contributorProgressResponse } = useGetContributorProgressQuery(memberid!, {
         skip: !memberid,
     });
-    const [fetchSubdomain] = useLazyFetchSubdomainInfoQuery();
-    const [fetchSubdomainForMember] = useLazyFetchSubdomainInfoForMemberQuery();
-    const [updateContributorProgress] = useUpdateContributorProgressMutation();
+    const [checkSubdomainAccessForDao] = useLazyCheckSubdomainAccessForDaoQuery();
+    const [checkAccessSubdomainForMember] = useLazyCheckSubdomainAccessForMemberQuery();
+    const { data: daoProgressResponse } = useGetDaoProgressQuery(activeDao!, {
+        skip: !activeDao && !accessDao?.includes(AccessEnums.AccessType.MANAGE_DAO),
+    });
     const [updateDaoProgress] = useUpdateDaoProgressMutation();
-    const memberType = localStorage.getItem('account_type');
-    const trialDashboard = useTypedSelector(selectTrialDashboard);
-    const newMessageStatus = useTypedSelector(selectNewMessage);
-    const currDaoProgress = useTypedSelector(selectDaoProgress);
-    const currContributorProgress = useTypedSelector(selectContributorProgress);
+    const [updateContributorProgress] = useUpdateContributorProgressMutation();
 
     const joinDaoModal = usePopup();
     const feedModal = usePopup();
@@ -106,117 +103,9 @@ const Header: React.FC = () => {
     const collaborationModal = usePopup();
     const nftModal = usePopup();
 
-    const daoProgress = useMemo(() => {
-        let level = 0;
-        const daoProgressData = daoProgressResponse?.data?.items;
-        if (daoProgressData) {
-            if (
-                daoProgressData.invite_members &&
-                memberType === 'admin' &&
-                !!activeDao &&
-                accessDao?.includes(AccessEnums.AccessType.MANAGE_DAO) &&
-                !daoSubdomainClaimed
-            ) {
-                subdomainModal.open({
-                    type: 'dao',
-                });
-            }
-            dispatch(changeDaoProgress({ daoProgress: daoProgressData }));
-            for (const key in ActivityEnums.DAOItems) {
-                const value = ActivityEnums.DAOItems[key as keyof typeof ActivityEnums.DAOItems];
-                if (daoProgressData[value]) {
-                    level = level + 1;
-                } else break;
-            }
-        }
-        if (level < Object.keys(ActivityEnums.DAOItems).length || !daoSubdomainClaimed) {
-            setShowDaoProgress(true);
-        } else {
-            setShowDaoProgress(false);
-        }
-        return level + 1;
-    }, [daoProgressResponse, memberType, daoSubdomainClaimed, accessDao, activeDao]);
-
-    const contributorProgress = useMemo(() => {
-        let level = 0;
-        const contributorProgressData = contributorProgressResponse?.data?.items;
-        if (contributorProgressData) {
-            if (
-                contributorProgressData.invite_members &&
-                memberType === 'contributor' &&
-                !memberSubdomainClaimed
-            ) {
-                subdomainModal.open({
-                    type: 'contributor',
-                });
-            }
-            dispatch(changeContributorProgress({ contributorProgress: contributorProgressData }));
-            for (const key in ActivityEnums.ContributorItems) {
-                const value =
-                    ActivityEnums.ContributorItems[
-                        key as keyof typeof ActivityEnums.ContributorItems
-                    ];
-                if (contributorProgressData[value]) {
-                    level = level + 1;
-                } else break;
-            }
-        }
-        if (level < Object.keys(ActivityEnums.ContributorItems).length || !memberSubdomainClaimed) {
-            setShowContributorProgress(true);
-        } else {
-            setShowContributorProgress(false);
-        }
-        return level + 1;
-    }, [contributorProgressResponse, memberSubdomainClaimed, memberType]);
-
     const handleNavClick = (item: HeaderNavItem) => {
         if (item.name === 'Workspace' && !activeDao) {
             return joinDaoModal.open();
-        }
-        if (item.name === 'Jobs') {
-            if (!currContributorProgress.apply_for_job) {
-                updateContributorProgress({
-                    memberId: getMemberId(),
-                    itemId: ActivityEnums.ContributorItems.APPLY_FOR_JOB,
-                })
-                    .unwrap()
-                    .then(() => {
-                        dispatch(
-                            changeContributorProgress({
-                                contributorProgress: {
-                                    ...currContributorProgress,
-                                    apply_for_job: true,
-                                },
-                            })
-                        );
-                        mixpanel.track('contributor_apply_for_job', {
-                            dao_id: daoid!,
-                            member_id: getMemberId(),
-                            timestamp: new Date().toUTCString(),
-                        });
-                    })
-                    .catch((err) => console.log(err));
-            }
-            if (!currDaoProgress.post_a_job) {
-                updateDaoProgress({
-                    daoId: activeDao!,
-                    itemId: ActivityEnums.DAOItems.POST_A_JOB,
-                })
-                    .unwrap()
-                    .then(() => {
-                        dispatch(
-                            changeDaoProgress({
-                                daoProgress: { ...currDaoProgress, post_a_job: true },
-                            })
-                        );
-                        mixpanel.track('admin_post_a_job', {
-                            dao_id: daoid!,
-                            member_id: getMemberId(),
-                            timestamp: new Date().toUTCString(),
-                        });
-                    })
-                    .catch((err) => console.log(err));
-            }
         }
         setActiveLink({
             groupName: item.name,
@@ -233,11 +122,25 @@ const Header: React.FC = () => {
 
     useEffect(() => {
         const fn = async () => {
-            const res = await fetchSubdomain(activeDao!).unwrap();
-            if (res.data?.data) {
-                dispatch(changeDaoSubdomainClaimed({ daoSubdomainClaimed: true }));
-            } else if (res.data) {
+            const res = await checkSubdomainAccessForDao(activeDao!).unwrap();
+            if (res.data?.access) {
                 dispatch(changeDaoSubdomainClaimed({ daoSubdomainClaimed: false }));
+            } else if (res.data) {
+                dispatch(changeDaoSubdomainClaimed({ daoSubdomainClaimed: true }));
+                if (!currDaoProgress.claim_subdomain)
+                    updateDaoProgress({
+                        daoId: daoid!,
+                        itemId: [ActivityEnums.NewDAOItems.CLAIM_SUBDOMAIN],
+                    }).then(() => {
+                        dispatch(
+                            changeDaoProgress({
+                                daoProgress: {
+                                    ...currDaoProgress,
+                                    claim_subdomain: true,
+                                },
+                            })
+                        );
+                    });
             }
         };
         if (activeDao) fn();
@@ -245,14 +148,28 @@ const Header: React.FC = () => {
 
     useEffect(() => {
         const fn = async () => {
-            const res = await fetchSubdomainForMember(memberid!).unwrap();
-            if (res.data?.data) {
-                dispatch(changeMemberSubdomainClaimed({ memberSubdomainClaimed: true }));
-            } else if (res.data) {
+            const res = await checkAccessSubdomainForMember(memberid!).unwrap();
+            if (res.data?.access) {
                 dispatch(changeMemberSubdomainClaimed({ memberSubdomainClaimed: false }));
+            } else if (res.data) {
+                dispatch(changeMemberSubdomainClaimed({ memberSubdomainClaimed: true }));
+                if (!currContributorProgress.claim_subdomain)
+                    updateContributorProgress({
+                        memberId: getMemberId(),
+                        itemId: [ActivityEnums.NewContributorItems.CLAIM_SUBDOMAIN],
+                    }).then(() => {
+                        dispatch(
+                            changeContributorProgress({
+                                contributorProgress: {
+                                    ...currContributorProgress,
+                                    claim_subdomain: true,
+                                },
+                            })
+                        );
+                    });
             }
         };
-        if (activeDao) fn();
+        if (memberid) fn();
     }, [memberid]);
 
     useEffect(() => {
@@ -281,6 +198,63 @@ const Header: React.FC = () => {
         setCurrLink(activeLink);
     }, [activeLink]);
 
+    useEffect(() => {
+        const contributorProgressData = contributorProgressResponse?.data?.items;
+        if (contributorProgressData) {
+            dispatch(changeContributorProgress({ contributorProgress: contributorProgressData }));
+        }
+    }, [contributorProgressResponse]);
+
+    useEffect(() => {
+        const daoProgressData = daoProgressResponse?.data?.items;
+        if (daoProgressData) {
+            dispatch(changeDaoProgress({ daoProgress: daoProgressData }));
+        }
+    }, [daoProgressResponse]);
+
+    useEffect(() => {
+        let level = 0;
+        if (currContributorProgress) {
+            for (const key in ActivityEnums.NewContributorItems) {
+                const value =
+                    ActivityEnums.NewContributorItems[
+                        key as keyof typeof ActivityEnums.NewContributorItems
+                    ];
+                if (
+                    currContributorProgress[value] &&
+                    value !== ActivityEnums.NewContributorItems.CLAIM_NFT
+                ) {
+                    level++;
+                }
+            }
+        }
+        if (
+            level === Object.keys(ActivityEnums.NewContributorItems).length - 1 &&
+            !currContributorProgress.claim_nft
+        ) {
+            nftModal.open();
+        }
+    }, [currContributorProgress]);
+
+    useEffect(() => {
+        let level = 0;
+        if (currDaoProgress) {
+            for (const key in ActivityEnums.NewDAOItems) {
+                const value =
+                    ActivityEnums.NewDAOItems[key as keyof typeof ActivityEnums.NewDAOItems];
+                if (currDaoProgress[value] && value !== ActivityEnums.NewDAOItems.CLAIM_SUBDOMAIN) {
+                    level = level + 1;
+                }
+            }
+        }
+        if (
+            level === Object.keys(ActivityEnums.NewDAOItems).length - 1 &&
+            !currDaoProgress.claim_subdomain
+        ) {
+            subdomainModal.open({ type: 'dao' });
+        }
+    }, [currDaoProgress]);
+
     return (
         <header
             className={clsx(css.header, currLink.groupName === '' && css.headerNone)}
@@ -308,31 +282,76 @@ const Header: React.FC = () => {
                                             links: item.sublinks.slice(),
                                         })
                                     }
+                                    id={`header_item_${item.name}`}
                                 >
                                     {item.icon && <item.icon />}
                                     <span>{item.name}</span>
-                                    {item.name === 'Workspace' &&
-                                        !trialDashboard &&
-                                        memberType === 'admin' &&
-                                        (daoProgress === 1 ||
-                                            daoProgress === 2 ||
-                                            daoProgress === 3) &&
-                                        currLink?.groupName !== 'Workspace' && (
-                                            <PointAnimation className={css.point} />
-                                        )}
-                                    {item.name === 'Discovery' &&
-                                        memberType === 'contributor' &&
-                                        contributorProgress === 3 &&
-                                        currLink?.groupName !== 'Discovery' && (
-                                            <PointAnimation className={css.point} />
-                                        )}
-                                    {item.name === 'Jobs' &&
-                                        ((memberType === 'contributor' &&
-                                            contributorProgress === 4) ||
-                                            (memberType === 'admin' && daoProgress === 5)) &&
-                                        currLink?.groupName !== 'Jobs' && (
-                                            <PointAnimation className={css.point} />
-                                        )}
+                                    {item.name === 'Workspace' && (
+                                        <Tutorial
+                                            id="header_item_Workspace"
+                                            active={currTutorialStep === 1}
+                                            step={{
+                                                id: 1,
+                                                name: 'Workspace',
+                                                description:
+                                                    'Here’s where you can learn everything that is going in the DAO.',
+                                                skip: true,
+                                            }}
+                                            totalSteps={5}
+                                            position="bottom-left"
+                                            nextStep={() =>
+                                                dispatch(changeTutorialStep({ step: 2 }))
+                                            }
+                                            onSkip={() => dispatch(changeTutorialStep({ step: 0 }))}
+                                            onClose={() =>
+                                                dispatch(changeTutorialStep({ step: -1 }))
+                                            }
+                                        />
+                                    )}
+                                    {item.name === 'Discovery' && (
+                                        <Tutorial
+                                            id="header_item_Discovery"
+                                            active={currTutorialStep === 2}
+                                            step={{
+                                                id: 2,
+                                                name: 'Discover',
+                                                description:
+                                                    'Here’s you can find like minded folks and other DAOs.',
+                                                skip: true,
+                                            }}
+                                            totalSteps={5}
+                                            position="bottom-left"
+                                            nextStep={() =>
+                                                dispatch(changeTutorialStep({ step: 3 }))
+                                            }
+                                            onSkip={() => dispatch(changeTutorialStep({ step: 0 }))}
+                                            onClose={() =>
+                                                dispatch(changeTutorialStep({ step: -1 }))
+                                            }
+                                        />
+                                    )}
+                                    {item.name === 'Jobs' && (
+                                        <Tutorial
+                                            id="header_item_Jobs"
+                                            active={currTutorialStep === 3}
+                                            step={{
+                                                id: 3,
+                                                name: 'Jobs',
+                                                description:
+                                                    'Find all the jobs whether it be tasks or bounties from other DAOs.',
+                                                skip: true,
+                                            }}
+                                            totalSteps={5}
+                                            position="bottom-left"
+                                            nextStep={() =>
+                                                dispatch(changeTutorialStep({ step: 4 }))
+                                            }
+                                            onSkip={() => dispatch(changeTutorialStep({ step: 0 }))}
+                                            onClose={() =>
+                                                dispatch(changeTutorialStep({ step: -1 }))
+                                            }
+                                        />
+                                    )}
                                 </button>
                             ))}
                     </nav>
@@ -348,7 +367,7 @@ const Header: React.FC = () => {
 
                     <HeaderSearch className={css.header_search} />
 
-                    <div className={css.header_controls}>
+                    <div className={css.header_controls} id="header_controls">
                         {/* <NavLink 
                             to={`/${activeDao}/notifications`}
                             className={css.header_controls_btn}
@@ -367,6 +386,23 @@ const Header: React.FC = () => {
                             <SidebarIcons.Sms />
                         </button>
                     </div>
+
+                    <Tutorial
+                        id="header_controls"
+                        active={currTutorialStep === 4}
+                        step={{
+                            id: 4,
+                            name: 'Notifications and Messages',
+                            description:
+                                'Stay updated with everything - Notification and Messages help you stay posted.',
+                            skip: true,
+                        }}
+                        totalSteps={5}
+                        position="bottom-left"
+                        nextStep={() => dispatch(changeTutorialStep({ step: 5 }))}
+                        onSkip={() => dispatch(changeTutorialStep({ step: 0 }))}
+                        onClose={() => dispatch(changeTutorialStep({ step: -1 }))}
+                    />
 
                     <div
                         className={clsx(
@@ -388,39 +424,41 @@ const Header: React.FC = () => {
                                 links: profileNav.sublinks,
                             });
                         }}
+                        id="header_user"
                     >
                         <HeaderUser />
-                        {memberType === 'contributor' &&
-                            activeLink?.groupName !== 'Account' &&
-                            (contributorProgress === 1 || contributorProgress === 2) &&
-                            !trialDashboard && <PointAnimation className={css.point_right} />}
                     </div>
+                    <Tutorial
+                        id="header_user"
+                        active={currTutorialStep === 5}
+                        step={{
+                            id: 5,
+                            name: 'Set Up Profile',
+                            description:
+                                'Set up your profile to connect with folks and join other DAOs.',
+                            skip: true,
+                            action: {
+                                name: 'Set Up',
+                                onClick: () => {
+                                    navigate(`/${memberid}/profile`);
+                                    dispatch(changeTutorialStep({ step: -1 }));
+                                },
+                            },
+                        }}
+                        totalSteps={5}
+                        position="bottom-right"
+                        onSkip={() => dispatch(changeTutorialStep({ step: 0 }))}
+                        onClose={() => dispatch(changeTutorialStep({ step: -1 }))}
+                    />
                 </div>
             </div>
             <HeaderNav
                 daoId={activeDao}
                 currLink={currLink}
+                activeLink={activeLink}
                 accountId={accountData?.data?.member_id || ''}
                 links={currLink.links}
             />
-            {memberType === 'contributor' && showContributorProgress && !trialDashboard && (
-                <ContributorProgressBar
-                    contributorProgress={contributorProgress}
-                    subdomainOnClick={() => subdomainModal.open({ type: 'contributor' })}
-                    nftOnClick={nftModal.open}
-                />
-            )}
-            {memberType === 'admin' &&
-                showDaoProgress &&
-                !trialDashboard &&
-                !!activeDao &&
-                accessDao?.includes(AccessEnums.AccessType.MANAGE_DAO) && (
-                    <DaoProgressBar
-                        daoProgress={daoProgress}
-                        subdomainOnClick={() => subdomainModal.open({ type: 'dao' })}
-                        collaborationOnClick={collaborationModal.open}
-                    />
-                )}
             <PopupBox
                 active={feedModal.active}
                 onClose={feedModal.close}

@@ -1,6 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { MemberResponse } from '@samudai_xyz/gateway-consumer-types';
-import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
+import React, { useEffect, useMemo, useState } from 'react';
+import { ActivityEnums, MemberResponse } from '@samudai_xyz/gateway-consumer-types';
 import { selectTrialDashboard } from 'store/features/Onboarding/slice';
 import {
     changeContributorProgress,
@@ -22,7 +21,6 @@ import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
 import EditProfileSkills from 'components/@pages/profile/popups/EditProfileSkills';
 import PorfolioLinks, { FormDataLinksType } from 'components/@pages/profile/popups/PorfolioLinks';
 import ProfilePicture from 'components/@pages/profile/popups/ProfilePicture';
-import { ContributorTabs } from 'components/@pages/settings';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
@@ -32,7 +30,6 @@ import Switch from 'ui/Switch/Switch';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import css from 'scss/pages/settings-profile.module.scss';
-import mixpanel from 'utils/mixpanel/mixpanelInit';
 import {
     useGetContributorDomainTagsQuery,
     useGetContributorSkillsQuery,
@@ -67,37 +64,35 @@ const getDefaultLinks = () => ({
     website: '',
 });
 
-const Profile: React.FC<ProfileProps> = (props) => {
-    const [tab, setTab] = useState(ContributorTabs.ABOUT_YOU);
+const Profile: React.FC<ProfileProps> = () => {
     const memberId = getMemberId();
-    const [getMemberDetails, { data: memberData }] = useGetMemberByIdMutation({
-        fixedCacheKey: memberId,
-    });
-    const [memberUpdate] = useUpdateMemberMutation();
-    const [checkUserName] = useLazyCheckUserNameQuery();
-    const [updateContributorProgress] = useUpdateContributorProgressMutation();
-    const { data: allSkills } = useGetContributorSkillsQuery();
-    const { data: allDomainTags } = useGetContributorDomainTagsQuery();
     const [isValid, setIsValid] = useState<boolean>(true);
     const [load, setLoad] = useState<boolean>(true);
     const [defaultUserName, setDefaultUserName] = useState<string>('');
     const [picUrl, setPicUrl] = useState<string>('');
     const [data, setData] = useState<MemberResponse>();
-    const [uploadProfilePic] = useUpdateProfilePicMutation();
     const dispatch = useTypedDispatch();
-    const contributorProgress = useTypedSelector(selectContributorProgress);
+    const currContributorProgress = useTypedSelector(selectContributorProgress);
     const trialDashboard = useTypedSelector(selectTrialDashboard);
     const discordModal = usePopup();
     const connections = useTypedSelector(selectMemberConnections);
-    const accountType = localStorage.getItem('account_type');
 
     const [userLinks, setUserLinks] = useState(getDefaultLinks());
     const [subDomain, setSubDomain] = useState<string>('');
     const [btnLoading, setBtnLoading] = useState(false);
-    const [buttonDisabled, setButtonDisabled] = useState(true);
     const subdomainModal = usePopup<{
         type: 'dao' | 'contributor';
     }>();
+
+    const [getMemberDetails, { data: memberData }] = useGetMemberByIdMutation({
+        fixedCacheKey: memberId,
+    });
+    const { data: allSkills } = useGetContributorSkillsQuery();
+    const { data: allDomainTags } = useGetContributorDomainTagsQuery();
+    const [updateContributorProgress] = useUpdateContributorProgressMutation();
+    const [uploadProfilePic] = useUpdateProfilePicMutation();
+    const [memberUpdate] = useUpdateMemberMutation();
+    const [checkUserName] = useLazyCheckUserNameQuery();
 
     interface IData {
         id: number;
@@ -197,15 +192,14 @@ const Profile: React.FC<ProfileProps> = (props) => {
         fun();
     }, []);
 
-    useEffect(() => {
-        if (
-            !subDomain &&
-            (accountType === 'admin' ||
-                (contributorProgress.complete_profile && contributorProgress.invite_members))
-        ) {
-            setButtonDisabled(false);
-        }
-    }, [contributorProgress, subDomain]);
+    const isClaimSubdomainActive = useMemo(() => {
+        return Object.entries(currContributorProgress).every(
+            ([key, value]) =>
+                key === ActivityEnums.NewContributorItems.CLAIM_SUBDOMAIN ||
+                key === ActivityEnums.NewContributorItems.CLAIM_NFT ||
+                value === true
+        );
+    }, [currContributorProgress]);
 
     const handleChange = (name: keyof Omit<FormDataType, 'links'>) => {
         return (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -348,30 +342,54 @@ const Profile: React.FC<ProfileProps> = (props) => {
                 member: { type: 'member_id', value: memberId },
             }).unwrap();
             dispatch(setMemberData({ member: member.data!.member, connections: connections! }));
-
-            if (!contributorProgress.complete_profile) {
-                updateContributorProgress({
-                    memberId,
-                    itemId: ActivityEnums.ContributorItems.COMPLETE_PROFILE,
-                })
-                    .unwrap()
-                    .then(() => {
-                        dispatch(
-                            changeContributorProgress({
-                                contributorProgress: {
-                                    ...contributorProgress,
-                                    complete_profile: true,
-                                },
-                            })
-                        );
-                        mixpanel.track('contributor_complete_profile', {
-                            member_id: getMemberId(),
-                            timestamp: new Date().toUTCString(),
-                        });
-                    })
-                    .catch((err) => console.log(err));
-            }
             toast('Success', 5000, 'Updated Successfuly', '')();
+            if (
+                (!currContributorProgress.open_to_work && formData?.open_for_opportunity) ||
+                (!currContributorProgress.add_techstack && formData?.skills.length > 0) ||
+                (!currContributorProgress.add_hourly_rate && formData?.hourly_rate)
+            ) {
+                const newItemIds = [];
+
+                if (!currContributorProgress.open_to_work && formData?.open_for_opportunity) {
+                    newItemIds.push(ActivityEnums.NewContributorItems.OPEN_TO_WORK);
+                }
+
+                if (!currContributorProgress.add_techstack && formData?.skills.length) {
+                    newItemIds.push(ActivityEnums.NewContributorItems.ADD_TECHSTACK);
+                }
+
+                if (!currContributorProgress.add_hourly_rate && formData?.hourly_rate) {
+                    newItemIds.push(ActivityEnums.NewContributorItems.ADD_HOURLY_RATE);
+                }
+
+                updateContributorProgress({
+                    memberId: getMemberId(),
+                    itemId: newItemIds,
+                }).then(() => {
+                    const newProgress: any = {
+                        open_to_work:
+                            (!currContributorProgress.open_to_work &&
+                                formData?.open_for_opportunity) ||
+                            currContributorProgress.open_to_work,
+                        add_techstack:
+                            (!currContributorProgress.add_techstack &&
+                                formData?.skills.length > 0) ||
+                            currContributorProgress.add_techstack,
+                        add_hourly_rate:
+                            (!currContributorProgress.add_hourly_rate && formData?.hourly_rate) ||
+                            currContributorProgress.add_hourly_rate,
+                    };
+
+                    dispatch(
+                        changeContributorProgress({
+                            contributorProgress: {
+                                ...currContributorProgress,
+                                ...newProgress,
+                            },
+                        })
+                    );
+                });
+            }
         } catch (err: any) {
             setLoad(true);
             toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
@@ -500,17 +518,17 @@ const Profile: React.FC<ProfileProps> = (props) => {
                             {subDomain === null || subDomain === '' ? (
                                 <button
                                     style={{
-                                        color: buttonDisabled ? '#52585E' : '#b2ffc3',
+                                        color: !isClaimSubdomainActive ? '#52585E' : '#b2ffc3',
                                         fontWeight: '500',
                                         lineHeight: '20px',
                                         textDecorationLine: 'underline',
                                     }}
                                     onClick={() => {
-                                        if (buttonDisabled === true) {
+                                        if (!isClaimSubdomainActive) {
                                             toast(
                                                 'Failure',
                                                 5000,
-                                                'Complete your progress bar till Invite Members to unlock subdomain claim',
+                                                'Complete your progress bar to unlock subdomain claim',
                                                 ''
                                             )();
                                         } else {

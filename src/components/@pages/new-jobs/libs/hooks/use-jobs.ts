@@ -3,9 +3,7 @@ import {
     OpportunityResponse,
     NotificationsEnums,
 } from '@samudai_xyz/gateway-consumer-types';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { useCallback, useEffect, useState } from 'react';
-import { selectContributorProgress } from 'store/features/common/slice';
 import {
     createApplicantRequest,
     createOpportunityRequest,
@@ -19,7 +17,6 @@ import {
     useUpdateOpportunityMutation,
     useUpdateOpportunityStatusMutation,
 } from 'store/services/jobs/totalJobs';
-import { useUpdateContributorProgressMutation } from 'store/services/userProfile/userProfile';
 import sendNotification from 'utils/notification/sendNotification';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
@@ -37,9 +34,6 @@ export const useJobs = (noFetch?: boolean) => {
     const [updateStatus] = useUpdateOpportunityStatusMutation();
     const [deleteOpportunity] = useDeleteOpportunityMutation();
     const [addApplicant] = useCreateApplicantMutation();
-    const contributorProgress = useTypedSelector(selectContributorProgress);
-    const [updateContributorProgress] = useUpdateContributorProgressMutation();
-    const dispatch = useTypedDispatch();
 
     useEffect(() => {
         setOpportunities(jobData?.data.opportunities || []);
@@ -169,17 +163,6 @@ export const useJobs = (noFetch?: boolean) => {
                         type: NotificationsEnums.SocketEventsToServiceJob.JOB_APPLICANT_SUBMITTED,
                     });
                 }
-
-                // if (!contributorProgress.apply_for_job) {
-                //   updateContributorProgress({memberId: getMemberId(), itemId: ActivityEnums.ContributorItems.APPLY_FOR_JOB})
-                //     .unwrap()
-                //     .then(() => {
-                //         dispatch(changeContributorProgress({
-                //             contributorProgress: {...contributorProgress, apply_for_job: true}
-                //         }))
-                //     })
-                //     .catch((err) => console.log(err))
-                // }
             })
             .catch(() => {
                 toast('Failure', 5000, 'Failed to apply', '')();

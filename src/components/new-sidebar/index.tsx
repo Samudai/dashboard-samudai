@@ -39,6 +39,7 @@ const Sidebar: React.FC<SidebarProps> = ({ hideDao }) => {
                                 navigate(`/${getMemberId()}/profile`);
                             }
                         }}
+                        disabled={hideDao}
                         data-analytics-click="samudai_button"
                     >
                         <img src={require('images/logo.png')} alt="logo" />

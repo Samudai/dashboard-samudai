@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import { updateHourlyRate } from 'store/services/userProfile/model';
-import { useUpdateHourlyRateMutation } from 'store/services/userProfile/userProfile';
+import {
+    useUpdateContributorProgressMutation,
+    useUpdateHourlyRateMutation,
+} from 'store/services/userProfile/userProfile';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
@@ -9,6 +12,9 @@ import TextArea from 'ui/@form/TextArea/TextArea';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import styles from './SetupHourlyRate.module.scss';
+import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
+import { useTypedSelector, useTypedDispatch } from 'hooks/useStore';
+import { selectContributorProgress, changeContributorProgress } from 'store/features/common/slice';
 
 interface SetupHourlyRateProps {
     type: 'add' | 'update';
@@ -29,6 +35,10 @@ const SetupHourlyRate: React.FC<SetupHourlyRateProps> = ({
     const [currency, setCurrency] = useState(currCurrency || 'USDT');
 
     const memberId = getMemberId();
+    const currContributorProgress = useTypedSelector(selectContributorProgress);
+    const dispatch = useTypedDispatch();
+
+    const [updateContributorProgress] = useUpdateContributorProgressMutation();
     const [updateHourlyRate] = useUpdateHourlyRateMutation();
 
     const handleSubmit = async () => {
@@ -47,6 +57,20 @@ const SetupHourlyRate: React.FC<SetupHourlyRateProps> = ({
                 toast('Success', 5000, 'Hourly rate successfully updated', '')();
                 callback?.(String(amount), currency);
                 onClose?.();
+                if (!currContributorProgress.add_hourly_rate)
+                    updateContributorProgress({
+                        memberId: getMemberId(),
+                        itemId: [ActivityEnums.NewContributorItems.ADD_HOURLY_RATE],
+                    }).then(() => {
+                        dispatch(
+                            changeContributorProgress({
+                                contributorProgress: {
+                                    ...currContributorProgress,
+                                    add_hourly_rate: true,
+                                },
+                            })
+                        );
+                    });
             })
             .catch(() => {
                 toast('Failure', 5000, 'Failed to update hourly rate', '')();

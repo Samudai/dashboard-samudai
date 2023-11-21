@@ -1,7 +1,10 @@
 import React from 'react';
-import { FeaturedProjects } from '@samudai_xyz/gateway-consumer-types';
+import { ActivityEnums, FeaturedProjects } from '@samudai_xyz/gateway-consumer-types';
 import { updateFeaturedProjectsRequest } from 'store/services/userProfile/model';
-import { useUpdateFeaturedProjectsMutation } from 'store/services/userProfile/userProfile';
+import {
+    useUpdateContributorProgressMutation,
+    useUpdateFeaturedProjectsMutation,
+} from 'store/services/userProfile/userProfile';
 import { useObjectState } from 'hooks/use-object-state';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
@@ -12,6 +15,8 @@ import TextArea from 'ui/@form/TextArea/TextArea';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import css from './profile-featured-modal.module.scss';
+import { useTypedSelector, useTypedDispatch } from 'hooks/useStore';
+import { selectContributorProgress, changeContributorProgress } from 'store/features/common/slice';
 
 interface ProfileFeaturedModalProps {
     data: FeaturedProjects[];
@@ -33,6 +38,11 @@ export const ProfileFeaturedModal: React.FC<ProfileFeaturedModalProps> = ({
         link: '',
         about: '',
     });
+
+    const currContributorProgress = useTypedSelector(selectContributorProgress);
+    const dispatch = useTypedDispatch();
+
+    const [updateContributorProgress] = useUpdateContributorProgressMutation();
 
     const [updateFeaturedProjects] = useUpdateFeaturedProjectsMutation();
 
@@ -56,6 +66,20 @@ export const ProfileFeaturedModal: React.FC<ProfileFeaturedModalProps> = ({
                 toast('Success', 5000, 'Featured projects successfully updated', '')();
                 callback?.(newData);
                 onClose?.();
+                if (!currContributorProgress.featured_projects)
+                    updateContributorProgress({
+                        memberId: getMemberId(),
+                        itemId: [ActivityEnums.NewContributorItems.FEATURED_PROJECTS],
+                    }).then(() => {
+                        dispatch(
+                            changeContributorProgress({
+                                contributorProgress: {
+                                    ...currContributorProgress,
+                                    featured_projects: true,
+                                },
+                            })
+                        );
+                    });
             })
             .catch(() => {
                 toast('Failure', 5000, 'Failed to update featured projects', '')();
