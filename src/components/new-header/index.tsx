@@ -130,7 +130,7 @@ const Header: React.FC = () => {
                 if (!currDaoProgress.claim_subdomain)
                     updateDaoProgress({
                         daoId: daoid!,
-                        itemId: ActivityEnums.NewDAOItems.CLAIM_SUBDOMAIN,
+                        itemId: [ActivityEnums.NewDAOItems.CLAIM_SUBDOMAIN],
                     }).then(() => {
                         dispatch(
                             changeDaoProgress({
@@ -156,7 +156,7 @@ const Header: React.FC = () => {
                 if (!currContributorProgress.claim_subdomain)
                     updateContributorProgress({
                         memberId: getMemberId(),
-                        itemId: ActivityEnums.NewContributorItems.CLAIM_SUBDOMAIN,
+                        itemId: [ActivityEnums.NewContributorItems.CLAIM_SUBDOMAIN],
                     }).then(() => {
                         dispatch(
                             changeContributorProgress({

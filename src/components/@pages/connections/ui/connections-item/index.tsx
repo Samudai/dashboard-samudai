@@ -51,7 +51,7 @@ export const ConnectionsItem: React.FC<ConnectionsItemProps> = ({
                 if (!currContributorProgress.accept_pending_requests)
                     updateContributorProgress({
                         memberId: getMemberId(),
-                        itemId: ActivityEnums.NewContributorItems.ACCEPT_PENDING_REQUESTS,
+                        itemId: [ActivityEnums.NewContributorItems.ACCEPT_PENDING_REQUESTS],
                     }).then(() => {
                         dispatch(
                             changeContributorProgress({

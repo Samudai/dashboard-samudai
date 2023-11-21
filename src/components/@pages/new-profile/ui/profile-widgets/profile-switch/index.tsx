@@ -50,7 +50,7 @@ export const ProfileSwitch = () => {
                 if (!currContributorProgress.open_to_work && !userData.member.open_for_opportunity)
                     updateContributorProgress({
                         memberId: memberId,
-                        itemId: ActivityEnums.NewContributorItems.OPEN_TO_WORK,
+                        itemId: [ActivityEnums.NewContributorItems.OPEN_TO_WORK],
                     }).then(() => {
                         dispatch(
                             changeContributorProgress({

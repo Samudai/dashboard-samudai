@@ -182,7 +182,7 @@ const Profile: React.FC = () => {
                     if (!currDaoProgress.setup_dao_profile)
                         updateDaoProgress({
                             daoId: daoid!,
-                            itemId: ActivityEnums.NewDAOItems.SETUP_DAO_PROFILE,
+                            itemId: [ActivityEnums.NewDAOItems.SETUP_DAO_PROFILE],
                         }).then(() => {
                             dispatch(
                                 changeDaoProgress({

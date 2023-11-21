@@ -98,7 +98,7 @@ export const daoApi = createApi({
         }),
         updateDaoProgress: builder.mutation<
             getDaoProgressResponse,
-            { daoId: string; itemId: NewDAOItems }
+            { daoId: string; itemId: NewDAOItems[] }
         >({
             query: (body) => ({
                 url: `/api/progressbar/dao/update`,

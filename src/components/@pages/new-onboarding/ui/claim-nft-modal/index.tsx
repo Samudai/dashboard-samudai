@@ -54,7 +54,7 @@ export const ClaimNFTModal: React.FC<ClaimNFTModalProps> = ({ onClose }) => {
                 if (!currContributorProgress.claim_nft)
                     updateContributorProgress({
                         memberId: getMemberId(),
-                        itemId: ActivityEnums.NewContributorItems.CLAIM_NFT,
+                        itemId: [ActivityEnums.NewContributorItems.CLAIM_NFT],
                     }).then(() => {
                         dispatch(
                             changeContributorProgress({

@@ -60,7 +60,7 @@ const SetupHourlyRate: React.FC<SetupHourlyRateProps> = ({
                 if (!currContributorProgress.add_hourly_rate)
                     updateContributorProgress({
                         memberId: getMemberId(),
-                        itemId: ActivityEnums.NewContributorItems.ADD_HOURLY_RATE,
+                        itemId: [ActivityEnums.NewContributorItems.ADD_HOURLY_RATE],
                     }).then(() => {
                         dispatch(
                             changeContributorProgress({

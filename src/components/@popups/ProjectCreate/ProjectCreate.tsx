@@ -114,7 +114,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ onClose }) => {
                 if (!currDaoProgress.create_a_project)
                     updateDaoProgress({
                         daoId: activeDAO!,
-                        itemId: ActivityEnums.NewDAOItems.CREATE_A_PROJECT,
+                        itemId: [ActivityEnums.NewDAOItems.CREATE_A_PROJECT],
                     }).then(() => {
                         dispatch(
                             changeDaoProgress({
