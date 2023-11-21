@@ -89,8 +89,10 @@ const Routing = () => {
             }
             navigate('/check');
         };
-
-        if (isRequestAuth || isTimeoutToken) {
+        console.log('PATHH: ', path);
+        if (path[1].includes('privy_oauth_code')) {
+            return;
+        } else if (isRequestAuth || isTimeoutToken) {
             console.log('check');
             localStorage.removeItem('access_token');
 

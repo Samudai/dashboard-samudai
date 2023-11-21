@@ -8,6 +8,8 @@ export interface LoginRequest {
         did: string;
     };
     inviteCode?: string;
+    isPrivy?: boolean;
+    privyUserDetails?: any;
 }
 
 export interface LoginResponse {
