@@ -12,17 +12,32 @@ import css from './new-notifications.module.scss';
 const tabs = getNotificationsTabs();
 
 const NewNotifications = () => {
-    const [tab, setTab] = useState('Actionables');
+    const [tab, setTab] = useState('All');
     const [notifications, setNotifications] = useState<WebNotification[]>([]);
 
     const [getNotifications] = useLazyFetchNotificationsQuery();
     const navigate = useNavigate();
     const { daoid } = useParams();
 
-    const currNotifications = useMemo(() => {
+    const [currNotifications, readNotifications, unreadNotifications] = useMemo(() => {
         const currIndex = tabs.find((item) => item.name === tab)?.value;
         const sortedList = [...notifications].sort((a, b) => b.timestamp - a.timestamp);
-        return sortedList.filter((notification) => notification.scope === currIndex);
+        const allnotification = sortedList.filter(
+            (notification) => notification.scope === currIndex
+        );
+
+        const unreadNotifications: any = [];
+        const readNotifications: any = [];
+
+        allnotification.map((notification) => {
+            if (notification.read === true) {
+                readNotifications.push(notification);
+            } else {
+                unreadNotifications.push(notification);
+            }
+        });
+
+        return [allnotification, readNotifications, unreadNotifications];
     }, [notifications, tab]);
 
     useEffect(() => {
@@ -69,28 +84,34 @@ const NewNotifications = () => {
                         </div>
                     )}
 
-                    {!!currNotifications.length &&
-                        currNotifications.map((notification) => (
-                            <div key={notification.notificationId} className={css.item}>
-                                <NotificationsItem
-                                    type="not-1"
-                                    date={new Date(notification.timestamp).toISOString()}
-                                    id={notification.notificationId}
-                                    text={notification.notificationContent.notificationBody}
-                                    tags={notification.notificationContent.tags}
-                                    user={notification.notificationContent.metaData?.member}
-                                    onView={
-                                        notification.notificationContent.metaData?.redirect_link
-                                            ? () =>
-                                                  navigate(
-                                                      notification.notificationContent.metaData
-                                                          ?.redirect_link
-                                                  )
-                                            : undefined
-                                    }
-                                />
+                    {!!currNotifications.length && !!unreadNotifications.length && (
+                        <div>
+                            <div>
+                                <span>UNREAD</span>
                             </div>
-                        ))}
+                            {unreadNotifications.map((notification: any) => (
+                                <div key={notification.notificationId} className={css.item}>
+                                    <NotificationsItem
+                                        type="not-1"
+                                        date={new Date(notification.timestamp).toISOString()}
+                                        id={notification.notificationId}
+                                        text={notification.notificationContent.notificationBody}
+                                        tags={notification.notificationContent.tags}
+                                        user={notification.notificationContent.metaData?.member}
+                                        onView={
+                                            notification.notificationContent.metaData?.redirect_link
+                                                ? () =>
+                                                      navigate(
+                                                          notification.notificationContent.metaData
+                                                              ?.redirect_link
+                                                      )
+                                                : undefined
+                                        }
+                                    />
+                                </div>
+                            ))}
+                        </div>
+                    )}
 
                     {/* {!!currNotifications.length && (
                         <>
