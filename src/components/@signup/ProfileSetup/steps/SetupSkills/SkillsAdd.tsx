@@ -78,7 +78,7 @@ const AddReview: React.FC<AddReviewProps> = ({ onClose, data, changeSkills }) =>
                     if (!currContributorProgress.add_techstack && skills.length)
                         updateContributorProgress({
                             memberId: getMemberId(),
-                            itemId: ActivityEnums.NewContributorItems.ADD_TECHSTACK,
+                            itemId: [ActivityEnums.NewContributorItems.ADD_TECHSTACK],
                         }).then(() => {
                             dispatch(
                                 changeContributorProgress({

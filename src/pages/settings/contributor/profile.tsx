@@ -343,48 +343,53 @@ const Profile: React.FC<ProfileProps> = () => {
             }).unwrap();
             dispatch(setMemberData({ member: member.data!.member, connections: connections! }));
             toast('Success', 5000, 'Updated Successfuly', '')();
-            if (!currContributorProgress.open_to_work && formData?.open_for_opportunity)
+            if (
+                (!currContributorProgress.open_to_work && formData?.open_for_opportunity) ||
+                (!currContributorProgress.add_techstack && formData?.skills.length > 0) ||
+                (!currContributorProgress.add_hourly_rate && formData?.hourly_rate)
+            ) {
+                const newItemIds = [];
+
+                if (!currContributorProgress.open_to_work && formData?.open_for_opportunity) {
+                    newItemIds.push(ActivityEnums.NewContributorItems.OPEN_TO_WORK);
+                }
+
+                if (!currContributorProgress.add_techstack && formData?.skills.length) {
+                    newItemIds.push(ActivityEnums.NewContributorItems.ADD_TECHSTACK);
+                }
+
+                if (!currContributorProgress.add_hourly_rate && formData?.hourly_rate) {
+                    newItemIds.push(ActivityEnums.NewContributorItems.ADD_HOURLY_RATE);
+                }
+
                 updateContributorProgress({
                     memberId: getMemberId(),
-                    itemId: ActivityEnums.NewContributorItems.OPEN_TO_WORK,
+                    itemId: newItemIds,
                 }).then(() => {
+                    const newProgress: any = {
+                        open_to_work:
+                            (!currContributorProgress.open_to_work &&
+                                formData?.open_for_opportunity) ||
+                            currContributorProgress.open_to_work,
+                        add_techstack:
+                            (!currContributorProgress.add_techstack &&
+                                formData?.skills.length > 0) ||
+                            currContributorProgress.add_techstack,
+                        add_hourly_rate:
+                            (!currContributorProgress.add_hourly_rate && formData?.hourly_rate) ||
+                            currContributorProgress.add_hourly_rate,
+                    };
+
                     dispatch(
                         changeContributorProgress({
                             contributorProgress: {
                                 ...currContributorProgress,
-                                open_to_work: true,
+                                ...newProgress,
                             },
                         })
                     );
                 });
-            if (!currContributorProgress.add_techstack && formData?.skills.length)
-                updateContributorProgress({
-                    memberId: getMemberId(),
-                    itemId: ActivityEnums.NewContributorItems.ADD_TECHSTACK,
-                }).then(() => {
-                    dispatch(
-                        changeContributorProgress({
-                            contributorProgress: {
-                                ...currContributorProgress,
-                                add_techstack: true,
-                            },
-                        })
-                    );
-                });
-            if (!currContributorProgress.add_hourly_rate && formData?.hourly_rate)
-                updateContributorProgress({
-                    memberId: getMemberId(),
-                    itemId: ActivityEnums.NewContributorItems.ADD_HOURLY_RATE,
-                }).then(() => {
-                    dispatch(
-                        changeContributorProgress({
-                            contributorProgress: {
-                                ...currContributorProgress,
-                                add_hourly_rate: true,
-                            },
-                        })
-                    );
-                });
+            }
         } catch (err: any) {
             setLoad(true);
             toast('Failure', 5000, 'Something went wrong', err?.data?.message)();

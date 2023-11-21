@@ -173,7 +173,7 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
                         if (!currContributorProgress.claim_subdomain)
                             updateContributorProgress({
                                 memberId: getMemberId(),
-                                itemId: ActivityEnums.NewContributorItems.CLAIM_SUBDOMAIN,
+                                itemId: [ActivityEnums.NewContributorItems.CLAIM_SUBDOMAIN],
                             }).then(() => {
                                 dispatch(
                                     changeContributorProgress({
@@ -245,7 +245,7 @@ export const ClaimSubdomainModal: React.FC<ClaimSubdomainModalProps> = ({ type, 
                         if (!currDaoProgress.claim_subdomain)
                             updateDaoProgress({
                                 daoId: daoid!,
-                                itemId: ActivityEnums.NewDAOItems.CLAIM_SUBDOMAIN,
+                                itemId: [ActivityEnums.NewDAOItems.CLAIM_SUBDOMAIN],
                             }).then(() => {
                                 dispatch(
                                     changeDaoProgress({

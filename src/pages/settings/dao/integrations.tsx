@@ -237,7 +237,7 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
         )
             updateDaoProgress({
                 daoId: daoid!,
-                itemId: ActivityEnums.NewDAOItems.COMPLETE_INTEGRATIONS,
+                itemId: [ActivityEnums.NewDAOItems.COMPLETE_INTEGRATIONS],
             }).then(() => {
                 dispatch(
                     changeDaoProgress({

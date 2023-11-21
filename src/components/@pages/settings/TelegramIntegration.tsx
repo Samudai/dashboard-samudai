@@ -122,7 +122,7 @@ const TelegramIntegration: React.FC<IntegrationsConnectItemProps> = ({
                         if (!currContributorProgress.connect_telegram)
                             updateContributorProgress({
                                 memberId: getMemberId(),
-                                itemId: ActivityEnums.NewContributorItems.CONNECT_TELEGRAM,
+                                itemId: [ActivityEnums.NewContributorItems.CONNECT_TELEGRAM],
                             }).then(() => {
                                 dispatch(
                                     changeContributorProgress({

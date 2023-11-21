@@ -69,7 +69,7 @@ export const ProfileFeaturedModal: React.FC<ProfileFeaturedModalProps> = ({
                 if (!currContributorProgress.featured_projects)
                     updateContributorProgress({
                         memberId: getMemberId(),
-                        itemId: ActivityEnums.NewContributorItems.FEATURED_PROJECTS,
+                        itemId: [ActivityEnums.NewContributorItems.FEATURED_PROJECTS],
                     }).then(() => {
                         dispatch(
                             changeContributorProgress({

@@ -201,7 +201,7 @@ export const userProfileApi = createApi({
         }),
         updateContributorProgress: builder.mutation<
             getContributorProgressResponse,
-            { memberId: string; itemId: NewContributorItems }
+            { memberId: string; itemId: NewContributorItems[] }
         >({
             query: (body) => ({
                 url: `/api/progressbar/contributor/update`,
