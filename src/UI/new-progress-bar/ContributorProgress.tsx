@@ -14,6 +14,7 @@ import { ClaimSubdomainModal } from 'components/@pages/new-onboarding';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import usePopup from 'hooks/usePopup';
 import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
+import { changeScrollToFeatured } from 'store/features/Onboarding/slice';
 
 const ContributorProgress: React.FC = () => {
     const [showProgess, setShowProgress] = useState(false);
@@ -102,7 +103,10 @@ const ContributorProgress: React.FC = () => {
                     </button>
                 )}
                 {!progress?.featured_projects && (
-                    <button className={css.controls_btn}>
+                    <button
+                        className={css.controls_btn}
+                        onClick={() => dispatch(changeScrollToFeatured(true))}
+                    >
                         <Sprite url="/img/sprite.svg#add-item" />
                         <span>Featured Projects</span>
                     </button>

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import ProfileLayout from 'root/layouts/profile-layout';
 import {
     ProfileBadges,
@@ -21,18 +21,28 @@ import usePopup from 'hooks/usePopup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Invite from 'components/UserProfile/InvitePopUp';
 import { useNavigate } from 'react-router-dom';
-import { useProgress } from 'hooks/use-progress';
 import Settings from 'ui/SVG/Settings';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import { changeScrollToFeatured, selectScrollFeatured } from 'store/features/Onboarding/slice';
 
 const Profile: React.FC = () => {
     const { userData } = useProfile();
     const navigate = useNavigate();
-    const { contributorProgress, memberType, trialDashboard } = useProgress();
+    const targetRef = useRef<HTMLDivElement>(null);
+    const scrollTo = useTypedSelector(selectScrollFeatured);
+    const dispatch = useTypedDispatch();
 
     const isMyProfile = userData?.member.member_id === getMemberId();
     const inviteModal = usePopup();
 
     const memberData = userData?.member;
+
+    useEffect(() => {
+        if (targetRef.current && scrollTo === true) {
+            targetRef.current.scrollIntoView({ behavior: 'smooth' });
+            dispatch(changeScrollToFeatured(false));
+        }
+    }, [scrollTo]);
 
     return (
         <ProfileLayout
@@ -136,7 +146,7 @@ const Profile: React.FC = () => {
                         </div>
 
                         <div className={css.col}>
-                            <div className={css.col_item}>
+                            <div className={css.col_item} ref={targetRef}>
                                 <ProfileFeatured />
                             </div>
 
