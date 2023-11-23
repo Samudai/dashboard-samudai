@@ -223,8 +223,6 @@ const Profile: React.FC<ProfileProps> = () => {
         return values.some((value) => typeof value === 'string' && value.trim() !== '');
     };
 
-    console.log(formData.hourly_rate);
-
     const handleSave = async () => {
         if (trialDashboard) {
             return discordModal.open();

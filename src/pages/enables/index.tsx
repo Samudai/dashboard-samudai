@@ -5,14 +5,11 @@ import css from './enables.module.scss';
 import { getEnablesWordList } from './utils';
 import { getMemberId } from 'utils/utils';
 import { useNavigate } from 'react-router-dom';
-import { useDispatch } from 'react-redux';
-import { changeTutorialStep } from 'store/features/common/slice';
 
 const Enables: React.FC = () => {
     const type = localStorage.getItem('enablesType');
     const trialDao = process.env.REACT_APP_TRIAL_DAO_ID!;
     const navigate = useNavigate();
-    const dispatch = useDispatch();
 
     useEffect(() => {
         setTimeout(() => {
@@ -20,15 +17,11 @@ const Enables: React.FC = () => {
                 // window.location.href = `/${trialDao}/dashboard/1`;
                 navigate(`/${trialDao}/dashboard/1`);
             } else if (type === 'dao') {
+                localStorage.setItem('daoTutorial', 'true');
                 window.location.href = `/dashboard/1`;
-                setTimeout(() => {
-                    dispatch(changeTutorialStep({ step: 11 }));
-                }, 5000);
             } else if (type === 'contributor') {
+                localStorage.setItem('contributorTutorial', 'true');
                 window.location.href = `/${getMemberId()}/profile`;
-                setTimeout(() => {
-                    dispatch(changeTutorialStep({ step: 1 }));
-                }, 5000);
             }
             localStorage.removeItem('enablesType');
         }, 6000);

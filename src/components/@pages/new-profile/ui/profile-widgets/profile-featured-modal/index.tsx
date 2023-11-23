@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ActivityEnums, FeaturedProjects } from '@samudai_xyz/gateway-consumer-types';
 import { updateFeaturedProjectsRequest } from 'store/services/userProfile/model';
 import {
@@ -38,6 +38,7 @@ export const ProfileFeaturedModal: React.FC<ProfileFeaturedModalProps> = ({
         link: '',
         about: '',
     });
+    const [btnLoading, setBtnLoading] = useState<boolean>(false);
 
     const currContributorProgress = useTypedSelector(selectContributorProgress);
     const dispatch = useTypedDispatch();
@@ -59,6 +60,8 @@ export const ProfileFeaturedModal: React.FC<ProfileFeaturedModalProps> = ({
             member_id: getMemberId(),
             featured_projects: newData,
         };
+
+        setBtnLoading(true);
 
         await updateFeaturedProjects(payload)
             .unwrap()
@@ -83,6 +86,9 @@ export const ProfileFeaturedModal: React.FC<ProfileFeaturedModalProps> = ({
             })
             .catch(() => {
                 toast('Failure', 5000, 'Failed to update featured projects', '')();
+            })
+            .finally(() => {
+                setBtnLoading(false);
             });
     };
 
@@ -117,6 +123,7 @@ export const ProfileFeaturedModal: React.FC<ProfileFeaturedModalProps> = ({
                 className={css.submit_btn}
                 color="orange"
                 onClick={handleSubmit}
+                disabled={btnLoading}
                 data-analytics-click="submit_button"
             >
                 <span>Done</span>
