@@ -262,6 +262,8 @@ const ConnectWalletComp: React.FC = () => {
     useEffect(() => {
         if (window.location.pathname.split('/')[2] === 'form') {
             navigate(window.location.pathname);
+        } else if (ready && !authenticated && isConnected === false) {
+            navigate('/login');
         } else if (ready) {
             if (authenticated && wallets.length) {
                 connectPrivyWallet();
@@ -274,8 +276,6 @@ const ConnectWalletComp: React.FC = () => {
             connectWallet();
             const member_id = getMemberId();
             if (member_id) connectSocket(member_id);
-        } else if (ready && !authenticated && isConnected === false) {
-            navigate('/login');
         }
     }, [wallets, ready, authenticated, walletClient, isConnected]);
     return (
