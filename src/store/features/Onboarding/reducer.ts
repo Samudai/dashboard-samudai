@@ -23,6 +23,9 @@ const reducers = {
     changeGoTo: (state: CommonSliceState, { payload }: PayloadAction<{ goTo?: number }>) => {
         state.goTo = payload.goTo;
     },
+    changeScrollToFeatured: (state: CommonSliceState, { payload }: PayloadAction<boolean>) => {
+        state.scrollToFeatured = payload;
+    },
 };
 
 export default reducers;

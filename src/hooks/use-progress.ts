@@ -47,8 +47,9 @@ export const useProgress = () => {
             //     });
             // }
             dispatch(changeDaoProgress({ daoProgress: daoProgressData }));
-            for (const key in ActivityEnums.DAOItems) {
-                const value = ActivityEnums.DAOItems[key as keyof typeof ActivityEnums.DAOItems];
+            for (const key in ActivityEnums.NewDAOItems) {
+                const value =
+                    ActivityEnums.NewDAOItems[key as keyof typeof ActivityEnums.NewDAOItems];
                 if (daoProgressData[value]) {
                     level = level + 1;
                 } else break;
@@ -72,10 +73,10 @@ export const useProgress = () => {
             //     });
             // }
             dispatch(changeContributorProgress({ contributorProgress: contributorProgressData }));
-            for (const key in ActivityEnums.ContributorItems) {
+            for (const key in ActivityEnums.NewContributorItems) {
                 const value =
-                    ActivityEnums.ContributorItems[
-                        key as keyof typeof ActivityEnums.ContributorItems
+                    ActivityEnums.NewContributorItems[
+                        key as keyof typeof ActivityEnums.NewContributorItems
                     ];
                 if (contributorProgressData[value]) {
                     level = level + 1;

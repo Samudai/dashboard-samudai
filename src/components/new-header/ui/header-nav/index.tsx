@@ -19,7 +19,6 @@ import css from './header-nav.module.scss';
 import { JoinDaoModal } from 'components/@pages/new-onboarding/ui/join-dao-modal';
 import { getActiveNav } from 'components/new-header/lib';
 import { useProgress } from 'hooks/use-progress';
-import { PointAnimation } from 'ui/point-animation';
 import DiscordConnectButton from 'pages/onboarding/DiscordConnectButton';
 import { useTotalApplicantAndAppliedCountMutation } from 'store/services/jobs/totalJobs';
 import { getMemberId } from 'utils/utils';
@@ -29,6 +28,7 @@ interface HeaderNavProps {
     accountId: string;
     links: HeaderNavSubLink[];
     currLink?: ReturnType<typeof getActiveNav>;
+    activeLink?: ReturnType<typeof getActiveNav>;
     isPublic?: boolean;
 }
 
@@ -37,6 +37,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
     accountId,
     links,
     currLink,
+    activeLink,
     isPublic,
 }) => {
     const [jobStats, setJobStats] = useState({
@@ -132,13 +133,6 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
                                             data-analytics-click={`header_nav_${link.name}`}
                                         >
                                             <span>{link.name}</span>
-                                            {currLink?.groupName === 'Workspace' &&
-                                                memberType === 'admin' &&
-                                                manageDaoAccess &&
-                                                daoProgress === 4 &&
-                                                link.name === 'Projects' && (
-                                                    <PointAnimation className={css.point} />
-                                                )}
                                         </NavLink>
                                     </React.Fragment>
                                 );
@@ -148,7 +142,11 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
                                     {link.type === 'dashboard-dash' && (
                                         <HeaderView
                                             name={link.name}
-                                            href={link.getHref({ daoId, accountId, currentDaoId })}
+                                            href={link.getHref({
+                                                daoId,
+                                                accountId,
+                                                currentDaoId,
+                                            })}
                                             data-analytics-click={`header_nav_dashboard`}
                                         />
                                     )}
@@ -158,21 +156,9 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
                                             className={css.nav_item}
                                             end={link.exact}
                                             data-analytics-click={`header_nav_${link.name}`}
+                                            id={`header_nav_${link.name}`}
                                         >
                                             <span>{link.name}</span>
-                                            {currLink?.groupName === 'Workspace' &&
-                                                memberType === 'admin' &&
-                                                manageDaoAccess &&
-                                                daoProgress === 4 &&
-                                                link.name === 'Projects' && (
-                                                    <PointAnimation className={css.point} />
-                                                )}
-                                            {currLink?.groupName === 'Discovery' &&
-                                                memberType === 'contributor' &&
-                                                contributorProgress === 3 &&
-                                                link.name === 'Contributor' && (
-                                                    <PointAnimation className={css.point} />
-                                                )}
                                             {currLink?.groupName === 'Jobs' &&
                                                 link.name === 'Applicants' && (
                                                     <div className={css.nav_item_count}>

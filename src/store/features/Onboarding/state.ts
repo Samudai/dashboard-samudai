@@ -3,6 +3,7 @@ export interface CommonSliceState {
     selectedDiscord: GuildStatus;
     trialDashboard: boolean;
     goTo?: number;
+    scrollToFeatured: boolean;
 }
 
 export interface discordData {
@@ -44,4 +45,5 @@ export const initialState: CommonSliceState = {
     },
     trialDashboard: false,
     goTo: undefined,
+    scrollToFeatured: false,
 };

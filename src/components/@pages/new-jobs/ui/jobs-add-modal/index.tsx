@@ -20,7 +20,6 @@ import {
     selectRoles,
 } from 'store/features/common/slice';
 import { updateSelectDao } from 'store/features/jobs/slice';
-import { useUpdateDaoProgressMutation } from 'store/services/Dao/dao';
 import { createBountyRequest, createOpportunityRequest } from 'store/services/jobs/model';
 import { useGetSkillListForJobQuery } from 'store/services/jobs/totalJobs';
 import { useLazyGetTasksByProjectIdQuery } from 'store/services/projects/totalProjects';
@@ -129,7 +128,6 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
     const { data: skillList } = useGetSkillListForJobQuery();
     const memberData = useTypedSelector(selectMemberData);
     const positions = getPositions();
-    const [updateDaoProgress] = useUpdateDaoProgressMutation();
     const daoProgress = useTypedSelector(selectDaoProgress);
     const daoAccess = useTypedSelector(selectAccess)?.includes(AccessEnums.AccessType.MANAGE_DAO);
 
@@ -385,22 +383,6 @@ export const JobsAddModal: React.FC<JobsAddModalProps> = ({
 
                 createOpportunity(payload)
                     .then(() => {
-                        // if (!daoProgress.post_a_job) {
-                        //     updateDaoProgress({
-                        //         daoId: payload.opportunity.dao_id!,
-                        //         itemId: ActivityEnums.DAOItems.POST_A_JOB,
-                        //     })
-                        //         .unwrap()
-                        //         .then(() => {
-                        //             dispatch(
-                        //                 changeDaoProgress({
-                        //                     daoProgress: { ...daoProgress, post_a_job: true },
-                        //                 })
-                        //             );
-                        //         })
-                        //         .catch((err) => console.log(err));
-                        // }
-
                         mixpanel.track('job_posted', {
                             dao_id: payload.opportunity.dao_id!,
                             member_id: getMemberId(),

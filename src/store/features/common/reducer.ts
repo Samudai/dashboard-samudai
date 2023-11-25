@@ -6,8 +6,8 @@ import { Socket } from 'socket.io-client';
 import { CommonSliceState } from './state';
 import { DAOType } from 'root/mockup/daos';
 import {
-    ContributorItems,
-    DAOItems,
+    NewContributorItems,
+    NewDAOItems,
 } from '@samudai_xyz/gateway-consumer-types/dist/types/activity/enums';
 
 const reducers = {
@@ -237,13 +237,15 @@ const reducers = {
     },
     changeDaoProgress: (
         state: CommonSliceState,
-        { payload }: PayloadAction<{ daoProgress: { [key in DAOItems]: boolean } }>
+        { payload }: PayloadAction<{ daoProgress: { [key in NewDAOItems]: boolean } }>
     ) => {
         state.daoProgress = payload.daoProgress;
     },
     changeContributorProgress: (
         state: CommonSliceState,
-        { payload }: PayloadAction<{ contributorProgress: { [key in ContributorItems]: boolean } }>
+        {
+            payload,
+        }: PayloadAction<{ contributorProgress: { [key in NewContributorItems]: boolean } }>
     ) => {
         state.contributorProgress = payload.contributorProgress;
     },
@@ -261,6 +263,9 @@ const reducers = {
     },
     openLoginModal: (state: CommonSliceState, { payload }: PayloadAction<{ open: boolean }>) => {
         state.loginModal = payload.open;
+    },
+    changeTutorialStep: (state: CommonSliceState, { payload }: PayloadAction<{ step: number }>) => {
+        state.tutorialStep = payload.step;
     },
 };
 

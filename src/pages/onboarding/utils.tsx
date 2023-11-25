@@ -39,7 +39,7 @@ export const PrivyLogin = () => {
         return res;
     };
 
-    const getUserDetails = async () => {
+    const getUserDetails = () => {
         const privyUserDetails = {
             userEmailAddress: user?.email?.address,
             userId: user?.id,

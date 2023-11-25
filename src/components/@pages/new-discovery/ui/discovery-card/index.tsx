@@ -4,17 +4,13 @@ import { getDiscoveryStatus } from '../../lib/utils';
 import { DaoTags } from '../dao-tags';
 import { IconsList } from '../icons-list';
 import { UserTickIcon } from '../icons/user-tick-icon';
-import { ActivityEnums, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
+import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { selectTrialDashboard } from 'store/features/Onboarding/slice';
 import { useAddDiscoveryViewMutation } from 'store/services/Discovery/Discovery';
 import { DiscoveryViewRequest } from 'store/services/Discovery/model';
-import {
-    useCreateConnectionMutation,
-    useLazyGetConnectionsBySenderIdQuery,
-    useUpdateContributorProgressMutation,
-} from 'store/services/userProfile/userProfile';
+import { useCreateConnectionMutation } from 'store/services/userProfile/userProfile';
 import usePopup from 'hooks/usePopup';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import { useTypedSelector } from 'hooks/useStore';
 import { ConnectDiscordModal } from 'components/@pages/new-onboarding';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import { SetupConnection } from 'components/@signup/ProfileSetup/steps';
@@ -25,7 +21,6 @@ import sendNotification from 'utils/notification/sendNotification';
 import { toast } from 'utils/toast';
 import { ensureHttpsProtocol, getMemberId } from 'utils/utils';
 import css from './discovery-card.module.scss';
-import { changeContributorProgress, selectContributorProgress } from 'store/features/common/slice';
 
 const enum DaoStatus {
     JOINED = 'joined',
@@ -76,14 +71,9 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
     const connectionModal = usePopup();
     const discordModal = usePopup();
     const trialDashboard = useTypedSelector(selectTrialDashboard);
-    const contributorProgress = useTypedSelector(selectContributorProgress);
-    const memberType = localStorage.getItem('account_type');
     const [addView] = useAddDiscoveryViewMutation();
     const [createConnection] = useCreateConnectionMutation();
-    const [getConnectionsBySenderId] = useLazyGetConnectionsBySenderIdQuery();
-    const [updateContributorProgress] = useUpdateContributorProgressMutation();
     const navigate = useNavigate();
-    const dispatch = useTypedDispatch();
 
     const buttonName = useMemo(() => {
         if (type === 'dao') {
@@ -135,39 +125,7 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                 status: 'pending' as const,
                 message,
             };
-            const res = await createConnection({ connection: payload });
-            if (
-                !!memberId &&
-                memberType === 'contributor' &&
-                !contributorProgress.connect_with_contributors
-            ) {
-                getConnectionsBySenderId(memberId)
-                    .unwrap()
-                    .then((res) => {
-                        if (res.data?.connections && res.data?.connections.length >= 2) {
-                            updateContributorProgress({
-                                memberId: getMemberId(),
-                                itemId: ActivityEnums.ContributorItems.CONNECT_WITH_CONTRIBUTORS,
-                            })
-                                .unwrap()
-                                .then(() => {
-                                    dispatch(
-                                        changeContributorProgress({
-                                            contributorProgress: {
-                                                ...contributorProgress,
-                                                connect_with_contributors: true,
-                                            },
-                                        })
-                                    );
-                                    mixpanel.track('contributor_connect_with_contributors', {
-                                        member_id: getMemberId(),
-                                        timestamp: new Date().toUTCString(),
-                                    });
-                                })
-                                .catch((err) => console.log(err));
-                        }
-                    });
-            }
+            await createConnection({ connection: payload });
             sendNotification({
                 to: [id!],
                 for: NotificationsEnums.NotificationFor.MEMBER,

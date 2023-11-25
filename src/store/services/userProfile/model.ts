@@ -4,7 +4,7 @@ import {
     MemberResponse,
     ProjectEnums,
 } from '@samudai_xyz/gateway-consumer-types';
-import { ContributorItems } from '@samudai_xyz/gateway-consumer-types/dist/types/activity/enums';
+import { NewContributorItems } from '@samudai_xyz/gateway-consumer-types/dist/types/activity/enums';
 import { discordData } from 'store/features/Onboarding/state';
 
 export interface getMemberByIdResponse {
@@ -208,7 +208,7 @@ export interface getContributorProgressResponse {
     message: string;
     data?: {
         items: {
-            [key in ContributorItems]: boolean;
+            [key in NewContributorItems]: boolean;
         };
     };
     error?: string;
