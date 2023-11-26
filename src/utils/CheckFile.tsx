@@ -237,7 +237,6 @@ const ConnectWalletComp: React.FC = () => {
         }
     };
 
-
     useEffect(() => {
         if (window.location.pathname.split('/')[2] === 'form') {
             navigate(window.location.pathname);
