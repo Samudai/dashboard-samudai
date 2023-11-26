@@ -110,3 +110,10 @@
         }
     }
 }
+
+.accept_btn {
+    width: 91px;
+    height: 36px;
+    border-radius: var(--numerics-radius-xl, 24px);
+    background: var(--button-colours-green, #B2FFC3);
+}
