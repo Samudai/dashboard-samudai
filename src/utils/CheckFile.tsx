@@ -242,20 +242,18 @@ const ConnectWalletComp: React.FC = () => {
             navigate(window.location.pathname);
         } else if (ready && !authenticated && isConnected === false) {
             navigate('/login');
-        } else if (ready) {
-            if (authenticated && wallets.length) {
-                connectPrivyWallet();
-                const member_id = getMemberId();
-                if (member_id) connectSocket(member_id);
-            } else if (!authenticated) {
-                navigate('/login');
-            }
+        } else if (ready && authenticated && wallets.length) {
+            connectPrivyWallet();
+            const member_id = getMemberId();
+            if (member_id) connectSocket(member_id);
         } else if (isConnected && walletClient) {
+            console.log('check1');
             connectWallet();
             const member_id = getMemberId();
             if (member_id) connectSocket(member_id);
         }
     }, [wallets, ready, authenticated, walletClient, isConnected]);
+
     return (
         <>
             <Loader />
