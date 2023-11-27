@@ -45,8 +45,10 @@ export const useConnect = () => {
                 by: NotificationsEnums.NotificationCreatedby.MEMBER,
                 metadata: {
                     id: '',
+                    redirect_link: `/${memberIdOnProfile}/profile`,
                 },
-                type: NotificationsEnums.SocketEventsToService.CONNECTION,
+                type: NotificationsEnums.SocketEventsToServiceContributorProfile
+                    .SOCIAL_CONNECTION_REQUEST,
             });
             mixpanel.track('member_connection_request', {
                 sender_id: memberId,
