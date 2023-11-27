@@ -1,7 +1,7 @@
 import dayjs from 'dayjs';
-import React, { useEffect } from 'react';
-import { NotificationProps } from '../notifications-item/types';
+import React from 'react';
 import css from './notifications-item-mini.module.scss';
+import Sprite from 'components/sprite';
 
 export const NotificationsItemMini: React.FC<any> = (props) => {
     const tags = props.tags?.length ? (
@@ -81,6 +81,9 @@ export const NotificationsItemMini: React.FC<any> = (props) => {
                             >
                                 <button className={css.accept_btn} onClick={props.onAccept}>
                                     <span>Accept</span>
+                                </button>
+                                <button className={css.reject_btn} onClick={props.onReject}>
+                                    <Sprite url="/img/sprite.svg#cross-circle" />
                                 </button>
                             </div>
                         </div>

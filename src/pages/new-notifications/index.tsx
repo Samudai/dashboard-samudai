@@ -8,16 +8,23 @@ import Head from 'ui/head';
 import Tabs from 'ui/tabs/tabs';
 import { getMemberId } from 'utils/utils';
 import css from './new-notifications.module.scss';
+import { MembersEnums } from '@samudai_xyz/gateway-consumer-types';
+import { toast } from 'utils/toast';
+import { useUpdateConnectionMutation } from 'store/services/userProfile/userProfile';
+import { useReadNotificationsMutation } from 'store/services/Notifications/Notifications';
 
 const tabs = getNotificationsTabs();
 
 const NewNotifications = () => {
     const [tab, setTab] = useState('All');
     const [notifications, setNotifications] = useState<WebNotification[]>([]);
-
+    const [updateConnection] = useUpdateConnectionMutation();
+    const [acceptConnectionReq, setAcceptConnectionReq] = useState(true);
     const [getNotifications] = useLazyFetchNotificationsQuery();
+    const [readNotification] = useReadNotificationsMutation();
     const navigate = useNavigate();
     const { daoid } = useParams();
+    const memberId = getMemberId();
 
     const [currNotifications, readNotifications, unreadNotifications] = useMemo(() => {
         const currIndex = tabs.find((item) => item.name === tab)?.value;
@@ -41,12 +48,43 @@ const NewNotifications = () => {
     }, [notifications, tab]);
 
     useEffect(() => {
-        getNotifications(getMemberId())
+        getNotifications(memberId)
             .unwrap()
             .then((res) => {
                 setNotifications(res.data || []);
             });
     }, []);
+
+    const readNoti = async (memberId: string, notificationId: string) => {
+        await readNotification({ memberId, notificationId });
+        setNotifications((prevNotification) =>
+            prevNotification.map((notification) =>
+                notification.notificationId === notificationId
+                    ? { ...notification, read: true }
+                    : notification
+            )
+        );
+    };
+
+    const handleConnection = async (id: string, type: MembersEnums.InviteStatus) => {
+        const payload = {
+            connection: {
+                sender_id: id,
+                receiver_id: memberId,
+                status: type,
+            },
+        };
+
+        await updateConnection(payload)
+            .unwrap()
+            .then(() => {
+                toast('Success', 5000, `Request ${type}`, '')();
+                setAcceptConnectionReq(false);
+            })
+            .catch((err) => {
+                toast('Failure', 5000, `Failed to ${type.slice(0, -2)} request`, '')();
+            });
+    };
 
     return (
         <div className={css.root} data-analytics-page="new_notifications_page">
@@ -94,8 +132,22 @@ const NewNotifications = () => {
                                         tags={notification.notificationContent.tags}
                                         user={notification.notificationContent.metaData?.member}
                                         title={notification.notificationContent.notificationBody}
-                                        onAccept={}
-                                        onReject={}
+                                        onAccept={() => {
+                                            readNoti(memberId, notification.notificationId);
+                                            handleConnection(
+                                                notification.notificationContent.metaData?.member
+                                                    .member_id,
+                                                MembersEnums.InviteStatus.ACCEPTED
+                                            );
+                                        }}
+                                        onReject={() => {
+                                            readNoti(memberId, notification.notificationId);
+                                            handleConnection(
+                                                notification.notificationContent.metaData?.member
+                                                    .member_id,
+                                                MembersEnums.InviteStatus.REJECTED
+                                            );
+                                        }}
                                     />
                                 </div>
                             ))}
@@ -118,16 +170,18 @@ const NewNotifications = () => {
                                             text={notification.notificationContent.notificationBody}
                                             tags={notification.notificationContent.tags}
                                             user={notification.notificationContent.metaData?.member}
-                                            onView={
-                                                notification.notificationContent.metaData
-                                                    ?.redirect_link
-                                                    ? () =>
-                                                          navigate(
-                                                              notification.notificationContent
-                                                                  .metaData?.redirect_link
-                                                          )
-                                                    : undefined
-                                            }
+                                            onView={() => {
+                                                readNoti(memberId, notification.notificationId);
+                                                if (
+                                                    notification.notificationContent.metaData
+                                                        ?.redirect_link
+                                                ) {
+                                                    navigate(
+                                                        notification.notificationContent.metaData
+                                                            ?.redirect_link
+                                                    );
+                                                }
+                                            }}
                                         />
                                     </div>
                                 ))}
@@ -141,7 +195,7 @@ const NewNotifications = () => {
                                 <div className={css.subhead}>
                                     <span className={css.empty_text}>READ</span>
                                 </div>
-                                {unreadNotifications.map((notification: any) => (
+                                {readNotifications.map((notification: any) => (
                                     <div key={notification.notificationId} className={css.item}>
                                         <NotificationsItem
                                             type="not-1"

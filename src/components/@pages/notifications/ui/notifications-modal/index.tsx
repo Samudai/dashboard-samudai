@@ -13,6 +13,7 @@ import {
     useLazyGetConnectionsByReceiverIdQuery,
     useUpdateConnectionMutation,
 } from 'store/services/userProfile/userProfile';
+import { useReadNotificationsMutation } from 'store/services/Notifications/Notifications';
 import { MembersEnums } from '@samudai_xyz/gateway-consumer-types';
 import { toast } from 'utils/toast';
 
@@ -27,9 +28,10 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({ openLink
     const [tab, setTab] = useState(tabs[0].name);
     const [notifications, setNotifications] = useState<WebNotification[]>([]);
     const memberId = getMemberId();
-    const [getNotifications] = useLazyFetchNotificationsQuery();
     const navigate = useNavigate();
+    const [getNotifications] = useLazyFetchNotificationsQuery();
     const [updateConnection] = useUpdateConnectionMutation();
+    const [readNotification] = useReadNotificationsMutation();
     const [acceptConnectionReq, setAcceptConnectionReq] = useState(true);
 
     const [getRequests] = useLazyGetConnectionsByReceiverIdQuery();
@@ -100,25 +102,36 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({ openLink
             });
     }, [memberId]);
 
-    const acceptConnection = async (id: string) => {
+    const handleConnection = async (id: string, type: MembersEnums.InviteStatus) => {
         const payload = {
             connection: {
                 sender_id: id,
                 receiver_id: getMemberId(),
-                status: MembersEnums.InviteStatus.ACCEPTED,
+                status: type,
             },
         };
 
         await updateConnection(payload)
             .unwrap()
             .then(() => {
-                toast('Success', 5000, 'Request accepted', '')();
+                toast('Success', 5000, `Request ${type}`, '')();
                 setAcceptConnectionReq(false);
                 tabsList[2].count!--;
             })
             .catch((err) => {
-                toast('Failure', 5000, 'Failed to accept request', '')();
+                toast('Failure', 5000, `Failed to ${type.slice(0, -2)} request`, '')();
             });
+    };
+
+    const readNoti = async (memberId: string, notificationId: string) => {
+        await readNotification({ memberId, notificationId });
+        setNotifications((prevNotification) =>
+            prevNotification.map((notification) =>
+                notification.notificationId === notificationId
+                    ? { ...notification, read: true }
+                    : notification
+            )
+        );
     };
 
     return (
@@ -152,15 +165,20 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({ openLink
 
             {tab != tabs[2].name && (
                 <ul className={css.list}>
-                    {unreadNotifications.length && <span className={css.subhead_text}>UNREAD</span>}
+                    {unreadNotifications.length > 0 && (
+                        <span className={css.subhead_text}>UNREAD</span>
+                    )}
                     {[...unreadNotifications].map((notification, index) => (
                         <li
                             className={css.list_item}
                             key={index}
-                            onClick={() =>
+                            onClick={() => {
+                                readNoti(memberId, notification.notificationId);
                                 !!notification.notificationContent.metaData?.redirect_link &&
-                                navigate(notification.notificationContent.metaData?.redirect_link)
-                            }
+                                    navigate(
+                                        notification.notificationContent.metaData?.redirect_link
+                                    );
+                            }}
                         >
                             <NotificationsItemMini
                                 type="not-9"
@@ -171,7 +189,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({ openLink
                             />
                         </li>
                     ))}
-                    {readNotifications.length && <span className={css.subhead_text}>READ</span>}
+                    {readNotifications.length > 0 && <span className={css.subhead_text}>READ</span>}
                     {[...readNotifications].map((notification, index) => (
                         <li
                             className={css.list_item}
@@ -220,10 +238,22 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({ openLink
                                         title={notification.notificationContent.notificationBody}
                                         user={notification.notificationContent.metaData?.member}
                                         tags={notification.notificationContent.tags}
-                                        onAccept={() => {
-                                            acceptConnection(
+                                        onAccept={(event: any) => {
+                                            event.stopPropagation();
+                                            readNoti(memberId, notification.notificationId);
+                                            handleConnection(
                                                 notification.notificationContent.metaData?.member
-                                                    .member_id
+                                                    .member_id,
+                                                MembersEnums.InviteStatus.ACCEPTED
+                                            );
+                                        }}
+                                        onReject={(event: any) => {
+                                            event.stopPropagation();
+                                            readNoti(memberId, notification.notificationId);
+                                            handleConnection(
+                                                notification.notificationContent.metaData?.member
+                                                    .member_id,
+                                                MembersEnums.InviteStatus.REJECTED
                                             );
                                         }}
                                     />
