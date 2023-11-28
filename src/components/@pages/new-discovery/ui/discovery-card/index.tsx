@@ -134,8 +134,10 @@ export const DiscoveryCard: React.FC<DiscoveryCardProps> = ({
                 by: NotificationsEnums.NotificationCreatedby.MEMBER,
                 metadata: {
                     id: '',
+                    redirect_link: `/${id}/profile`,
                 },
-                type: NotificationsEnums.SocketEventsToService.CONNECTION,
+                type: NotificationsEnums.SocketEventsToServiceContributorProfile
+                    .SOCIAL_CONNECTION_REQUEST,
             });
             mixpanel.track('member_connection_request', {
                 sender_id: memberId,
