@@ -43,6 +43,7 @@ const ConnectWalletComp: React.FC = () => {
                 undefined,
                 semail
             );
+            localStorage.removeItem('semail');
         } catch (err) {
             console.error(err);
             navigate(`/login`);
