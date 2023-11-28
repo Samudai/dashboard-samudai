@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { trackCustomWallet } from '@intract/attribution';
 import { ConnectButton } from '@rainbow-me/rainbowkit';
-import { providers } from 'ethers';
+import { ethers, providers } from 'ethers';
 import { useAccount, useConnect } from 'wagmi';
 import { type WalletClient } from 'wagmi';
 import { mainnet } from 'wagmi/chains';
@@ -9,6 +9,7 @@ import css from './onboarding.module.scss';
 import { usePrivy, useWallets, useLogin } from '@privy-io/react-auth';
 import { useNavigate } from 'react-router-dom';
 import { samudaiLogin } from 'utils/login/samudaiLogin';
+import { generateMessageForEntropy } from 'utils/ceramic/ceramic';
 
 export function walletClientToSigner(walletClient: WalletClient) {
     const { account, chain, transport } = walletClient;
@@ -23,29 +24,35 @@ export function walletClientToSigner(walletClient: WalletClient) {
 }
 
 export const PrivyLogin = () => {
-    const navigate = useNavigate();
-    const { user, ready, authenticated } = usePrivy();
+    const { user, ready, authenticated, signMessage } = usePrivy();
     const { wallets } = useWallets();
     const { loginUtil } = samudaiLogin();
+    const [privyLoggedIn, setPrivyLoggedIn] = useState(false);
+    const [privyModal, setPrivyModal] = useState(false);
+    const navigate = useNavigate();
 
-    const getUserDetails = async () => {
-        const embeddedWallet = wallets.find((wallet) => wallet.walletClientType === 'privy');
-        const embeddedWalletAddress = embeddedWallet?.address;
-        const provider = await embeddedWallet?.getEthersProvider();
-        const chainId = embeddedWallet?.chainId;
+    const signMessageUtil = async (
+        message: string,
+        signer: ethers.providers.JsonRpcSigner
+    ): Promise<string> => {
+        const res = await signMessage(message);
+        return res;
+    };
+
+    const getUserDetails = () => {
         const privyUserDetails = {
             userEmailAddress: user?.email?.address,
             userId: user?.id,
-            walletAddress: embeddedWalletAddress,
-            chainId: chainId,
-            provider: provider,
+            google: user?.google,
+            github: user?.github,
         };
         return privyUserDetails;
     };
 
     const { login } = useLogin({
-        onComplete: () => {
-            console.log('User logged in!');
+        onComplete: async () => {
+            console.log('User logged in successfullyyyy!');
+            setPrivyModal(true);
         },
         onError: (error) => {
             console.log('Error: ', error);
@@ -54,13 +61,28 @@ export const PrivyLogin = () => {
 
     const ConnectPrivyWalletHandler = async () => {
         try {
-            if (ready && !authenticated) {
-                login();
-            } else {
-                const privyUserDetails = await getUserDetails();
-                const signer = privyUserDetails.provider?.getSigner();
-                const accounts = await signer?.getAddress();
-                loginUtil(accounts!, 10, privyUserDetails.userId!);
+            const embeddedWallet = wallets.find((wallet) => wallet.walletClientType === 'privy');
+            const provider = await embeddedWallet?.getEthersProvider();
+            const signer = await provider?.getSigner();
+            const accounts = await signer?.getAddress();
+            const privyUserDetails = getUserDetails();
+            if (user?.wallet) {
+                setPrivyLoggedIn(true);
+                let signedTextRes = '';
+                if (privyLoggedIn && authenticated) {
+                    const userAddr = await signer?.getAddress();
+                    const message = generateMessageForEntropy(userAddr!);
+                    signedTextRes = await signMessageUtil(message, signer!);
+                }
+                await loginUtil(
+                    accounts!,
+                    10,
+                    provider!,
+                    signer!,
+                    true,
+                    signedTextRes,
+                    privyUserDetails
+                );
             }
         } catch (err) {
             console.error(err);
@@ -72,7 +94,7 @@ export const PrivyLogin = () => {
         (async () => {
             await ConnectPrivyWalletHandler();
         })();
-    }, [wallets]);
+    }, [wallets, privyModal]);
     if (!ready) {
         return null;
     }
@@ -80,7 +102,7 @@ export const PrivyLogin = () => {
         <div>
             <button
                 className={css.connect_privy}
-                onClick={!authenticated ? login : ConnectPrivyWalletHandler}
+                onClick={ready && !authenticated ? login : ConnectPrivyWalletHandler}
             >
                 Connect with E-Mail
             </button>

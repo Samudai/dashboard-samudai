@@ -1,17 +1,12 @@
-import React, { useState } from 'react';
-import { changeContributorProgress, selectContributorProgress } from 'store/features/common/slice';
-import { useUpdateContributorProgressMutation } from 'store/services/userProfile/userProfile';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import React from 'react';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
-import Loader from 'components/Loader/Loader';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import './styles/ClaimSubdomain.scss';
-import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 
 interface IProps {
     onClose: () => void;
@@ -19,35 +14,11 @@ interface IProps {
     count: number;
 }
 const Invite: React.FC<IProps> = ({ onClose, code, count }) => {
-    const [load, setLoad] = useState<boolean>(false);
     const url = `${window.location.origin}/invite/member/${code}`;
-
-    const dispatch = useTypedDispatch();
-    const contributorProgress = useTypedSelector(selectContributorProgress);
-    const [updateContributorProgress] = useUpdateContributorProgressMutation();
 
     const handleCopyToClipboard = () => {
         navigator.clipboard.writeText(url);
         toast('Success', 5000, 'Copied to clipboard', '')();
-        if (!contributorProgress.invite_members) {
-            updateContributorProgress({
-                memberId: getMemberId(),
-                itemId: ActivityEnums.ContributorItems.INVITE_MEMBERS,
-            })
-                .unwrap()
-                .then(() => {
-                    dispatch(
-                        changeContributorProgress({
-                            contributorProgress: { ...contributorProgress, invite_members: true },
-                        })
-                    );
-                    mixpanel.track('contributor_invite_friend', {
-                        member_id: getMemberId(),
-                        timestamp: new Date().toUTCString(),
-                    });
-                })
-                .catch((err) => console.log(err));
-        }
         mixpanel.track('member_invite', {
             member_id: getMemberId(),
             timestamp: new Date().toUTCString(),
@@ -117,7 +88,6 @@ const Invite: React.FC<IProps> = ({ onClose, code, count }) => {
                     </div>
                 </Popup>
             }
-            {load && <Loader />}
         </>
     );
 };

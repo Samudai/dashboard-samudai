@@ -128,9 +128,6 @@ export const JobsHeader: React.FC<JobsHeaderProps> = ({
                             <PlusIcon />
                             <span>Add New</span>
                         </Button>
-                        {/* {memberType === 'admin' && manageDaoAccess && daoProgress === 5 && (
-                            <PointAnimation className={css.point} />
-                        )} */}
                     </>
                 )}
             </div>

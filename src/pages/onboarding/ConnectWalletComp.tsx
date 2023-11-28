@@ -2,9 +2,7 @@ import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ethers } from 'ethers';
 import { useAccount, useWalletClient } from 'wagmi';
-import { changeAccount, changeProvider } from 'store/features/common/slice';
 import { useTypedDispatch } from 'hooks/useStore';
-import { ceramicInit } from 'utils/ceramic/ceramic';
 import { LoginComp, walletClientToSigner, PrivyLogin } from './utils';
 import css from './onboarding.module.scss';
 import EyeIcon from 'ui/SVG/EyeIcon';
@@ -33,17 +31,18 @@ const ConnectWalletComp: React.FC = () => {
         localStorage.removeItem('discord bot');
         try {
             const signer = provider.getSigner();
-            const ceramic = await ceramicInit(signer);
-            if (ceramic !== null) {
-                const did = ceramic?.did?.id;
-                const accounts = await signer.getAddress();
-                if (ceramic.did?.id) {
-                    dispatch(changeProvider({ provider: provider }));
-                    dispatch(changeAccount({ account: accounts }));
-                    console.log('ConnetWalletComp');
-                    loginUtil(accounts, 10, did!);
-                }
-            }
+            const accounts = await signer.getAddress();
+            const semail = localStorage.getItem('semail') as string | undefined;
+            await loginUtil(
+                accounts,
+                10,
+                provider,
+                signer,
+                undefined,
+                undefined,
+                undefined,
+                semail
+            );
         } catch (err) {
             console.error(err);
             navigate(`/login`);
@@ -65,7 +64,7 @@ const ConnectWalletComp: React.FC = () => {
                 <div className={css.connect_title}>SIGN UP OR LOGIN</div>
                 <div className={css.connect_subtitle}>Glad you’re here!</div>
                 <LoginComp />
-                {/* <PrivyLogin /> */}
+                <PrivyLogin />
                 <div className={css.connect_message}>
                     <EyeIcon />
                     <span>We will never do anything without your approval.</span>

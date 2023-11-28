@@ -4,7 +4,6 @@ import { useTypedSelector } from 'hooks/useStore';
 import daoCss from 'pages/discovery/dao/dao.module.scss';
 import { useNavigate } from 'react-router-dom';
 import { selectActiveDao, selectDaoSubdomainClaimed } from 'store/features/common/slice';
-import { PointAnimation } from 'ui/point-animation';
 
 interface DaoProgressBarProps {
     daoProgress: number;
@@ -119,9 +118,6 @@ export const DaoProgressBar: React.FC<DaoProgressBarProps> = ({
                             style={(daoProgress as any) < 3 ? { cursor: 'pointer' } : {}}
                         >
                             Get your Subdomain
-                            {!daoSubdomainClaimed && daoProgress >= 6 && (
-                                <PointAnimation className={daoCss.point_right} />
-                            )}
                         </button>
                     </div>,
 
@@ -196,9 +192,6 @@ export const DaoProgressBar: React.FC<DaoProgressBarProps> = ({
 
                         <p className={daoCss.progress_collab} style={{ maxWidth: 55 }}>
                             Collaboration Pass
-                            {!!daoSubdomainClaimed && daoProgress === 6 && (
-                                <PointAnimation className={daoCss.point_right} />
-                            )}
                         </p>
                     </div>,
                 ]}

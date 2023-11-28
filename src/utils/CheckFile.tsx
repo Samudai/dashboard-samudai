@@ -44,6 +44,7 @@ const ConnectWalletComp: React.FC = () => {
     const [url, setUrl] = useState(window.location.href.replace(window.location.origin, ''));
     const { authenticated, ready } = usePrivy();
     const { wallets } = useWallets();
+    const [loginCheck, SetLoginCheck] = useState(false);
 
     const routesFun = async () => {
         const path = loadUrl!.split('/');
@@ -216,6 +217,7 @@ const ConnectWalletComp: React.FC = () => {
             // const provider = new ethers.providers.Web3Provider(web3Provider);
             if (!provider) return;
             connectWalletUtil(provider);
+            SetLoginCheck(true);
         } catch (err) {
             // console.log(res);
             console.error(err);
@@ -230,6 +232,7 @@ const ConnectWalletComp: React.FC = () => {
             const provider = await embeddedWallet?.getEthersProvider();
             if (!provider) return;
             connectWalletUtil(provider);
+            SetLoginCheck(true);
         } catch (err) {
             // console.log(res);
             console.error(err);
@@ -237,34 +240,23 @@ const ConnectWalletComp: React.FC = () => {
         }
     };
 
-    // useEffect(() => {
-    //     if (window.location.pathname.split('/')[2] === 'form') {
-    //         navigate(window.location.pathname);
-    //     } else if (isConnected && walletClient) {
-    //         connectWallet();
-    //         const member_id = getMemberId();
-    //         if (member_id) connectSocket(member_id);
-    //     } else if (ready && authenticated && wallets.length) {
-    //         connectPrivyWallet();
-    //         const member_id = getMemberId();
-    //         if (member_id) connectSocket(member_id);
-    //     } else if (isConnected === false && ready && !authenticated) {
-    //         navigate('/login');
-    //     }
-    //     // if (member_id) store.dispatch({ type: 'socket/connect' });
-    // }, [walletClient, isConnected, wallets, ready, authenticated]);
     useEffect(() => {
+        if (loginCheck) return;
         if (window.location.pathname.split('/')[2] === 'form') {
             navigate(window.location.pathname);
+        } else if (ready && !authenticated && isConnected === false) {
+            navigate('/login');
+        } else if (ready && authenticated && wallets.length) {
+            connectPrivyWallet();
+            const member_id = getMemberId();
+            if (member_id) connectSocket(member_id);
         } else if (isConnected && walletClient) {
+            console.log('check1');
             connectWallet();
             const member_id = getMemberId();
             if (member_id) connectSocket(member_id);
-        } else if (isConnected === false) {
-            navigate('/login');
         }
-        // if (member_id) store.dispatch({ type: 'socket/connect' });
-    }, [walletClient, isConnected]);
+    }, [wallets, ready, authenticated, walletClient, isConnected]);
 
     return (
         <>

@@ -67,25 +67,6 @@ export const useFetchProfile = () => {
         }
     };
 
-    // useEffect(() => {
-    //     if (memberid === getMemberId()) {
-    //         const contributorProgress = ContributorProgressResponse?.data?.items;
-    //         const memberData = userData.data?.member;
-    //         if (contributorProgress && memberData) {
-    //             if (!contributorProgress.invite_members && memberData.invite_count >= 1) {
-    //                 updateContributorProgress({memberId: getMemberId(), itemId: ActivityEnums.ContributorItems.INVITE_MEMBERS})
-    //                     .unwrap()
-    //                     .then(() => {
-    //                         dispatch(changeContributorProgress({
-    //                             contributorProgress: {...contributorProgress, invite_members: true}
-    //                         }))
-    //                     })
-    //                     .catch((err) => console.log(err))
-    //             }
-    //         }
-    //     }
-    // }, [ContributorProgressResponse, userData])
-
     useEffect(() => {
         const contributorProgress = ContributorProgressResponse?.data?.items;
         if (contributorProgress) {
