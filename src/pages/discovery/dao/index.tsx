@@ -13,11 +13,9 @@ import {
     DaoReviews,
 } from 'components/@pages/discovery-dao';
 import useFetchDao from 'components/@pages/new-discovery/lib/hooks/use-fetch-dao';
-import Sprite from 'components/sprite';
 import Button from 'ui/@buttons/Button/Button';
 import Head from 'ui/head';
 import css from './dao.module.scss';
-import { PointAnimation } from 'ui/point-animation';
 import { useProgress } from 'hooks/use-progress';
 import { toast } from 'utils/toast';
 import usePopup from 'hooks/usePopup';
@@ -67,7 +65,7 @@ const Dao = () => {
                 <div className={css.head_row}>
                     <Head.Title title={daoData?.name || ''} />
                     <div className={css.head_controls}>
-                        {currDao !== daoData?.dao_id &&
+                        {/* {currDao !== daoData?.dao_id &&
                             currAccess &&
                             daoData?.open_to_collaboration && (
                                 <div
@@ -111,7 +109,7 @@ const Dao = () => {
                                         <span>Collaborate</span>
                                     </Button>
                                 </div>
-                            )}
+                            )} */}
 
                         {isMember ? (
                             <Button
@@ -155,12 +153,6 @@ const Dao = () => {
                                 <Settings />
                             </button>
                         )}
-
-                        {access &&
-                            currDao === daoData?.dao_id &&
-                            memberType === 'admin' &&
-                            daoProgress === 1 &&
-                            !trialDashboard && <PointAnimation className={css.point} />}
                     </div>
                 </div>
             </Head>

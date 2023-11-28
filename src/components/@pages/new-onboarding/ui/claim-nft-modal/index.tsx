@@ -1,6 +1,5 @@
 import React from 'react';
 import Confetti from 'react-confetti';
-import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import {
     changeContributorProgress,
     selectContributorProgress,
@@ -15,7 +14,7 @@ import Popup from 'components/@popups/components/Popup/Popup';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import css from './claim-nft-modal.module.scss';
-import mixpanel from 'utils/mixpanel/mixpanelInit';
+import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 
 interface ClaimNFTModalProps {
     onClose?: () => void;
@@ -23,12 +22,13 @@ interface ClaimNFTModalProps {
 
 export const ClaimNFTModal: React.FC<ClaimNFTModalProps> = ({ onClose }) => {
     const provider = useTypedSelector(selectProvider);
-    const contributorProgress = useTypedSelector(selectContributorProgress);
-    const [updateContributorProgress] = useUpdateContributorProgressMutation();
-    const [claimNFTRequest] = useUpdateClaimNFTRequestMutation();
-    const dispatch = useTypedDispatch();
     const memberId = getMemberId();
     const [confetti, setConfetti] = React.useState<boolean>(false);
+    const currContributorProgress = useTypedSelector(selectContributorProgress);
+    const dispatch = useTypedDispatch();
+
+    const [updateContributorProgress] = useUpdateContributorProgressMutation();
+    const [claimNFTRequest] = useUpdateClaimNFTRequestMutation();
 
     const handleClaim = async () => {
         try {
@@ -50,34 +50,21 @@ export const ClaimNFTModal: React.FC<ClaimNFTModalProps> = ({ onClose }) => {
                     'You will be receiving an airdrop soon.'
                 )();
                 setConfetti(true);
-
-                if (!contributorProgress.nft_claim) {
+                onClose?.();
+                if (!currContributorProgress.claim_nft)
                     updateContributorProgress({
                         memberId: getMemberId(),
-                        itemId: ActivityEnums.ContributorItems.NFT_CLAIM,
-                    })
-                        .unwrap()
-                        .then(() => {
-                            dispatch(
-                                changeContributorProgress({
-                                    contributorProgress: {
-                                        ...contributorProgress,
-                                        nft_claim: true,
-                                    },
-                                })
-                            );
-                            mixpanel.track('contributor_nft_claim', {
-                                member_id: getMemberId(),
-                                timestamp: new Date().toUTCString(),
-                            });
-                            mixpanel.track('contributor_onboarding_finish', {
-                                member_id: getMemberId(),
-                                timestamp: new Date().toUTCString(),
-                            });
-                        })
-                        .catch((err) => console.log(err));
-                }
-                onClose?.();
+                        itemId: [ActivityEnums.NewContributorItems.CLAIM_NFT],
+                    }).then(() => {
+                        dispatch(
+                            changeContributorProgress({
+                                contributorProgress: {
+                                    ...currContributorProgress,
+                                    claim_nft: true,
+                                },
+                            })
+                        );
+                    });
             } else {
                 toast('Failure', 5000, 'Something went wrong', '')();
             }

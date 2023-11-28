@@ -2,6 +2,8 @@ import React from 'react';
 import clsx from 'clsx';
 import { ProfileProvider, ProfileSidebar, useProfile } from 'components/@pages/new-profile';
 import css from './profile-layout.module.scss';
+import ContributorProgress from 'ui/new-progress-bar/ContributorProgress';
+import { getMemberId } from 'utils/utils';
 
 interface ProfileLayoutProps {
     disableSidebar?: boolean;
@@ -16,13 +18,20 @@ const ProfileLayout: React.FC<ProfileLayoutProps> = ({
     children,
     head,
 }) => {
-    const { initiated } = useProfile();
+    const { initiated, userData } = useProfile();
+
+    const isMyProfile = userData?.member.member_id === getMemberId();
 
     return (
         <ProfileProvider data-analytics-page="contributor_profile_page">
             <div className={clsx(css.profile, className)}>
                 {head}
                 <div className="container">
+                    {isMyProfile && (
+                        <div className={css.profile_row}>
+                            <ContributorProgress />
+                        </div>
+                    )}
                     <div className={css.profile_row}>
                         {!disableSidebar && initiated && (
                             <div

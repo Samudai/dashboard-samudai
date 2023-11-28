@@ -32,7 +32,7 @@ const DiscordConnectButton: React.FC<DiscordConnectButtonProps> = ({ type = 'def
     useEffect(() => {
         function checkUserData() {
             const localData = localStorage.getItem('discord');
-            if (!!localData && memberType) {
+            if (localData) {
                 window.location.reload();
                 window.location.href = `/signup`;
             }
@@ -41,7 +41,7 @@ const DiscordConnectButton: React.FC<DiscordConnectButtonProps> = ({ type = 'def
         return () => {
             window.removeEventListener('storage', checkUserData);
         };
-    }, [memberType]);
+    }, []);
 
     useEffect(() => {
         function checkUserData() {

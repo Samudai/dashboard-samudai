@@ -2,14 +2,21 @@ import { useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import SetupSkillsSelected from './elements/SetupSkillsSelected';
 // import { RequestType } from '../../../../../../utils/activity/sendActivityUpdate';
-import { selectActiveDao } from 'store/features/common/slice';
+import {
+    changeContributorProgress,
+    selectActiveDao,
+    selectContributorProgress,
+} from 'store/features/common/slice';
 import {
     useAddReviewsMutation,
     useAddUserReviewsMutation,
 } from 'store/services/Dashboard/dashboard';
-import { useUpdateSkillsMutation } from 'store/services/userProfile/userProfile';
+import {
+    useUpdateContributorProgressMutation,
+    useUpdateSkillsMutation,
+} from 'store/services/userProfile/userProfile';
 import useInput from 'hooks/useInput';
-import { useTypedSelector } from 'hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupSubtitle from 'components/@popups/components/PopupSubtitle/PopupSubtitle';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
@@ -19,6 +26,7 @@ import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 // import styles from 'components/@pages/dashboard/styles/popups/BlogsPopup.module.scss';
 import styles from './SkillsAdd.module.scss';
+import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 
 interface AddReviewProps {
     onClose: () => void;
@@ -36,6 +44,11 @@ const AddReview: React.FC<AddReviewProps> = ({ onClose, data, changeSkills }) =>
     const [link, setLink, _, clearlink] = useInput<HTMLTextAreaElement>('');
 
     const [skills, setSkills] = useState<string[]>(data || []);
+
+    const currContributorProgress = useTypedSelector(selectContributorProgress);
+    const dispatch = useTypedDispatch();
+
+    const [updateContributorProgress] = useUpdateContributorProgressMutation();
 
     const computedForm = useMemo(() => {
         const starsValue = stars;
@@ -59,7 +72,24 @@ const AddReview: React.FC<AddReviewProps> = ({ onClose, data, changeSkills }) =>
             const res = await updateSkills({
                 memberId: getMemberId(),
                 skills: skills,
-            }).unwrap();
+            })
+                .unwrap()
+                .then(() => {
+                    if (!currContributorProgress.add_techstack && skills.length)
+                        updateContributorProgress({
+                            memberId: getMemberId(),
+                            itemId: [ActivityEnums.NewContributorItems.ADD_TECHSTACK],
+                        }).then(() => {
+                            dispatch(
+                                changeContributorProgress({
+                                    contributorProgress: {
+                                        ...currContributorProgress,
+                                        add_techstack: true,
+                                    },
+                                })
+                            );
+                        });
+                });
             changeSkills(skills);
             onClose();
         } catch (err) {

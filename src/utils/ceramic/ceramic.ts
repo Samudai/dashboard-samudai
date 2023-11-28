@@ -5,7 +5,7 @@ import { BigNumber, Wallet, utils } from 'ethers';
 import { Ed25519Provider } from 'key-did-provider-ed25519';
 import { getResolver } from 'key-did-resolver';
 
-const generateMessageForEntropy = (ethereum_address: string): string => {
+export const generateMessageForEntropy = (ethereum_address: string): string => {
     return (
         'Sign this message to generate your Samudai Identity for the following address \n' +
         ethereum_address +
@@ -16,14 +16,21 @@ const generateMessageForEntropy = (ethereum_address: string): string => {
     );
 };
 
-const generateSignature = async (signer: JsonRpcSigner | Wallet) => {
+const generateSignature = async (
+    signer: JsonRpcSigner | Wallet,
+    isPrivy?: boolean,
+    signedTextRes?: string
+) => {
     try {
         const userAddres: string = await signer.getAddress();
         const message: string = generateMessageForEntropy(userAddres);
-        const signedText = await signer.signMessage(message);
-
+        let signedText;
+        if (isPrivy) {
+            signedText = signedTextRes!;
+        } else {
+            signedText = await signer.signMessage(message);
+        }
         const hash: any = utils.keccak256(signedText);
-
         const seed: any = hash
             // @ts-ignore
             .replace('0x', '')
@@ -37,10 +44,12 @@ const generateSignature = async (signer: JsonRpcSigner | Wallet) => {
 };
 
 export const ceramicInit = async (
-    signer: JsonRpcSigner | Wallet
+    signer: JsonRpcSigner | Wallet,
+    isPrivy?: boolean,
+    signedTextRes?: string
 ): Promise<CeramicClient | null> => {
     try {
-        const seed = await generateSignature(signer);
+        const seed = await generateSignature(signer, isPrivy, signedTextRes);
         const provider = new Ed25519Provider(seed);
         // @ts-ignore
         const did = new DID({ provider, resolver: getResolver() });
