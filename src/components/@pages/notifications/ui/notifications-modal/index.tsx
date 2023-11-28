@@ -14,8 +14,9 @@ import {
     useUpdateConnectionMutation,
 } from 'store/services/userProfile/userProfile';
 import { useReadNotificationsMutation } from 'store/services/Notifications/Notifications';
-import { MembersEnums } from '@samudai_xyz/gateway-consumer-types';
+import { MembersEnums, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { toast } from 'utils/toast';
+import sendNotification from 'utils/notification/sendNotification';
 
 const tabs = getNotificationsTabs();
 
@@ -84,7 +85,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({ openLink
                 for (const not of notifications) {
                     const connectionRequest = connectionRequests.find(
                         (x: any) =>
-                            x.member_id === not.notificationContent.metaData?.member.member_id
+                            x.member_id === not.notificationContent.metaData?.member?.member_id
                     );
                     item.count =
                         (item.count || 0) + (not.scope === item.value && connectionRequest ? 1 : 0);
@@ -117,6 +118,21 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({ openLink
                 toast('Success', 5000, `Request ${type}`, '')();
                 setAcceptConnectionReq(false);
                 tabsList[2].count!--;
+                if (type === MembersEnums.InviteStatus.ACCEPTED) {
+                    sendNotification({
+                        to: [id],
+                        for: NotificationsEnums.NotificationFor.MEMBER,
+                        from: memberId,
+                        origin: '',
+                        by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                        metadata: {
+                            id: '',
+                            redirect_link: `/${memberId}/profile`,
+                        },
+                        type: NotificationsEnums.SocketEventsToServiceContributorProfile
+                            .CONNECTION_ACCEPTED_REQUEST,
+                    });
+                }
             })
             .catch((err) => {
                 toast('Failure', 5000, `Failed to ${type.slice(0, -2)} request`, '')();
@@ -216,7 +232,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({ openLink
                         const connectionRequest = connectionRequests.find(
                             (x: any) =>
                                 x.member_id ===
-                                notification.notificationContent.metaData?.member.member_id
+                                notification.notificationContent.metaData?.member?.member_id
                         );
 
                         return (
@@ -228,7 +244,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({ openLink
                                     onClick={() =>
                                         !!notification.notificationContent.metaData?.member &&
                                         navigate(
-                                            `/${notification.notificationContent.metaData?.member.member_id}/profile`
+                                            `/${notification.notificationContent.metaData?.member?.member_id}/profile`
                                         )
                                     }
                                 >
@@ -243,7 +259,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({ openLink
                                             readNoti(memberId, notification.notificationId);
                                             handleConnection(
                                                 notification.notificationContent.metaData?.member
-                                                    .member_id,
+                                                    ?.member_id,
                                                 MembersEnums.InviteStatus.ACCEPTED
                                             );
                                         }}
@@ -252,7 +268,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({ openLink
                                             readNoti(memberId, notification.notificationId);
                                             handleConnection(
                                                 notification.notificationContent.metaData?.member
-                                                    .member_id,
+                                                    ?.member_id,
                                                 MembersEnums.InviteStatus.REJECTED
                                             );
                                         }}
