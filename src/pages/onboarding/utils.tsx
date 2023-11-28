@@ -86,7 +86,6 @@ export const PrivyLogin = () => {
                     semail
                 );
             }
-            localStorage.removeItem('semail');
         } catch (err) {
             console.error(err);
             navigate(`/login`);
