@@ -42,7 +42,7 @@ root.render(
             loginMethods: ['email', 'github', 'google'],
             appearance: {
                 theme: '#17191A',
-                accentColor: '#1F2123',
+                accentColor: '#C0EFCA',
             },
             embeddedWallets: {
                 createOnLogin: 'users-without-wallets',

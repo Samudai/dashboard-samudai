@@ -32,7 +32,17 @@ const ConnectWalletComp: React.FC = () => {
         try {
             const signer = provider.getSigner();
             const accounts = await signer.getAddress();
-            await loginUtil(accounts, 10, provider, signer);
+            const semail = localStorage.getItem('semail') as string | undefined;
+            await loginUtil(
+                accounts,
+                10,
+                provider,
+                signer,
+                undefined,
+                undefined,
+                undefined,
+                semail
+            );
         } catch (err) {
             console.error(err);
             navigate(`/login`);

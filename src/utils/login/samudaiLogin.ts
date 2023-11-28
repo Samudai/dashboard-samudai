@@ -25,7 +25,8 @@ export const samudaiLogin = () => {
         signer: ethers.providers.JsonRpcSigner,
         isPrivy?: boolean,
         signedTextRes?: string,
-        privyUserDetails?: any
+        privyUserDetails?: any,
+        semail?: string
     ) => {
         if (!accounts || !signer || !provider) return;
         try {
@@ -40,6 +41,7 @@ export const samudaiLogin = () => {
                         chainId: chainId,
                         member: {
                             did: did!,
+                            email: semail,
                         },
                         inviteCode: inviteCode ? inviteCode : undefined,
                         isPrivy: isPrivy!,
