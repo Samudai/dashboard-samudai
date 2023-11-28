@@ -8,10 +8,11 @@ import Head from 'ui/head';
 import Tabs from 'ui/tabs/tabs';
 import { getMemberId } from 'utils/utils';
 import css from './new-notifications.module.scss';
-import { MembersEnums } from '@samudai_xyz/gateway-consumer-types';
+import { MembersEnums, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { toast } from 'utils/toast';
 import { useUpdateConnectionMutation } from 'store/services/userProfile/userProfile';
 import { useReadNotificationsMutation } from 'store/services/Notifications/Notifications';
+import sendNotification from 'utils/notification/sendNotification';
 
 const tabs = getNotificationsTabs();
 
@@ -80,6 +81,21 @@ const NewNotifications = () => {
             .then(() => {
                 toast('Success', 5000, `Request ${type}`, '')();
                 setAcceptConnectionReq(false);
+                if (type === MembersEnums.InviteStatus.ACCEPTED) {
+                    sendNotification({
+                        to: [id],
+                        for: NotificationsEnums.NotificationFor.MEMBER,
+                        from: memberId,
+                        origin: '',
+                        by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                        metadata: {
+                            id: '',
+                            redirect_link: `/${memberId}/profile`,
+                        },
+                        type: NotificationsEnums.SocketEventsToServiceContributorProfile
+                            .CONNECTION_ACCEPTED_REQUEST,
+                    });
+                }
             })
             .catch((err) => {
                 toast('Failure', 5000, `Failed to ${type.slice(0, -2)} request`, '')();
