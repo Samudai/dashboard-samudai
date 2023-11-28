@@ -66,6 +66,7 @@ export const PrivyLogin = () => {
             const signer = await provider?.getSigner();
             const accounts = await signer?.getAddress();
             const privyUserDetails = getUserDetails();
+            const semail = localStorage.getItem('semail') as string | undefined;
             if (user?.wallet) {
                 setPrivyLoggedIn(true);
                 let signedTextRes = '';
@@ -81,7 +82,8 @@ export const PrivyLogin = () => {
                     signer!,
                     true,
                     signedTextRes,
-                    privyUserDetails
+                    privyUserDetails,
+                    semail
                 );
             }
         } catch (err) {
