@@ -6,6 +6,7 @@ export interface LoginRequest {
     chainId: number;
     member: {
         did: string;
+        email?: string;
     };
     inviteCode?: string;
     isPrivy?: boolean;
