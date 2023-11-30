@@ -265,9 +265,58 @@ export const NotificationsItem: React.FC<NotificationProps> = (props) => {
                         </div>
                     </>
                 )}
+
+                {props.type === 'not-10' && (
+                    <>
+                        <div className={css.user} style={{ width: '98%', padding: '8px' }}>
+                            {props.user && (
+                                <div
+                                    className={css.col_main}
+                                    style={{ display: 'flex', alignItems: 'center' }}
+                                >
+                                    <div className={css.user_picture}>
+                                        <img
+                                            src={
+                                                props.user.profile_picture ||
+                                                '/img/icons/user-4.png'
+                                            }
+                                            alt="pictur"
+                                            className="user"
+                                            style={{ borderRadius: '50%' }}
+                                        />
+                                    </div>
+
+                                    <div
+                                        className={css.user_content}
+                                        style={{ marginLeft: '15px' }}
+                                    >
+                                        <h4 className={css.user_name}>{props.user.name}</h4>
+                                        <p className={css.user_location}>
+                                            <span>{props.user?.role || 'User'}</span>
+                                        </p>
+                                    </div>
+                                    <div
+                                        style={{
+                                            display: 'flex',
+                                            width: '100%',
+                                            justifyContent: 'flex-end',
+                                        }}
+                                    >
+                                        <button className={css.accept_btn} onClick={props.onAccept}>
+                                            <span>Accept</span>
+                                        </button>
+                                        <button className={css.reject_btn} onClick={props.onReject}>
+                                            <span>Reject</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    </>
+                )}
             </div>
 
-            {tags}
+            {props.type != 'not-10' && tags}
         </div>
     );
 };

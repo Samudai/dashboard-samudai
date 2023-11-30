@@ -116,3 +116,19 @@
         border-top: 0.5px solid $clr-black;
     }
 }
+
+.subhead {
+    &_box {
+        padding: 5px 0;
+    }
+
+    &_text {
+        padding: 1px 0;
+        margin: 22px auto 0;
+        max-width: 181px;
+        text-align: center;
+
+        font: 400 12px/1.5 $lato;
+        color: $clr-gray-dark;
+    }
+}

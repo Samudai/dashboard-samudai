@@ -10,7 +10,16 @@ export const notificationsApi = createApi({
         fetchNotifications: builder.query<notificationResponse, string>({
             query: (memberId) => `/notification/get/${memberId}`,
         }),
+        readNotifications: builder.mutation<
+            notificationResponse,
+            { memberId: string; notificationId: string }
+        >({
+            query: ({ memberId, notificationId }) => ({
+                url: `/notification/readnotification/${memberId}/${notificationId}`,
+                method: 'POST',
+            }),
+        }),
     }),
 });
 
-export const { useLazyFetchNotificationsQuery } = notificationsApi;
+export const { useLazyFetchNotificationsQuery, useReadNotificationsMutation } = notificationsApi;

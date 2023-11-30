@@ -103,6 +103,19 @@ export interface Notification9 extends NotificationBase {
     date: string;
 }
 
+export interface Notification10 extends NotificationBase {
+    type: 'not-10';
+    user: {
+        name: string;
+        profile_picture: string;
+        role: string;
+    };
+    title: string;
+    date: string;
+    onReject?: () => void;
+    onAccept?: () => void;
+}
+
 export type NotificationProps =
     | Notification1
     | Notification2
@@ -110,4 +123,5 @@ export type NotificationProps =
     | Notification6
     | Notification7
     | Notification8
-    | Notification9;
+    | Notification9
+    | Notification10;
