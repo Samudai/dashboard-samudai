@@ -12,7 +12,7 @@ const listenNotification = () => {
 
     if (socket) {
         socket.on(
-            NotificationsEnums.SocketEventsFromService.HEADS_UP,
+            NotificationsEnums.NewSocketEventsFromService.ALL,
             (notification: WebNotification) => {
                 store.dispatch(updateNewNotification(true));
                 if (notification?.notificationContent.popup) {
@@ -27,7 +27,7 @@ const listenNotification = () => {
         );
 
         socket.on(
-            NotificationsEnums.SocketEventsFromService.ACT_FAST,
+            NotificationsEnums.NewSocketEventsFromService.MENTIONS,
             (notification: WebNotification) => {
                 store.dispatch(updateNewNotification(true));
                 if (notification?.notificationContent.tags.includes('Chat')) {
@@ -45,7 +45,7 @@ const listenNotification = () => {
         );
 
         socket.on(
-            NotificationsEnums.SocketEventsFromService.KUDOS,
+            NotificationsEnums.NewSocketEventsFromService.CONNECTION_REQUESTS,
             (notification: WebNotification) => {
                 store.dispatch(updateNewNotification(true));
                 if (notification?.notificationContent.popup) {
@@ -60,22 +60,7 @@ const listenNotification = () => {
         );
 
         socket.on(
-            NotificationsEnums.SocketEventsFromService.TRACTION,
-            (notification: WebNotification) => {
-                store.dispatch(updateNewNotification(true));
-                if (notification?.notificationContent.popup) {
-                    toast(
-                        'Attention',
-                        5000,
-                        notification.notificationContent.notificationBody,
-                        ''
-                    )();
-                }
-            }
-        );
-
-        socket.on(
-            NotificationsEnums.SocketEventsFromService.MEMBER_CONNECTED,
+            NotificationsEnums.NewSocketEventsFromService.MEMBER_CONNECTED,
             (notification: WebNotification) => {
                 console.log(notification);
                 store.dispatch(setNotificationSocket({ socket }));

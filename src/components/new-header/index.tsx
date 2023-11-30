@@ -46,6 +46,8 @@ import { CollaborationPassModal } from 'components/@pages/new-onboarding/ui/coll
 import { ClaimNFTModal } from 'components/@pages/new-onboarding/ui/claim-nft-modal';
 import Tutorial from 'ui/tutorial';
 import { AccessEnums, ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
+import { useLazyFetchNotificationsQuery } from 'store/services/Notifications/Notifications';
+import { updateNewNotification } from 'store/features/notifications/slice';
 
 const nav = getHeaderNav();
 const profileNav = getProfileNav();
@@ -94,6 +96,7 @@ const Header: React.FC = () => {
     });
     const [updateDaoProgress] = useUpdateDaoProgressMutation();
     const [updateContributorProgress] = useUpdateContributorProgressMutation();
+    const [getNotifications] = useLazyFetchNotificationsQuery();
 
     const joinDaoModal = usePopup();
     const feedModal = usePopup();
@@ -255,6 +258,17 @@ const Header: React.FC = () => {
         }
     }, [currDaoProgress]);
 
+    useEffect(() => {
+        getNotifications(memberid)
+            .unwrap()
+            .then((res) => {
+                const x = res.data?.some((notification) => {
+                    return notification.read === false;
+                });
+
+                x ? dispatch(updateNewNotification(x)) : null;
+            });
+    }, []);
     return (
         <header
             className={clsx(css.header, currLink.groupName === '' && css.headerNone)}
