@@ -17,6 +17,8 @@ import { useReadNotificationsMutation } from 'store/services/Notifications/Notif
 import { MembersEnums, NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { toast } from 'utils/toast';
 import sendNotification from 'utils/notification/sendNotification';
+import { updateNewNotification } from 'store/features/notifications/slice';
+import { useTypedDispatch } from 'hooks/useStore';
 
 const tabs = getNotificationsTabs();
 
@@ -34,6 +36,8 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({ openLink
     const [updateConnection] = useUpdateConnectionMutation();
     const [readNotification] = useReadNotificationsMutation();
     const [acceptConnectionReq, setAcceptConnectionReq] = useState(true);
+    const [isTabLists, setIsTabLists] = useState(false);
+    const dispatch = useTypedDispatch();
 
     const [getRequests] = useLazyGetConnectionsByReceiverIdQuery();
     const [connectionRequests, setConnectionRequests] = useState([]);
@@ -102,6 +106,16 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({ openLink
                 setConnectionRequests(res.data.connections || []);
             });
     }, [memberId]);
+
+    useEffect(() => {
+        if (tabsList[0].count! + tabsList[1].count! + tabsList[2].count! > 0) {
+            setIsTabLists(true);
+        }
+
+        if (isTabLists && tabsList[0].count! + tabsList[1].count! + tabsList[2].count! === 0) {
+            dispatch(updateNewNotification(false));
+        }
+    }, [tabsList]);
 
     const handleConnection = async (id: string, type: MembersEnums.InviteStatus) => {
         const payload = {
