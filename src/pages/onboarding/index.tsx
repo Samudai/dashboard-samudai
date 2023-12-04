@@ -86,7 +86,7 @@ const Onboarding = () => {
         }
     };
 
-    const handleProfileDetails = async (name: string, daoName?: string, tags?: string[]) => {
+    const handleProfileDetails = async (name: string, daoName: string, tags: string[]) => {
         try {
             await profileDetails({
                 linkId: getMemberId(),

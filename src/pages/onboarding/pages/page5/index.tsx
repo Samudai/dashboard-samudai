@@ -7,7 +7,7 @@ import { toast } from 'utils/toast';
 
 interface Page5Props {
     type: 'contributor' | 'admin';
-    callback: (name: string, daoName?: string, tags?: string[]) => Promise<void>;
+    callback: (name: string, daoName: string, tags: string[]) => Promise<void>;
 }
 
 const Page5: React.FC<Page5Props> = ({ type, callback }) => {
@@ -31,6 +31,8 @@ const Page5: React.FC<Page5Props> = ({ type, callback }) => {
             return toast('Attention', 5000, 'Please enter your DAO name.', '');
         if (type === 'admin' && !tags.length)
             return toast('Attention', 5000, 'Please select atlease one dao type.', '');
+
+        callback(name, daoName, tags);
     };
 
     return (
