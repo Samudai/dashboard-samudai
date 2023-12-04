@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { changeDiscordData, selectGoTo } from 'store/features/Onboarding/slice';
+import { selectGoTo } from 'store/features/Onboarding/slice';
 import {
     useCompleteBotAddedMutation,
     useLazyGetLatestDaoForMemberQuery,
     useOnboardingUpdateAdminMutation,
+    useProfileDetailsMutation,
+    useSetUpProfileMutation,
     useTypeOfMemberMutation,
 } from 'store/services/Login/login';
 import { useLazyGetDiscordGuildsQuery } from 'store/services/userProfile/userProfile';
@@ -16,10 +18,11 @@ import { getMemberId } from 'utils/utils';
 import css from './onboarding.module.scss';
 import Sidebar from 'components/new-sidebar';
 import Page1 from './pages/page1';
-import Page2 from './pages/page2';
-import Page3 from './pages/page3';
-import Page4 from './pages/page4';
+import Page5 from './pages/page5';
 import clsx from 'clsx';
+import Sprite from 'components/sprite';
+import Page2 from './pages/page2';
+import { profileImages } from 'components/@popups/MessageCreate/constants';
 
 export interface dropdown {
     value: string;
@@ -27,7 +30,7 @@ export interface dropdown {
 }
 
 const Onboarding = () => {
-    const [tab, setTab] = useState<'introduce' | 'discord' | 'connected' | 'bot'>('introduce');
+    const [tab, setTab] = useState<number>(1);
     const [discordSelected, setDiscordSelected] = useState<dropdown>({} as dropdown);
 
     let timer: ReturnType<typeof setTimeout>;
@@ -39,6 +42,8 @@ const Onboarding = () => {
     const [searchParams, setSearchParams] = useSearchParams();
 
     const [typeOfMember] = useTypeOfMemberMutation();
+    const [setupProfile] = useSetUpProfileMutation();
+    const [profileDetails] = useProfileDetailsMutation();
     const [getDiscordGuilds] = useLazyGetDiscordGuildsQuery();
     const [daoData] = useLazyGetLatestDaoForMemberQuery();
     const [completeBotAdded] = useCompleteBotAddedMutation();
@@ -62,69 +67,58 @@ const Onboarding = () => {
             });
             mixpanel.time_event('start-as');
 
-            setTab('discord');
+            setTab(2);
         } catch (err: any) {
             toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
         }
     };
 
-    const fetchDiscordGuilds = async () => {
-        await getDiscordGuilds(getMemberId())
-            .unwrap()
-            .then((res) => {
-                if (res?.data) {
-                    dispatch(changeDiscordData({ discord: res?.data }));
-                }
+    const handleSetupProfile = async () => {
+        try {
+            await setupProfile({
+                linkId: getMemberId(),
+                stepId: 'SETUP_PROFILE',
             });
+
+            setTab(3);
+        } catch (err: any) {
+            toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+        }
     };
 
-    const handleBotAdd = async () => {
-        localStorage.setItem('daoId', 'fetching data...');
-        daoData(discordSelected.value)
-            .unwrap()
-            .then(async (res) => {
-                console.log('res:', res.data);
-                if (res?.data?.dao?.dao_id) {
-                    clearTimeout(timer);
-                    const daoid = res.data?.dao?.dao_id;
-                    await completeBotAdded({
-                        linkId: daoid,
-                        stepId: 'BOT_ADDED',
-                    })
-                        .unwrap()
-                        .then(() => {
-                            onboardingUpdate({
-                                daoId: daoid,
-                                onboarding: true,
-                                member_id: getMemberId(),
-                                updated_by: getMemberId(),
-                                memberOnboarded: false,
-                            });
-                        });
-                    localStorage.setItem('daoId', daoid);
-                    mixpanel.track('signup', {
-                        member_id: getMemberId(),
-                        dao_id: localStorage.getItem('daoId') || '',
-                        account_type: 'admin',
-                    });
-                    localStorage.setItem('enablesType', 'dao');
-                    navigate('/loading');
-                } else {
-                    timer = setTimeout(() => {
-                        handleBotAdd();
-                    }, 2000);
-                }
+    const handleProfileDetails = async (name: string, daoName?: string, tags?: string[]) => {
+        try {
+            await profileDetails({
+                linkId: getMemberId(),
+                stepId: 'PROFILE_DETAILS',
+                value: {
+                    name: name,
+                    profile_picture:
+                        profileImages[Math.floor(Math.random() * profileImages.length)],
+                    type_of_member: member_type === 'contributor' ? 'contributor' : 'admin',
+                    dao_name: daoName,
+                    tags: tags,
+                },
             });
+            if (member_type === 'admin') {
+                localStorage.setItem('enablesType', 'dao');
+                window.location.reload();
+                window.location.href = `/loading`;
+            } else {
+                localStorage.setItem('enablesType', 'contributor');
+                window.location.reload();
+                window.location.href = `/loading`;
+            }
+        } catch (err: any) {
+            toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+        }
     };
 
     useEffect(() => {
         if (goto && goto === 3) {
-            setTab('discord');
+            setTab(2);
         } else if (goto && goto === 4) {
-            setTab('connected');
-        } else if (goto && goto === 5) {
-            fetchDiscordGuilds();
-            setTab('bot');
+            setTab(3);
         }
     }, [goto]);
 
@@ -145,26 +139,36 @@ const Onboarding = () => {
 
                 <div className={css.heading}>Welcome to Samudai!</div>
 
+                {tab !== 1 && (
+                    <button
+                        className={css.back_button}
+                        onClick={() => setTab((currTab) => currTab - 1)}
+                    >
+                        <Sprite
+                            style={{ width: '24px', height: '24px' }}
+                            url="/img/sprite.svg#square-left"
+                        />{' '}
+                        Go Back
+                    </button>
+                )}
+
                 <div
                     className={clsx(css.content, 'orange-scrollbar')}
                     data-analytics-parent="introduction"
                 >
-                    {tab === 'introduce' && <Page1 callback={handleStartAs} />}
+                    {tab === 1 && <Page1 callback={handleStartAs} />}
 
-                    {tab === 'discord' && (
+                    {tab === 2 && (
                         <Page2
                             type={member_type === 'admin' ? 'admin' : 'contributor'}
-                            callback={() => setTab('introduce')}
+                            callback={handleSetupProfile}
                         />
                     )}
 
-                    {tab === 'connected' && <Page3 callback={() => setTab('bot')} />}
-
-                    {tab === 'bot' && (
-                        <Page4
-                            callback={handleBotAdd}
-                            discordSelected={discordSelected}
-                            setDiscordSelected={setDiscordSelected}
+                    {tab === 3 && (
+                        <Page5
+                            type={member_type === 'admin' ? 'admin' : 'contributor'}
+                            callback={handleProfileDetails}
                         />
                     )}
                 </div>

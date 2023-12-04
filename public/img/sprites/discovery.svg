@@ -61,7 +61,13 @@
         <path d="M4.59375 6C5.24708 6.32667 5.80708 6.82 6.21375 7.43333C6.44708 7.78 6.44708 8.22667 6.21375 8.57333C5.80708 9.18 5.24708 9.67333 4.59375 10" stroke="#FFF1CE" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M8.66797 10H11.3346" stroke="#FFF1CE" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M5.9987 14.6663H9.9987C13.332 14.6663 14.6654 13.333 14.6654 9.99967V5.99967C14.6654 2.66634 13.332 1.33301 9.9987 1.33301H5.9987C2.66536 1.33301 1.33203 2.66634 1.33203 5.99967V9.99967C1.33203 13.333 2.66536 14.6663 5.9987 14.6663Z" stroke="#FFF1CE" stroke-linecap="round" stroke-linejoin="round"/>
-     </symbol>
+    </symbol>
+
+<symbol viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" id="code2">
+        <path d="M4.59375 6C5.24708 6.32667 5.80708 6.82 6.21375 7.43333C6.44708 7.78 6.44708 8.22667 6.21375 8.57333C5.80708 9.18 5.24708 9.67333 4.59375 10" stroke="#D1B5FF" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8.66797 10H11.3346" stroke="#FFF1CE" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M5.9987 14.6663H9.9987C13.332 14.6663 14.6654 13.333 14.6654 9.99967V5.99967C14.6654 2.66634 13.332 1.33301 9.9987 1.33301H5.9987C2.66536 1.33301 1.33203 2.66634 1.33203 5.99967V9.99967C1.33203 13.333 2.66536 14.6663 5.9987 14.6663Z" stroke="#D1B5FF" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
 
     <symbol viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" id="profile">
         <path d="M6.10573 7.24634C6.03906 7.23967 5.95906 7.23967 5.88573 7.24634C4.29906 7.19301 3.03906 5.89301 3.03906 4.29301C3.03906 2.65967 4.35906 1.33301 5.99906 1.33301C7.6324 1.33301 8.95906 2.65967 8.95906 4.29301C8.95239 5.89301 7.6924 7.19301 6.10573 7.24634Z" stroke="#7896FF" stroke-linecap="round" stroke-linejoin="round"/>
