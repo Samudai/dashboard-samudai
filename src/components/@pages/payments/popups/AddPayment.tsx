@@ -373,18 +373,18 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                             currency.token_address
                         )) as GnosisTypes.SafeTransactionResponse;
                     } else {
-                        await window.ethereum!.request({
-                            method: 'wallet_switchEthereumChain',
-                            params: [{ chainId: ethers.utils.hexValue(safeGnosisData.chain_id!) }],
-                        });
+                        // await window.ethereum!.request({
+                        //     method: 'wallet_switchEthereumChain',
+                        //     params: [{ chainId: ethers.utils.hexValue(safeGnosisData.chain_id!) }],
+                        // });
                         return;
                     }
                 } else if (provider.name === 'parcel') {
                     if (chainId !== safeParcelData.chain_id) {
-                        await window.ethereum!.request({
-                            method: 'wallet_switchEthereumChain',
-                            params: [{ chainId: ethers.utils.hexValue(safeGnosisData.chain_id!) }],
-                        });
+                        // await window.ethereum!.request({
+                        //     method: 'wallet_switchEthereumChain',
+                        //     params: [{ chainId: ethers.utils.hexValue(safeGnosisData.chain_id!) }],
+                        // });
                         return;
                     } else {
                         const auth: Auth = await parcelSign(providerEth!);

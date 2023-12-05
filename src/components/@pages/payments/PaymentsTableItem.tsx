@@ -226,22 +226,22 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                         awaitingData?.payout_currency.token_address
                     )) as GnosisTypes.SafeTransactionResponse;
                 } else if (awaitingData?.provider?.chain_id) {
-                    await window.ethereum!.request({
-                        method: 'wallet_switchEthereumChain',
-                        params: [
-                            { chainId: ethers.utils.hexValue(awaitingData.provider.chain_id) },
-                        ],
-                    });
+                    // await window.ethereum!.request({
+                    //     method: 'wallet_switchEthereumChain',
+                    //     params: [
+                    //         { chainId: ethers.utils.hexValue(awaitingData.provider.chain_id) },
+                    //     ],
+                    // });
                     return;
                 }
             } else if (awaitingData?.provider?.provider_type === 'parcel') {
                 if (chainId !== awaitingData.provider.chain_id) {
-                    await window.ethereum!.request({
-                        method: 'wallet_switchEthereumChain',
-                        params: [
-                            { chainId: ethers.utils.hexValue(awaitingData.provider.chain_id!) },
-                        ],
-                    });
+                    // await window.ethereum!.request({
+                    //     method: 'wallet_switchEthereumChain',
+                    //     params: [
+                    //         { chainId: ethers.utils.hexValue(awaitingData.provider.chain_id!) },
+                    //     ],
+                    // });
                     return;
                 } else {
                     const auth: Auth = await parcelSign(providerEth!);

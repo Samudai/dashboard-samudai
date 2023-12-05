@@ -141,19 +141,19 @@ const PaySmallComponent: React.FC<props> = ({ payout, state, setState, taskId })
           setLoading(false);
         } else {
           setLoading(false);
-          await window.ethereum!.request({
-            method: 'wallet_switchEthereumChain',
-            params: [{ chainId: ethers.utils.hexValue(payout?.provider.chain_id!) }],
-          });
+          // await window.ethereum!.request({
+          //   method: 'wallet_switchEthereumChain',
+          //   params: [{ chainId: ethers.utils.hexValue(payout?.provider.chain_id!) }],
+          // });
           return;
         }
       } else if (payout.provider.provider_type === 'parcel') {
         setLoading(false);
         if (chainId !== payout.provider.chain_id) {
-          await window.ethereum!.request({
-            method: 'wallet_switchEthereumChain',
-            params: [{ chainId: ethers.utils.hexValue(payout?.provider.chain_id!) }],
-          });
+          // await window.ethereum!.request({
+          //   method: 'wallet_switchEthereumChain',
+          //   params: [{ chainId: ethers.utils.hexValue(payout?.provider.chain_id!) }],
+          // });
           return;
         } else {
           const auth: Auth = await parcelSign(providerEth!);

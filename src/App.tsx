@@ -16,7 +16,7 @@ import {
     getDefaultWallets,
 } from '@rainbow-me/rainbowkit';
 import { WagmiConfig, configureChains, createConfig } from 'wagmi';
-import { mainnet } from 'wagmi/chains';
+import { goerli } from 'wagmi/chains';
 import { alchemyProvider } from 'wagmi/providers/alchemy';
 import { publicProvider } from 'wagmi/providers/public';
 import Routing from 'root/router/routing';
@@ -49,7 +49,7 @@ const App = () => {
     const isOnboarded = localStorage.getItem('isOnboarded');
 
     const { chains, publicClient } = configureChains(
-        [mainnet],
+        [goerli],
         [alchemyProvider({ apiKey: process.env.REACT_APP_ALCHEMY_ETHEREUM! }), publicProvider()]
     );
 

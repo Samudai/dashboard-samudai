@@ -4,7 +4,7 @@ import { ConnectButton } from '@rainbow-me/rainbowkit';
 import { ethers, providers } from 'ethers';
 import { useAccount, useConnect } from 'wagmi';
 import { type WalletClient } from 'wagmi';
-import { mainnet } from 'wagmi/chains';
+import { mainnet, goerli } from 'wagmi/chains';
 import css from './onboarding.module.scss';
 import { usePrivy, useWallets, useLogin } from '@privy-io/react-auth';
 import { useNavigate } from 'react-router-dom';
@@ -115,7 +115,7 @@ export const PrivyLogin = () => {
 export const LoginComp = () => {
     const { connector: activeConnector, isConnected } = useAccount();
     const { connect, connectors, error, isLoading, pendingConnector } = useConnect({
-        chainId: mainnet.id,
+        chainId: goerli.id,
     });
 
     useEffect(() => {
