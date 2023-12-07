@@ -1,17 +1,13 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { selectGoTo } from 'store/features/Onboarding/slice';
 import {
-    useCompleteBotAddedMutation,
-    useLazyGetLatestDaoForMemberQuery,
-    useOnboardingUpdateAdminMutation,
     useProfileDetailsMutation,
     useSetUpProfileMutation,
     useTypeOfMemberMutation,
 } from 'store/services/Login/login';
-import { useLazyGetDiscordGuildsQuery } from 'store/services/userProfile/userProfile';
 import useLogin from 'hooks/useLogin';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import { useTypedSelector } from 'hooks/useStore';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
@@ -31,11 +27,6 @@ export interface dropdown {
 
 const Onboarding = () => {
     const [tab, setTab] = useState<number>(1);
-    const [discordSelected, setDiscordSelected] = useState<dropdown>({} as dropdown);
-
-    let timer: ReturnType<typeof setTimeout>;
-    const dispatch = useTypedDispatch();
-    const navigate = useNavigate();
     const goto = useTypedSelector(selectGoTo);
     const { checkAuth } = useLogin();
     const member_type = localStorage.getItem('account_type');
@@ -44,10 +35,6 @@ const Onboarding = () => {
     const [typeOfMember] = useTypeOfMemberMutation();
     const [setupProfile] = useSetUpProfileMutation();
     const [profileDetails] = useProfileDetailsMutation();
-    const [getDiscordGuilds] = useLazyGetDiscordGuildsQuery();
-    const [daoData] = useLazyGetLatestDaoForMemberQuery();
-    const [completeBotAdded] = useCompleteBotAddedMutation();
-    const [onboardingUpdate] = useOnboardingUpdateAdminMutation();
 
     const handleStartAs = async (type: 'contributor' | 'admin') => {
         try {

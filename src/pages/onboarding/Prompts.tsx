@@ -9,17 +9,38 @@ import {
 import { getMemberId } from 'utils/utils';
 import OnboardingPopup from './OnboardingPopup';
 import TriviaNotification from './TriviaNotification';
-import { useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 import { changeTutorialStep } from 'store/features/common/slice';
+import usePopup from 'hooks/usePopup';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import EmailPopup from './popup/EmailPopup';
+import { useGetEmailQuery } from 'store/services/userProfile/userProfile';
+import Invite from 'components/UserProfile/InvitePopUp';
+import { useProfile } from 'components/@pages/new-profile';
+import SharePopUp from 'components/UserProfile/InviteMembersPopUp';
 
 const Prompt = () => {
     const daoTutorial = localStorage.getItem('daoTutorial');
     const contributorTutorial = localStorage.getItem('contributorTutorial');
     const memberType = localStorage.getItem('account_type');
     const dispatch = useTypedDispatch();
+    const emailPopup = usePopup();
+    const contributorInviteModal = usePopup();
+    const daoInviteModal = usePopup();
+    const memberId = getMemberId();
 
+    const { userData } = useProfile();
     const trial_dashboard = useTypedSelector(selectTrialDashboard);
     const [completeTrial] = useCompleteTrialDashboardMutation();
+    const { data } = useGetEmailQuery(memberId, { skip: !memberId });
+
+    const handleInviteModal = useCallback(() => {
+        if (memberType === 'contributor') {
+            contributorInviteModal.open();
+        } else {
+            daoInviteModal.open();
+        }
+    }, [memberType]);
 
     useEffect(() => {
         if (daoTutorial === 'true') {
@@ -38,6 +59,33 @@ const Prompt = () => {
             }, 5000);
         }
     }, [contributorTutorial]);
+
+    useEffect(() => {
+        if (data && data.email_updated) {
+            emailPopup.open();
+        }
+    }, [data]);
+
+    return (
+        <>
+            <PopupBox active={emailPopup.active} onClose={emailPopup.close}>
+                <EmailPopup onClose={emailPopup.close} callback={handleInviteModal} />
+            </PopupBox>
+            <PopupBox
+                active={contributorInviteModal.active}
+                onClose={contributorInviteModal.toggle}
+            >
+                <Invite
+                    code={userData?.member?.invite_code || null}
+                    count={userData?.member?.invite_count || 0}
+                    onClose={contributorInviteModal.close}
+                />
+            </PopupBox>
+            <PopupBox active={daoInviteModal.active} onClose={daoInviteModal.toggle}>
+                <SharePopUp onClose={daoInviteModal.close} />
+            </PopupBox>
+        </>
+    );
 
     if (!trial_dashboard) return null;
 
