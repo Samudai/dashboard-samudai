@@ -61,7 +61,7 @@ const Prompt = () => {
     }, [contributorTutorial]);
 
     useEffect(() => {
-        if (data && data.email_updated) {
+        if (data && !data.email_updated) {
             emailPopup.open();
         }
     }, [data]);
