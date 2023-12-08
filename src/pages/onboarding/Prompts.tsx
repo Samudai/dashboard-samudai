@@ -20,8 +20,6 @@ import { useProfile } from 'components/@pages/new-profile';
 import SharePopUp from 'components/UserProfile/InviteMembersPopUp';
 
 const Prompt = () => {
-    const daoTutorial = localStorage.getItem('daoTutorial');
-    const contributorTutorial = localStorage.getItem('contributorTutorial');
     const memberType = localStorage.getItem('account_type');
     const dispatch = useTypedDispatch();
     const emailPopup = usePopup();
@@ -42,23 +40,19 @@ const Prompt = () => {
         }
     }, [memberType]);
 
-    useEffect(() => {
-        if (daoTutorial === 'true') {
-            setTimeout(() => {
-                dispatch(changeTutorialStep({ step: 11 }));
-                localStorage.removeItem('daoTutorial');
-            }, 5000);
-        }
-    }, [daoTutorial]);
+    const handleCloseDaoInvite = () => {
+        daoInviteModal.close();
+        setTimeout(() => {
+            dispatch(changeTutorialStep({ step: 11 }));
+        }, 3000);
+    };
 
-    useEffect(() => {
-        if (contributorTutorial === 'true') {
-            setTimeout(() => {
-                dispatch(changeTutorialStep({ step: 1 }));
-                localStorage.removeItem('contributorTutorial');
-            }, 5000);
-        }
-    }, [contributorTutorial]);
+    const handleCloseContributorInvite = () => {
+        contributorInviteModal.close();
+        setTimeout(() => {
+            dispatch(changeTutorialStep({ step: 1 }));
+        }, 3000);
+    };
 
     useEffect(() => {
         if (data && !data.email_updated) {
@@ -71,18 +65,15 @@ const Prompt = () => {
             <PopupBox active={emailPopup.active} onClose={emailPopup.close}>
                 <EmailPopup onClose={emailPopup.close} callback={handleInviteModal} />
             </PopupBox>
-            <PopupBox
-                active={contributorInviteModal.active}
-                onClose={contributorInviteModal.toggle}
-            >
+            <PopupBox active={contributorInviteModal.active} onClose={handleCloseContributorInvite}>
                 <Invite
                     code={userData?.member?.invite_code || null}
                     count={userData?.member?.invite_count || 0}
-                    onClose={contributorInviteModal.close}
+                    onClose={handleCloseContributorInvite}
                 />
             </PopupBox>
-            <PopupBox active={daoInviteModal.active} onClose={daoInviteModal.toggle}>
-                <SharePopUp onClose={daoInviteModal.close} />
+            <PopupBox active={daoInviteModal.active} onClose={handleCloseDaoInvite}>
+                <SharePopUp onClose={handleCloseDaoInvite} />
             </PopupBox>
         </>
     );
