@@ -303,11 +303,7 @@ const ConnectApps: React.FC<ConnectAppsProps> = ({ onNextModal, dbot }) => {
 
     return (
         <Modal data-analytics-page="add_daos_page">
-            <ModalTitle
-                icon="/img/icons/apps.png"
-                title="Connect to different Apps"
-                subtitle="Please add Samudai Bot and other tools you are using to pre-populate the dashbaord for incoming users"
-            />
+            <ModalTitle icon="/img/icons/apps.png" title="Connect Discord Server" />
             <ConnectList className="connect-apps__list" data-analytics-parent="connect_list">
                 {!dbot && (
                     <ConnectList.Discord
