@@ -257,8 +257,8 @@ export const userProfileApi = createApi({
         checkSubdomainAccessForMember: builder.query<checkSubdomainAccessResponse, string>({
             query: (memberId) => `/api/member/subdomain/checksubdomaincreate/${memberId}`,
         }),
-        getEmail: builder.query<any, any>({
-            query: ({ memberId }) => `/api/member/is/emailupdated/${memberId}`,
+        getEmail: builder.query<any, string>({
+            query: (memberId) => `/api/member/is/emailupdated/${memberId}`,
         }),
         updateEmail: builder.mutation<any, { memberId: string; email: string }>({
             query: (body) => ({

@@ -261,7 +261,7 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
                             <IntegrationsConnectItem
                                 name="Discord"
                                 icon="/img/socials/discord.svg"
-                                isConnected
+                                isConnected={list.discord.connected}
                                 value={list.discord.value}
                                 getConnections={getConnectedApps}
                                 component="dao"

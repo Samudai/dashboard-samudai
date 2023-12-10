@@ -50,7 +50,7 @@ const EmailPopup: React.FC<EmailPopupProps> = ({ onClose, callback }) => {
     return (
         <>
             {
-                <Popup className={css.root} onClose={onClose}>
+                <Popup className={css.root}>
                     <PopupTitle icon="/img/icons/party.png" title={'Enter E-Mail'} />
 
                     <div className={css.description}>
@@ -70,7 +70,7 @@ const EmailPopup: React.FC<EmailPopupProps> = ({ onClose, callback }) => {
                         className={css.button}
                         color="gradient"
                         onClick={handleSubmit}
-                        disabled={!regex.test(email) || isLoading}
+                        disabled={!email || inputError != '' || isLoading}
                     >
                         <span>Submit</span>
                     </Button>

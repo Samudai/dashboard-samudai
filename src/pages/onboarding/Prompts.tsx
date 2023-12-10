@@ -30,7 +30,7 @@ const Prompt = () => {
     const { userData } = useProfile();
     const trial_dashboard = useTypedSelector(selectTrialDashboard);
     const [completeTrial] = useCompleteTrialDashboardMutation();
-    const { data } = useGetEmailQuery(memberId, { skip: !memberId });
+    const { data } = useGetEmailQuery(memberId);
 
     const handleInviteModal = useCallback(() => {
         if (memberType === 'contributor') {
@@ -55,14 +55,14 @@ const Prompt = () => {
     };
 
     useEffect(() => {
-        if (data && !data.email_updated) {
+        if (data && !data.data.email_updated) {
             emailPopup.open();
         }
     }, [data]);
 
     return (
         <>
-            <PopupBox active={emailPopup.active} onClose={emailPopup.close}>
+            <PopupBox active={emailPopup.active}>
                 <EmailPopup onClose={emailPopup.close} callback={handleInviteModal} />
             </PopupBox>
             <PopupBox active={contributorInviteModal.active} onClose={handleCloseContributorInvite}>
