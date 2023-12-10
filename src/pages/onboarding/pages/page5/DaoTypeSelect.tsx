@@ -12,6 +12,8 @@ interface DaoTypeSelectProps {
     placeholder?: string;
     hints?: string[];
     emptyText?: string;
+    height?: string;
+    font?: string;
     onAddSkill: (skill: string) => void;
     onRemoveSkill: (skill: string) => void;
 }
@@ -22,6 +24,8 @@ const DaoTypeSelect: React.FC<DaoTypeSelectProps> = ({
     skills,
     hints,
     emptyText,
+    height,
+    font,
     onAddSkill,
     onRemoveSkill,
 }) => {
@@ -67,18 +71,19 @@ const DaoTypeSelect: React.FC<DaoTypeSelectProps> = ({
                     ...selectStyles,
                     input: (base, state) => ({
                         ...selectStyles.input?.(base, state),
-                        font: '400 18px/1 "Lato", sans-serif',
+                        font: font ? font : '400 18px/1 "Lato", sans-serif',
                         color: colors.white,
                         gridArea: '1/1/2/3',
-                        minHeight: '47px',
-                        padding: '12px 0px',
+                        height: height ? height : '47px',
+                        display: 'flex',
+                        alignItems: 'center',
                     }),
                     placeholder: (base, state) => ({
                         ...selectStyles.placeholder?.(base, state),
                         gridArea: '1/1/2/3',
                         color: colors.darkGray,
                         boxSizing: 'border-box',
-                        font: '400 18px/1 "Lato", sans-serif',
+                        font: font ? font : '400 18px/1 "Lato", sans-serif',
                     }),
                     menu: (base, state) => ({
                         ...selectStyles.menu?.(base, state),
