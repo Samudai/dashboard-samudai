@@ -237,8 +237,14 @@ export const useDAO = (callback?: () => void) => {
 
     useEffect(() => {
         !!daoid && !DAOList.find((val) => val.id === daoid!) && fetchDao1();
-        dispatch(changeAddedDao({ addedDao: false }));
-    }, [daoid, isAdddedDAO]);
+    }, [daoid]);
+
+    useEffect(() => {
+        if (isAdddedDAO) {
+            fetchDao1();
+            dispatch(changeAddedDao({ addedDao: false }));
+        }
+    }, [isAdddedDAO]);
 
     useEffect(() => {
         if (trialDashboard) {
