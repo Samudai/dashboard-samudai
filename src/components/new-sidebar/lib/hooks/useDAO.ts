@@ -74,7 +74,7 @@ export const useDAO = (callback?: () => void) => {
                         accessDao?.includes(AccessEnums.AccessType.MANAGE_DAO)
                     ) {
                         path[1] = activeDAO.id;
-                        path[3] = 'dao/profile';
+                        path[3] = 'dao';
                         newPath = path.slice(0, 4).join('/');
                     } else {
                         path[1] = getMemberId();
