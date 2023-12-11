@@ -85,7 +85,6 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
         function checkUserData() {
             const localData = localStorage.getItem('rediscord');
             if (localData) {
-                localStorage.setItem('discord_connected', 'true');
                 open();
                 localStorage.removeItem('rediscord');
             }
