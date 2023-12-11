@@ -39,6 +39,7 @@ const AddDao: React.FC<AddDaoProps> = ({ onClose }) => {
     };
 
     const handleClick = async () => {
+        setBtnLoading(true);
         if (member_type === 'admin' && !daoName)
             return toast('Attention', 5000, 'Please enter your DAO name.', '');
         if (member_type === 'admin' && !tags.length)
@@ -49,6 +50,7 @@ const AddDao: React.FC<AddDaoProps> = ({ onClose }) => {
                 toast('Success', 5000, 'DAO Added', 'Successfully added Dao.')();
                 dispatch(changeAddedDao({ addedDao: true }));
                 onClose?.();
+                setBtnLoading(false);
             })
             .catch((err) => {
                 console.log(err);

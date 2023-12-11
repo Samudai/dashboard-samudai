@@ -38,11 +38,13 @@ const ConnectDiscordBot: React.FC<ConnectDiscordBotProps> = ({ onCloseModal, cal
 
     const handleBotAdd = async () => {
         try {
+            setBtnLoading(true);
             linkDiscord({ daoId: activeDAO, guildId: discordSelected.value })
                 .then((res) => {
                     toast('Success', 5000, 'Discord server connected successfully.', '')();
                     onCloseModal?.();
                     callback?.();
+                    setBtnLoading(false);
                 })
                 .catch((err) => {
                     console.log(err);

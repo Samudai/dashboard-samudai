@@ -86,6 +86,7 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
             const localData = localStorage.getItem('rediscord');
             if (localData) {
                 localStorage.setItem('discord_connected', 'true');
+                open();
                 localStorage.removeItem('rediscord');
             }
         }
@@ -119,7 +120,7 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
                         window.open(discordOAuth(host));
                     }
                     if (component === 'dao') {
-                        if (discordConnected) {
+                        if (discordConnected === 'true') {
                             open();
                         } else {
                             const host = encodeURIComponent(window.location.origin + '/rediscord');
