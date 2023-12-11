@@ -82,7 +82,8 @@ export const selectStyles: StylesConfig<any> = {
         ':hover': state.isSelected
             ? {}
             : {
-                  backgroundColor: '#212325',
+                  backgroundColor: '#2B2E31',
+                  borderRadius: '15px',
               },
         ':last-child': {
             borderRadius: 'inherit',

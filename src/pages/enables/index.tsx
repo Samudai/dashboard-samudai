@@ -14,13 +14,10 @@ const Enables: React.FC = () => {
     useEffect(() => {
         setTimeout(() => {
             if (type === 'trial') {
-                // window.location.href = `/${trialDao}/dashboard/1`;
                 navigate(`/${trialDao}/dashboard/1`);
             } else if (type === 'dao') {
-                localStorage.setItem('daoTutorial', 'true');
                 window.location.href = `/dashboard/1`;
             } else if (type === 'contributor') {
-                localStorage.setItem('contributorTutorial', 'true');
                 window.location.href = `/${getMemberId()}/profile`;
             }
             localStorage.removeItem('enablesType');

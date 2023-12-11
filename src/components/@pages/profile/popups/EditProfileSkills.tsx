@@ -14,6 +14,7 @@ interface EditProfileSkillsProps {
     placeholder?: string;
     hints?: string[];
     disableSubtitle?: boolean;
+    disableTitle?: boolean;
     emptyText?: string;
     onAddSkill: (skill: string) => void;
     onRemoveSkill: (skill: string) => void;
@@ -25,6 +26,7 @@ const EditProfileSkills: React.FC<EditProfileSkillsProps> = ({
     subtitle = 'Your skills',
     placeholder = 'Input skill',
     disableSubtitle,
+    disableTitle,
     skills,
     hints,
     emptyText,
@@ -66,7 +68,7 @@ const EditProfileSkills: React.FC<EditProfileSkillsProps> = ({
 
     return (
         <div className={clsx(styles.root, className)}>
-            <h3 className={styles.title}>{title}</h3>
+            {!disableTitle && <h3 className={styles.title}>{title}</h3>}
             {/* <Input
                 placeholder={placeholder}
                 value={inputValue}
@@ -94,7 +96,7 @@ const EditProfileSkills: React.FC<EditProfileSkillsProps> = ({
             /> */}
             <Select
                 value={null}
-                placeholder="Input skill"
+                placeholder={placeholder}
                 inputValue={inputValue}
                 onInputChange={handleChange}
                 options={list

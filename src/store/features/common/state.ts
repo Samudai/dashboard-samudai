@@ -69,6 +69,7 @@ export interface CommonSliceState {
     memberSubdomainClaimed: boolean;
     loginModal: boolean;
     tutorialStep: number;
+    addedDao: boolean;
 }
 
 export const initialState: CommonSliceState = {
@@ -145,4 +146,5 @@ export const initialState: CommonSliceState = {
     memberSubdomainClaimed: false,
     loginModal: false,
     tutorialStep: -1,
+    addedDao: false,
 };

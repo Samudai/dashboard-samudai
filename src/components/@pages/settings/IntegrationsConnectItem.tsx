@@ -53,6 +53,7 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
     const [snapshotAuth] = useSnapshotAuthMutation();
     const { active, open, close: handleClose } = usePopup();
     const [isConnectedState, setIsConnectedState] = useState(false);
+    const [discordConnected, setDiscordConnected] = useState(false);
     const [value, setValue] = useState<string>('');
     const dispatch = useTypedDispatch();
     const navigate = useNavigate();
@@ -71,6 +72,34 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
                 setIsConnectedState(true);
             } else if (localStorage.getItem('git-user') === 'false') {
                 setIsConnectedState(false);
+            }
+        }
+        window.addEventListener('storage', checkUserData);
+        return () => {
+            window.removeEventListener('storage', checkUserData);
+        };
+    }, []);
+
+    useEffect(() => {
+        function checkUserData() {
+            const localData = localStorage.getItem('rediscord');
+            if (localData) {
+                setDiscordConnected(localData === 'true');
+                open();
+                localStorage.removeItem('rediscord');
+            }
+        }
+        window.addEventListener('storage', checkUserData);
+        return () => {
+            window.removeEventListener('storage', checkUserData);
+        };
+    }, []);
+
+    useEffect(() => {
+        function checkUserData() {
+            const localData = localStorage.getItem('discord');
+            if (localData) {
+                setDiscordConnected(localData === 'true');
             }
         }
         window.addEventListener('storage', checkUserData);
@@ -101,6 +130,14 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
                     if (component === 'contributor') {
                         const host = encodeURIComponent(window.location.origin + '/rediscord');
                         window.open(discordOAuth(host));
+                    }
+                    if (component === 'dao') {
+                        if (discordConnected) {
+                            open();
+                        } else {
+                            const host = encodeURIComponent(window.location.origin + '/rediscord');
+                            window.open(discordOAuth(host));
+                        }
                     }
                 }
             } else {

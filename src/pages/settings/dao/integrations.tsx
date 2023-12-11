@@ -15,12 +15,13 @@ import { useLazyGetConnectedQuery } from 'store/services/Settings/settings';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import GcalIntegration from 'components/@pages/settings/GcalIntegration';
 import IntegrationsConnectItem from 'components/@pages/settings/IntegrationsConnectItem';
-import ConnectSnapshot from 'components/@pages/settings/connects/ConnectSnapshot';
 // import ConnectTwitter from 'components/@pages/settings/connects/ConnectTwitter';
 import Loader from 'components/Loader/Loader';
 import styles from 'styles/pages/integrations.module.scss';
 import { getSettingsRoutes } from '../utils/settings-routes';
 import { useUpdateDaoProgressMutation } from 'store/services/Dao/dao';
+import ConnectSnapshot from 'components/@pages/settings/connects/ConnectSnapshot';
+import ConnectDiscordBot from 'components/@pages/settings/connects/ConnectDiscordBot';
 
 interface IntegrationsProps {}
 
@@ -261,8 +262,9 @@ const Integrations: React.FC<IntegrationsProps> = (props) => {
                             <IntegrationsConnectItem
                                 name="Discord"
                                 icon="/img/socials/discord.svg"
-                                isConnected
+                                isConnected={list.discord.connected}
                                 value={list.discord.value}
+                                contentModal={<ConnectDiscordBot />}
                                 getConnections={getConnectedApps}
                                 component="dao"
                             />

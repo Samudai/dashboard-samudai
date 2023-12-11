@@ -9,7 +9,7 @@ export const tagsList = [
     { name: 'Protocol', color: '#FFF1CE', icon: '#code' },
     { name: 'Social/Community', color: '#7896FF', icon: 'profile' },
     { name: 'Design', color: '#FFBF87', icon: '#color-filter' },
-    { name: 'Frontend', color: '#D1B5FF', icon: '#code' },
+    { name: 'Frontend', color: '#D1B5FF', icon: '#code2' },
     { name: 'Backend', color: '#C7FFAC', icon: '#3dcube' },
     { name: 'Content Creator', color: '#9CDBFF', icon: '#headphone' },
     { name: 'Marketer', color: '#FFF7AC', icon: '#activity' },

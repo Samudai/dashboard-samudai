@@ -16,6 +16,8 @@ import {
     submitFeedbackReq,
     BotAddedReq,
     addNameReq,
+    profileDetailsReq,
+    setUpProfileReq,
 } from './model';
 
 require('dotenv').config();
@@ -39,6 +41,20 @@ export const loginApi = createApi({
             }),
         }),
         typeOfMember: builder.mutation<any, typeOfMemberReq>({
+            query: (body) => ({
+                url: `/api/onboarding/add`,
+                method: 'POST',
+                body,
+            }),
+        }),
+        setUpProfile: builder.mutation<any, setUpProfileReq>({
+            query: (body) => ({
+                url: `/api/onboarding/add`,
+                method: 'POST',
+                body,
+            }),
+        }),
+        profileDetails: builder.mutation<any, profileDetailsReq>({
             query: (body) => ({
                 url: `/api/onboarding/add`,
                 method: 'POST',
@@ -227,4 +243,6 @@ export const {
     useSubmitFeedbackMutation,
     useCompleteBotAddedMutation,
     useAddNameMutation,
+    useSetUpProfileMutation,
+    useProfileDetailsMutation,
 } = loginApi;

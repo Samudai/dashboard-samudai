@@ -14,11 +14,13 @@
 .content {
     // margin: auto;
     // max-width: 555px;
+    height: 100%;
     width: 100%;
 
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
 
     overflow: auto;
 
@@ -355,7 +357,7 @@
 }
 
 .heading {
-    padding: 40px 60px 24px 150px;
+    padding: 30px 60px 24px 150px;
     font: 700 33px/1 $lato;
     color: $clr-white;
     border-bottom: 1px solid $clr-black;
@@ -364,4 +366,13 @@
 .divider {
     height: 1px;
     background: $clr-gray-dark;
+}
+
+.back_button {
+    padding: 30px 60px 0px 150px;
+    font: 400 22px/1 $lato;
+    color: $clr-gray-dark;
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
