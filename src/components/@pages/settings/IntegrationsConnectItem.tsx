@@ -53,13 +53,14 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
     const [snapshotAuth] = useSnapshotAuthMutation();
     const { active, open, close: handleClose } = usePopup();
     const [isConnectedState, setIsConnectedState] = useState(false);
-    const [discordConnected, setDiscordConnected] = useState(false);
     const [value, setValue] = useState<string>('');
     const dispatch = useTypedDispatch();
     const navigate = useNavigate();
     const activeDao = useTypedSelector(selectActiveDao);
     const access = useTypedSelector(selectAccess)?.includes(AccessEnums.AccessType.MANAGE_DAO);
     require('dotenv').config();
+
+    const discordConnected = localStorage.getItem('discord_connected');
 
     useEffect(() => {
         setIsConnectedState(isConnected || false);
@@ -84,22 +85,8 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
         function checkUserData() {
             const localData = localStorage.getItem('rediscord');
             if (localData) {
-                setDiscordConnected(localData === 'true');
-                open();
+                localStorage.setItem('discord_connected', 'true');
                 localStorage.removeItem('rediscord');
-            }
-        }
-        window.addEventListener('storage', checkUserData);
-        return () => {
-            window.removeEventListener('storage', checkUserData);
-        };
-    }, []);
-
-    useEffect(() => {
-        function checkUserData() {
-            const localData = localStorage.getItem('discord');
-            if (localData) {
-                setDiscordConnected(localData === 'true');
             }
         }
         window.addEventListener('storage', checkUserData);
@@ -263,6 +250,7 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
                         React.cloneElement(contentModal as React.ReactElement<any>, {
                             onCloseModal: handleClose,
                             setConnected: setIsConnectedState,
+                            callback: getConnections,
                         })}
                 </Popup>
             </PopupBox>

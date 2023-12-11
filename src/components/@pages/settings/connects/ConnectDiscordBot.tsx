@@ -20,9 +20,10 @@ import { selectActiveDao } from 'store/features/common/slice';
 
 interface ConnectDiscordBotProps {
     onCloseModal?: () => void;
+    callback?: () => void;
 }
 
-const ConnectDiscordBot: React.FC<ConnectDiscordBotProps> = ({ onCloseModal }) => {
+const ConnectDiscordBot: React.FC<ConnectDiscordBotProps> = ({ onCloseModal, callback }) => {
     const [discordSelected, setDiscordSelected] = useState<dropdown>({} as dropdown);
     const [btnLoading, setBtnLoading] = useState(false);
     const [linkDiscord] = useLinkDiscordBotMutation();
@@ -39,8 +40,9 @@ const ConnectDiscordBot: React.FC<ConnectDiscordBotProps> = ({ onCloseModal }) =
         try {
             linkDiscord({ daoId: activeDAO, guildId: discordSelected.value })
                 .then((res) => {
-                    toast('Success', 5000, 'Proposals Added', 'Successfully added Proposals.')();
+                    toast('Success', 5000, 'Discord server connected successfully.', '')();
                     onCloseModal?.();
+                    callback?.();
                 })
                 .catch((err) => {
                     console.log(err);
