@@ -9,6 +9,7 @@ import ReactSelect, { components } from 'react-select';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import { selectStyles } from 'root/constants/selectStyles';
 import {
+    selectSelectedDiscord,
     selectDiscord,
     changeSlectedDiscord,
     changeDiscordData,
@@ -28,6 +29,7 @@ const ConnectDiscordBot: React.FC<ConnectDiscordBotProps> = ({ onCloseModal, cal
     const [btnLoading, setBtnLoading] = useState(false);
     const [linkDiscord] = useLinkDiscordBotMutation();
     const activeDAO = useTypedSelector(selectActiveDao);
+    const dSelected = useTypedSelector(selectSelectedDiscord);
 
     const dispatch = useTypedDispatch();
     let discordData = useTypedSelector(selectDiscord) || [];
@@ -35,6 +37,10 @@ const ConnectDiscordBot: React.FC<ConnectDiscordBotProps> = ({ onCloseModal, cal
     if (discordData?.guildsInfo?.length === 0 && localStorage.getItem('discordGuilds')) {
         discordData = JSON.parse(localStorage.getItem('discordGuilds')!);
     }
+
+    useEffect(() => {
+        setBtnLoading(dSelected.isOnboarded);
+    }, [dSelected]);
 
     const handleBotAdd = async () => {
         try {
@@ -108,6 +114,17 @@ const ConnectDiscordBot: React.FC<ConnectDiscordBotProps> = ({ onCloseModal, cal
                 }}
                 className={styles.input}
             />
+            {dSelected.isOnboarded && (
+                <div className={styles.box}>
+                    <div className="connect-list-item__content">
+                        <div className={styles.smallicon}>
+                            <img src="/img/socials/discord.svg" alt="icon" />
+                        </div>
+                        <p className="connect-list-item__title">{dSelected?.name}</p>
+                        <button className="connect-list-item__btn">Already Linked</button>
+                    </div>
+                </div>
+            )}
             <Button
                 isLoading={btnLoading}
                 color="green"
