@@ -267,6 +267,13 @@ export const userProfileApi = createApi({
                 body,
             }),
         }),
+        addDaoForMember: builder.mutation<any, { memberId: string; value: any }>({
+            query: (body) => ({
+                url: `/api/member/adddao`,
+                method: 'POST',
+                body,
+            }),
+        }),
     }),
 });
 
@@ -305,4 +312,5 @@ export const {
     useLazyCheckSubdomainAccessForMemberQuery,
     useUpdateEmailMutation,
     useGetEmailQuery,
+    useAddDaoForMemberMutation,
 } = userProfileApi;

@@ -7,6 +7,11 @@ import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import DaoTypeSelect from 'pages/onboarding/pages/page5/DaoTypeSelect';
 import { useGetDaoTagsQuery } from 'store/services/Discovery/Discovery';
 import { toast } from 'utils/toast';
+import { useAddDaoForMemberMutation } from 'store/services/userProfile/userProfile';
+import { getMemberId } from 'utils/utils';
+import { useLazyGetDaoQuery } from 'store/services/Dao/dao';
+import { changeAddedDao } from 'store/features/common/slice';
+import { useDispatch } from 'react-redux';
 
 interface AddDaoProps {
     onClose: () => void;
@@ -16,8 +21,12 @@ const AddDao: React.FC<AddDaoProps> = ({ onClose }) => {
     const [daoName, setDaoName] = useState('');
     const [tags, setTags] = useState<string[]>([]);
     const [btnLoading, setBtnLoading] = useState(false);
+    const memberId = getMemberId();
 
     const member_type = localStorage.getItem('account_type');
+    const [addDao] = useAddDaoForMemberMutation();
+    const [getDao] = useLazyGetDaoQuery();
+    const dispatch = useDispatch();
 
     const { data: allTags } = useGetDaoTagsQuery();
 
@@ -35,7 +44,15 @@ const AddDao: React.FC<AddDaoProps> = ({ onClose }) => {
         if (member_type === 'admin' && !tags.length)
             return toast('Attention', 5000, 'Please select atlease one dao type.', '');
 
-        // add dao call
+        addDao({ memberId: memberId, value: { dao_name: daoName, tags: tags } })
+            .then((res) => {
+                toast('Success', 5000, 'DAO Added', 'Successfully added Dao.')();
+                dispatch(changeAddedDao({ addedDao: true }));
+                onClose?.();
+            })
+            .catch((err) => {
+                console.log(err);
+            });
     };
 
     return (

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { toast } from '../../../../utils/toast';
 //import { Visibility } from '@samudai_xyz/gateway-consumer-types';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';
@@ -14,12 +15,18 @@ import {
 } from 'store/features/Onboarding/slice';
 import axios from 'axios';
 import { getMemberId } from 'utils/utils';
+import { useLinkDiscordBotMutation } from 'store/services/Dao/dao';
+import { selectActiveDao } from 'store/features/common/slice';
 
-interface ConnectDiscordBotProps {}
+interface ConnectDiscordBotProps {
+    onCloseModal?: () => void;
+}
 
-const ConnectDiscordBot: React.FC<ConnectDiscordBotProps> = () => {
+const ConnectDiscordBot: React.FC<ConnectDiscordBotProps> = ({ onCloseModal }) => {
     const [discordSelected, setDiscordSelected] = useState<dropdown>({} as dropdown);
     const [btnLoading, setBtnLoading] = useState(false);
+    const [linkDiscord] = useLinkDiscordBotMutation();
+    const activeDAO = useTypedSelector(selectActiveDao);
 
     const dispatch = useTypedDispatch();
     let discordData = useTypedSelector(selectDiscord) || [];
@@ -29,7 +36,18 @@ const ConnectDiscordBot: React.FC<ConnectDiscordBotProps> = () => {
     }
 
     const handleBotAdd = async () => {
-        // connect discord bot call
+        try {
+            linkDiscord({ daoId: activeDAO, guildId: discordSelected.value })
+                .then((res) => {
+                    toast('Success', 5000, 'Proposals Added', 'Successfully added Proposals.')();
+                    onCloseModal?.();
+                })
+                .catch((err) => {
+                    console.log(err);
+                });
+        } catch (err) {
+            console.log(err);
+        }
     };
 
     useEffect(() => {

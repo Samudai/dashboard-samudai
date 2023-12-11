@@ -55,7 +55,10 @@ const Prompt = () => {
     };
 
     useEffect(() => {
-        if (data && !data.data.email_updated) {
+        const isOnboarded = localStorage.getItem('isOnboarded');
+        console.log('isOnboarded', isOnboarded);
+
+        if (data && !data.data.email_updated && isOnboarded === 'true') {
             emailPopup.open();
         }
     }, [data]);

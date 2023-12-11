@@ -267,6 +267,12 @@ const reducers = {
     changeTutorialStep: (state: CommonSliceState, { payload }: PayloadAction<{ step: number }>) => {
         state.tutorialStep = payload.step;
     },
+    changeAddedDao: (
+        state: CommonSliceState,
+        { payload }: PayloadAction<{ addedDao: boolean }>
+    ) => {
+        state.addedDao = payload.addedDao;
+    },
 };
 
 export default reducers;

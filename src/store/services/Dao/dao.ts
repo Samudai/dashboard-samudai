@@ -156,6 +156,12 @@ export const daoApi = createApi({
         checkSubdomainAccessForDao: builder.query<checkSubdomainAccessResponse, string>({
             query: (daoId) => `/api/dao/subdomain/checksubdomaincreate/${daoId}`,
         }),
+        linkDiscordBot: builder.mutation<any, { daoId: string; guildId: string }>({
+            query: ({ daoId, guildId }) => ({
+                url: `/api/dao/linkdiscordbot/${daoId}/${guildId}`,
+                method: 'POST',
+            }),
+        }),
     }),
 });
 
@@ -181,4 +187,5 @@ export const {
     useCreateSubdomainDaoMutation,
     useLazyGetSubdomainDaoQuery,
     useLazyCheckSubdomainAccessForDaoQuery,
+    useLinkDiscordBotMutation,
 } = daoApi;
