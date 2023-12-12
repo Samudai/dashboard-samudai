@@ -1,5 +1,6 @@
 .container {
-    margin: 30px 60px 20px 155px;
+    margin-left: 95px;
+    // margin: 30px 60px 20px 155px;
 }
 
 .back_button {
@@ -12,7 +13,7 @@
 
 .wrapper {
     display: flex;
-    margin-top: 100px;
+    // margin-top: 100px;
     gap: 50px;
 }
 
@@ -81,5 +82,13 @@
         padding: 17px 28px;
         font: 700 16px/1.2 $lato;
         border-radius: 56px;
+    }
+
+    &_button_2 {
+        padding: 17px 28px;
+        font: 700 16px/1.2 $lato;
+        border-radius: 56px;
+        align-items: center;
+        background: linear-gradient(90deg, #6CFFB1 -0.05%, #FFC266 99.99%);
     }
 }

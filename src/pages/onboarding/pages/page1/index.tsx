@@ -29,8 +29,8 @@ const Page1: React.FC<Page1Props> = ({ callback }) => {
                 </div>
                 <div className={css.carousel}>
                     <OnboardingCarousel
-                        height={250}
-                        width={475}
+                        height="250px"
+                        width="475px"
                         items={[
                             <ContributorScreens key="screen-0" screen={0} />,
                             <ContributorScreens key="screen-1" screen={1} />,
@@ -69,8 +69,8 @@ const Page1: React.FC<Page1Props> = ({ callback }) => {
                 <div>
                     <div className={css.carousel}>
                         <OnboardingCarousel
-                            height={250}
-                            width={475}
+                            height="250px"
+                            width="475px"
                             items={[
                                 <DaoScreens key="screen-0" screen={0} />,
                                 <DaoScreens key="screen-1" screen={1} />,

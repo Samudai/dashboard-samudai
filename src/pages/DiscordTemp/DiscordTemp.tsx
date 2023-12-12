@@ -67,9 +67,11 @@ function DiscordTemp() {
 
                     localStorage.setItem('discordId', 'true');
                     localStorage.setItem('discord', 'true');
+                    localStorage.setItem('discordbotlinking', 'false');
                     localStorage.setItem('jwt', jwt!);
+                    localStorage.setItem('discordvalue', res?.data?.discord?.username);
+                    console.log(res);
                     window.opener = null;
-                    // window.open('', '_self');
                     window.close();
                 })
                 .catch((err) => {
@@ -83,7 +85,6 @@ function DiscordTemp() {
                     console.log(err);
                     setTimeout(() => {
                         window.opener = null;
-                        window.open('', '_self');
                         window.close();
                     }, 10000);
                 });

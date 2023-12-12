@@ -5,6 +5,9 @@ import { useDAO } from 'components/new-sidebar/lib/hooks';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import { getInitial } from 'utils/utils';
 import css from './sidebar-daos.module.scss';
+import usePopup from 'hooks/usePopup';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import AddDao from '../add-dao-modal';
 
 interface SidebarDaosProps {
     extended: boolean;
@@ -16,6 +19,7 @@ export const SidebarDaos: React.FC<SidebarDaosProps> = ({ extended, className, o
     const { DAOList, activeDAO, handleAddDao, handleChangeDao } = useDAO(onShrinkMenu);
     const { ref, isScrollbar } = useScrollbar<HTMLDivElement>();
     const checkDaoActive = (daoId: string) => activeDAO.id === daoId;
+    const addDao = usePopup();
 
     const AddButton = useCallback(
         ({ addDao }: { addDao: () => void }) => (
@@ -66,12 +70,15 @@ export const SidebarDaos: React.FC<SidebarDaosProps> = ({ extended, className, o
                     </button>
                 ))}
                 {!isScrollbar && (
-                    <AddButton addDao={handleAddDao} data-analytics-click="add_dao_button" />
+                    <AddButton addDao={addDao.open} data-analytics-click="add_dao_button" />
                 )}
             </div>
             {isScrollbar && (
-                <AddButton addDao={handleAddDao} data-analytics-click="add_dao_button" />
+                <AddButton addDao={addDao.open} data-analytics-click="add_dao_button" />
             )}
+            <PopupBox active={addDao.active} onClose={addDao.close}>
+                <AddDao onClose={addDao.close} />
+            </PopupBox>
         </div>
     );
 };

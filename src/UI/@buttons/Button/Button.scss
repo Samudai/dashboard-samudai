@@ -67,6 +67,10 @@
       border: 1px solid #FF9292;
       color: #FF9292;
     }
+
+    &.gradient {
+        background: linear-gradient(90deg, #6CFFB1 -0.05%, #FFC266 99.99%);;
+    }
 }
 
 .btn-loading {

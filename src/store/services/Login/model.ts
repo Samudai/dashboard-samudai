@@ -124,6 +124,23 @@ export interface typeOfMemberReq {
     };
 }
 
+export interface setUpProfileReq {
+    linkId: string;
+    stepId: 'SETUP_PROFILE';
+}
+
+export interface profileDetailsReq {
+    linkId: string;
+    stepId: 'PROFILE_DETAILS';
+    value: {
+        name: string;
+        profile_picture: string;
+        type_of_member: 'admin' | 'contributor';
+        dao_name?: string;
+        tags?: string[];
+    };
+}
+
 export interface AppsSendReq {
     linkId: string;
     stepId: 'INTEGRATIONS';

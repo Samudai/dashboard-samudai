@@ -60,6 +60,8 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
     const access = useTypedSelector(selectAccess)?.includes(AccessEnums.AccessType.MANAGE_DAO);
     require('dotenv').config();
 
+    const discordConnected = localStorage.getItem('discord_connected');
+
     useEffect(() => {
         setIsConnectedState(isConnected || false);
         setValue(value1);
@@ -78,6 +80,22 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
             window.removeEventListener('storage', checkUserData);
         };
     }, []);
+
+    useEffect(() => {
+        function checkUserData() {
+            const localData = localStorage.getItem('discordbotlinking');
+
+            if (localData && component === 'dao') {
+                open();
+                localStorage.setItem('discord_connected', 'true');
+                localStorage.removeItem('discordbotlinking');
+            }
+        }
+        window.addEventListener('storage', checkUserData);
+        return () => {
+            window.removeEventListener('storage', checkUserData);
+        };
+    }, [component]);
 
     const handleConnect = async () => {
         if (!isConnectedState) {
@@ -99,8 +117,16 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
                     navigate(`/${activeDao}/payments`);
                 } else if (name === 'Discord') {
                     if (component === 'contributor') {
-                        const host = encodeURIComponent(window.location.origin + '/rediscord');
+                        const host = encodeURIComponent(window.location.origin + '/discord');
                         window.open(discordOAuth(host));
+                    }
+                    if (component === 'dao') {
+                        if (discordConnected === 'true') {
+                            open();
+                        } else {
+                            const host = encodeURIComponent(window.location.origin + '/discord');
+                            window.open(discordOAuth(host));
+                        }
                     }
                 }
             } else {
@@ -188,8 +214,12 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
                     await deleteDiscord(getMemberId()).unwrap();
                     setIsConnectedState(false);
                     setValue('');
-                    localStorage.setItem('rediscord', 'false');
-                    localStorage.setItem('rediscordvalue', '');
+                    localStorage.setItem('discord', 'false');
+                    localStorage.setItem('discordvalue', '');
+                    localStorage.setItem('discord_connected', 'false');
+                }
+                if (component === 'dao') {
+                    //disconnect discord server call
                 }
             }
         }
@@ -226,6 +256,7 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
                         React.cloneElement(contentModal as React.ReactElement<any>, {
                             onCloseModal: handleClose,
                             setConnected: setIsConnectedState,
+                            callback: getConnections,
                         })}
                 </Popup>
             </PopupBox>

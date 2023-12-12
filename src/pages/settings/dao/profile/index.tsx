@@ -30,6 +30,7 @@ import { IMember } from 'utils/types/User';
 import css from './profile.module.scss';
 import EditProfileSkills from 'components/@pages/profile/popups/EditProfileSkills';
 import { useGetDaoTagsQuery } from 'store/services/Discovery/Discovery';
+import { getMemberId } from 'utils/utils';
 
 const getDefaultLinks = () => ({
     twitter: '',
@@ -86,10 +87,10 @@ const Profile: React.FC = () => {
     const [updateDaoProgress] = useUpdateDaoProgressMutation();
 
     useEffect(() => {
-        if (!access && !!currentDaoId) {
-            navigate(`${currentDaoId}/dashboard/1`);
+        if (!access) {
+            navigate(`/${getMemberId()}/settings/contributor`);
         }
-    }, [currentDaoId, access]);
+    }, [access]);
 
     const handleAvatar = (file: File) => {
         if (file!.size > 1500000) {
