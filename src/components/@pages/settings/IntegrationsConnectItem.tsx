@@ -83,11 +83,12 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
 
     useEffect(() => {
         function checkUserData() {
-            const localData = localStorage.getItem('discord');
-            if (localData === 'true' && component === 'dao') {
+            const localData = localStorage.getItem('discordbotlinking');
+
+            if (localData && component === 'dao') {
                 open();
                 localStorage.setItem('discord_connected', 'true');
-                localStorage.removeItem('discord');
+                localStorage.removeItem('discordbotlinking');
             }
         }
         window.addEventListener('storage', checkUserData);
