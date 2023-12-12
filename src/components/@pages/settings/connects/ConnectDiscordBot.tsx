@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { toast } from '../../../../utils/toast';
 //import { Visibility } from '@samudai_xyz/gateway-consumer-types';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';
@@ -16,8 +15,8 @@ import {
 } from 'store/features/Onboarding/slice';
 import axios from 'axios';
 import { getMemberId } from 'utils/utils';
-import { useLinkDiscordBotMutation } from 'store/services/Dao/dao';
 import { selectActiveDao } from 'store/features/common/slice';
+import { discordBot } from 'utils/urls';
 
 interface ConnectDiscordBotProps {
     onCloseModal?: () => void;
@@ -27,7 +26,6 @@ interface ConnectDiscordBotProps {
 const ConnectDiscordBot: React.FC<ConnectDiscordBotProps> = ({ onCloseModal, callback }) => {
     const [discordSelected, setDiscordSelected] = useState<dropdown>({} as dropdown);
     const [btnLoading, setBtnLoading] = useState(false);
-    const [linkDiscord] = useLinkDiscordBotMutation();
     const activeDAO = useTypedSelector(selectActiveDao);
     const dSelected = useTypedSelector(selectSelectedDiscord);
 
@@ -44,17 +42,12 @@ const ConnectDiscordBot: React.FC<ConnectDiscordBotProps> = ({ onCloseModal, cal
 
     const handleBotAdd = async () => {
         try {
-            setBtnLoading(true);
-            linkDiscord({ daoId: activeDAO, guildId: discordSelected.value })
-                .then((res) => {
-                    toast('Success', 5000, 'Discord server connected successfully.', '')();
-                    onCloseModal?.();
-                    callback?.();
-                    setBtnLoading(false);
-                })
-                .catch((err) => {
-                    console.log(err);
-                });
+            localStorage.setItem('discordbot_link_id', activeDAO);
+            localStorage.setItem('discordbot_guild_id', discordSelected.value);
+            const host = encodeURIComponent(window.location.origin + '/bot');
+            window.open(discordBot(host, discordSelected.value));
+            onCloseModal?.();
+            callback?.();
         } catch (err) {
             console.log(err);
         }
