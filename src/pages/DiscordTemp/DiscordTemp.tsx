@@ -67,6 +67,7 @@ function DiscordTemp() {
 
                     localStorage.setItem('discordId', 'true');
                     localStorage.setItem('discord', 'true');
+                    localStorage.setItem('discordbotlinking', 'false');
                     localStorage.setItem('jwt', jwt!);
                     localStorage.setItem('discordvalue', res?.data?.discord?.username);
                     console.log(res);
