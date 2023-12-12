@@ -116,14 +116,14 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
                     navigate(`/${activeDao}/payments`);
                 } else if (name === 'Discord') {
                     if (component === 'contributor') {
-                        const host = encodeURIComponent(window.location.origin + '/rediscord');
+                        const host = encodeURIComponent(window.location.origin + '/discord');
                         window.open(discordOAuth(host));
                     }
                     if (component === 'dao') {
                         if (discordConnected === 'true') {
                             open();
                         } else {
-                            const host = encodeURIComponent(window.location.origin + '/rediscord');
+                            const host = encodeURIComponent(window.location.origin + '/discord');
                             window.open(discordOAuth(host));
                         }
                     }
