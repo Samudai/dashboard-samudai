@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';
@@ -14,7 +14,9 @@ interface IProps {
     count: number;
 }
 const Invite: React.FC<IProps> = ({ onClose, code, count }) => {
-    const url = `${window.location.origin}/invite/member/${code}`;
+    const url = useMemo(() => {
+        return `${window.location.origin}/invite/member/${code}`;
+    }, [code]);
 
     const handleCopyToClipboard = () => {
         navigator.clipboard.writeText(url);

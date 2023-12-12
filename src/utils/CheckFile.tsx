@@ -130,6 +130,11 @@ const ConnectWalletComp: React.FC = () => {
                         );
                         localStorage.setItem('account_type', res?.data?.member_type);
 
+                        localStorage.setItem(
+                            'discord_connected',
+                            !res?.data?.member?.discord?.discord_user_id ? 'false' : 'true'
+                        );
+
                         store.dispatch(changeActiveDao({ activeDao: activeDAO }));
                         store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
                         store.dispatch(changeProvider({ provider: provider }));

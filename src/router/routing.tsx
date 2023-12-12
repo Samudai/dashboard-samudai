@@ -77,7 +77,9 @@ const Routing = () => {
         const check = async () => {
             console.log(web3Modal);
             console.log(activeConnector, isConnected);
-            locationCheck.forEach((val) => window.location.pathname.includes(val) && navigate(URL));
+            if (locationCheck.some((val) => window.location.pathname.includes(val))) {
+                return;
+            }
             if (!urlLoad) {
                 if (url === '/' || url === '/login' || url === '/signup' || url === '/') {
                     url = '/dashboard/1';
@@ -93,7 +95,6 @@ const Routing = () => {
         if (path[1].includes('privy_oauth_code')) {
             return;
         } else if (isRequestAuth || isTimeoutToken) {
-            console.log('check');
             localStorage.removeItem('access_token');
 
             if (ready && authenticated) {

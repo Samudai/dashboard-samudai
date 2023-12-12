@@ -25,6 +25,7 @@ import { getMemberId, getTrailDaoId } from 'utils/utils';
 import { getInitial } from '../getInitial';
 import { selectTrialDashboard } from 'store/features/Onboarding/slice';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { addedDao, changeAddedDao } from 'store/features/common/slice';
 
 export const useDAO = (callback?: () => void) => {
     const dispatch = useTypedDispatch();
@@ -35,6 +36,7 @@ export const useDAO = (callback?: () => void) => {
     const trialDashboard = useTypedSelector(selectTrialDashboard);
     const daoList = useTypedSelector(selectDaoList);
     const accessDao = useTypedSelector(selectAccess);
+    const isAdddedDAO = useTypedSelector(addedDao);
 
     const [getDao] = useLazyGetDaoQuery();
     const [getTrialDao] = useLazyGetDaoByDaoIdQuery();
@@ -72,7 +74,7 @@ export const useDAO = (callback?: () => void) => {
                         accessDao?.includes(AccessEnums.AccessType.MANAGE_DAO)
                     ) {
                         path[1] = activeDAO.id;
-                        path[3] = 'dao/profile';
+                        path[3] = 'dao';
                         newPath = path.slice(0, 4).join('/');
                     } else {
                         path[1] = getMemberId();
@@ -236,6 +238,13 @@ export const useDAO = (callback?: () => void) => {
     useEffect(() => {
         !!daoid && !DAOList.find((val) => val.id === daoid!) && fetchDao1();
     }, [daoid]);
+
+    useEffect(() => {
+        if (isAdddedDAO) {
+            fetchDao1();
+            dispatch(changeAddedDao({ addedDao: false }));
+        }
+    }, [isAdddedDAO]);
 
     useEffect(() => {
         if (trialDashboard) {

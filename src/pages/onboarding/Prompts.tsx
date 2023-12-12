@@ -9,35 +9,77 @@ import {
 import { getMemberId } from 'utils/utils';
 import OnboardingPopup from './OnboardingPopup';
 import TriviaNotification from './TriviaNotification';
-import { useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 import { changeTutorialStep } from 'store/features/common/slice';
+import usePopup from 'hooks/usePopup';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import EmailPopup from './popup/EmailPopup';
+import { useGetEmailQuery } from 'store/services/userProfile/userProfile';
+import Invite from 'components/UserProfile/InvitePopUp';
+import { useProfile } from 'components/@pages/new-profile';
+import SharePopUp from 'components/UserProfile/InviteMembersPopUp';
 
 const Prompt = () => {
-    const daoTutorial = localStorage.getItem('daoTutorial');
-    const contributorTutorial = localStorage.getItem('contributorTutorial');
     const memberType = localStorage.getItem('account_type');
     const dispatch = useTypedDispatch();
+    const emailPopup = usePopup();
+    const contributorInviteModal = usePopup();
+    const daoInviteModal = usePopup();
+    const memberId = getMemberId();
 
+    const { userData } = useProfile();
     const trial_dashboard = useTypedSelector(selectTrialDashboard);
     const [completeTrial] = useCompleteTrialDashboardMutation();
+    const { data } = useGetEmailQuery(memberId);
+
+    const handleInviteModal = useCallback(() => {
+        if (memberType === 'contributor') {
+            contributorInviteModal.open();
+        } else {
+            daoInviteModal.open();
+        }
+    }, [memberType]);
+
+    const handleCloseDaoInvite = () => {
+        daoInviteModal.close();
+        setTimeout(() => {
+            dispatch(changeTutorialStep({ step: 11 }));
+        }, 3000);
+    };
+
+    const handleCloseContributorInvite = () => {
+        contributorInviteModal.close();
+        setTimeout(() => {
+            dispatch(changeTutorialStep({ step: 1 }));
+        }, 3000);
+    };
 
     useEffect(() => {
-        if (daoTutorial === 'true') {
-            setTimeout(() => {
-                dispatch(changeTutorialStep({ step: 11 }));
-                localStorage.removeItem('daoTutorial');
-            }, 5000);
-        }
-    }, [daoTutorial]);
+        const isOnboarded = localStorage.getItem('isOnboarded');
+        console.log('isOnboarded', isOnboarded);
 
-    useEffect(() => {
-        if (contributorTutorial === 'true') {
-            setTimeout(() => {
-                dispatch(changeTutorialStep({ step: 1 }));
-                localStorage.removeItem('contributorTutorial');
-            }, 5000);
+        if (data && !data.data.email_updated && isOnboarded === 'true') {
+            emailPopup.open();
         }
-    }, [contributorTutorial]);
+    }, [data]);
+
+    return (
+        <>
+            <PopupBox active={emailPopup.active}>
+                <EmailPopup onClose={emailPopup.close} callback={handleInviteModal} />
+            </PopupBox>
+            <PopupBox active={contributorInviteModal.active} onClose={handleCloseContributorInvite}>
+                <Invite
+                    code={userData?.member?.invite_code || null}
+                    count={userData?.member?.invite_count || 0}
+                    onClose={handleCloseContributorInvite}
+                />
+            </PopupBox>
+            <PopupBox active={daoInviteModal.active} onClose={handleCloseDaoInvite}>
+                <SharePopUp onClose={handleCloseDaoInvite} />
+            </PopupBox>
+        </>
+    );
 
     if (!trial_dashboard) return null;
 

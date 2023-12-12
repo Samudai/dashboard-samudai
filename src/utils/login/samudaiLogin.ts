@@ -61,6 +61,10 @@ export const samudaiLogin = () => {
                                 'isOnboarded',
                                 !res?.data?.isOnboarded ? 'false' : 'true'
                             );
+                            localStorage.setItem(
+                                'discord_connected',
+                                !res?.data?.member?.discord?.discord_user_id ? 'false' : 'true'
+                            );
                             localStorage.setItem('access_token', Date.now().toString());
                             if (!res?.data?.isOnboarded) {
                                 sessionStorage.setItem('new', JSON.stringify(res?.data?.member));

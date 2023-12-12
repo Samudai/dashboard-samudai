@@ -130,12 +130,13 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
 
     useEffect(() => {
         function checkUserData() {
-            const connectedApp = 'rediscord';
+            const connectedApp = 'discord';
             const localData = localStorage.getItem(connectedApp);
             const localDataValue = localStorage.getItem(connectedApp + 'value');
             if (localData) {
                 setDiscordConnected(localData === 'true');
                 setDiscordValue(localDataValue!);
+                localStorage.setItem('discord_connected', localData === 'true' ? 'true' : 'false');
                 localStorage.removeItem(connectedApp);
             }
         }

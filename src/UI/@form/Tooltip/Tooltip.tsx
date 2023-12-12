@@ -11,11 +11,17 @@ export enum Position {
 
 interface TooltipProps {
     position?: Position;
+    active?: boolean;
     content: string;
     children: React.ReactNode;
 }
 
-const Tooltip: React.FC<TooltipProps> = ({ position = Position.BOTTOM, content, children }) => {
+const Tooltip: React.FC<TooltipProps> = ({
+    position = Position.BOTTOM,
+    active = true,
+    content,
+    children,
+}) => {
     const [tooltipShow, setTooltipShow] = useState(false);
     const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
 
@@ -24,7 +30,7 @@ const Tooltip: React.FC<TooltipProps> = ({ position = Position.BOTTOM, content, 
 
     const handleMouseEnter = () => {
         const element = childrenRef.current;
-        if (element) {
+        if (element && active) {
             const coords = element.getBoundingClientRect();
 
             const getStyle = () => {

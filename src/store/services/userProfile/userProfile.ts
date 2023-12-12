@@ -257,6 +257,23 @@ export const userProfileApi = createApi({
         checkSubdomainAccessForMember: builder.query<checkSubdomainAccessResponse, string>({
             query: (memberId) => `/api/member/subdomain/checksubdomaincreate/${memberId}`,
         }),
+        getEmail: builder.query<any, string>({
+            query: (memberId) => `/api/member/is/emailupdated/${memberId}`,
+        }),
+        updateEmail: builder.mutation<any, { memberId: string; email: string }>({
+            query: (body) => ({
+                url: `/api/member/update/email`,
+                method: 'POST',
+                body,
+            }),
+        }),
+        addDaoForMember: builder.mutation<any, { memberId: string; value: any }>({
+            query: (body) => ({
+                url: `/api/member/adddao`,
+                method: 'POST',
+                body,
+            }),
+        }),
     }),
 });
 
@@ -293,4 +310,7 @@ export const {
     useLazyGetAllConnectionsByReceiverIdQuery,
     useLazyGetSubdomainQuery,
     useLazyCheckSubdomainAccessForMemberQuery,
+    useUpdateEmailMutation,
+    useGetEmailQuery,
+    useAddDaoForMemberMutation,
 } = userProfileApi;
