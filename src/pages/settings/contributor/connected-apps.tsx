@@ -136,6 +136,7 @@ const ConnectedApps: React.FC<ConnectedAppsProps> = (props) => {
             if (localData) {
                 setDiscordConnected(localData === 'true');
                 setDiscordValue(localDataValue!);
+                localStorage.setItem('discord_connected', localData === 'true' ? 'true' : 'false');
                 localStorage.removeItem(connectedApp);
             }
         }

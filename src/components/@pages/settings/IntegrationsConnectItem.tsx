@@ -84,8 +84,9 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
     useEffect(() => {
         function checkUserData() {
             const localData = localStorage.getItem('rediscord');
-            if (localData) {
+            if (localData === 'true' && component === 'dao') {
                 open();
+                localStorage.setItem('discord_connected', 'true');
                 localStorage.removeItem('rediscord');
             }
         }
@@ -93,7 +94,7 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
         return () => {
             window.removeEventListener('storage', checkUserData);
         };
-    }, []);
+    }, [component]);
 
     const handleConnect = async () => {
         if (!isConnectedState) {
@@ -214,6 +215,10 @@ const IntegrationsConnectItem: React.FC<IntegrationsConnectItemProps> = ({
                     setValue('');
                     localStorage.setItem('rediscord', 'false');
                     localStorage.setItem('rediscordvalue', '');
+                    localStorage.setItem('discord_connected', 'false');
+                }
+                if (component === 'dao') {
+                    //disconnect discord server call
                 }
             }
         }

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Select from 'react-select';
 import clsx from 'clsx';
 import colors from 'root/constants/colors';
@@ -43,6 +43,12 @@ const DaoTypeSelect: React.FC<DaoTypeSelectProps> = ({
         if (value.length <= 2) setList(newHints);
         else setList([...newHints, newValue]);
     };
+
+    useEffect(() => {
+        if (hints?.length) {
+            setList(hints);
+        }
+    }, [hints]);
 
     return (
         <div className={clsx(styles.root, className)}>
