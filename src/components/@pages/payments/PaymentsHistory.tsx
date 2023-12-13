@@ -22,6 +22,7 @@ import TabNavigation from 'ui/TabNavigation/TabNavigation';
 import sendNotification from 'utils/notification/sendNotification';
 import { getMemberId, getMemberIdfromAddress } from 'utils/utils';
 import PaymentsTable from './PaymentsTable';
+import { selectAccount } from 'store/features/common/slice';
 import './styles/PaymentsHistory.scss';
 
 const Tabs = {
@@ -54,6 +55,7 @@ const PaymentsHistory: React.FC = () => {
     const [awaitingPayments, setAwaitingPayments] = useState<any>([]);
     const [addPaymentTrigger] = useAddPaymentsMutation();
     const member_id = getMemberId();
+    const account = useTypedSelector(selectAccount);
 
     // console.log('payment history', providers);
 
@@ -505,6 +507,35 @@ const PaymentsHistory: React.FC = () => {
         });
         setPaymentsRes(data);
     };
+    // Check the package here
+    interface MetaTransactionData {
+        to: string;
+        value: string;
+        data: string;
+    }
+    const batchTx = async () => {
+        const txData: MetaTransactionData[] = [{ to: '', value: '', data: '' }];
+        awaitingPayments.map((tx: any) => {
+            const obj: MetaTransactionData = {
+                to: tx.receiver_address,
+                value: ethers.utils.parseUnits(tx.payout_amount.toString(), 'ether').toString(),
+                data: '0x',
+            };
+            txData.push(obj);
+        });
+        txData.reverse();
+        txData.pop();
+        console.log('txData: ', txData);
+        const defaultProviderData: any = await getDefaultProvider(daoid!, true).unwrap();
+        // console.log(defaultProviderData);
+        const sdk = new Gnosis(providerEth!, defaultProviderData.data.chain_id);
+        const transaction_hash = sdk.createBatchTx(
+            txData,
+            defaultProviderData.data.address,
+            account!
+        );
+        console.log(transaction_hash);
+    };
 
     useEffect(() => {
         const fn = async () => {
@@ -528,7 +559,7 @@ const PaymentsHistory: React.FC = () => {
     }, [isAwaitingSuccess]);
 
     console.log(payments);
-    console.log(awaitingPayments);
+    console.log('awaitingPayments', awaitingPayments);
 
     return (
         <>
@@ -545,6 +576,9 @@ const PaymentsHistory: React.FC = () => {
                             </TabNavigation.Button>
                         ))}
                     </TabNavigation>
+                    <Button color="green" onClick={batchTx}>
+                        <span>Add Batch</span>
+                    </Button>
                 </header>
 
                 {isSuccess &&
