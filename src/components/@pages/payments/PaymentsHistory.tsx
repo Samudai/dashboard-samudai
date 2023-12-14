@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { PaymentsItemSkeleton } from './payments-item-skeleton';
 import { alchemy } from './utils/Alchemy';
-import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
+import { NotificationsEnums, awaitingPaymentObject } from '@samudai_xyz/gateway-consumer-types';
 import { Gnosis, GnosisFetch } from '@samudai_xyz/web3-sdk';
 import { BigNumber, ethers } from 'ethers';
 import { selectActiveDao, selectProvider } from 'store/features/common/slice';
@@ -26,13 +26,14 @@ import { selectAccount } from 'store/features/common/slice';
 import './styles/PaymentsHistory.scss';
 
 const Tabs = {
-    'Initiate Payments': 'initiate',
-    'Pending Payments': 'pending',
-    'Past Transactions': 'paid',
+    'Pending Payments': 'initiate',
+    'Queued Payments': 'pending',
+    'Transaction History': 'paid',
 };
 
 const PaymentsHistory: React.FC = () => {
     const { daoid } = useParams();
+    const [selectedTxn, setSelectedTxn] = useState<awaitingPaymentObject[]>([]);
     const activeDao = useTypedSelector(selectActiveDao);
     const providerEth: any = useTypedSelector(selectProvider);
     const {
@@ -515,7 +516,7 @@ const PaymentsHistory: React.FC = () => {
     }
     const batchTx = async () => {
         const txData: MetaTransactionData[] = [{ to: '', value: '', data: '' }];
-        awaitingPayments.map((tx: any) => {
+        selectedTxn.map((tx: any) => {
             const obj: MetaTransactionData = {
                 to: tx.receiver_address,
                 value: ethers.utils.parseUnits(tx.payout_amount.toString(), 'ether').toString(),
@@ -529,12 +530,12 @@ const PaymentsHistory: React.FC = () => {
         const defaultProviderData: any = await getDefaultProvider(daoid!, true).unwrap();
         // console.log(defaultProviderData);
         const sdk = new Gnosis(providerEth!, defaultProviderData.data.chain_id);
-        const transaction_hash = sdk.createBatchTx(
-            txData,
-            defaultProviderData.data.address,
-            account!
-        );
-        console.log(transaction_hash);
+        // const transaction_hash = sdk.createBatchTx(
+        //     txData,
+        //     defaultProviderData.data.address,
+        //     account!
+        // );
+        // console.log(transaction_hash);
     };
 
     useEffect(() => {
@@ -576,14 +577,14 @@ const PaymentsHistory: React.FC = () => {
                             </TabNavigation.Button>
                         ))}
                     </TabNavigation>
-                    <Button color="green" onClick={batchTx}>
-                        <span>Add Batch</span>
+                    <Button disabled={selectedTxn.length === 0} color="green" onClick={batchTx}>
+                        <span>Add to Batch</span>
                     </Button>
                 </header>
 
                 {isSuccess &&
-                    (Tabs['Pending Payments'] === paymentTab ||
-                        Tabs['Past Transactions'] === paymentTab) && (
+                    (Tabs['Queued Payments'] === paymentTab ||
+                        Tabs['Transaction History'] === paymentTab) && (
                         <>
                             {payments.length === 0 && !isLoadingData && (
                                 <div className="payments-empty">
@@ -619,8 +620,8 @@ const PaymentsHistory: React.FC = () => {
                                     className="payments-history__table"
                                     data={payments}
                                     updateStatus={updateStatus}
-                                    upcoming={Tabs['Pending Payments'] === paymentTab}
-                                    awaiting={Tabs['Initiate Payments'] === paymentTab}
+                                    upcoming={Tabs['Queued Payments'] === paymentTab}
+                                    awaiting={Tabs['Pending Payments'] === paymentTab}
                                     setTemp={setTemp}
                                     temp={temp}
                                 />
@@ -628,7 +629,7 @@ const PaymentsHistory: React.FC = () => {
                         </>
                     )}
 
-                {isAwaitingSuccess && Tabs['Initiate Payments'] === paymentTab && (
+                {isAwaitingSuccess && Tabs['Pending Payments'] === paymentTab && (
                     <>
                         {awaitingPayments.length === 0 && !isPaymentLoadingData && (
                             <div className="payments-empty">
@@ -662,10 +663,12 @@ const PaymentsHistory: React.FC = () => {
                                 className="payments-history__table"
                                 awaitingData={awaitingPayments}
                                 updateStatus={updateStatus}
-                                awaiting={Tabs['Initiate Payments'] === paymentTab}
-                                upcoming={Tabs['Pending Payments'] === paymentTab}
+                                awaiting={Tabs['Pending Payments'] === paymentTab}
+                                upcoming={Tabs['Queued Payments'] === paymentTab}
                                 setTemp={setTemp}
                                 temp={temp}
+                                selectedTxn={selectedTxn}
+                                setSelectedTxn={setSelectedTxn}
                             />
                         )}
                     </>

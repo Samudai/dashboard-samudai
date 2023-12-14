@@ -4,7 +4,6 @@
   box-shadow: 0px 36px 36px rgba(15, 16, 17, 0.5);
   border-radius: 25px;
   padding: 20px;
-  padding-bottom: 60px;
 }
 
 .payments-desk__header {
@@ -23,18 +22,17 @@
 }
 
 .payments-desk__list {
-  margin-top: 25px;
   display: flex;
-  flex-wrap: wrap;
+  overflow-x: auto;
+  // flex-wrap: wrap;
   margin-inline: -7.5px;
   // justify-content: space-between;
 }
 
 .payments-desk__item {
-  margin-inline: 7.5px;
   padding: 31.5px 18px;
   padding-left: 24px;
-  margin-top: 15px;
+  margin: 15px 7.5px;
   flex: 0 0 calc(25% - 15px);
   border-radius: 25px;
   background: $clr-black;

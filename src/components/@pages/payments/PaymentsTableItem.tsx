@@ -1,13 +1,11 @@
 import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { getMemberId, getMemberIdfromAddress } from '../../../utils/utils';
-import { goToURL } from './utils/constants';
 import { Auth, NotificationsEnums, PaymentEnums } from '@samudai_xyz/gateway-consumer-types';
 import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import axios from 'axios';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
-import { ethers } from 'ethers';
 import { selectAccount, selectProvider } from 'store/features/common/slice';
 import { useCompleteJobPayoutMutation } from 'store/services/jobs/totalJobs';
 import {
@@ -16,11 +14,16 @@ import {
 } from 'store/services/payments/payments';
 import { useCompleteProjectPayoutMutation } from 'store/services/projects/totalProjects';
 import { useTypedSelector } from 'hooks/useStore';
-import LinkIcon from 'ui/SVG/LinkIcon';
-import VerifyIcon from 'ui/SVG/VerifyIcon';
 import sendNotification from 'utils/notification/sendNotification';
 import { parcelSign } from 'utils/parcelUtils';
 import { toast } from 'utils/toast';
+import Checkbox from 'ui/@form/Checkbox/Checkbox';
+import { TickIcon } from '../forum/ui/icons/tick-icon';
+import { goToURL } from './utils/constants';
+import { LinkIcon } from '../new-jobs/ui/icons';
+import usePopup from 'hooks/usePopup';
+import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
+import QueuedTransaction from './popups/QueuedTransaction';
 
 interface ownProps {
     upcoming?: boolean;
@@ -31,6 +34,8 @@ interface ownProps {
     data: any;
     awaitingData?: any;
     payIds: any;
+    check?: boolean;
+    setCheck?: () => void;
 }
 
 const PaymentsTableItem: React.FC<ownProps> = ({
@@ -40,6 +45,8 @@ const PaymentsTableItem: React.FC<ownProps> = ({
     awaitingData,
     updateStat,
     payIds,
+    check,
+    setCheck,
 }) => {
     const objDate = data.executionDate ? dayjs(data.executionDate) : dayjs(data.submissionDate);
     const awaitPaymentDate = awaitingData?.created_at
@@ -64,6 +71,8 @@ const PaymentsTableItem: React.FC<ownProps> = ({
     const [addPaymentTrigger, { isLoading }] = useAddPaymentsMutation();
     const [completeProjectPayout] = useCompleteProjectPayoutMutation();
     const [completeJobPayout] = useCompleteJobPayoutMutation();
+
+    const queuedTransactionPopup = usePopup<{ type?: 'Batch' | 'Normal' }>();
 
     // const [payIds, setPayIds] = useState<any>({});
     const { daoid } = useParams();
@@ -424,116 +433,134 @@ const PaymentsTableItem: React.FC<ownProps> = ({
         }
     }, [awaitingData, providerEth]);
 
+    console.log(data, awaitingData);
+
     return (
-        <li className="payments-table__row">
-            <div className="payments-table__row-content">
-                <div className="payments-table__col payments-table__col_type">
-                    <div className="payments-table__type">
-                        <div className="payments-table__type-icon">
-                            <img src={'/img/providers/gnosis.svg'} alt="icon" />
+        <>
+            <li
+                className="payments-table__row"
+                onClick={() => queuedTransactionPopup.open({ type: 'Batch' })}
+            >
+                <div className="payments-table__row-content">
+                    {/* Check */}
+                    <div className="payments-table__col payments-table__col_check">
+                        {awaiting ? <Checkbox active={!!check} onClick={setCheck} /> : <>queue</>}
+                    </div>
+                    {/* Type */}
+                    <div className="payments-table__col payments-table__col_type">
+                        <div className="payments-table__type">
+                            <div className="payments-table__type-icon">
+                                <img src={'/img/providers/gnosis.svg'} alt="icon" />
+                            </div>
+                            <p className="payments-table__type-name">
+                                {awaiting && awaitingData ? (
+                                    <strong>{awaitingData?.type}</strong>
+                                ) : (
+                                    data.paymentType
+                                )}
+                            </p>
                         </div>
-                        <p className="payments-table__type-name">
-                            {awaiting
-                                ? `${awaitingData?.provider?.name} - ${awaitingData?.provider?.provider_type}`
-                                : data.paymentType}
+                    </div>
+                    {/* Date */}
+                    <div className="payments-table__col payments-table__col_date">
+                        <p className="payments-table__date">
+                            <span className="payments-table__date-date">
+                                {awaiting
+                                    ? awaitPaymentDate.format('MMM D, YYYY') || ''
+                                    : objDate.format('MMM D, YYYY') || ''}
+                            </span>
+                            <span className="payments-table__date-time">
+                                {awaiting
+                                    ? awaitPaymentDate.format('HH:mm A') || ''
+                                    : objDate.format('HH:mm A') || ''}
+                            </span>
                         </p>
                     </div>
-                </div>
-                <div className="payments-table__col payments-table__col_date">
-                    <p className="payments-table__date">
-                        <span className="payments-table__date-date">
+                    {/* Amount */}
+                    <div className="payments-table__col payments-table__col_amount">
+                        <span>
                             {awaiting
-                                ? awaitPaymentDate.format('MMM D, YYYY') || ''
-                                : objDate.format('MMM D, YYYY') || ''}
-                        </span>
-                        <span className="payments-table__date-time">
-                            {awaiting
-                                ? awaitPaymentDate.format('HH:mm A') || ''
-                                : objDate.format('HH:mm A') || ''}
-                        </span>
-                    </p>
-                </div>
-                <div className="payments-table__col payments-table__col_amount">
-                    <span>
-                        {awaiting
-                            ? Number(awaitAmount).toFixed(2)
-                            : Number(amount).toFixed(2) || ''}
-                    </span>
-                </div>
-                <div className="payments-table__col payments-table__col_currency">
-                    {/* <span>{`${data?.t} ` || 'ETH '}</span> */}
-                    <span>
-                        {`${
-                            awaiting
-                                ? awaitingData?.payout_currency.name
-                                : data?.amountDetails?.tokenInfo?.symbol
-                        } ` || 'ETH '}
-                    </span>
-                    {/* {value.length > 1 && <span>+{value.length - 1}</span>} */}
-                </div>
-                <div className="payments-table__col payments-table__col_request">
-                    <div className="payments-table__user">
-                        <span className="payments-table__user-name">
-                            {awaiting
-                                ? awaitingData?.receiver_address.slice(0, 7)
-                                : data?.amountDetails?.to?.slice(0, 7) || ''}
-                        </span>
-                        <span className="payments-table__user-id">
-                            @
-                            {awaiting
-                                ? awaitingData?.receiver_address.slice(0, 7)
-                                : data?.amountDetails?.to?.slice(0, 7) || ''}
+                                ? Number(awaitAmount).toFixed(2)
+                                : Number(amount).toFixed(2) || ''}
                         </span>
                     </div>
-                </div>
-                <div className="payments-table__col payments-table__col_approved">
-                    <p className="payments-table__approve">
-                        {awaiting && awaitingData ? (
-                            <strong>{awaitingData?.type}</strong>
-                        ) : (
-                            <strong>
-                                {data.received ? '' : approvers || data?.confirmations?.length}{' '}
-                            </strong>
-                        )}
-                        {awaiting || data.received ? '' : 'of '}
-                        {awaiting || data.received
-                            ? ''
-                            : confirmationReq || data?.confirmationsRequired}
-                        {awaiting || data.received ? '' : <VerifyIcon />}
-                    </p>
-                </div>
-                <div className="payments-table__col payments-table__col_status">
-                    <div className={clsx('payments-table__status', `--${data.status}`)}>
-                        <span
-                            className="payments-table__status-label"
-                            style={{ cursor: pay === 'pay' || pay === 'confirm' ? 'pointer' : '' }}
-                            onClick={data.status === 'pending' ? handlePayOnClick : () => {}}
-                        >
+                    {/* Currency */}
+                    <div className="payments-table__col payments-table__col_currency">
+                        {/* <span>{`${data?.t} ` || 'ETH '}</span> */}
+                        <span>
+                            {`${
+                                awaiting
+                                    ? awaitingData?.payout_currency.name
+                                    : data?.amountDetails?.tokenInfo?.symbol
+                            } ` || 'ETH '}
+                        </span>
+                        {/* {value.length > 1 && <span>+{value.length - 1}</span>} */}
+                    </div>
+                    {/* Initiated By */}
+                    <div className="payments-table__col payments-table__col_request"></div>
+                    <div className="payments-table__col payments-table__col_approved">
+                        <div className="payments-table__user">
+                            <span className="payments-table__user-name">
+                                {awaiting
+                                    ? awaitingData?.receiver_address.slice(0, 7)
+                                    : data?.amountDetails?.to?.slice(0, 7) || ''}
+                            </span>
+                            <span className="payments-table__user-id">
+                                @
+                                {awaiting
+                                    ? awaitingData?.receiver_address.slice(0, 7)
+                                    : data?.amountDetails?.to?.slice(0, 7) || ''}
+                            </span>
+                        </div>
+                    </div>
+                    {/* Linked to */}
+                    <div className="payments-table__col payments-table__col_status">
+                        <div className={clsx('payments-table__status', `--${data.status}`)}>
                             {awaiting && awaitingData ? (
-                                <span onClick={handleInitiate} style={{ color: '#b2ffc3' }}>
-                                    Initiate
-                                </span>
-                            ) : data.status === 'paid' ? (
-                                data.received ? (
-                                    <span style={{ color: '#b2ffc3' }}>Received</span>
-                                ) : (
-                                    <span style={{ color: '#b2ffc3' }}>Paid</span>
-                                )
-                            ) : pay === 'pay' ? (
-                                ' Execute'
-                            ) : pay === 'confirm' ? (
-                                'Confirm'
+                                <div
+                                    className="payments-table__status-pending"
+                                    onClick={handleInitiate}
+                                >
+                                    <TickIcon />
+                                    <span style={{ color: '#b2ffc3' }}>Sign</span>
+                                </div>
                             ) : (
-                                'Pending'
+                                <>
+                                    {data.status === 'paid' ? (
+                                        <div
+                                            onClick={() => {
+                                                window.open(
+                                                    goToURL(data.chainId, data.transactionHash),
+                                                    '_blank'
+                                                );
+                                            }}
+                                            className="payments-table__status-complete"
+                                        >
+                                            Completed
+                                            <LinkIcon />
+                                        </div>
+                                    ) : pay === 'pay' ? (
+                                        <div
+                                            onClick={() => {}}
+                                            className="payments-table__status-queue"
+                                            style={{ background: '#B2FFC3' }}
+                                        >
+                                            Approve Now
+                                        </div>
+                                    ) : (
+                                        <div
+                                            onClick={() => {}}
+                                            className="payments-table__status-queue"
+                                            style={{ background: '#FDC087' }}
+                                        >
+                                            Nudge
+                                        </div>
+                                    )}
+                                </>
                             )}
-                            {/* {upcoming && data.paymentType !== 'parcel' && pay}
-              {!upcoming && data.paymentType && 'paid'}
-              {upcoming && data.paymentType === 'parcel' && 'pending'}
-              {upcoming && pay} */}
-                        </span>
+                        </div>
                     </div>
-                </div>
-                {data.paymentType !== 'parcel' && (
+                    {/* {data.paymentType !== 'parcel' && (
                     <div
                         className="payments-table__col payments-table__col_link"
                         onClick={() => {
@@ -544,9 +571,17 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                             <LinkIcon />
                         </button>
                     </div>
-                )}
-            </div>
-        </li>
+                )} */}
+                </div>
+            </li>
+            <PopupBox active={queuedTransactionPopup.active} onClose={queuedTransactionPopup.close}>
+                <QueuedTransaction
+                    type={queuedTransactionPopup.payload?.type}
+                    onClose={queuedTransactionPopup.close}
+                    data={{}}
+                />
+            </PopupBox>
+        </>
     );
 };
 

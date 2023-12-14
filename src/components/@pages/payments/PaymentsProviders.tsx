@@ -181,7 +181,7 @@ const PaymentsProviders: React.FC = () => {
                         <span>{data.length === 0 ? 'Add Wallet' : 'Add Provider'}</span>
                     </Button>
                 </div>
-                <ul className="payments-desk__list">
+                <ul className={clsx('payments-desk__list', 'orange-scrollbar')}>
                     {(providerLoader1 || providerLoader2 || providerLoader3 || !isDataLoaded) && (
                         <Loader />
                     )}
