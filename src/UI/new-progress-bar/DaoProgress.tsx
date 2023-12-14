@@ -55,12 +55,12 @@ const DaoProgress: React.FC = () => {
             </ul>
 
             <div className={css.header_container}>
-                <h3 className={css.title}>Complete your Profile to Apply for Jobs and Bounties</h3>
+                <h3 className={css.title}>Complete your onboarding to unlock your subdomain</h3>
                 <span>{total - currProgress} more steps to Claim DAO Subdomain</span>
             </div>
 
             <p className={css.text}>
-                The DAOs need to know more about you to see if you’re the one!
+                Your community needs to learn more about you to function better
             </p>
 
             <div className={css.controls_wrapper}>
@@ -97,7 +97,10 @@ const DaoProgress: React.FC = () => {
                     <button
                         className={clsx(css.controls_btn, css.controls_call)}
                         onClick={() =>
-                            window.open('https://calendly.com/samudai/feedback', '_blank')
+                            window.open(
+                                'https://calendly.com/kushagra_agarwal/talk-to-us',
+                                '_blank'
+                            )
                         }
                     >
                         <Sprite url="/img/sprite.svg#call" />
