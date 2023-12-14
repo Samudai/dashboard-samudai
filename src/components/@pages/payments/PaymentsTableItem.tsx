@@ -439,7 +439,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({
         <>
             <li
                 className="payments-table__row"
-                onClick={() => queuedTransactionPopup.open({ type: 'Batch' })}
+                onClick={() => !awaiting && queuedTransactionPopup.open({ type: 'Batch' })}
             >
                 <div className="payments-table__row-content">
                     {/* Check */}
