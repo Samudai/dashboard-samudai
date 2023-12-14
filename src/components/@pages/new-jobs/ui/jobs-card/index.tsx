@@ -111,8 +111,9 @@ export const JobsCard: React.FC<JobsCardProps> = ({
             }
         }
         if (
-            level === Object.keys(ActivityEnums.NewContributorItems).length &&
-            localStorage.getItem('account_type') === 'contributor'
+            (level === Object.keys(ActivityEnums.NewContributorItems).length &&
+                localStorage.getItem('account_type') === 'contributor') ||
+            localStorage.getItem('account_type') === 'admin'
         ) {
             setButtonDisabled(false);
         }
