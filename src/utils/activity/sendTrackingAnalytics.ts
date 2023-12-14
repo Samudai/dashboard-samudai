@@ -127,7 +127,7 @@ export const sendEventAnalytics = async (data: EventAnalyticsPayload): Promise<v
         member_default_wallet: memberWalletAddress,
         dao_name: daoName,
         session_id: sessionId,
-
+        endpoint_name: data.endpointName,
         data: JSON.stringify(data),
     });
 };
