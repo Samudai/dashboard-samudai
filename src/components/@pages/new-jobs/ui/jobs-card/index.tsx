@@ -110,7 +110,10 @@ export const JobsCard: React.FC<JobsCardProps> = ({
                 level++;
             }
         }
-        if (level === Object.keys(ActivityEnums.NewContributorItems).length) {
+        if (
+            level === Object.keys(ActivityEnums.NewContributorItems).length &&
+            localStorage.getItem('account_type') === 'contributor'
+        ) {
             setButtonDisabled(false);
         }
     }, [contributorProgress]);
