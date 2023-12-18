@@ -1,6 +1,9 @@
 import Popup from 'components/@popups/components/Popup/Popup';
 import styles from '../styles/QueuedTransaction.module.scss';
 import Sprite from 'components/sprite';
+import Progress from 'ui/Progress/Progress';
+import clsx from 'clsx';
+import Button from 'ui/@buttons/Button/Button';
 
 interface QueuedTransactionProps {
     type?: 'Batch' | 'Normal';
@@ -61,7 +64,7 @@ const QueuedTransaction: React.FC<QueuedTransactionProps> = ({ type, onClose, da
                     <span className={styles.body_details_item__info}>@alenawilliams01</span>
                 </div>
             </div>
-            <ul className={styles.body_list}>
+            <ul className={clsx(styles.body_list, 'orange-scrollbar')}>
                 <li className={styles.body_list_item}>
                     <span className={styles.body_list__title}>Wallet Address</span>
                     <span className={styles.body_list__title}>Currency</span>
@@ -77,6 +80,56 @@ const QueuedTransaction: React.FC<QueuedTransactionProps> = ({ type, onClose, da
                     </li>
                 ))}
             </ul>
+            <div className={styles.progress}>
+                <div className={styles.progress_title}>Voting Signatures</div>
+                <div className={styles.progress_body}>
+                    <div className={clsx(styles.progress_bar, styles.progress_bar_green)}>
+                        <Progress percent={70} hideText />
+                        <div className={styles.progress_text}>
+                            <strong>70 </strong>
+                            approved
+                        </div>
+                    </div>
+                    <div className={clsx(styles.progress_bar, styles.progress_bar_yellow)}>
+                        <Progress percent={20} hideText />
+                        <div className={styles.progress_text}>
+                            <strong>20 </strong>
+                            pending
+                        </div>
+                    </div>
+                    <div className={clsx(styles.progress_bar, styles.progress_bar_red)}>
+                        <Progress percent={10} hideText />
+                        <div className={styles.progress_text}>
+                            <strong>10 </strong>
+                            rejected
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div className={styles.footer}>
+                {/* If pending show reject */}
+                {data.status === 'pending' ? (
+                    <Button className={styles.footer_button} color="green-outlined">
+                        Reject Transaction
+                    </Button>
+                ) : (
+                    <div></div>
+                )}
+                {/* If pending show approve, all approved show execute, approved/rejected show nudge */}
+                {data.status !== 'pending' ? (
+                    <Button className={styles.footer_button} color="orange">
+                        Nudge
+                    </Button>
+                ) : data.status === 'pending' && data.pending_count === 0 ? (
+                    <Button className={styles.footer_button} color="green">
+                        Execute Transaction
+                    </Button>
+                ) : (
+                    <Button className={styles.footer_button} color="green">
+                        Approve Transaction
+                    </Button>
+                )}
+            </div>
         </Popup>
     );
 };

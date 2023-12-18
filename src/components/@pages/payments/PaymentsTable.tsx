@@ -93,7 +93,7 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
                     </div>
                     <div className="payments-table__col payments-table__col_type">Type</div>
                     <div className="payments-table__col payments-table__col_date">Date</div>
-                    <div className="payments-table__col payments-table__col_amount">Amount</div>
+                    <div className="payments-table__col payments-table__col_amount">Amount ($)</div>
                     <div className="payments-table__col payments-table__col_currency">Currency</div>
                     <div className="payments-table__col payments-table__col_request">
                         Initiated By
