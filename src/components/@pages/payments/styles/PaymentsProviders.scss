@@ -30,10 +30,9 @@
 }
 
 .payments-desk__item {
-  padding: 31.5px 18px;
-  padding-left: 24px;
-  margin: 15px 7.5px;
-  flex: 0 0 calc(25% - 15px);
+  padding: 4px 20px 20px 20px;
+  margin: 15px 7.5px 0px 7.5px;
+  width: 14rem;
   border-radius: 25px;
   background: $clr-black;
 
@@ -48,7 +47,7 @@
 
 .payments-desk__label {
   display: flex;
-  align-items: center;
+  flex-direction: column;
 }
 
 .payments-desk__icon {
@@ -103,11 +102,31 @@
   }
 }
 
+.payments-desk__subtitle {
+  margin-left: 16px;
+  transform: translateY(2px);
+  font: 500 10px/2 $lato;
+  color: $clr-green;
+  margin-bottom: 4px;
+  height: 16px;
+}
+
 .payments-desk__name {
   margin-left: 16px;
   transform: translateY(2px);
-  font: 600 18px/1.12 $lato;
-  color: $clr-gray;
+  font: 500 16px/1.25 $lato;
+  color: $clr-orange;
+  margin-bottom: 4px;
+}
+
+.payments-desk__address_new {
+  margin-left: 16px;
+  transform: translateY(2px);
+  font: 500 10px/2 $lato;
+  color: $clr-gray-dark;
+  text-overflow: ellipsis;
+  width: 106px;
+  overflow: hidden;
 }
 
 .payments-desk__settings {

@@ -21,9 +21,10 @@ import Button from 'ui/@buttons/Button/Button';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
 import sendNotification from 'utils/notification/sendNotification';
 import { getMemberId, getMemberIdfromAddress } from 'utils/utils';
-import PaymentsTable from './PaymentsTable';
 import { selectAccount } from 'store/features/common/slice';
 import './styles/PaymentsHistory.scss';
+import Sprite from 'components/sprite';
+import PaymentsTable from './PaymentsTable';
 
 const Tabs = {
     'Pending Payments': 'initiate',
@@ -588,22 +589,16 @@ const PaymentsHistory: React.FC = () => {
                         <>
                             {payments.length === 0 && !isLoadingData && (
                                 <div className="payments-empty">
-                                    <img
-                                        src="/img/wallet.svg"
-                                        alt="wallet"
+                                    <Sprite
                                         className="payments-empty__img"
+                                        url="/img/sprite.svg#money-send-gray"
                                     />
 
                                     <p className="payments-empty__text">
-                                        Connect a wallet to track your transactions.
+                                        {Tabs['Queued Payments'] === paymentTab
+                                            ? 'Inititate a Transaction to view Queued Payments'
+                                            : 'Nothing to view here in Transaction History'}
                                     </p>
-
-                                    <Button
-                                        className="payments-empty__connectBtn"
-                                        color="orange-outlined"
-                                    >
-                                        <span>Connect Wallet</span>
-                                    </Button>
                                 </div>
                             )}
                             {isLoadingData && (
@@ -633,20 +628,14 @@ const PaymentsHistory: React.FC = () => {
                     <>
                         {awaitingPayments.length === 0 && !isPaymentLoadingData && (
                             <div className="payments-empty">
-                                <img
-                                    src="/img/wallet.svg"
-                                    alt="wallet"
+                                <Sprite
                                     className="payments-empty__img"
+                                    url="/img/sprite.svg#money-send-gray"
                                 />
 
-                                <p className="payments-empty__text">No payments to initiate.</p>
-
-                                {/* <Button
-                                    className="payments-empty__connectBtn"
-                                    color="orange-outlined"
-                                >
-                                    <span>Connect Wallet</span>
-                                </Button> */}
+                                <p className="payments-empty__text">
+                                    There are no Pending Payments.
+                                </p>
                             </div>
                         )}
                         {isPaymentLoadingData && (

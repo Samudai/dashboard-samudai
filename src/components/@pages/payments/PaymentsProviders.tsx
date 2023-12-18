@@ -20,11 +20,9 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Loader from 'components/Loader/Loader';
 import Button from 'ui/@buttons/Button/Button';
 import NavButton from 'ui/@buttons/NavButton/NavButton';
-import CopyIcon from 'ui/SVG/CopyIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import SettingsDropdown from 'ui/SettingsDropdown/SettingsDropdown';
 import Switch from 'ui/Switch/Switch';
-import Hint from 'ui/hint/hint';
 import { cutText } from 'utils/format';
 import sendNotification from 'utils/notification/sendNotification';
 import { toast } from 'utils/toast';
@@ -58,7 +56,7 @@ const PaymentsProviders: React.FC = () => {
     const [updateDaoProgress] = useUpdateDaoProgressMutation();
 
     const [page, setPage] = useState(0);
-    const MAX_ELEMENTS_PER_PAGE = 4;
+    const MAX_ELEMENTS_PER_PAGE = 5;
     const [COUNT_SHOW_PAGES, SET_COUNT_SHOW_PAGES] = useState(
         Math.ceil(data?.length / MAX_ELEMENTS_PER_PAGE)
     );
@@ -169,19 +167,17 @@ const PaymentsProviders: React.FC = () => {
                 )}
             >
                 <div className="payments-desk__header">
-                    <h3 className="payments-desk__header-title">
-                        Added {data.length === 0 ? 'Wallets' : 'Providers'}
-                    </h3>
+                    <h3 className="payments-desk__header-title">Added Wallets</h3>
                     <Button
                         className="payments-desk__header-btn"
                         onClick={addProvider.open}
                         data-analytics-click="create_new_provider_btn"
                     >
                         <PlusIcon />
-                        <span>{data.length === 0 ? 'Add Wallet' : 'Add Provider'}</span>
+                        <span>Add Wallet</span>
                     </Button>
                 </div>
-                <ul className={clsx('payments-desk__list', 'orange-scrollbar')}>
+                <ul className={clsx('payments-desk__list')}>
                     {(providerLoader1 || providerLoader2 || providerLoader3 || !isDataLoaded) && (
                         <Loader />
                     )}
@@ -196,7 +192,14 @@ const PaymentsProviders: React.FC = () => {
                         </div>
                     ) : (
                         <>
-                            {data
+                            {[...data]
+                                .sort((a, b) =>
+                                    a.provider_id === main?.provider_id
+                                        ? -1
+                                        : b.provider_id === main?.provider_id
+                                        ? 1
+                                        : 0
+                                )
                                 .slice(
                                     page * MAX_ELEMENTS_PER_PAGE,
                                     page * MAX_ELEMENTS_PER_PAGE + MAX_ELEMENTS_PER_PAGE
@@ -206,12 +209,16 @@ const PaymentsProviders: React.FC = () => {
                                         <div
                                             style={{
                                                 display: 'flex',
-                                                alignItems: 'center',
+                                                alignItems: 'flex-end',
                                                 justifyContent: 'space-between',
                                                 width: '100%',
                                             }}
                                         >
                                             <div className="payments-desk__label">
+                                                <p className="payments-desk__subtitle">
+                                                    {main?.provider_id === item.provider_id &&
+                                                        'Primary'}
+                                                </p>
                                                 <p className="payments-desk__name">
                                                     {cutText(item.name, 15)}
                                                 </p>
@@ -287,7 +294,10 @@ const PaymentsProviders: React.FC = () => {
                                                 </SettingsDropdown>
                                             </div>
                                         </div>
-                                        <Hint
+                                        <div className="payments-desk__address_new">
+                                            {item.address}
+                                        </div>
+                                        {/* <Hint
                                             text={item.address}
                                             className="payments-desk__hint"
                                             maxWidth={600}
@@ -304,40 +314,31 @@ const PaymentsProviders: React.FC = () => {
                                                         item.address.slice(63)}
                                                 </span>
                                             </button>
-                                        </Hint>
+                                        </Hint> */}
                                     </li>
                                 ))}
-                            {data.length > MAX_ELEMENTS_PER_PAGE && (
-                                <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-                                    <ReactPaginate
-                                        className={styles1.paginate}
-                                        pageClassName={styles1.paginatePage}
-                                        activeClassName={styles1.paginatePageActive}
-                                        pageCount={Math.ceil(data?.length / MAX_ELEMENTS_PER_PAGE)}
-                                        forcePage={page}
-                                        marginPagesDisplayed={0}
-                                        pageRangeDisplayed={Math.ceil(
-                                            data?.length / MAX_ELEMENTS_PER_PAGE
-                                        )}
-                                        breakLabel={false}
-                                        onClick={({ nextSelectedPage }) =>
-                                            handleChangePage(nextSelectedPage)
-                                        }
-                                        previousLabel={
-                                            <NavButton onClick={() => handleNavPage(-1)} />
-                                        }
-                                        nextLabel={
-                                            <NavButton
-                                                variant="next"
-                                                onClick={() => handleNavPage(1)}
-                                            />
-                                        }
-                                    />
-                                </div>
-                            )}
                         </>
                     )}
                 </ul>
+                {data.length > MAX_ELEMENTS_PER_PAGE && (
+                    <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '15px' }}>
+                        <ReactPaginate
+                            className={styles1.paginate}
+                            pageClassName={styles1.paginatePage}
+                            activeClassName={styles1.paginatePageActive}
+                            pageCount={Math.ceil(data?.length / MAX_ELEMENTS_PER_PAGE)}
+                            forcePage={page}
+                            marginPagesDisplayed={0}
+                            pageRangeDisplayed={Math.ceil(data?.length / MAX_ELEMENTS_PER_PAGE)}
+                            breakLabel={false}
+                            onClick={({ nextSelectedPage }) => handleChangePage(nextSelectedPage)}
+                            previousLabel={<NavButton onClick={() => handleNavPage(-1)} />}
+                            nextLabel={
+                                <NavButton variant="next" onClick={() => handleNavPage(1)} />
+                            }
+                        />
+                    </div>
+                )}
             </div>
             <PopupBox active={addProvider.active} onClose={addProvider.close}>
                 <AddProvider onSubmit={handleAddProvider} onClose={addProvider.close} />
