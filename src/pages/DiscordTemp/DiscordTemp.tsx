@@ -3,12 +3,15 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import { useDiscordMutation, useCompleteTrialDashboardMutation } from 'store/services/Login/login';
 import { discordRequest } from 'store/services/Login/model';
-import { useTypedDispatch } from 'hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Loader from 'components/Loader/Loader';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import styles from 'styles/pages/pipeline-form.module.scss';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
+import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
+import { selectContributorProgress, changeContributorProgress } from 'store/features/common/slice';
+import { useUpdateContributorProgressMutation } from 'store/services/userProfile/userProfile';
 
 require('dotenv').config();
 
@@ -20,6 +23,10 @@ function DiscordTemp() {
     const memberType = localStorage.getItem('account_type');
     const dispatch = useTypedDispatch();
     const [searchParams, setSearchParams] = useSearchParams();
+    const currContributorProgress = useTypedSelector(selectContributorProgress);
+
+    const [updateContributorProgress] = useUpdateContributorProgressMutation();
+
     useEffect(() => {
         const code = searchParams.get('code');
         if (code) {
@@ -62,6 +69,22 @@ function DiscordTemp() {
                         mixpanel.track('contributor_discord_connect', {
                             member_id: getMemberId(),
                             timestamp: new Date().toUTCString(),
+                        });
+                    }
+
+                    if (!currContributorProgress.connect_discord) {
+                        updateContributorProgress({
+                            memberId: getMemberId(),
+                            itemId: [ActivityEnums.NewContributorItems.CONNECT_DISCORD],
+                        }).then(() => {
+                            dispatch(
+                                changeContributorProgress({
+                                    contributorProgress: {
+                                        ...currContributorProgress,
+                                        connect_discord: true,
+                                    },
+                                })
+                            );
                         });
                     }
 
