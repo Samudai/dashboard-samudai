@@ -379,7 +379,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({
             setSdkVal(sdk);
             sdk
                 ?.isTransactionExecutable(data.safeTxHash, data.safeAddress)
-                .then((res) => {
+                .then((res: any) => {
                     const { isConfirmation, isOwner, isExecutable } =
                         res as GnosisTypes.SafeExecutionStatus;
                     setIsConfirmed(isConfirmation || false);
@@ -395,14 +395,14 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                         setPay('nope');
                     }
                 })
-                .catch((err) => {
+                .catch((err: any) => {
                     console.error(err);
                     //error toast
                     // toast('Failure', 5000, 'Something went wrong', 'error')();
                 });
             sdk
                 ?.getTransactionDetails(data.safeTxHash)
-                .then((res) => {
+                .then((res: any) => {
                     const val = res as GnosisTypes.TransactionDetails;
                     const {
                         safeMultisigTransactionResponse: { confirmations },
@@ -412,11 +412,11 @@ const PaymentsTableItem: React.FC<ownProps> = ({
 
                     setTransactionHash(val?.safeMultisigTransactionResponse?.transactionHash);
                 })
-                .catch((err) => {
+                .catch((err: any) => {
                     console.error(err);
                     // toast('Failure', 5000, 'Something went wrong', 'error')();
                 });
-            sdk?.getSafeOwners(data.safeAddress).then((res) => {
+            sdk?.getSafeOwners(data.safeAddress).then((res: any) => {
                 setSafeOwners(res as string[]);
             });
         }
@@ -427,7 +427,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({
         if (awaiting && awaitingData?.provider?.provider_type === 'gnosis') {
             const sdk = new Gnosis(providerEth!, awaitingData?.provider?.chain_id);
             setSdkVal(sdk);
-            sdk?.getSafeOwners(awaitingData.provider.address).then((res) => {
+            sdk?.getSafeOwners(awaitingData.provider.address).then((res: any) => {
                 setAwaitSafeOwners(res as string[]);
             });
         }

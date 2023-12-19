@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import { PaymentsItemSkeleton } from './payments-item-skeleton';
 import { alchemy } from './utils/Alchemy';
 import { NotificationsEnums, awaitingPaymentObject } from '@samudai_xyz/gateway-consumer-types';
-import { Gnosis, GnosisFetch } from '@samudai_xyz/web3-sdk';
+import { Gnosis, GnosisTypes, GnosisFetch } from '@samudai_xyz/web3-sdk';
 import { BigNumber, ethers } from 'ethers';
 import { selectActiveDao, selectProvider } from 'store/features/common/slice';
 import { providerList } from 'store/features/payments/paymentsSlice';
@@ -25,6 +25,7 @@ import { selectAccount } from 'store/features/common/slice';
 import './styles/PaymentsHistory.scss';
 import Sprite from 'components/sprite';
 import PaymentsTable from './PaymentsTable';
+import { toast } from 'utils/toast';
 
 const Tabs = {
     'Pending Payments': 'initiate',
@@ -34,7 +35,7 @@ const Tabs = {
 
 const PaymentsHistory: React.FC = () => {
     const { daoid } = useParams();
-    const [selectedTxn, setSelectedTxn] = useState<awaitingPaymentObject[]>([]);
+    const [selectedTxn, setSelectedTxn] = useState<any>([]);
     const activeDao = useTypedSelector(selectActiveDao);
     const providerEth: any = useTypedSelector(selectProvider);
     const {
@@ -55,7 +56,8 @@ const PaymentsHistory: React.FC = () => {
     const [getDefaultProvider] = useLazyGetDefaultProviderQuery();
     const [payments, setPayments] = useState<any>([]);
     const [awaitingPayments, setAwaitingPayments] = useState<any>([]);
-    const [addPaymentTrigger] = useAddPaymentsMutation();
+    const [awaitSafeOwners, setAwaitSafeOwners] = useState<string[]>([]);
+    const [addPaymentTrigger, { isLoading }] = useAddPaymentsMutation();
     const member_id = getMemberId();
     const account = useTypedSelector(selectAccount);
 
@@ -515,34 +517,141 @@ const PaymentsHistory: React.FC = () => {
         value: string;
         data: string;
     }
-    const batchTx = async () => {
-        const txData: MetaTransactionData[] = [{ to: '', value: '', data: '' }];
-        selectedTxn.map((tx: any) => {
-            const obj: MetaTransactionData = {
-                to: tx.receiver_address,
-                value: ethers.utils.parseUnits(tx.payout_amount.toString(), 'ether').toString(),
-                data: '0x',
-            };
-            txData.push(obj);
-        });
-        txData.reverse();
-        txData.pop();
-        console.log('txData: ', txData);
-        const defaultProviderData: any = await getDefaultProvider(daoid!, true).unwrap();
-        // console.log(defaultProviderData);
-        const sdk = new Gnosis(providerEth!, defaultProviderData.data.chain_id);
-        // const transaction_hash = sdk.createBatchTx(
-        //     txData,
-        //     defaultProviderData.data.address,
-        //     account!
-        // );
-        // console.log(transaction_hash);
+    const handleBatchTxInitiate = async () => {
+        if (providerEth) {
+            const connectedWallet = await providerEth.getSigner().getAddress();
+            const defaultProviderData: any = await getDefaultProvider(daoid!, true).unwrap();
+            if (selectedTxn) {
+                if (!awaitSafeOwners.includes(connectedWallet)) {
+                    toast(
+                        'Failure',
+                        5000,
+                        'Unable to create transaction',
+                        'You are not an owner of this safe'
+                    )();
+                    return;
+                }
+            }
+        }
+        try {
+            if (selectedTxn) {
+                const chainId: number = await providerEth!
+                    .getNetwork()
+                    .then((network: any) => network.chainId);
+                let transaction_hash:
+                    | GnosisTypes.SafeTransactionResponse
+                    | GnosisTypes.ErrorResponse = {} as GnosisTypes.SafeTransactionResponse;
+
+                if (chainId === selectedTxn[0].provider.chain_id) {
+                    const txData: MetaTransactionData[] = [{ to: '', value: '', data: '' }];
+                    selectedTxn.map((tx: any) => {
+                        console.log('TX: ', tx);
+                        const obj: MetaTransactionData = {
+                            to: tx.receiver_address,
+                            value: ethers.utils
+                                .parseUnits(tx.payout_amount.toString(), 'ether')
+                                .toString(),
+                            data: '0x',
+                        };
+                        txData.push(obj);
+                    });
+                    txData.reverse();
+                    txData.pop();
+                    console.log('txData: ', txData);
+                    console.log('data: ', selectedTxn);
+                    const defaultProviderData: any = await getDefaultProvider(
+                        daoid!,
+                        true
+                    ).unwrap();
+                    const sdkVale = new Gnosis(providerEth!, chainId);
+                    transaction_hash = (await (sdkVale as Gnosis).createBatchTx(
+                        txData,
+                        defaultProviderData.data.address,
+                        account!
+                    )) as GnosisTypes.SafeTransactionResponse;
+                    console.log(transaction_hash);
+                    const date = new Date().toISOString();
+                    selectedTxn.map((tx: any) => {
+                        const payload = {
+                            payment: {
+                                sender: tx?.provider?.address,
+                                sender_safe_owner: awaitSafeOwners,
+                                receiver: tx?.receiver_address, //TODO fetch UUID of receive from backend
+                                value: {
+                                    currency: tx?.payout_currency,
+                                    amount: tx?.payout_amount.toString(),
+                                    contract_address: tx?.token_address || '',
+                                },
+                                dao_id: daoid!,
+                                safe_transaction_hash: transaction_hash.safeTxHash,
+                                payment_type: tx?.provider?.provider_type,
+                                initiated_at: date,
+                                created_by: member_id,
+                                status:
+                                    tx?.provider?.provider_type === 'wallet' ? 'paid' : 'pending',
+                                chain_id: tx?.provider?.chain_id,
+                                payout_id: tx?.payout_id,
+                                link_type: tx?.link_type,
+                                job_id: tx?.link_type === 'task' ? tx?.job_id : '',
+                                bounty_id: tx?.link_type === 'bounty' ? tx?.bounty_id : '',
+                                type: tx?.type,
+                            },
+                        };
+                        addPaymentTrigger(payload)
+                            .unwrap()
+                            .then(async (res) => {
+                                const receiver = await getMemberIdfromAddress(
+                                    res.data!.data.receiver
+                                );
+                                sendNotification({
+                                    to: [daoid!],
+                                    for: NotificationsEnums.NotificationFor.ADMIN,
+                                    from: member_id,
+                                    origin: '/payments',
+                                    by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                                    metadata: {
+                                        id: res.data?.data?.payment_id,
+                                        // id: paymentMock.payment_id,
+                                    },
+                                    type: NotificationsEnums.SocketEventsToServicePayment
+                                        .PAYMENT_CREATED_NOTIFICATION,
+                                });
+                                sendNotification({
+                                    to: [receiver],
+                                    for: NotificationsEnums.NotificationFor.MEMBER,
+                                    from: member_id,
+                                    origin: '/payments',
+                                    by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                                    metadata: {
+                                        id: res.data!.data.payment_id!,
+                                        redirect_link: `/${daoid!}/payments`,
+                                        // id: paymentMock.payment_id,
+                                    },
+                                    type: NotificationsEnums.SocketEventsToServicePayment
+                                        .PAYMENT_CREATED_TO_CONTRIBUTOR_NOTIFICATION,
+                                });
+                            });
+                    });
+                    toast('Success', 3000, 'Payment initiated successfully', '')();
+                } else {
+                    return;
+                }
+            }
+        } catch (err: any) {
+            console.log(err);
+            toast('Failure', 5000, 'Something went wrong', '')();
+        }
     };
 
     useEffect(() => {
         const fn = async () => {
             const transactionData = await getTransactions();
             setPaymentsRes(transactionData || []);
+            const defaultProviderData: any = await getDefaultProvider(daoid!, true).unwrap();
+            const sdk = new Gnosis(providerEth!, defaultProviderData.data.chain_id);
+            const safeOwners = await sdk?.getSafeOwners(defaultProviderData.data.address);
+            console.log(safeOwners);
+            setAwaitSafeOwners(safeOwners as string[]);
         };
         fn();
     }, [providers]);
@@ -578,7 +687,11 @@ const PaymentsHistory: React.FC = () => {
                             </TabNavigation.Button>
                         ))}
                     </TabNavigation>
-                    <Button disabled={selectedTxn.length === 0} color="green" onClick={batchTx}>
+                    <Button
+                        disabled={selectedTxn.length === 0}
+                        color="green"
+                        onClick={handleBatchTxInitiate}
+                    >
                         <span>Add to Batch</span>
                     </Button>
                 </header>
