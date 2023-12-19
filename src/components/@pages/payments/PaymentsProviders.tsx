@@ -3,9 +3,9 @@ import ReactPaginate from 'react-paginate';
 import { useParams } from 'react-router-dom';
 import { ProviderDetails } from './model/model';
 import AddProvider from './popups/AddProvider';
-import { NotificationsEnums, Provider } from '@samudai_xyz/gateway-consumer-types';
+import { ActivityEnums, NotificationsEnums, Provider } from '@samudai_xyz/gateway-consumer-types';
 import clsx from 'clsx';
-import { selectActiveDao } from 'store/features/common/slice';
+import { changeDaoProgress, selectActiveDao, selectDaoProgress } from 'store/features/common/slice';
 import { providerList } from 'store/features/payments/paymentsSlice';
 import { useAddProviderMutation } from 'store/services/payments/payments';
 import {
@@ -30,6 +30,7 @@ import sendNotification from 'utils/notification/sendNotification';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import './styles/PaymentsProviders.scss';
+import { useUpdateDaoProgressMutation } from 'store/services/Dao/dao';
 
 const PaymentsProviders: React.FC = () => {
     const dispatch = useTypedDispatch();
@@ -52,6 +53,9 @@ const PaymentsProviders: React.FC = () => {
     const [data, setData] = useState<Provider[]>([]);
     const [is_default, setIs_default] = useState<boolean>(false);
     const [isDataLoaded, setIsDataLoaded] = useState<boolean>(false);
+    const currDaoProgress = useTypedSelector(selectDaoProgress);
+
+    const [updateDaoProgress] = useUpdateDaoProgressMutation();
 
     const [page, setPage] = useState(0);
     const MAX_ELEMENTS_PER_PAGE = 4;
@@ -100,6 +104,21 @@ const PaymentsProviders: React.FC = () => {
                             redirect_link: `/${daoid!}/payments`,
                         },
                         type: NotificationsEnums.SocketEventsToServicePayment.PROVIDER_ADDED,
+                    });
+                }
+                if (!currDaoProgress.connect_snapshot) {
+                    updateDaoProgress({
+                        daoId: daoid!,
+                        itemId: [ActivityEnums.NewDAOItems.CONNECT_SNAPSHOT],
+                    }).then(() => {
+                        dispatch(
+                            changeDaoProgress({
+                                daoProgress: {
+                                    ...currDaoProgress,
+                                    connect_snapshot: true,
+                                },
+                            })
+                        );
                     });
                 }
             })

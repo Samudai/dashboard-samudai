@@ -153,6 +153,15 @@ const ContributorProgress: React.FC = () => {
                         <span>Claim Subdomain</span>
                     </button>
                 )}
+                {!progress?.connect_discord && (
+                    <button
+                        className={css.controls_btn}
+                        onClick={() => navigate(`/${memberid}/settings/contributor/apps`)}
+                    >
+                        <Sprite url="/img/sprite.svg#add-item" />
+                        <span>Connect Discord</span>
+                    </button>
+                )}
             </div>
             <PopupBox
                 active={subdomainModal.active}
