@@ -1,17 +1,22 @@
 import { useEffect } from 'react';
-import { changeJwt } from 'store/features/common/slice';
+import { changeDaoProgress, changeJwt, selectDaoProgress } from 'store/features/common/slice';
 import store from 'store/store';
-import { useTypedDispatch } from 'hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Loader from 'components/Loader/Loader';
 import styles from 'styles/pages/pipeline-form.module.scss';
-import { useLinkDiscordBotMutation } from 'store/services/Dao/dao';
+import { useLinkDiscordBotMutation, useUpdateDaoProgressMutation } from 'store/services/Dao/dao';
 import { toast } from 'utils/toast';
+import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 
 function BotsTemp() {
     const dispatch = useTypedDispatch();
     const [linkDiscord] = useLinkDiscordBotMutation();
     const daoId = localStorage.getItem('discordbot_link_id');
     const guildId = localStorage.getItem('discordbot_guild_id');
+    const currDaoProgress = useTypedSelector(selectDaoProgress);
+
+    const [updateDaoProgress] = useUpdateDaoProgressMutation();
+
     useEffect(() => {
         linkDiscord({ daoId: daoId!, guildId: guildId! })
             .then((res) => {
@@ -28,6 +33,22 @@ function BotsTemp() {
                 window.opener = null;
                 window.open('', '_self');
                 window.close();
+
+                if (!currDaoProgress.connect_discord) {
+                    updateDaoProgress({
+                        daoId: daoId!,
+                        itemId: [ActivityEnums.NewDAOItems.CONNECT_DISCORD],
+                    }).then(() => {
+                        dispatch(
+                            changeDaoProgress({
+                                daoProgress: {
+                                    ...currDaoProgress,
+                                    connect_discord: true,
+                                },
+                            })
+                        );
+                    });
+                }
             })
             .catch((err) => {
                 console.log(err);

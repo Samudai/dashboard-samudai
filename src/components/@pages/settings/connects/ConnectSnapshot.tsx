@@ -3,17 +3,18 @@ import { useParams } from 'react-router-dom';
 import { toast } from '../../../../utils/toast';
 import { ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 //import { Visibility } from '@samudai_xyz/gateway-consumer-types';
-import { selectActiveDao } from 'store/features/common/slice';
+import { changeDaoProgress, selectActiveDao, selectDaoProgress } from 'store/features/common/slice';
 import { useSnapshotAuthMutation } from 'store/services/Login/login';
 import store from 'store/store';
 import useInput from 'hooks/useInput';
-import { useTypedSelector } from 'hooks/useStore';
+import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
 import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import { updateActivity } from 'utils/activity/updateActivity';
 import { getMemberId } from 'utils/utils';
 import styles from './styles/ConnectSnapshot.module.scss';
+import { useUpdateDaoProgressMutation } from 'store/services/Dao/dao';
 
 interface ConnectSnapshotProps {
     onCloseModal?: () => void;
@@ -30,6 +31,11 @@ const ConnectSnapshot: React.FC<ConnectSnapshotProps> = ({
     const { daoid } = useParams();
     const activeDao = useTypedSelector(selectActiveDao);
     const [spaceId, setSpaceId] = useInput('');
+    const currDaoProgress = useTypedSelector(selectDaoProgress);
+    const dispatch = useTypedDispatch();
+
+    const [updateDaoProgress] = useUpdateDaoProgressMutation();
+
     const handleSubmit = () => {
         snapshotAuth({
             daoId: activeDao!,
@@ -63,7 +69,22 @@ const ConnectSnapshot: React.FC<ConnectSnapshotProps> = ({
                     },
                     metadata: {},
                 });
-                toast('Success', 5000, 'Proposals Added', 'Successfully added Proposals.')();
+                if (!currDaoProgress.connect_snapshot) {
+                    updateDaoProgress({
+                        daoId: daoid!,
+                        itemId: [ActivityEnums.NewDAOItems.CONNECT_SNAPSHOT],
+                    }).then(() => {
+                        dispatch(
+                            changeDaoProgress({
+                                daoProgress: {
+                                    ...currDaoProgress,
+                                    connect_snapshot: true,
+                                },
+                            })
+                        );
+                    });
+                }
+                toast('Success', 5000, 'Successfully connected Snapshot', '')();
                 fetch1 && fetch1();
                 onCloseModal && onCloseModal();
             })
