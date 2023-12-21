@@ -131,6 +131,9 @@ export const initialState: CommonSliceState = {
         complete_integrations: false,
         create_a_project: false,
         claim_subdomain: false,
+        connect_discord: false,
+        connect_safe: false,
+        connect_snapshot: false,
     },
     contributorProgress: {
         open_to_work: false,
@@ -141,6 +144,7 @@ export const initialState: CommonSliceState = {
         connect_telegram: false,
         claim_subdomain: false,
         claim_nft: false,
+        connect_discord: false,
     },
     daoSubdomainClaimed: true,
     memberSubdomainClaimed: false,

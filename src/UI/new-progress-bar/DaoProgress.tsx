@@ -92,6 +92,33 @@ const DaoProgress: React.FC = () => {
                             <span>Create a Project</span>
                         </button>
                     )}
+                    {!progress?.connect_safe && (
+                        <button
+                            className={css.controls_btn}
+                            onClick={() => navigate(`/${activeDao}/settings/dao/integrations`)}
+                        >
+                            <Sprite url="/img/sprite.svg#add-item" />
+                            <span>Connect Safe</span>
+                        </button>
+                    )}
+                    {!progress?.connect_snapshot && (
+                        <button
+                            className={css.controls_btn}
+                            onClick={() => navigate(`/${activeDao}/settings/dao/integrations`)}
+                        >
+                            <Sprite url="/img/sprite.svg#add-item" />
+                            <span>Connect Snapshot</span>
+                        </button>
+                    )}
+                    {!progress?.connect_discord && (
+                        <button
+                            className={css.controls_btn}
+                            onClick={() => navigate(`/${activeDao}/settings/dao/integrations`)}
+                        >
+                            <Sprite url="/img/sprite.svg#add-item" />
+                            <span>Connect Discord Server</span>
+                        </button>
+                    )}
                 </div>
                 <div>
                     <button
