@@ -26,6 +26,7 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import QueuedTransaction from './popups/QueuedTransaction';
 
 interface ownProps {
+    id?: number;
     upcoming?: boolean;
     awaiting?: boolean;
     setTemp?: Dispatch<SetStateAction<boolean>>;
@@ -39,6 +40,7 @@ interface ownProps {
 }
 
 const PaymentsTableItem: React.FC<ownProps> = ({
+    id,
     data,
     upcoming,
     awaiting = false,
@@ -433,7 +435,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({
         }
     }, [awaitingData, providerEth]);
 
-    console.log(data, awaitingData);
+    console.log(data);
 
     return (
         <>
@@ -444,7 +446,15 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                 <div className="payments-table__row-content">
                     {/* Check */}
                     <div className="payments-table__col payments-table__col_check">
-                        {awaiting ? <Checkbox active={!!check} onClick={setCheck} /> : <>queue</>}
+                        {awaiting && <Checkbox active={!!check} onClick={setCheck} />}
+                        {upcoming &&
+                            (id === 0 ? (
+                                <span className="payments-table__check payments-table__check_active">
+                                    In Queue
+                                </span>
+                            ) : (
+                                <span className="payments-table__check">Queued</span>
+                            ))}
                     </div>
                     {/* Type */}
                     <div className="payments-table__col payments-table__col_type">
@@ -452,13 +462,25 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                             <div className="payments-table__type-icon">
                                 <img src={'/img/providers/gnosis.svg'} alt="icon" />
                             </div>
-                            <p className="payments-table__type-name">
-                                {awaiting && awaitingData ? (
-                                    <strong>{awaitingData?.type}</strong>
-                                ) : (
-                                    data.paymentType
+                            <div className="payments-table__type-details">
+                                <p className="payments-table__type-name">
+                                    {awaiting && awaitingData ? (
+                                        <strong>{awaitingData?.type}</strong>
+                                    ) : (
+                                        data.paymentType
+                                    )}
+                                    {data?.extras?.dataDecoded && ' [Batch]'}
+                                </p>
+                                {data?.extras?.dataDecoded && (
+                                    <span className="payments-table__type-name payments-table__check">
+                                        {
+                                            data.extras.dataDecoded?.parameters[0]?.valueDecoded
+                                                .length
+                                        }{' '}
+                                        Transactions
+                                    </span>
                                 )}
-                            </p>
+                            </div>
                         </div>
                     </div>
                     {/* Date */}

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { PaymentsItemSkeleton } from './payments-item-skeleton';
 import { alchemy } from './utils/Alchemy';
-import { NotificationsEnums, awaitingPaymentObject } from '@samudai_xyz/gateway-consumer-types';
+import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { Gnosis, GnosisTypes, GnosisFetch } from '@samudai_xyz/web3-sdk';
 import { BigNumber, ethers } from 'ethers';
 import { selectActiveDao, selectProvider } from 'store/features/common/slice';
@@ -658,7 +658,9 @@ const PaymentsHistory: React.FC = () => {
 
     useEffect(() => {
         const payments = paymentsRes?.filter((item) => item.status === paymentTab);
-        setPayments(payments || []);
+        setPayments(
+            payments ? (Tabs['Queued Payments'] === paymentTab ? payments.reverse() : payments) : []
+        );
     }, [paymentsData, isSuccess, daoid, activeDao, temp, paymentsRes, paymentTab]);
 
     useEffect(() => {

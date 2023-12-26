@@ -106,9 +106,10 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
             </div>
             <TransitionGroup className="payments-table__items" component="ul">
                 {awaiting
-                    ? awaitingData?.map((item) => (
+                    ? awaitingData?.map((item, index) => (
                           <CSSTransition key={item.payout_id} timeout={500} classNames="table-item">
                               <PaymentsTableItem
+                                  id={index}
                                   data={item}
                                   upcoming={upcoming}
                                   awaitingData={item}
@@ -126,9 +127,10 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
                       ))
                     : data
                           ?.sort((a, b) => +b.id - +a.id)
-                          .map((item) => (
+                          .map((item, index) => (
                               <CSSTransition key={item.id} timeout={500} classNames="table-item">
                                   <PaymentsTableItem
+                                      id={index}
                                       data={item}
                                       upcoming={upcoming}
                                       setTemp={setTemp}

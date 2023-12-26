@@ -67,6 +67,16 @@
   COLS
 */
 
+// Check 
+.payments-table__check {
+  font: 400 14px/1.2 $lato;
+  color: $clr-gray-dark;
+
+  &_active {
+    color: $clr-orange;
+  }
+}
+
 // Type
 .payments-table__type {
   display: flex;
@@ -89,8 +99,14 @@
     max-height: 50%;
   }
 }
+.payments-table__type-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
 .payments-table__type-name {
   margin-left: 8px;
+  text-transform: capitalize;
 }
 // Date
 .payments-table__date {
