@@ -469,13 +469,14 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                                     ) : (
                                         data.paymentType
                                     )}
-                                    {data?.extras?.dataDecoded && ' [Batch]'}
+                                    {data?.extras?.dataDecoded?.method === 'multiSend' &&
+                                        ' [Batch]'}
                                 </p>
-                                {data?.extras?.dataDecoded && (
+                                {data?.extras?.dataDecoded?.method === 'multiSend' && (
                                     <span className="payments-table__type-name payments-table__check">
                                         {
                                             data.extras.dataDecoded?.parameters[0]?.valueDecoded
-                                                .length
+                                                ?.length
                                         }{' '}
                                         Transactions
                                     </span>

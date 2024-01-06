@@ -33,6 +33,7 @@ import { IPaymentCurrency } from 'utils/types/Payments';
 import { getMemberId } from 'utils/utils';
 import PaymentsCustomControl from '../PaymentsCustomControl';
 import styles from '../styles/AddPayment.module.scss';
+import PaymentsHistory from '../PaymentsHistory';
 
 require('dotenv').config();
 
@@ -146,7 +147,6 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
     }, [search]);
 
     // const [balance, setBalance] = useState<>('');
-
     const getCurrency = async () => {
         setCurrency({} as IPaymentCurrency);
         setCurrencyList([] as IPaymentCurrency[]);
@@ -159,7 +159,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                     const res = (await value.getSafeBalance(
                         safeGnosisData.name
                     )) as GnosisTypes.SafeBalanceUsdResponse[];
-                    console.log(res);
+                    console.log('RESSSS: ', res);
                     if (res.length > 0) {
                         res.forEach((item: GnosisTypes.SafeBalanceUsdResponse, id: number) => {
                             currencyVal.push({
