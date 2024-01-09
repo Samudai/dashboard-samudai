@@ -4,6 +4,7 @@ import Sprite from 'components/sprite';
 import Progress from 'ui/Progress/Progress';
 import clsx from 'clsx';
 import Button from 'ui/@buttons/Button/Button';
+import dayjs from 'dayjs';
 
 interface QueuedTransactionProps {
     type?: 'Batch' | 'Normal';
@@ -37,6 +38,8 @@ const dummyTransactions = [
 const QueuedTransaction: React.FC<QueuedTransactionProps> = ({ type, onClose, data }) => {
     if (!type) return <></>;
 
+    console.log(data);
+
     return (
         <Popup
             header={`${type} Transaction`}
@@ -53,15 +56,17 @@ const QueuedTransaction: React.FC<QueuedTransactionProps> = ({ type, onClose, da
             <div className={styles.body_details}>
                 <div className={styles.body_details_item}>
                     <span className={styles.body_details_item__title}>Start Date</span>
-                    <span className={styles.body_details_item__info}>Thu, 2st May,2022</span>
+                    <span className={styles.body_details_item__info}>
+                        {dayjs(data?.submissionDate)?.format('ddd, MMM D, YYYY')}
+                    </span>
                 </div>
                 <div className={styles.body_details_item}>
                     <span className={styles.body_details_item__title}>Type</span>
-                    <span className={styles.body_details_item__info}>Project</span>
+                    <span className={styles.body_details_item__info}>{data.paymentType}</span>
                 </div>
                 <div className={styles.body_details_item}>
                     <span className={styles.body_details_item__title}>Initiated by</span>
-                    <span className={styles.body_details_item__info}>@alenawilliams01</span>
+                    <span className={styles.body_details_item__info}></span>
                 </div>
             </div>
             <ul className={clsx(styles.body_list, 'orange-scrollbar')}>
@@ -70,15 +75,17 @@ const QueuedTransaction: React.FC<QueuedTransactionProps> = ({ type, onClose, da
                     <span className={styles.body_list__title}>Currency</span>
                     <span className={styles.body_list__title}>Amount</span>
                 </li>
-                {dummyTransactions.map((txn, i) => (
-                    <li className={styles.body_list_item} key={i}>
-                        <span className={styles.body_list__info} style={{ color: '#FDC087' }}>
-                            {txn.address}
-                        </span>
-                        <span className={styles.body_list__info}>{txn.currency}</span>
-                        <span className={styles.body_list__info}>{txn.amount}</span>
-                    </li>
-                ))}
+                {data.extras.dataDecoded?.parameters[0]?.valueDecoded?.map(
+                    (txn: any, i: number) => (
+                        <li className={styles.body_list_item} key={i}>
+                            <span className={styles.body_list__info} style={{ color: '#FDC087' }}>
+                                {txn.to}
+                            </span>
+                            <span className={styles.body_list__info}></span>
+                            <span className={styles.body_list__info}></span>
+                        </li>
+                    )
+                )}
             </ul>
             <div className={styles.progress}>
                 <div className={styles.progress_title}>Voting Signatures</div>

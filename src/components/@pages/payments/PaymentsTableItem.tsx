@@ -441,7 +441,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({
         <>
             <li
                 className="payments-table__row"
-                onClick={() => !awaiting && queuedTransactionPopup.open({ type: 'Batch' })}
+                onClick={() => upcoming && queuedTransactionPopup.open({ type: 'Batch' })}
             >
                 <div className="payments-table__row-content">
                     {/* Check */}
@@ -597,13 +597,18 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                 )} */}
                 </div>
             </li>
-            <PopupBox active={queuedTransactionPopup.active} onClose={queuedTransactionPopup.close}>
-                <QueuedTransaction
-                    type={queuedTransactionPopup.payload?.type}
+            {upcoming && (
+                <PopupBox
+                    active={queuedTransactionPopup.active}
                     onClose={queuedTransactionPopup.close}
-                    data={{}}
-                />
-            </PopupBox>
+                >
+                    <QueuedTransaction
+                        type={queuedTransactionPopup.payload?.type}
+                        onClose={queuedTransactionPopup.close}
+                        data={data}
+                    />
+                </PopupBox>
+            )}
         </>
     );
 };
