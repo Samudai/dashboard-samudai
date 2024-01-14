@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import React from 'react';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
-import { AnswerType, GetFormDataItemType, getFormDataItem } from './utils/createFormData';
+import { GetFormDataItemType, getFormDataItem } from './utils/createFormData';
 import { FormEnums } from '@samudai_xyz/gateway-consumer-types';
 import { selectActiveDao } from 'store/features/common/slice';
 import { useCreateFormMutation } from 'store/services/Dashboard/dashboard';
@@ -23,9 +23,11 @@ const CreateForm: React.FC<CreateFormProps> = ({ onClose, editFormClick }) => {
     const [createForm] = useCreateFormMutation();
     const activeDAO = useTypedSelector(selectActiveDao);
 
-    const [data, setData] = useState<GetFormDataItemType[]>([getFormDataItem(1, AnswerType.TEXT)]);
+    const [data, setData] = useState<GetFormDataItemType[]>([
+        getFormDataItem(1, FormEnums.QuestionType.TEXT),
+    ]);
 
-    const handleAddItem = (type: AnswerType) => {
+    const handleAddItem = (type: FormEnums.QuestionType) => {
         if (data.length < MAX_QUESTIONS_LENGTH) {
             setData([...data, getFormDataItem(data.length + 1, type)]);
         }
@@ -55,7 +57,11 @@ const CreateForm: React.FC<CreateFormProps> = ({ onClose, editFormClick }) => {
             return;
         }
         const optionsValid = data.every((item) => {
-            if (item.type !== 'Text' && item.type !== 'Attachment') return item.options.length > 0;
+            if (
+                item.type !== FormEnums.QuestionType.TEXT &&
+                item.type !== FormEnums.QuestionType.ATTACHMENT
+            )
+                return item.options.length > 0;
             return true;
         });
 
@@ -70,14 +76,7 @@ const CreateForm: React.FC<CreateFormProps> = ({ onClose, editFormClick }) => {
                 type: FormEnums.FormType.DEAL,
                 questions: data.map((item) => ({
                     question: item.question,
-                    type:
-                        item.type === AnswerType.TEXT
-                            ? FormEnums.QuestionType.TEXT
-                            : item.type === AnswerType.SINGLE_SELECT
-                            ? FormEnums.QuestionType.SELECT
-                            : item.type === AnswerType.MULTI_SELECT
-                            ? FormEnums.QuestionType.MULTISELECT
-                            : FormEnums.QuestionType.ATTACHMENT,
+                    type: item.type,
                     select: item.options.map((item) => item.value),
                 })),
                 created_by: getMemberId(),
@@ -85,11 +84,10 @@ const CreateForm: React.FC<CreateFormProps> = ({ onClose, editFormClick }) => {
         };
 
         try {
-            const res = createForm(payload).unwrap();
+            // const res = createForm(payload).unwrap();
             await editFormClick();
             await editFormClick();
             onClose?.();
-            console.log(res);
         } catch (err: any) {
             toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
         }
@@ -116,7 +114,7 @@ const CreateForm: React.FC<CreateFormProps> = ({ onClose, editFormClick }) => {
                 <button
                     className={styles.headAddItem}
                     onClick={() => {
-                        handleAddItem(AnswerType.TEXT);
+                        handleAddItem(FormEnums.QuestionType.TEXT);
                     }}
                     style={{ marginTop: '20px' }}
                     data-analytics-click="add_question_button"

@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { AnswerType } from './utils/createFormData';
 import { FormEnums } from '@samudai_xyz/gateway-consumer-types';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Input from 'ui/@form/Input/Input';
@@ -21,7 +20,7 @@ interface CreateFormItemProps {
 const ViewFormItem: React.FC<CreateFormItemProps> = ({ data, isFirst, id, formType }) => {
     const [answerType, setAnswerType] = useState();
     useEffect(() => {
-        setAnswerType(data?.type || AnswerType.TEXT);
+        setAnswerType(data?.type || FormEnums.QuestionType.TEXT);
     }, []);
     return (
         <li className={styles.root}>

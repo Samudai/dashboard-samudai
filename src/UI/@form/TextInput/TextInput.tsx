@@ -17,6 +17,7 @@ interface TextInputProps<T> {
     onSubmit?: (value: T) => void;
     onClear?: (value: T) => void;
     disabled?: boolean;
+    autoFocus?: boolean;
 }
 
 type TType = string | number;
@@ -33,6 +34,7 @@ function TextInput<T extends TType>({
     onInputChange,
     classNameAll,
     disabled,
+    autoFocus,
 }: TextInputProps<T>) {
     const [inputValue, setInputValue] = useState<T>((value || '') as T);
     const [active, setActive] = useState(false);
@@ -100,6 +102,7 @@ function TextInput<T extends TType>({
                         onChange={handleChange}
                         data-role="input"
                         disabled={disabled}
+                        autoFocus={autoFocus}
                     />
                 )}
             </div>

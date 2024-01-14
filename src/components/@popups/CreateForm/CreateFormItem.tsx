@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import Select from 'react-select';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import {
-    AnswerType,
     FormDataOption,
     GetFormDataItemType,
     genFormDataOption,
@@ -18,6 +17,7 @@ import AttachmentIcon from 'ui/SVG/AttachmentIcon';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import UploadIcon from 'ui/SVG/UploadIcon';
 import styles from './styles/CreateFormItem.module.scss';
+import { FormEnums } from '@samudai_xyz/gateway-consumer-types';
 
 interface CreateFormItemProps {
     data: GetFormDataItemType;
@@ -34,7 +34,7 @@ const CreateFormItem: React.FC<CreateFormItemProps> = ({
     onDataChange,
     onDataRemove,
 }) => {
-    const [answerType, setAnswerType] = useState(AnswerType.TEXT);
+    const [answerType, setAnswerType] = useState(FormEnums.QuestionType.TEXT);
 
     const handleQuestion = (e: React.ChangeEvent<HTMLInputElement>) => {
         onDataChange({ ...data, question: e.target.value });
@@ -62,7 +62,7 @@ const CreateFormItem: React.FC<CreateFormItemProps> = ({
         const options = data.options.map((option) => ({
             ...option,
             selected:
-                answerType === AnswerType.MULTI_SELECT
+                answerType === FormEnums.QuestionType.MULTISELECT
                     ? item.value === option.value
                         ? !option.selected
                         : option.selected
@@ -80,7 +80,7 @@ const CreateFormItem: React.FC<CreateFormItemProps> = ({
             options: data.options.map((option) => (option.id === id ? newData : option)),
         });
     };
-    const handleAnswerType = ({ value }: { value: AnswerType }) => {
+    const handleAnswerType = ({ value }: { value: FormEnums.QuestionType }) => {
         setAnswerType(value);
         onDataChange({ ...data, ...getFormDataDefault(value) });
     };
@@ -112,16 +112,16 @@ const CreateFormItem: React.FC<CreateFormItemProps> = ({
             <Select
                 className={styles.type}
                 value={{ value: answerType }}
-                options={Object.values(AnswerType).map((value) => ({ value }))}
+                options={Object.values(FormEnums.QuestionType).map((value) => ({ value }))}
                 onChange={handleAnswerType as any}
-                formatOptionLabel={(data: { value: AnswerType }) => (
+                formatOptionLabel={(data: { value: FormEnums.QuestionType }) => (
                     <p className={styles.typeName}>{data.value}</p>
                 )}
                 classNamePrefix="rs"
                 isSearchable={false}
                 styles={selectStyles}
             />
-            {/* {answerType === AnswerType.TEXT && (
+            {/* {answerType === FormEnums.QuestionType.TEXT && (
         <Input
           placeholder="Write the answer"
           className={styles.inputText}
@@ -129,11 +129,13 @@ const CreateFormItem: React.FC<CreateFormItemProps> = ({
           onChange={handleText}
         />
       )} */}
-            {[AnswerType.SINGLE_SELECT, AnswerType.MULTI_SELECT].includes(answerType) && (
+            {[FormEnums.QuestionType.SELECT, FormEnums.QuestionType.MULTISELECT].includes(
+                answerType
+            ) && (
                 <ul className={styles.select}>
                     {data.options.map((option) => (
                         <li className={styles.selectOption} key={option.value}>
-                            {answerType === AnswerType.SINGLE_SELECT && (
+                            {answerType === FormEnums.QuestionType.SELECT && (
                                 <Radio
                                     // onChange={handleSelect.bind(null, option)}
                                     onChange={() => {}}
@@ -141,7 +143,7 @@ const CreateFormItem: React.FC<CreateFormItemProps> = ({
                                     checked={option.selected}
                                 />
                             )}
-                            {answerType === AnswerType.MULTI_SELECT && (
+                            {answerType === FormEnums.QuestionType.MULTISELECT && (
                                 <Checkbox
                                     // onClick={(e) => handleSelect.bind(null, option, e)}
                                     onClick={() => {}}
@@ -171,7 +173,7 @@ const CreateFormItem: React.FC<CreateFormItemProps> = ({
                 </ul>
             )}
 
-            {answerType === AnswerType.ATTACHMENT && (
+            {answerType === FormEnums.QuestionType.ATTACHMENT && (
                 <div className={styles.attachment}>
                     <p className={styles.attachmentBtn}>
                         <AttachmentIcon />

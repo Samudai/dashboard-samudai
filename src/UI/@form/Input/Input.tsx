@@ -26,6 +26,7 @@ interface InputProps {
     inputHeight?: string;
     autoFocus?: InputType['autoFocus'];
     redOrGreen?: string;
+    readOnly?: InputType['readOnly'];
 }
 
 const Input = React.forwardRef<HTMLDivElement, InputProps>(

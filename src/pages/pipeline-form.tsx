@@ -37,17 +37,10 @@ const PipelineFormPage: React.FC<PipelineFormProps> = (props) => {
                 const modifiedData = res?.data?.data?.form?.questions.map((item, index) => ({
                     id: index + 1,
                     question: item.question,
-                    type:
-                        item.type === 'text'
-                            ? 'Text'
-                            : item.type === 'select'
-                            ? 'Single-Select'
-                            : item.type === 'multi_select'
-                            ? 'Multi-Select'
-                            : item.type === 'attachment'
-                            ? 'Attachment'
-                            : 'Attachment-With-Video',
+                    type: item.type,
                     text: '',
+                    required: item.required,
+                    description: item.description,
                     options: item.select.map((item, index) => ({
                         id: index + 1,
                         value: item,
@@ -89,6 +82,7 @@ const PipelineFormPage: React.FC<PipelineFormProps> = (props) => {
                                 isResponse
                                 daoid={daoid}
                                 type={type}
+                                formType="response"
                             />
                         )}
                     </div>

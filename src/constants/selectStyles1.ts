@@ -65,7 +65,7 @@ export const selectStyles: StylesConfig<any> = {
     }),
     menuList: () => ({
         borderRadius: 'inherit',
-        maxHeight: '300px',
+        maxHeight: '200px',
         overflow: 'hidden auto',
     }),
     option: (_, state) => ({
