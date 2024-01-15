@@ -31,6 +31,7 @@ export const useFetchProjects = () => {
         getProjects(payload)
             .unwrap()
             .then((res) => {
+                console.log(res?.data);
                 setProjects(res?.data.filter((val) => val.access !== 'hidden'));
                 dispatch(addProjects(res?.data.filter((val) => val.access !== 'hidden')));
             })
