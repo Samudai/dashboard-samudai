@@ -32,6 +32,8 @@ interface CreateFormProps {
     account?: string;
     daoid?: string;
     type?: FormEnums.FormType;
+    created_by?: string;
+    created_at?: string;
     fetchData?: () => void;
 }
 
@@ -47,6 +49,8 @@ const UpdateForm: React.FC<CreateFormProps> = ({
     daoid,
     type,
     formType,
+    created_by,
+    created_at,
     fetchData,
 }) => {
     const navigate = useNavigate();
@@ -125,6 +129,8 @@ const UpdateForm: React.FC<CreateFormProps> = ({
                         required: item.required,
                     })),
                     updated_by: getMemberId(),
+                    created_at: created_at,
+                    created_by: created_by,
                 },
             };
             try {

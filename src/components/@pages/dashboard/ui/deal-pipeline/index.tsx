@@ -161,9 +161,7 @@ export const DealPipeline: React.FC<DealPipelineProps> = (props) => {
                                 textAlign: 'center',
                             }}
                         >
-                            <p className="dao-discussions__empty">
-                                There are no Deal Pipeline Forms.
-                            </p>
+                            <p className="dao-discussions__empty">There are no Forms.</p>
                         </div>
                     )}
                 </ul>

@@ -237,18 +237,19 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
                 // disabled={isResponse}
             />
             {!!showDescription && (
-                <div style={{ marginTop: '24px' }}>
-                    <h3 className={styles.headTitle}>
-                        <span>Description</span>
-                        {!isResponse && (
+                <div>
+                    {!isResponse && (
+                        <h3 className={styles.headTitle} style={{ marginTop: '14px' }}>
+                            <span>Description</span>
                             <button
                                 className={styles.headTitle_btn2}
                                 onClick={() => setShowDescription(false)}
                             >
                                 <CloseIcon />
                             </button>
-                        )}
-                    </h3>
+                        </h3>
+                    )}
+
                     <Input
                         value={data.description}
                         onChange={!isResponse ? handleDescription : () => {}}
