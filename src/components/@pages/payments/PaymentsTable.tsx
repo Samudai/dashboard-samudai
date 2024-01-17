@@ -19,7 +19,6 @@ interface PaymentsTableProps {
     awaitingData?: awaitingPaymentObject[];
     setTemp: Dispatch<SetStateAction<boolean>>;
     temp: boolean;
-    updateStatus: (txHash: string, status: string) => void;
     selectedTxn?: awaitingPaymentObject[];
     setSelectedTxn?: (value: awaitingPaymentObject[]) => void;
 }
@@ -33,7 +32,6 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
     awaitingData,
     setTemp,
     temp,
-    updateStatus,
     selectedTxn,
     setSelectedTxn,
 }) => {
@@ -120,7 +118,6 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
                                     awaitingData={item}
                                     awaiting={awaiting}
                                     setTemp={setTemp}
-                                    updateStat={updateStatus}
                                     temp={temp}
                                     payIds={payIds}
                                     check={selectedTxn?.some(
@@ -141,7 +138,6 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
                                         queuedData={item}
                                         upcoming={upcoming}
                                         setTemp={setTemp}
-                                        updateStat={updateStatus}
                                         temp={temp}
                                         payIds={payIds}
                                         queuedTxnDetails={queuedData
@@ -161,7 +157,6 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
                                         historyData={item}
                                         upcoming={upcoming}
                                         setTemp={setTemp}
-                                        updateStat={updateStatus}
                                         temp={temp}
                                         payIds={payIds}
                                     />
