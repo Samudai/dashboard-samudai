@@ -42,6 +42,7 @@ const QueuedTransaction: React.FC<QueuedTransactionProps> = ({
     upcoming,
     approved,
     queuedTxnDetails,
+    payment,
 }) => {
     const [btnLoading, setBtnLoading] = useState(false);
     const displayType = type === 'REJECTION' ? '[REJECTED]' : type;
@@ -203,7 +204,7 @@ const QueuedTransaction: React.FC<QueuedTransactionProps> = ({
                                 onClick={() => {
                                     if (queuedData) {
                                         setBtnLoading(true);
-                                        handleExecute(queuedData).finally(() =>
+                                        handleExecute(queuedData, payment).finally(() =>
                                             setBtnLoading(false)
                                         );
                                         onClose();
