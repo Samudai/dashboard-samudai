@@ -11,7 +11,7 @@ import {
     selectSafeOwners,
     setRefetch,
 } from 'store/features/payments/paymentsSlice';
-import { awaitingPaymentObject, daoPaymentObject } from 'store/services/payments/model';
+import { awaitingPaymentObject } from 'store/services/payments/model';
 import {
     useAddPaymentsMutation,
     useLazyGetAwaitingPaymentByDaoQuery,
@@ -46,7 +46,6 @@ const PaymentsHistory: React.FC = () => {
     const [loader, setLoader] = useState(false);
     const [awaitingPayments, setAwaitingPayments] = useState<awaitingPaymentObject[]>([]);
     const [selectedTxn, setSelectedTxn] = useState<awaitingPaymentObject[]>([]);
-    const [paymentsRes, setPaymentsRes] = useState<daoPaymentObject[]>([]);
     const [paymentTab, setPaymentTab] = useState<string>('initiate');
     const [temp, setTemp] = useState<boolean>(false);
 
@@ -62,16 +61,6 @@ const PaymentsHistory: React.FC = () => {
     const [getAwaitingPayments, { isLoading }] = useLazyGetAwaitingPaymentByDaoQuery();
     const [addPaymentTrigger] = useAddPaymentsMutation();
 
-    const updateStatus = (txHash: string, status: string) => {
-        const data: any = paymentsRes;
-        data.map((item: any) => {
-            if (item.transactionHash === txHash) {
-                item.status = status;
-            }
-        });
-        setPaymentsRes(data);
-    };
-
     const fetchAwaitingPayments = async () => {
         try {
             const res = await getAwaitingPayments(daoid!).unwrap();
@@ -86,14 +75,18 @@ const PaymentsHistory: React.FC = () => {
     const fetchData = async () => {
         if (defaultProvider) {
             setLoader(true);
+            console.log(defaultProvider);
             try {
                 const gnosis = new GnosisFetch(defaultProvider.address, defaultProvider.chain_id);
                 const queuedData = await gnosis.getQueuedPayments();
                 const historyData = await gnosis.getTransactionHistory();
+                console.log(queuedData);
                 setQueuedTxnData(queuedData || []);
                 setHistoryTxnData(historyData || []);
             } catch (err) {
                 console.log(err);
+                setQueuedTxnData([]);
+                setHistoryTxnData([]);
             } finally {
                 setLoader(false);
             }
@@ -288,7 +281,6 @@ const PaymentsHistory: React.FC = () => {
                                 className="payments-history__table"
                                 queuedData={queuedTxnData}
                                 historyData={historyTxnData}
-                                updateStatus={updateStatus}
                                 upcoming={Tabs['Queued Payments'] === paymentTab}
                                 awaiting={Tabs['Pending Payments'] === paymentTab}
                                 setTemp={setTemp}
@@ -328,7 +320,6 @@ const PaymentsHistory: React.FC = () => {
                                 className="payments-history__table"
                                 queuedData={queuedTxnData}
                                 historyData={historyTxnData}
-                                updateStatus={updateStatus}
                                 upcoming={Tabs['Queued Payments'] === paymentTab}
                                 awaiting={Tabs['Pending Payments'] === paymentTab}
                                 setTemp={setTemp}
@@ -367,7 +358,6 @@ const PaymentsHistory: React.FC = () => {
                                 awaitingData={awaitingPayments}
                                 queuedData={queuedTxnData}
                                 historyData={historyTxnData}
-                                updateStatus={updateStatus}
                                 awaiting={Tabs['Pending Payments'] === paymentTab}
                                 upcoming={Tabs['Queued Payments'] === paymentTab}
                                 setTemp={setTemp}

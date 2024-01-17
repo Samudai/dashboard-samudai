@@ -7,6 +7,8 @@ import {
     addSafeOwners,
     selectDefaultProvider,
     setRefetch,
+    selectMemberData,
+    addMemberData,
 } from 'store/features/payments/paymentsSlice';
 import {
     useLazyGetChainListQuery,
@@ -35,6 +37,7 @@ import { Gnosis, GnosisFetch } from '@samudai_xyz/web3-sdk';
 import { TxObject } from '@samudai_xyz/web3-sdk/dist/types/gnosis/utils/types';
 import { useCompleteProjectPayoutMutation } from 'store/services/projects/totalProjects';
 import { useCompleteJobPayoutMutation } from 'store/services/jobs/totalJobs';
+import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
 
 export const usePayments = () => {
     const { daoid } = useParams();
@@ -43,6 +46,7 @@ export const usePayments = () => {
     const providerEth = useTypedSelector(selectProvider);
     const defaultProvider = useTypedSelector(selectDefaultProvider);
     const account = useTypedSelector(selectAccount);
+    const memberData = useTypedSelector(selectMemberData);
     const dispatch = useTypedDispatch();
     const member_id = getMemberId();
 
@@ -56,6 +60,30 @@ export const usePayments = () => {
     const [updatePaymentStatus] = useUpdatePaymentStatusMutation();
     const [completeProjectPayout] = useCompleteProjectPayoutMutation();
     const [completeJobPayout] = useCompleteJobPayoutMutation();
+    const [getMember] = useGetMemberByIdMutation();
+
+    const fetchMemberDataFromAddress = async (walletAddress: string) => {
+        if (memberData[walletAddress]) {
+            return memberData[walletAddress];
+        }
+
+        const res = await getMember({
+            member: {
+                type: 'wallet_address',
+                value: walletAddress,
+            },
+        })
+            .unwrap()
+            .then((res) => res.data?.member);
+
+        if (res) {
+            const newData = { ...memberData };
+            newData[walletAddress] = res;
+            dispatch(addMemberData(newData));
+        }
+
+        return res;
+    };
 
     const fetchProviderAndWallets = async () => {
         try {
@@ -363,5 +391,6 @@ export const usePayments = () => {
         handleExecute,
         handleReject,
         handleNudge,
+        fetchMemberDataFromAddress,
     };
 };

@@ -1,6 +1,6 @@
 import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { getMemberDataFromAddress, getMemberId } from '../../../utils/utils';
+import { getMemberId } from '../../../utils/utils';
 import { MemberResponse, Payment } from '@samudai_xyz/gateway-consumer-types';
 import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
@@ -17,7 +17,7 @@ import QueuedTransaction from './popups/QueuedTransaction';
 import { TxHistoryObject, TxObject } from '@samudai_xyz/web3-sdk/dist/types/gnosis/utils/types';
 import ShowCurrency from './ShowCurrency';
 import { usePayments } from 'utils/payments/use-payments';
-import { selectDefaultProvider, selectSafeOwners } from 'store/features/payments/paymentsSlice';
+import { selectSafeOwners } from 'store/features/payments/paymentsSlice';
 import { awaitingPaymentObject } from 'store/services/payments/model';
 
 interface ownProps {
@@ -26,7 +26,6 @@ interface ownProps {
     awaiting?: boolean;
     setTemp?: Dispatch<SetStateAction<boolean>>;
     temp?: boolean;
-    updateStat: (txHash: string, status: string) => void;
     data?: any;
     queuedData?: TxObject;
     historyData?: TxHistoryObject;
@@ -45,21 +44,17 @@ const PaymentsTableItem: React.FC<ownProps> = ({
     upcoming,
     awaiting = false,
     awaitingData,
-    updateStat,
     payIds,
     check,
     queuedTxnDetails,
     setCheck,
 }) => {
-    const [sdkVal, setSdkVal] = useState<Gnosis | null>(null);
-    const [pay, setPay] = useState<'confirm' | 'pay' | 'pending' | 'nope' | ''>('');
     const [memberData, setmemberData] = useState<MemberResponse | null>(null);
 
     const { daoid } = useParams();
     const member_id = getMemberId();
     const providerEth = useTypedSelector(selectProvider);
     const safeOwners = useTypedSelector(selectSafeOwners);
-    const defaultProvider = useTypedSelector(selectDefaultProvider);
     const account = useTypedSelector(selectAccount);
     const objDate = upcoming
         ? dayjs(queuedData?.date || Date().toString())
@@ -69,7 +64,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({
     const queuedTransactionPopup = usePopup();
     const historyTransactionPopup = usePopup();
 
-    const { handleAddPayment, handleNudge } = usePayments();
+    const { handleAddPayment, handleNudge, fetchMemberDataFromAddress } = usePayments();
 
     const handleInitiate = async () => {
         if (!awaitingData) return;
@@ -205,16 +200,9 @@ const PaymentsTableItem: React.FC<ownProps> = ({
     };
 
     const fetchMemberData = async (address: string) => {
-        const res = await getMemberDataFromAddress(address);
+        const res = await fetchMemberDataFromAddress(address);
         if (res) setmemberData(res);
     };
-
-    useEffect(() => {
-        if (providerEth && defaultProvider) {
-            const sdk = new Gnosis(providerEth, defaultProvider.chain_id);
-            setSdkVal(sdk);
-        }
-    }, [providerEth, defaultProvider]);
 
     useEffect(() => {
         if (queuedData) {
