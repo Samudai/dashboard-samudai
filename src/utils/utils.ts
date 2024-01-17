@@ -1,3 +1,4 @@
+import { MemberResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import axios from 'axios';
 import { Descendant, Node } from 'slate';
 import store from 'store/store';
@@ -22,12 +23,27 @@ export const getMemberfromAddress = async (walletAddress: string) => {
             },
         }
     );
-    return res.data;
+    return res?.data?.data as MemberResponse;
+};
+
+const responseCache: Record<string, MemberResponse> = {};
+
+export const getMemberDataFromAddress = async (walletAddress: string) => {
+    if (responseCache[walletAddress]) {
+        return responseCache[walletAddress];
+    }
+    const member = await getMemberfromAddress(walletAddress);
+    responseCache[walletAddress] = member;
+    return member;
 };
 
 export const getMemberIdfromAddress = async (walletAddress: string) => {
+    if (responseCache[walletAddress]) {
+        return responseCache[walletAddress].member_id;
+    }
     const member = await getMemberfromAddress(walletAddress);
-    return member.data.member_id;
+    responseCache[walletAddress] = member;
+    return member.member_id;
 };
 
 export const numFormatter = (num: number) => {

@@ -16,7 +16,7 @@ export interface IChainList {
 
 export const providerValues = [
     { id: 1, name: 'gnosis', value: 'gnosis' },
-    { id: 2, name: 'parcel', value: 'parcel' },
+    // { id: 2, name: 'parcel', value: 'parcel' },
 ];
 
 export const GnosisChainValues: IChainList[] = [

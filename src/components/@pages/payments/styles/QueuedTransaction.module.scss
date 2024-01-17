@@ -1,5 +1,6 @@
 .root {
     padding: 30px;
+    width: 1000px;
 }
 
 .header {
@@ -22,7 +23,6 @@
             gap: 4px;
             border-radius: 20px;
             background: $clr-black;
-            color: $clr-yellow;
             font: 400 14px/1.2 $lato;
         }
 
@@ -54,6 +54,17 @@
             align-items: center;
             gap: 16px;
 
+            &__btn {
+                display: flex;
+                align-items: center;
+                gap: 4px;
+
+                img {
+                    width: 24px;
+                    height: 24px;
+                }
+            }
+
             &__title {
                 color: $clr-gray-dark;
                 font: 400 14px/1.2 $lato;
@@ -61,7 +72,14 @@
         
             &__info {
                 color: $clr-white;
-                font: 400 16px/1.2 $lato;
+                font: 400 14px/1.2 $lato;
+                display: flex;
+                align-items: center;
+                gap: 4px;
+
+                img {
+                    width: 24px;
+                }
             }
         }
     }
@@ -128,7 +146,7 @@
     }
 
     &_bar {
-        width: 33.33%;
+        width: 50%;
         display: flex;
         gap: 8px;
         flex-direction: column;

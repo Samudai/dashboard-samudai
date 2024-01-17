@@ -180,6 +180,7 @@ const Bounty: React.FC = () => {
                                     status: JobsEnums.ApplicantStatusType.APPLIED,
                                     rank: 0,
                                     feedback: '',
+                                    updated_by: getMemberId(),
                                 };
                                 setSubmissions([...submissions, newSubmission]);
                             }}

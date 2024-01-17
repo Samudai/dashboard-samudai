@@ -63,7 +63,9 @@ export const ProjectsItem: React.FC<ProjectsItemProps> = ({ data }) => {
             ) {
                 return toast('Attention', 3000, `You don't have access for this action`, '')();
             }
-            data?.task_id && updateAssignedTaskColumn(data.task_id, columnId);
+            const lastColumnId = [...columns].sort((a, b) => b.column_id - a.column_id)[0]
+                .column_id;
+            data?.task_id && updateAssignedTaskColumn(data.task_id, columnId, lastColumnId);
             setSelectedColumn(columnId);
         },
         [data?.task_id]

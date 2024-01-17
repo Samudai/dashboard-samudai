@@ -37,22 +37,23 @@
     width: 7%;
   }
   &_type {
-    flex-grow: 1;
+    width: 17%;
   }
   &_date {
-    width: 15%;
+    width: 12%;
   }
   &_amount {
-    width: 15%;
+    flex-grow: 1;
   }
   &_currency {
-    width: 16%;
+    width: 20%;
   }
   &_request {
-    width: 14.5%;
+    width: 10%;
   }
   &_approved {
     width: 8%;
+    justify-content: center;
   }
   &_status {
     width: 10%;
@@ -67,9 +68,33 @@
   COLS
 */
 
+// Initiated 
+.payment-table__initiated {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 5px;
+  justify-content: center;
+
+  &_name {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    font: 400 14px/1.14 $lato;
+  }
+
+  &_address {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    font: 400 14px/1.14 $lato;
+    color: $clr-gray-dark;
+  }
+}
+
 // Check 
 .payments-table__check {
-  font: 400 14px/1.2 $lato;
+  font: 400 14px/1.14 $lato;
   color: $clr-gray-dark;
 
   &_active {
@@ -77,10 +102,28 @@
   }
 }
 
+.payments-table__history_status {
+  text-transform: lowercase;
+  color: $clr-orange;
+
+  &_REJECTION {
+    color: $clr-red;
+  }
+
+  &_RECEIVED {
+    color: $clr-green;
+  }
+
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
+
 // Type
 .payments-table__type {
   display: flex;
   align-items: center;
+  width: 70%;
 }
 .payments-table__type-icon {
   flex-shrink: 0;
@@ -103,10 +146,15 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+  width: 100%;
 }
 .payments-table__type-name {
   margin-left: 8px;
+  width: 100%;
   text-transform: capitalize;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
 }
 // Date
 .payments-table__date {
@@ -216,14 +264,18 @@
 .payments-table__approve {
   font: $fontMedium;
   color: $clr-white;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  align-items: center;
 
   strong {
     color: $clr-orange;
+    margin-right: 4px;
   }
 
   svg {
-    transform: translateY(3px);
-    margin-left: 7px;
+    margin-left: 6px;
     width: 16px;
     flex-shrink: 0;
     [data-stroke] {

@@ -3,13 +3,14 @@ import {
     Dashboard,
     FormEnums,
     IMember,
+    Provider,
     ReviewResponse,
 } from '@samudai_xyz/gateway-consumer-types';
 import { IWidget } from 'utils/types/DAO';
 
 export interface getDefaultProviderRequest {
     message: string;
-    data?: defaultProviderData;
+    data?: Provider;
     error?: any;
 }
 export interface defaultProviderData {
