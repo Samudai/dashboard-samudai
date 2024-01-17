@@ -50,6 +50,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({
     setCheck,
 }) => {
     const [memberData, setmemberData] = useState<MemberResponse | null>(null);
+    const [btnLoading, setBtnLoading] = useState(false);
 
     const { daoid } = useParams();
     const member_id = getMemberId();
@@ -68,6 +69,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({
 
     const handleInitiate = async () => {
         if (!awaitingData) return;
+        setBtnLoading(true);
         if (awaitingData.provider.provider_type === 'gnosis') {
             if (providerEth) {
                 const connectedWallet = await providerEth.getSigner().getAddress();
@@ -78,6 +80,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                         'Unable to create transaction',
                         'You are not an owner of this safe'
                     )();
+                    setBtnLoading(false);
                     return;
                 }
             }
@@ -196,6 +199,8 @@ const PaymentsTableItem: React.FC<ownProps> = ({
             console.log(err);
 
             toast('Failure', 5000, 'Something went wrong', '')();
+        } finally {
+            setBtnLoading(false);
         }
     };
 
@@ -364,13 +369,14 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                     <div className="payments-table__col payments-table__col_status">
                         <div className={clsx('payments-table__status', `--${data?.status}`)}>
                             {awaiting && awaitingData ? (
-                                <div
+                                <button
+                                    disabled={btnLoading}
                                     className="payments-table__status-pending"
                                     onClick={handleInitiate}
                                 >
                                     <TickIcon />
                                     <span style={{ color: '#b2ffc3' }}>Sign</span>
-                                </div>
+                                </button>
                             ) : (
                                 <>
                                     {!upcoming ? (
@@ -392,21 +398,23 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                                             Take Action
                                         </div>
                                     ) : (
-                                        <div
+                                        <button
+                                            disabled={btnLoading}
                                             onClick={(e) => {
+                                                setBtnLoading(true);
                                                 handleNudge(
                                                     queuedData.type === 'REJECTION'
                                                         ? 'reject'
                                                         : 'approve',
                                                     queuedData
-                                                );
+                                                ).finally(() => setBtnLoading(false));
                                                 e.stopPropagation();
                                             }}
                                             className="payments-table__status-queue"
                                             style={{ background: '#FDC087' }}
                                         >
                                             Nudge
-                                        </div>
+                                        </button>
                                     )}
                                 </>
                             )}

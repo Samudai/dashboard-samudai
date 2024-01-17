@@ -206,8 +206,8 @@ export const usePayments = () => {
         }
     };
 
-    const handleAddPayment = (payment: addPaymentsRequest) => {
-        addPaymentTrigger(payment)
+    const handleAddPayment = async (payment: addPaymentsRequest) => {
+        await addPaymentTrigger(payment)
             .unwrap()
             .then(async (res) => {
                 console.log(res);
@@ -297,22 +297,18 @@ export const usePayments = () => {
                         .PAYMENT_COMPLETED_NOTIFICATION,
                 });
 
-                queuedData.transactionDetails.forEach((item) => {
-                    if (item.walletAddress) {
-                        sendNotification({
-                            to: [item.walletAddress],
-                            for: NotificationsEnums.NotificationFor.MEMBER,
-                            from: getMemberId(),
-                            origin: '/payments/complete',
-                            by: NotificationsEnums.NotificationCreatedby.MEMBER,
-                            metadata: {
-                                id: queuedData.safeTxHash,
-                                redirect_link: `/${daoid!}/payments`,
-                            },
-                            type: NotificationsEnums.SocketEventsToServicePayment
-                                .CONTRIBUTOR_PAYMENT_RECEIVED,
-                        });
-                    }
+                sendNotification({
+                    to: queuedData.transactionDetails.map((item) => item.walletAddress),
+                    for: NotificationsEnums.NotificationFor.MEMBER,
+                    from: getMemberId(),
+                    origin: '/payments/complete',
+                    by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                    metadata: {
+                        id: queuedData.safeTxHash,
+                        redirect_link: `/${daoid!}/payments`,
+                    },
+                    type: NotificationsEnums.SocketEventsToServicePayment
+                        .CONTRIBUTOR_PAYMENT_RECEIVED,
                 });
             } catch (err) {
                 toast('Failure', 5000, 'Something went wrong', '')();
@@ -321,12 +317,25 @@ export const usePayments = () => {
         }
     };
 
-    const handleApprove = async (queuedData: TxObject) => {
+    const handleApprove = async (queuedData: TxObject, payment?: Payment) => {
         if (providerEth && defaultProvider) {
             try {
                 const sdk = new Gnosis(providerEth, defaultProvider.chain_id);
                 await sdk.confirmTransaction(queuedData?.safeTxHash, defaultProvider?.address);
                 dispatch(setRefetch(true));
+                sendNotification({
+                    to: [payment?.sender || ''],
+                    for: NotificationsEnums.NotificationFor.ADMIN,
+                    from: member_id,
+                    origin: '/payments',
+                    by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                    metadata: {
+                        id: payment?.payment_id || '',
+                        redirect_link: `/${daoid!}/payments`,
+                        // id: paymentMock.payment_id,
+                    },
+                    type: NotificationsEnums.SocketEventsToServicePayment.SIGNING_PAYMENT,
+                });
                 toast('Success', 5000, 'Transaction Confirmed', '')();
             } catch (err) {
                 toast('Failure', 5000, 'Something went wrong', '')();

@@ -193,6 +193,11 @@
   width: 100%;
   justify-content: center;
   cursor: pointer;
+
+  &:disabled {
+    opacity: 0.5;
+    filter: grayscale(0.1);
+  }
 }
 .payments-table__status-complete {
   color: $clr-green;
@@ -232,6 +237,11 @@
   cursor: pointer;
   width: 100%;
   justify-content: center;
+
+  &:disabled {
+    opacity: 0.5;
+    filter: grayscale(0.1);
+  }
 
   svg {
       width: 16px;

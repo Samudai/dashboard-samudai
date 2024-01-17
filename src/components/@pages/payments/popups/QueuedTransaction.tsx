@@ -239,7 +239,7 @@ const QueuedTransaction: React.FC<QueuedTransactionProps> = ({
                                 onClick={() => {
                                     if (queuedData) {
                                         setBtnLoading(true);
-                                        handleApprove(queuedData).finally(() =>
+                                        handleApprove(queuedData, payment).finally(() =>
                                             setBtnLoading(false)
                                         );
                                         onClose();

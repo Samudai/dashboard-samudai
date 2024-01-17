@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { PaymentsItemSkeleton } from './payments-item-skeleton';
-import { NotificationsEnums } from '@samudai_xyz/gateway-consumer-types';
 import { Gnosis, GnosisTypes, GnosisFetch } from '@samudai_xyz/web3-sdk';
 import { ethers } from 'ethers';
 import { selectProvider } from 'store/features/common/slice';
@@ -19,14 +18,14 @@ import {
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
-import sendNotification from 'utils/notification/sendNotification';
-import { getMemberId, getMemberIdfromAddress } from 'utils/utils';
+import { getMemberId } from 'utils/utils';
 import { selectAccount } from 'store/features/common/slice';
 import './styles/PaymentsHistory.scss';
 import Sprite from 'components/sprite';
 import PaymentsTable from './PaymentsTable';
 import { toast } from 'utils/toast';
 import { TxHistoryObject, TxObject } from '@samudai_xyz/web3-sdk/dist/types/gnosis/utils/types';
+import { usePayments } from 'utils/payments/use-payments';
 
 const Tabs = {
     'Pending Payments': 'initiate',
@@ -58,6 +57,7 @@ const PaymentsHistory: React.FC = () => {
     const member_id = getMemberId();
     const dispatch = useTypedDispatch();
 
+    const { handleAddPayment } = usePayments();
     const [getAwaitingPayments, { isLoading }] = useLazyGetAwaitingPaymentByDaoQuery();
     const [addPaymentTrigger] = useAddPaymentsMutation();
 
@@ -163,40 +163,7 @@ const PaymentsHistory: React.FC = () => {
                                 type: tx?.type,
                             },
                         };
-                        addPaymentTrigger(payload)
-                            .unwrap()
-                            .then(async (res) => {
-                                const receiver = await getMemberIdfromAddress(
-                                    res.data!.data.receiver
-                                );
-                                sendNotification({
-                                    to: [daoid!],
-                                    for: NotificationsEnums.NotificationFor.ADMIN,
-                                    from: member_id,
-                                    origin: '/payments',
-                                    by: NotificationsEnums.NotificationCreatedby.MEMBER,
-                                    metadata: {
-                                        id: res.data?.data?.payment_id,
-                                        // id: paymentMock.payment_id,
-                                    },
-                                    type: NotificationsEnums.SocketEventsToServicePayment
-                                        .PAYMENT_CREATED_NOTIFICATION,
-                                });
-                                sendNotification({
-                                    to: [receiver],
-                                    for: NotificationsEnums.NotificationFor.MEMBER,
-                                    from: member_id,
-                                    origin: '/payments',
-                                    by: NotificationsEnums.NotificationCreatedby.MEMBER,
-                                    metadata: {
-                                        id: res.data!.data.payment_id!,
-                                        redirect_link: `/${daoid!}/payments`,
-                                        // id: paymentMock.payment_id,
-                                    },
-                                    type: NotificationsEnums.SocketEventsToServicePayment
-                                        .PAYMENT_CREATED_TO_CONTRIBUTOR_NOTIFICATION,
-                                });
-                            });
+                        handleAddPayment(payload);
                     });
                     fetchData();
                     fetchAwaitingPayments();
