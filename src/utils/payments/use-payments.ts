@@ -16,9 +16,12 @@ import {
     useChangeDefaultMutation,
     useAddProviderMutation,
     useDeleteProviderMutation,
+    useUpdatePaymentStatusMutation,
 } from 'store/services/payments/payments';
 import {
     NotificationsEnums,
+    Payment,
+    PaymentEnums,
     Provider,
     addPaymentsRequest,
 } from '@samudai_xyz/gateway-consumer-types';
@@ -30,6 +33,8 @@ import sendNotification from 'utils/notification/sendNotification';
 import { toast } from 'utils/toast';
 import { Gnosis, GnosisFetch } from '@samudai_xyz/web3-sdk';
 import { TxObject } from '@samudai_xyz/web3-sdk/dist/types/gnosis/utils/types';
+import { useCompleteProjectPayoutMutation } from 'store/services/projects/totalProjects';
+import { useCompleteJobPayoutMutation } from 'store/services/jobs/totalJobs';
 
 export const usePayments = () => {
     const { daoid } = useParams();
@@ -48,6 +53,9 @@ export const usePayments = () => {
     const [changeDefault] = useChangeDefaultMutation();
     const [addProviderApi] = useAddProviderMutation();
     const [deleteProvider] = useDeleteProviderMutation();
+    const [updatePaymentStatus] = useUpdatePaymentStatusMutation();
+    const [completeProjectPayout] = useCompleteProjectPayoutMutation();
+    const [completeJobPayout] = useCompleteJobPayoutMutation();
 
     const fetchProviderAndWallets = async () => {
         try {
@@ -223,13 +231,30 @@ export const usePayments = () => {
             });
     };
 
-    const handleExecute = async (queuedData: TxObject) => {
+    const handleExecute = async (queuedData: TxObject, payment?: Payment) => {
         if (providerEth && defaultProvider) {
             try {
                 const sdk = new Gnosis(providerEth, defaultProvider.chain_id);
                 await sdk.executeTransaction(queuedData?.safeTxHash, defaultProvider?.address);
                 dispatch(setRefetch(true));
                 toast('Success', 5000, 'Transaction Executed', '')();
+
+                if (payment) {
+                    await updatePaymentStatus({
+                        paymentId: payment.payment_id,
+                        status: PaymentEnums.PaymentStatus.PAID,
+                        completedAt: new Date().toISOString(),
+                        updatedAt: new Date().toISOString(),
+                    });
+                    if (payment.payout_id) {
+                        if (payment.type === 'Job') {
+                            await completeJobPayout(payment.payout_id);
+                        } else {
+                            await completeProjectPayout(payment.payout_id);
+                        }
+                    }
+                }
+
                 sendNotification({
                     to: [daoid!],
                     for: NotificationsEnums.NotificationFor.ADMIN,

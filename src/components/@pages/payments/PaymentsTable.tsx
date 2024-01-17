@@ -8,6 +8,7 @@ import PaymentsTableItem from './PaymentsTableItem';
 import './styles/PaymentsTable.scss';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import { TxHistoryObject, TxObject } from '@samudai_xyz/web3-sdk/dist/types/gnosis/utils/types';
+import { Payment } from '@samudai_xyz/gateway-consumer-types';
 
 interface PaymentsTableProps {
     className?: string;
@@ -37,7 +38,7 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
     setSelectedTxn,
 }) => {
     const { daoid } = useParams();
-    const [payIds, setPayIds] = useState<any>({});
+    const [payIds, setPayIds] = useState<Record<string, Payment>>({});
 
     const handleSelectAll = () => {
         if (awaitingData?.length === selectedTxn?.length) {
@@ -69,10 +70,8 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
                 }
             );
 
-            console.log('payment_data', payments);
-
-            const a: any = {};
-            payments.data.data.data.forEach((payment: any) => {
+            const a: Record<string, Payment> = {};
+            payments.data.data.data.forEach((payment: Payment) => {
                 a[payment.safe_transaction_hash] = payment;
             });
             setPayIds(a);
@@ -113,11 +112,7 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
                 <>
                     {awaiting &&
                         awaitingData?.map((item, index) => (
-                            <CSSTransition
-                                key={item.payout_id}
-                                timeout={500}
-                                classNames="table-item"
-                            >
+                            <CSSTransition key={index} timeout={500} classNames="table-item">
                                 <PaymentsTableItem
                                     id={index}
                                     data={item}
@@ -140,11 +135,7 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
                             .sort((a, b) => a.nonce - b.nonce)
                             .filter((item) => item.type !== 'OTHER')
                             .map((item, index) => (
-                                <CSSTransition
-                                    key={item.safeTxHash}
-                                    timeout={500}
-                                    classNames="table-item"
-                                >
+                                <CSSTransition key={index} timeout={500} classNames="table-item">
                                     <PaymentsTableItem
                                         id={index}
                                         queuedData={item}
@@ -164,11 +155,7 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
                         historyData
                             .filter((item) => item.type !== 'OTHER')
                             .map((item, index) => (
-                                <CSSTransition
-                                    key={item.safeTxHash}
-                                    timeout={500}
-                                    classNames="table-item"
-                                >
+                                <CSSTransition key={index} timeout={500} classNames="table-item">
                                     <PaymentsTableItem
                                         id={index}
                                         historyData={item}

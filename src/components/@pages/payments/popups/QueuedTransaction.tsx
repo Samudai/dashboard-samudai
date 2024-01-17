@@ -10,7 +10,7 @@ import { useMemo, useState } from 'react';
 import { useTypedSelector } from 'hooks/useStore';
 import { selectAccount } from 'store/features/common/slice';
 import { usePayments } from 'utils/payments/use-payments';
-import { MemberResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
+import { MemberResponse, Payment } from '@samudai_xyz/gateway-consumer-types';
 import { useNavigate } from 'react-router-dom';
 
 interface QueuedTransactionProps {
@@ -28,6 +28,7 @@ interface QueuedTransactionProps {
     required?: number;
     queuedTxnDetails?: TxObject[];
     upcoming: boolean;
+    payment?: Payment;
 }
 
 const QueuedTransaction: React.FC<QueuedTransactionProps> = ({

@@ -13,8 +13,10 @@ export const getMemberfromAddress = async (walletAddress: string) => {
     const res = await axios.post(
         `${process.env.REACT_APP_GATEWAY}api/member/fetch`,
         {
-            type: 'wallet_address',
-            value: walletAddress,
+            member: {
+                type: 'wallet_address',
+                value: walletAddress,
+            },
         },
         {
             headers: {
@@ -23,7 +25,7 @@ export const getMemberfromAddress = async (walletAddress: string) => {
             },
         }
     );
-    return res?.data?.data as MemberResponse;
+    return res?.data?.data?.member as MemberResponse;
 };
 
 const responseCache: Record<string, MemberResponse> = {};

@@ -1,20 +1,12 @@
 import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { getMemberDataFromAddress, getMemberId } from '../../../utils/utils';
-import {
-    MemberResponse,
-    NotificationsEnums,
-    PaymentEnums,
-} from '@samudai_xyz/gateway-consumer-types';
+import { MemberResponse, Payment } from '@samudai_xyz/gateway-consumer-types';
 import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
 import dayjs from 'dayjs';
 import { selectAccount, selectProvider } from 'store/features/common/slice';
-import { useCompleteJobPayoutMutation } from 'store/services/jobs/totalJobs';
-import { useUpdatePaymentStatusMutation } from 'store/services/payments/payments';
-import { useCompleteProjectPayoutMutation } from 'store/services/projects/totalProjects';
 import { useTypedSelector } from 'hooks/useStore';
-import sendNotification from 'utils/notification/sendNotification';
 import { toast } from 'utils/toast';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import { TickIcon } from '../forum/ui/icons/tick-icon';
@@ -39,7 +31,7 @@ interface ownProps {
     queuedData?: TxObject;
     historyData?: TxHistoryObject;
     awaitingData?: awaitingPaymentObject;
-    payIds: any;
+    payIds: Record<string, Payment>;
     check?: boolean;
     setCheck?: () => void;
     queuedTxnDetails?: TxObject[];
@@ -78,130 +70,6 @@ const PaymentsTableItem: React.FC<ownProps> = ({
     const historyTransactionPopup = usePopup();
 
     const { handleAddPayment, handleNudge } = usePayments();
-    const [updatePaymentStatus] = useUpdatePaymentStatusMutation();
-    const [completeProjectPayout] = useCompleteProjectPayoutMutation();
-    const [completeJobPayout] = useCompleteJobPayoutMutation();
-
-    const updateStatus = async (status: string) => {
-        const safeTxHash: string = data?.safeTxHash;
-        const payment = payIds[safeTxHash];
-        const pId: string = payIds[safeTxHash].payment_id || '';
-        await updatePaymentStatus({
-            paymentId: pId || '',
-            status:
-                status === 'pending'
-                    ? PaymentEnums.PaymentStatus.PENDING
-                    : PaymentEnums.PaymentStatus.PAID,
-            completedAt: new Date().toISOString(),
-            updatedAt: new Date().toISOString(),
-        });
-
-        if (payment.type === 'Job') {
-            await completeJobPayout(payment.payout_id);
-        } else {
-            await completeProjectPayout(payment.payout_id);
-        }
-    };
-
-    const handlePayOnClick = async () => {
-        if (pay === 'confirm') {
-            try {
-                const res = await sdkVal?.confirmTransaction(
-                    data?.safeTxHash,
-                    data?.amountDetails?.from
-                );
-                toast('Success', 5000, 'Payment Successful', '')();
-                updateStat(data.safeTxHash, 'paid');
-            } catch (e) {
-                console.error(e);
-                toast('Failure', 5000, 'Payment Failed', '')();
-            }
-            try {
-                updateStatus('pending');
-            } catch (e) {
-                console.error(e);
-            }
-            // setTemp(!temp);
-        } else if (pay === 'pay') {
-            try {
-                console.log('Here is the data', data, payIds[data?.safeTxHash]);
-
-                await sdkVal?.executeTransaction(data?.safeTxHash, data?.amountDetails?.from);
-                toast('Success', 5000, 'Payment Successful', '')();
-
-                sendNotification({
-                    to: [daoid!],
-                    for: NotificationsEnums.NotificationFor.ADMIN,
-                    from: getMemberId(),
-                    origin: '/payments/complete',
-                    by: NotificationsEnums.NotificationCreatedby.MEMBER,
-                    metadata: {
-                        id: payIds[data?.safeTxHash].payment_id || '',
-                        redirect_link: `/${daoid!}/payments`,
-                    },
-                    type: NotificationsEnums.SocketEventsToServicePayment
-                        .PAYMENT_COMPLETED_NOTIFICATION,
-                });
-
-                sendNotification({
-                    to: [data?.amountDetails?.to],
-                    for: NotificationsEnums.NotificationFor.MEMBER,
-                    from: getMemberId(),
-                    origin: '/payments/complete',
-                    by: NotificationsEnums.NotificationCreatedby.MEMBER,
-                    metadata: {
-                        id: payIds[data?.safeTxHash].payment_id || '',
-                        redirect_link: `/${daoid!}/payments`,
-                    },
-                    type: NotificationsEnums.SocketEventsToServicePayment
-                        .CONTRIBUTOR_PAYMENT_RECEIVED,
-                });
-                // updateActivity({
-                //   dao_id: daoid!,
-                //   member_id: getMemberId(),
-                //   project_id: '',
-                //   task_id: '',
-                //   discussion_id: '',
-                //   job_id: '',
-                //   payment_id: payIds[data?.safeTxHash].payment_id || '',
-                //   bounty_id: '',
-                //   action_type: ActivityEnums.ActionType.,
-                //   visibility: ActivityEnums.Visibility.PUBLIC,
-                //   member: {
-                //     username: store.getState().commonReducer?.member?.data.username || '',
-                //     profile_picture:
-                //       store.getState().commonReducer?.member?.data.profile_picture || '',
-                //   },
-                //   dao: {
-                //     dao_name: store.getState().commonReducer?.activeDaoName || '',
-                //     profile_picture: store.getState().commonReducer?.profilePicture || '',
-                //   },
-                //   project: {
-                //     project_name: '',
-                //   },
-                //   task: {
-                //     task_name: name,
-                //   },
-                //   action: {
-                //     message: '',
-                //   },
-                //   metadata: {
-                //     id: res?.data!.task_id!,
-                //     title: name,
-                //   },
-                // });
-                // setTemp(!temp);
-            } catch (err) {
-                console.error('payment failed', err);
-                toast('Failure', 5000, 'Payment Failed', '')();
-            }
-            try {
-                updateStatus('paid');
-            } catch (e) {
-                console.error(e);
-            }
-        }
-    };
 
     const handleInitiate = async () => {
         if (!awaitingData) return;
@@ -577,6 +445,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                         approved={queuedData.confirmations}
                         required={queuedData.confirmationsRequired}
                         queuedTxnDetails={queuedTxnDetails}
+                        payment={payIds[queuedData.safeTxHash]}
                         upcoming={true}
                     />
                 </PopupBox>
