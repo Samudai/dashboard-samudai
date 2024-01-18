@@ -14,8 +14,10 @@ import TextArea from 'ui/@form/TextArea/TextArea';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import usePopup from 'hooks/usePopup';
 import { ConfirmationModal } from './DeleteChatModal';
-import { getMemberId } from 'utils/utils';
+import { ensureHttpsProtocol, getMemberId } from 'utils/utils';
 import Tooltip from 'ui/@form/Tooltip/Tooltip';
+import isURL from 'validator/lib/isURL';
+import React from 'react';
 
 type CommonMessage = FileMessage | UserMessage;
 
@@ -197,9 +199,31 @@ const SendBirdMessageComp: React.FC<SendBirdMessageProps> = ({
                                     </div>
                                 )}
                                 {!isEdit ? (
-                                    <p className={styles.msgText}>
-                                        {(message as UserMessage).message}
-                                    </p>
+                                    <span className={styles.msgText}>
+                                        {(message as UserMessage).message
+                                            .split(' ')
+                                            .map((part) =>
+                                                isURL(part) ? (
+                                                    <a
+                                                        href={ensureHttpsProtocol(part)}
+                                                        key={part}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className={styles.msgText_link}
+                                                    >
+                                                        {part}
+                                                    </a>
+                                                ) : (
+                                                    part
+                                                )
+                                            )
+                                            .map((element, index) => (
+                                                <React.Fragment key={index}>
+                                                    {index > 0 && ' '}
+                                                    {element}
+                                                </React.Fragment>
+                                            ))}
+                                    </span>
                                 ) : (
                                     <TextArea
                                         className={styles.msgText}
