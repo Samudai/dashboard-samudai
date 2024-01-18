@@ -27,6 +27,7 @@ interface QueuedTransactionProps {
     approved?: string[];
     required?: number;
     queuedTxnDetails?: TxObject[];
+    queuedData?: TxObject;
     upcoming: boolean;
     payment?: Payment;
 }
@@ -43,17 +44,12 @@ const QueuedTransaction: React.FC<QueuedTransactionProps> = ({
     approved,
     queuedTxnDetails,
     payment,
+    queuedData,
 }) => {
     const [btnLoading, setBtnLoading] = useState(false);
     const displayType = type === 'REJECTION' ? '[REJECTED]' : type;
     const account = useTypedSelector(selectAccount);
     const navigate = useNavigate();
-
-    const queuedData = useMemo(() => {
-        if (queuedTxnDetails) {
-            return queuedTxnDetails.find((item) => item.nonce === nonce);
-        }
-    }, [queuedTxnDetails, nonce]);
 
     const isNonceUnique = useMemo(() => {
         let hasSeenOnce = false;

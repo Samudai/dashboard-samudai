@@ -443,6 +443,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                         queuedTxnDetails={queuedTxnDetails}
                         payment={payIds[queuedData.safeTxHash]}
                         upcoming={true}
+                        queuedData={queuedData}
                     />
                 </PopupBox>
             )}
