@@ -37,6 +37,11 @@
                 height: 20px;
                 stroke: $clr-orange;
             }
+            &:disabled {
+                opacity: 0.5;
+                filter: grayscale(0.1);
+                cursor: default;
+            }
         }
     }
 }

@@ -87,8 +87,6 @@ const PaymentsProviders: React.FC = () => {
         setMain(mainProvider || ({} as Provider));
     }, [mainProvider]);
 
-    console.log(mainProvider);
-
     return (
         <React.Fragment>
             <div

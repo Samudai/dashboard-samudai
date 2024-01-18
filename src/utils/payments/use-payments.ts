@@ -9,6 +9,7 @@ import {
     setRefetch,
     selectMemberData,
     addMemberData,
+    selectSafeOwners,
 } from 'store/features/payments/paymentsSlice';
 import {
     useLazyGetChainListQuery,
@@ -21,6 +22,7 @@ import {
     useUpdatePaymentStatusMutation,
 } from 'store/services/payments/payments';
 import {
+    ActivityEnums,
     NotificationsEnums,
     Payment,
     PaymentEnums,
@@ -29,7 +31,7 @@ import {
 } from '@samudai_xyz/gateway-consumer-types';
 import { useParams } from 'react-router-dom';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
-import { getMemberId, getMemberIdfromAddress } from 'utils/utils';
+import { getMemberId, getMemberIdfromAddress, getRawText } from 'utils/utils';
 import { selectAccount, selectActiveDao, selectProvider } from 'store/features/common/slice';
 import sendNotification from 'utils/notification/sendNotification';
 import { toast } from 'utils/toast';
@@ -38,6 +40,12 @@ import { TxObject } from '@samudai_xyz/web3-sdk/dist/types/gnosis/utils/types';
 import { useCompleteProjectPayoutMutation } from 'store/services/projects/totalProjects';
 import { useCompleteJobPayoutMutation } from 'store/services/jobs/totalJobs';
 import { useGetMemberByIdMutation } from 'store/services/userProfile/userProfile';
+import { useCreateDiscussionMutation } from 'store/services/Discussion/discussion';
+import { useDiscussionCreate } from 'components/@pages/forum';
+import { serialize } from 'components/editor';
+import { updateActivity } from 'utils/activity/updateActivity';
+import mixpanel from 'mixpanel-browser';
+import store from 'store/store';
 
 export const usePayments = () => {
     const { daoid } = useParams();
@@ -47,9 +55,11 @@ export const usePayments = () => {
     const defaultProvider = useTypedSelector(selectDefaultProvider);
     const account = useTypedSelector(selectAccount);
     const memberData = useTypedSelector(selectMemberData);
+    const safeOwners = useTypedSelector(selectSafeOwners);
     const dispatch = useTypedDispatch();
     const member_id = getMemberId();
 
+    const handleCreate = useDiscussionCreate();
     const [getChainList] = useLazyGetChainListQuery();
     const [getProviders] = useLazyGetProviderQuery();
     const [getDefaultProvider] = useLazyGetDefaultProviderQuery();
@@ -61,6 +71,7 @@ export const usePayments = () => {
     const [completeProjectPayout] = useCompleteProjectPayoutMutation();
     const [completeJobPayout] = useCompleteJobPayoutMutation();
     const [getMember] = useGetMemberByIdMutation();
+    const [createDiscussion] = useCreateDiscussionMutation();
 
     const fetchMemberDataFromAddress = async (walletAddress: string) => {
         if (memberData[walletAddress]) {
@@ -388,6 +399,89 @@ export const usePayments = () => {
         }
     };
 
+    const handleCreateDiscussion = async (data: TxObject) => {
+        try {
+            const participants = await Promise.all(
+                safeOwners.flatMap((address) => {
+                    return fetchMemberDataFromAddress(address)
+                        .then((member) => member?.member_id || '')
+                        .catch(() => '');
+                })
+            );
+
+            const modifiedString = [{ type: 'paragraph', children: [{ text: 'Transaction' }] }];
+            const topic = `[Transaction] ${data.safeTxHash.slice(0, 8)}...`;
+            createDiscussion({
+                discussion: {
+                    topic: topic,
+                    description: serialize(modifiedString),
+                    description_raw: getRawText(modifiedString),
+                    category: 'transaction',
+                    tags: ['payments'],
+                    closed: false,
+                    visibility: 'private',
+                    dao_id: activeDao,
+                    created_by: member_id,
+                },
+                participants: participants.filter((i) => !!i),
+            })
+                .unwrap()
+                .then((res) => {
+                    toast('Success', 5000, 'Discussion Created', '')();
+                    mixpanel.track('create_discussion', {
+                        discussion_id: res.data.discussion_id,
+                        dao_id: activeDao,
+                        topic: topic,
+                        created_by: member_id,
+                        category: 'Transaction',
+                        closedStatus: false,
+                        origin: 'discussion',
+                        timestamp: new Date().toUTCString(),
+                    });
+                    updateActivity({
+                        dao_id: activeDao,
+                        member_id: getMemberId(),
+                        project_id: '',
+                        task_id: '',
+                        discussion_id: res.data.discussion_id,
+                        job_id: '',
+                        payment_id: '',
+                        bounty_id: '',
+                        action_type: ActivityEnums.ActionType.DISCUSSION_ADDED,
+                        visibility: ActivityEnums.Visibility.PUBLIC,
+                        member: {
+                            username: store.getState().commonReducer?.member?.data.username || '',
+                            profile_picture:
+                                store.getState().commonReducer?.member?.data.profile_picture || '',
+                        },
+                        dao: {
+                            dao_name: store.getState().commonReducer?.activeDaoName || '',
+                            profile_picture: store.getState().commonReducer?.profilePicture || '',
+                        },
+                        project: {
+                            project_name: '',
+                        },
+                        task: {
+                            task_name: '',
+                        },
+                        action: {
+                            message: '',
+                        },
+                        metadata: {
+                            title: topic,
+                            id: res.data.discussion_id,
+                        },
+                    });
+                })
+                .catch((err) => {
+                    console.error(err);
+                });
+        } catch (err) {
+            toast('Failure', 5000, 'Something went wrong', '')();
+            console.error(err);
+        }
+    };
+
     return {
         fetchChainList,
         fetchProviderAndWallets,
@@ -401,5 +495,6 @@ export const usePayments = () => {
         handleReject,
         handleNudge,
         fetchMemberDataFromAddress,
+        handleCreateDiscussion,
     };
 };

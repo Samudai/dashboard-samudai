@@ -65,7 +65,8 @@ const PaymentsTableItem: React.FC<ownProps> = ({
     const queuedTransactionPopup = usePopup();
     const historyTransactionPopup = usePopup();
 
-    const { handleAddPayment, handleNudge, fetchMemberDataFromAddress } = usePayments();
+    const { handleAddPayment, handleNudge, fetchMemberDataFromAddress, handleExecute } =
+        usePayments();
 
     const handleInitiate = async () => {
         if (!awaitingData) return;
@@ -389,15 +390,29 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                                             Completed
                                             <LinkIcon />
                                         </div>
-                                    ) : !queuedData?.confirmations.includes(account || '') ? (
-                                        <div
-                                            onClick={queuedTransactionPopup.open}
+                                    ) : queuedData?.confirmations.length ===
+                                      queuedData?.confirmationsRequired ? (
+                                        <button
+                                            disabled={
+                                                queuedData?.nonce !== queuedTxnDetails?.[0].nonce ||
+                                                btnLoading
+                                            }
+                                            onClick={(e) => {
+                                                if (queuedData) {
+                                                    setBtnLoading(true);
+                                                    handleExecute(
+                                                        queuedData,
+                                                        payIds[queuedData.safeTxHash]
+                                                    ).finally(() => setBtnLoading(false));
+                                                }
+                                                e.stopPropagation();
+                                            }}
                                             className="payments-table__status-queue"
                                             style={{ background: '#B2FFC3' }}
                                         >
-                                            Take Action
-                                        </div>
-                                    ) : (
+                                            Execute
+                                        </button>
+                                    ) : account && queuedData?.confirmations.includes(account) ? (
                                         <button
                                             disabled={btnLoading}
                                             onClick={(e) => {
@@ -415,6 +430,14 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                                         >
                                             Nudge
                                         </button>
+                                    ) : (
+                                        <div
+                                            onClick={queuedTransactionPopup.open}
+                                            className="payments-table__status-queue"
+                                            style={{ background: '#B2FFC3' }}
+                                        >
+                                            Take Action
+                                        </div>
                                     )}
                                 </>
                             )}
@@ -441,7 +464,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                         approved={queuedData.confirmations}
                         required={queuedData.confirmationsRequired}
                         queuedTxnDetails={queuedTxnDetails}
-                        payment={payIds[queuedData.safeTxHash]}
+                        payIds={payIds}
                         upcoming={true}
                         queuedData={queuedData}
                     />
@@ -459,7 +482,8 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                         date={historyData.executionDate}
                         initiatedBy={memberData}
                         txDetails={historyData.transactionDetails.map((item) => ({
-                            wallet: item.from,
+                            wallet:
+                                historyData.type === 'RECEIVED' ? item.from : item.walletAddress,
                             amount: item.amount,
                             currency: item.currency,
                         }))}

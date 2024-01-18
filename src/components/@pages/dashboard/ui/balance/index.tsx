@@ -1,19 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
-import { GnosisFetch } from '@samudai_xyz/web3-sdk';
-import { GnosisTypes } from '@samudai_xyz/web3-sdk';
-import { ethers } from 'ethers';
-import {
-    changeTokenCurrency,
-    selectAccessList,
-    selectActiveDao,
-    selectProvider,
-    selectTokenCurrency,
-} from 'store/features/common/slice';
+import { GnosisFetch, GnosisTypes } from '@samudai_xyz/web3-sdk';
+import { selectAccessList } from 'store/features/common/slice';
 import { useLazyGetDefaultProviderQuery } from 'store/services/payments/payments';
-import useRequest from 'hooks/useRequest';
-import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
+import { useTypedSelector } from 'hooks/useStore';
 import Block from 'components/Block/Block';
 import Skeleton from 'components/Skeleton/Skeleton';
 import Button from 'ui/@buttons/Button/Button';
@@ -21,55 +12,47 @@ import { BalanceSkeleton } from './components';
 import './balance.scss';
 
 export const Balance: React.FC = (props = {}) => {
+    const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
 
     const [defaultProvider] = useLazyGetDefaultProviderQuery();
     // const user = useTypedSelector(selectUserData);
-    const [fetchData, loading] = useRequest(async function () {});
-    const providerEth = useTypedSelector(selectProvider);
     const { daoid } = useParams();
-    const activeDAO = useTypedSelector(selectActiveDao);
 
-    const [data, setData] = useState<string>('');
-    const [token, setToken] = useState<string>('');
-    const [fiatBalance, setFiatBalance] = useState<number>(0);
+    const [data, setData] = useState<number | null>(null);
     const access = useTypedSelector(selectAccessList)?.[daoid!]?.includes(
         AccessEnums.AccessType.MANAGE_DAO
     );
-    const dispatch = useTypedDispatch();
+
     useEffect(() => {
         const fun = async () => {
+            setLoading(true);
             try {
                 const res = await defaultProvider(daoid!, true).unwrap();
                 if (!res?.data) return;
                 const gnosis = new GnosisFetch(res.data.address, res.data.chain_id);
-                const bal = await gnosis.getSafeBalance();
-                const balance = bal as GnosisTypes.SafeBalanceUsdResponse[];
-                dispatch(changeTokenCurrency({ tokenCurrency: res?.data?.chain_id || 0 }));
-                console.log(balance, 'Check');
-                if (balance[0] && balance[0].balance && balance[0].fiatBalance) {
-                    let totalBal = 0;
-                    balance.map((item) => (totalBal += parseFloat(item.fiatBalance)));
-                    setData(ethers.utils.formatEther(balance[0].balance).toString().slice(0, 6));
-                    setToken(
-                        res?.data?.chain_id === 1 || res?.data?.chain_id === 5 ? 'ETH' : 'MATIC'
-                    );
-                    // setFiatBalance(balance[0].fiatBalance);
-                    setFiatBalance(Math.round(totalBal * 100) / 100);
-                }
+                const bal = await gnosis.getWidgetTokenBalance();
+                const balance = bal as GnosisTypes.WidgetBalance[];
+                setData(
+                    balance.reduce((a, c) => {
+                        return a + c.usdValue;
+                    }, 0)
+                );
             } catch (err) {
                 console.error(err);
+            } finally {
+                setLoading(false);
             }
         };
         fun();
     }, [daoid]);
-    const tokenCurrency = useTypedSelector(selectTokenCurrency);
+
     return (
         <Block className="total-balance" data-analytics-parent="wallet_balance_widget">
             <Block.Header>
                 <Block.Title type="h4">Total Wallet Balance</Block.Title>
             </Block.Header>
-            {data ? (
+            {data !== null ? (
                 <Block.Scrollable>
                     <Skeleton
                         className="total-balance__content"
@@ -77,9 +60,7 @@ export const Balance: React.FC = (props = {}) => {
                         skeleton={<BalanceSkeleton />}
                     >
                         <div className="total-balance__sum">
-                            <h2 className="total-balance__sum-token">
-                                {!!fiatBalance && fiatBalance.toLocaleString('en-US')}
-                            </h2>
+                            <h2 className="total-balance__sum-token">{data}</h2>
                         </div>
                         <div className="total-balance__token">{'USD'}</div>
                     </Skeleton>
