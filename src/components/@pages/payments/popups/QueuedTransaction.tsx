@@ -176,10 +176,9 @@ const QueuedTransaction: React.FC<QueuedTransactionProps> = ({
                                 onClick={() => {
                                     if (queuedData) {
                                         setBtnLoading(true);
-                                        handleReject(queuedData).finally(() =>
-                                            setBtnLoading(false)
-                                        );
-                                        onClose();
+                                        handleReject(queuedData)
+                                            .then(() => onClose())
+                                            .finally(() => setBtnLoading(false));
                                     }
                                 }}
                                 disabled={btnLoading}
@@ -200,10 +199,9 @@ const QueuedTransaction: React.FC<QueuedTransactionProps> = ({
                                 onClick={() => {
                                     if (queuedData) {
                                         setBtnLoading(true);
-                                        handleExecute(queuedData, payment).finally(() =>
-                                            setBtnLoading(false)
-                                        );
-                                        onClose();
+                                        handleExecute(queuedData, payment)
+                                            .then(() => onClose())
+                                            .finally(() => setBtnLoading(false));
                                     }
                                 }}
                             >
@@ -220,8 +218,9 @@ const QueuedTransaction: React.FC<QueuedTransactionProps> = ({
                                         handleNudge(
                                             queuedData.type === 'REJECTION' ? 'reject' : 'approve',
                                             queuedData
-                                        ).finally(() => setBtnLoading(false));
-                                        onClose();
+                                        )
+                                            .then(() => onClose())
+                                            .finally(() => setBtnLoading(false));
                                     }
                                 }}
                             >
@@ -235,10 +234,9 @@ const QueuedTransaction: React.FC<QueuedTransactionProps> = ({
                                 onClick={() => {
                                     if (queuedData) {
                                         setBtnLoading(true);
-                                        handleApprove(queuedData, payment).finally(() =>
-                                            setBtnLoading(false)
-                                        );
-                                        onClose();
+                                        handleApprove(queuedData, payment)
+                                            .then(() => onClose())
+                                            .finally(() => setBtnLoading(false));
                                     }
                                 }}
                             >
