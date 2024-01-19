@@ -11,10 +11,7 @@ import {
     setRefetch,
 } from 'store/features/payments/paymentsSlice';
 import { awaitingPaymentObject } from 'store/services/payments/model';
-import {
-    useAddPaymentsMutation,
-    useLazyGetAwaitingPaymentByDaoQuery,
-} from 'store/services/payments/payments';
+import { useLazyGetAwaitingPaymentByDaoQuery } from 'store/services/payments/payments';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import Button from 'ui/@buttons/Button/Button';
 import TabNavigation from 'ui/TabNavigation/TabNavigation';
@@ -59,7 +56,6 @@ const PaymentsHistory: React.FC = () => {
 
     const { handleAddPayment } = usePayments();
     const [getAwaitingPayments, { isLoading }] = useLazyGetAwaitingPaymentByDaoQuery();
-    const [addPaymentTrigger] = useAddPaymentsMutation();
 
     const fetchAwaitingPayments = async () => {
         try {
@@ -75,12 +71,10 @@ const PaymentsHistory: React.FC = () => {
     const fetchData = async () => {
         if (defaultProvider) {
             setLoader(true);
-            console.log(defaultProvider);
             try {
                 const gnosis = new GnosisFetch(defaultProvider.address, defaultProvider.chain_id);
                 const queuedData = await gnosis.getQueuedPayments();
                 const historyData = await gnosis.getTransactionHistory();
-                console.log(queuedData);
                 setQueuedTxnData(queuedData || []);
                 setHistoryTxnData(historyData || []);
             } catch (err) {
@@ -115,7 +109,6 @@ const PaymentsHistory: React.FC = () => {
                 let transaction_hash:
                     | GnosisTypes.SafeTransactionResponse
                     | GnosisTypes.ErrorResponse = {} as GnosisTypes.SafeTransactionResponse;
-                console.log(selectedTxn, defaultProvider, chainId);
                 if (chainId === selectedTxn[0].provider.chain_id) {
                     const txData: MetaTransactionData[] = [{ to: '', value: '', data: '' }];
                     selectedTxn.map((tx: any) => {
@@ -142,7 +135,7 @@ const PaymentsHistory: React.FC = () => {
                             payment: {
                                 sender: tx?.provider?.address,
                                 sender_safe_owner: safeOwners,
-                                receiver: tx?.receiver_address, //TODO fetch UUID of receive from backend
+                                receiver: tx?.receiver_address,
                                 value: {
                                     currency: tx?.payout_currency,
                                     amount: tx?.payout_amount.toString(),
@@ -169,6 +162,12 @@ const PaymentsHistory: React.FC = () => {
                     fetchAwaitingPayments();
                     toast('Success', 3000, 'Payment initiated successfully', '')();
                 } else {
+                    // await window.ethereum!.request({
+                    //     method: 'wallet_switchEthereumChain',
+                    //     params: [
+                    //         { chainId: ethers.utils.hexValue(selectedTxn[0].provider.chain_id!) },
+                    //     ],
+                    // });
                     return;
                 }
             }

@@ -325,12 +325,34 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose }) => {
                             account!,
                             currency.token_address
                         )) as GnosisTypes.SafeTransactionResponse;
+                        const date = new Date().toISOString();
+
+                        handleAddPayment({
+                            payment: {
+                                sender: safeGnosisData.name,
+                                sender_safe_owner: safeOwners,
+                                receiver: address,
+                                value: {
+                                    currency: currency,
+                                    amount: bounty,
+                                    contract_address: currency.token_address || '',
+                                },
+                                dao_id: daoid!,
+                                safe_transaction_hash: transaction_hash.safeTxHash,
+                                payment_type: provider.name,
+                                initiated_at: date,
+                                created_by: member_id,
+                                status: 'pending',
+                                chain_id: safeGnosisData.chain_id!,
+                            },
+                        });
+                        setComplete(true);
                     } else {
                         // await window.ethereum!.request({
                         //     method: 'wallet_switchEthereumChain',
                         //     params: [{ chainId: ethers.utils.hexValue(safeGnosisData.chain_id!) }],
                         // });
-                        return;
+                        // return;
                     }
                 } else if (provider.name === 'parcel') {
                     // if (chainId !== safeParcelData.chain_id) {
@@ -382,28 +404,6 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose }) => {
                     //   );
                     // }
                 }
-                const date = new Date().toISOString();
-
-                handleAddPayment({
-                    payment: {
-                        sender: safeGnosisData.name,
-                        sender_safe_owner: safeOwners,
-                        receiver: address, //TODO fetch UUID of receive from backend
-                        value: {
-                            currency: currency,
-                            amount: bounty,
-                            contract_address: currency.token_address || '',
-                        },
-                        dao_id: daoid!,
-                        safe_transaction_hash: transaction_hash.safeTxHash,
-                        payment_type: provider.name,
-                        initiated_at: date,
-                        created_by: member_id,
-                        status: provider.name === 'wallet' ? 'paid' : 'pending',
-                        chain_id: safeGnosisData.chain_id!,
-                    },
-                });
-                setComplete(true);
             }
         } catch (err) {
             //toast

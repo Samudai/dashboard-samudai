@@ -96,7 +96,6 @@ const PaymentsTableItem: React.FC<ownProps> = ({
             if (awaitingData?.provider?.provider_type === 'gnosis') {
                 if (chainId === awaitingData.provider.chain_id) {
                     const sdkVale = new Gnosis(providerEth!, chainId);
-                    console.log('here!!', awaitingData);
                     transaction_hash = (await (sdkVale as Gnosis).createSingleGnosisTx(
                         awaitingData.receiver_address,
                         awaitingData.payout_amount.toString(),
@@ -141,7 +140,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                     //         { chainId: ethers.utils.hexValue(awaitingData.provider.chain_id) },
                     //     ],
                     // });
-                    return;
+                    // return;
                 }
             } else if (awaitingData?.provider?.provider_type === 'parcel') {
                 // if (chainId !== awaitingData.provider.chain_id) {
