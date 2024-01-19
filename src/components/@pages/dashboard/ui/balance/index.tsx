@@ -35,7 +35,7 @@ export const Balance: React.FC = (props = {}) => {
                 const balance = bal as GnosisTypes.WidgetBalance[];
                 setData(
                     balance.reduce((a, c) => {
-                        return a + c.usdValue;
+                        return a + c.usdValue * c.balance;
                     }, 0)
                 );
             } catch (err) {
@@ -60,7 +60,7 @@ export const Balance: React.FC = (props = {}) => {
                         skeleton={<BalanceSkeleton />}
                     >
                         <div className="total-balance__sum">
-                            <h2 className="total-balance__sum-token">{data}</h2>
+                            <h2 className="total-balance__sum-token">{data.toFixed(2)}</h2>
                         </div>
                         <div className="total-balance__token">{'USD'}</div>
                     </Skeleton>
