@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { PaymentsItemSkeleton } from './payments-item-skeleton';
 import { Gnosis, GnosisTypes, GnosisFetch } from '@samudai_xyz/web3-sdk';
-import { ethers } from 'ethers';
 import { selectProvider } from 'store/features/common/slice';
 import {
     selectDefaultProvider,
@@ -34,6 +33,7 @@ interface MetaTransactionData {
     to: string;
     value: string;
     data: string;
+    tokenAddress?: string;
 }
 
 const PaymentsHistory: React.FC = () => {
@@ -44,6 +44,7 @@ const PaymentsHistory: React.FC = () => {
     const [selectedTxn, setSelectedTxn] = useState<awaitingPaymentObject[]>([]);
     const [paymentTab, setPaymentTab] = useState<string>('initiate');
     const [temp, setTemp] = useState<boolean>(false);
+    const [btnLoading, setBtnLoading] = useState(false);
 
     const { daoid } = useParams();
     const providerEth = useTypedSelector(selectProvider);
@@ -101,6 +102,7 @@ const PaymentsHistory: React.FC = () => {
                 return;
             }
         }
+        setBtnLoading(true);
         try {
             if (defaultProvider) {
                 const chainId: number = await providerEth!
@@ -111,13 +113,12 @@ const PaymentsHistory: React.FC = () => {
                     | GnosisTypes.ErrorResponse = {} as GnosisTypes.SafeTransactionResponse;
                 if (chainId === selectedTxn[0].provider.chain_id) {
                     const txData: MetaTransactionData[] = [{ to: '', value: '', data: '' }];
-                    selectedTxn.map((tx: any) => {
+                    selectedTxn.map((tx) => {
                         const obj: MetaTransactionData = {
                             to: tx.receiver_address,
-                            value: ethers.utils
-                                .parseUnits(tx.payout_amount.toString(), 'ether')
-                                .toString(),
+                            value: tx.payout_amount.toString(),
                             data: '0x',
+                            tokenAddress: tx?.payout_currency.token_address,
                         };
                         txData.push(obj);
                     });
@@ -130,7 +131,7 @@ const PaymentsHistory: React.FC = () => {
                         account!
                     )) as GnosisTypes.SafeTransactionResponse;
                     const date = new Date().toISOString();
-                    selectedTxn.map((tx: any) => {
+                    selectedTxn.map((tx) => {
                         const payload = {
                             payment: {
                                 sender: tx?.provider?.address,
@@ -174,6 +175,8 @@ const PaymentsHistory: React.FC = () => {
         } catch (err: any) {
             console.log(err);
             toast('Failure', 5000, 'Something went wrong', '')();
+        } finally {
+            setBtnLoading(false);
         }
     };
 
@@ -209,7 +212,7 @@ const PaymentsHistory: React.FC = () => {
                         ))}
                     </TabNavigation>
                     <Button
-                        disabled={selectedTxn.length === 0}
+                        disabled={selectedTxn.length === 0 || btnLoading}
                         color="green"
                         onClick={handleBatchTxInitiate}
                     >
