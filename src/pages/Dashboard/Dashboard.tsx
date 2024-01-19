@@ -85,7 +85,6 @@ const Dao = () => {
     }, [daoid, activeDao]);
 
     useEffect(() => {
-        console.log('active dao view changed');
         setDashboardId(activeViewId);
         // dispatch(
         //   updateLayoutView({
@@ -100,9 +99,6 @@ const Dao = () => {
         fetchDashboard &&
             updateDashboard({ widgets: widgets, dashboardId: activeViewId })
                 .unwrap()
-                .then((res) => {
-                    console.log(res);
-                })
                 .catch((err) => {
                     console.log(err);
                 });
@@ -128,7 +124,6 @@ const Dao = () => {
     const handleVerify = async () => {
         try {
             const res = await verifyLitAccess(activeDao);
-            console.log(res);
             if (res) {
                 dispatch(changeTokenGating({ token_gating: true }));
                 dispatch(changeTokenVal({ token_val: 'true' }));

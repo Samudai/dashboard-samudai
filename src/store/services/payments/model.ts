@@ -1,4 +1,10 @@
-import { Auth, PaymentEnums, PayoutCurrency, TxData } from '@samudai_xyz/gateway-consumer-types';
+import {
+    Auth,
+    IMember,
+    PaymentEnums,
+    PayoutCurrency,
+    TxData,
+} from '@samudai_xyz/gateway-consumer-types';
 import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
 import { GnosisTypes } from '@samudai_xyz/web3-sdk';
 
@@ -113,19 +119,25 @@ export interface daoPaymentObject {
 }
 
 export interface awaitingPaymentObject {
-    payout_id: string;
+    completed: boolean;
+    created_at?: string;
     dao_id: string;
+    initiated_by: IMember;
     link_type: string;
     link_id: string;
-    project_id: string;
     member_id: string;
-    provider_id: string;
-    receiver_address: string;
-    payout_amount: string;
-    payout_currency: string;
-    token_address: string;
     payment_created: boolean;
-    completed: boolean;
+    payout_amount: number;
+    payout_currency: PayoutCurrency;
+    payout_id: string;
+    provider: Provider;
+    receiver_address: string;
+    token_address?: string;
+    type: string;
+    updated_at?: string;
+    project_id?: string;
+    job_id?: string;
+    bounty_id?: string;
 }
 
 export interface addPaymentsRequest {

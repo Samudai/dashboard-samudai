@@ -10,6 +10,8 @@ import Skeleton from 'components/Skeleton/Skeleton';
 import Button from 'ui/@buttons/Button/Button';
 import { TransactionsItem, TransactionsSkeleton } from './components';
 import './transactions.scss';
+import { TxHistoryObject, TxObject } from '@samudai_xyz/web3-sdk/dist/types/gnosis/utils/types';
+import dayjs from 'dayjs';
 
 export const Transactions: React.FC = () => {
     const [data, setData] = useState<any[]>([]);
@@ -30,9 +32,29 @@ export const Transactions: React.FC = () => {
                 setLoading(true);
                 if (!res?.data) return;
                 const gnosis = new GnosisFetch(res.data.address, res.data.chain_id);
-                const bal = await gnosis.getRecentTransactions();
-                console.log('gnosis bal', bal);
-                bal?.results && setData([...bal.results.slice(0, 7)]);
+                const queuedData: TxObject[] = await gnosis.getQueuedPayments();
+                const historyData: TxHistoryObject[] = await gnosis.getTransactionHistory();
+                const txnData = [
+                    ...queuedData.map((txn) => ({
+                        safeTxHash: txn.safeTxHash,
+                        date: txn.date,
+                        value: txn.amountUSD,
+                        isExecuted: false,
+                    })),
+                    ...historyData.map((txn) => ({
+                        safeTxHash: txn.safeTxHash,
+                        date: txn.executionDate,
+                        value: txn.amountUSD,
+                        isExecuted: true,
+                    })),
+                ];
+                setData(
+                    txnData
+                        .sort((a, b) => {
+                            return dayjs(b.date).isAfter(a.date) ? 1 : -1;
+                        })
+                        .slice(0, 7)
+                );
                 setLoading(false);
             } catch (err) {
                 console.error(err);
@@ -62,9 +84,9 @@ export const Transactions: React.FC = () => {
                     >
                         {data?.map((val) => (
                             <TransactionsItem
-                                key={val.id}
-                                transactionHash={val?.transactionHash}
-                                submissionDate={val?.submissionDate}
+                                key={val?.safeTxHash}
+                                transactionHash={val?.safeTxHash}
+                                submissionDate={val?.date}
                                 value={val?.value}
                                 isExecuted={val?.isExecuted}
                                 chainId={chainId}

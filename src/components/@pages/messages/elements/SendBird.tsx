@@ -267,7 +267,7 @@ const SendBird: React.FC = () => {
                         id: currentlyJoinedChannel.url,
                         redirect_link: `/messages`,
                         extra: {
-                            chatRoom: currentlyJoinedChannel.name,
+                            channelName: currentlyJoinedChannel.name,
                         },
                     },
                     type: NotificationsEnums.SocketEventsToServiceChat

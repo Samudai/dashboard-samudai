@@ -18,7 +18,6 @@ import { HeaderNavSubLink } from 'components/new-header/lib/getHeaderNav';
 import css from './header-nav.module.scss';
 import { JoinDaoModal } from 'components/@pages/new-onboarding/ui/join-dao-modal';
 import { getActiveNav } from 'components/new-header/lib';
-import { useProgress } from 'hooks/use-progress';
 import DiscordConnectButton from 'pages/onboarding/DiscordConnectButton';
 import { useTotalApplicantAndAppliedCountMutation } from 'store/services/jobs/totalJobs';
 import { getMemberId } from 'utils/utils';
@@ -75,8 +74,6 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
         };
         if (memberId) fn();
     }, [memberId, accessList]);
-
-    const { daoProgress, contributorProgress, memberType, manageDaoAccess } = useProgress();
 
     if (!links.length) return null;
 

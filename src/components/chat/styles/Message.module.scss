@@ -92,13 +92,24 @@
 .msgText {
   font: $fontMedium;
   color: $clr-white;
-  white-space: pre-line;
+  white-space: pre-wrap;
   background: transparent;
   border: none;
   max-width: -webkit-fill-available;
+  overflow-wrap: break-word;
 
   + .attachments {
     margin-top: 15px;
+  }
+
+  &_link {
+    color: $clr-orange;
+    width: fit-content;
+    display: inline;
+
+    &:hover {
+      background-color: #fdc08721;
+    }
   }
 }
 

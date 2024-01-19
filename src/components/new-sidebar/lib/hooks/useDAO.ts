@@ -59,7 +59,6 @@ export const useDAO = (callback?: () => void) => {
         if (!!path[1] && checkIfValidUUID(path[1])) {
             if (!!path[2] && path[2] === 'profile') {
                 navigate(`/${path[1]}/profile`);
-                console.log('check');
             } else if (!!path[2] && path[2] === 'connections') {
                 const newPath = path.join('/');
                 navigate(newPath);
@@ -112,7 +111,6 @@ export const useDAO = (callback?: () => void) => {
         if (member_id) {
             try {
                 const response = await getDao(member_id).unwrap();
-                console.log('response:', response);
                 const obj: any = {};
                 response?.data?.forEach((val) => {
                     obj[val.dao_id] = val.access;
@@ -174,7 +172,6 @@ export const useDAO = (callback?: () => void) => {
         if (member_id) {
             try {
                 const response = await getDao(member_id).unwrap();
-                console.log('response:', response);
                 const obj: any = {};
                 response?.data?.forEach((val) => {
                     obj[val.dao_id] = val.access;
@@ -204,7 +201,6 @@ export const useDAO = (callback?: () => void) => {
         localStorage.setItem('daoid', trialDao);
         try {
             const response = await getTrialDao(trialDao).unwrap();
-            console.log('response:', response);
             if (response.data?.dao) {
                 const dao = response.data.dao;
                 dispatch(

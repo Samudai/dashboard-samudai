@@ -137,6 +137,7 @@ export interface createTaskRequest {
 export interface updateColumnsRequest {
     task_id: string;
     col: number;
+    totalcol: number;
     updated_by: string;
 }
 

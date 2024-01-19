@@ -56,7 +56,6 @@ const Routing = () => {
 
     const { logout } = useLogout({
         onSuccess: () => {
-            console.log('User logged out');
             navigate('/login');
         },
     });
@@ -75,8 +74,6 @@ const Routing = () => {
         let url = window.location.href.replace(window.location.origin, '');
         const path = url.split('/');
         const check = async () => {
-            console.log(web3Modal);
-            console.log(activeConnector, isConnected);
             if (locationCheck.some((val) => window.location.pathname.includes(val))) {
                 return;
             }
@@ -91,7 +88,6 @@ const Routing = () => {
             }
             navigate('/check');
         };
-        console.log('PATHH: ', path);
         if (path[1].includes('privy_oauth_code')) {
             return;
         } else if (isRequestAuth || isTimeoutToken) {

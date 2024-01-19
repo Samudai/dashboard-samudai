@@ -10,6 +10,7 @@ interface PopupProps {
     header?: React.ReactNode;
     dataParentId?: string;
     resizeTop?: boolean;
+    headerClass?: string;
 }
 
 const Popup: React.FC<PopupProps> = ({
@@ -19,6 +20,7 @@ const Popup: React.FC<PopupProps> = ({
     resizeTop,
     onClose,
     dataParentId,
+    headerClass,
 }) => {
     const ref = useRef<HTMLDivElement>(null);
     const refTop = useRef<HTMLDivElement>(null);
@@ -70,7 +72,7 @@ const Popup: React.FC<PopupProps> = ({
             data-analytics-parent={`${dataParentId}`}
         >
             {resizeTop && <div ref={refTop} className="resize" id="resize" />}
-            <header className="popup__header">
+            <header className={clsx('popup__header', headerClass)}>
                 <div>{header}</div>
                 {onClose && <CloseButton className="popup__close" onClick={onClose} />}
             </header>
