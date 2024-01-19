@@ -106,8 +106,6 @@ export const DealPipeline: React.FC<DealPipelineProps> = (props) => {
         }
     }, [formData]);
 
-    console.log(tempData);
-
     return (
         <Block className={styles.root} data-analytics-parent="deal_pipeline_widget">
             <Block.Header>

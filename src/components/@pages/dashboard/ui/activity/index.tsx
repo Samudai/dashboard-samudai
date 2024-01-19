@@ -44,7 +44,6 @@ export const Activity: React.FC = () => {
     };
 
     const afterActivity = (res: activityResponse) => {
-        console.log('activity', res);
         setActivityResponse(res);
         const data = res.data.map((item, id) => {
             return {
@@ -55,7 +54,6 @@ export const Activity: React.FC = () => {
                 time: getTime(item.timestamp_property),
             };
         });
-        console.log('activity resp', data);
         const uniq: any = {};
         res.data.forEach((item) => {
             if (item.project_id) {

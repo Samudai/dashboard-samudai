@@ -205,8 +205,12 @@ const PaymentsTableItem: React.FC<ownProps> = ({
     };
 
     const fetchMemberData = async (address: string) => {
-        const res = await fetchMemberDataFromAddress(address);
-        if (res) setmemberData(res);
+        try {
+            const res = await fetchMemberDataFromAddress(address);
+            if (res) setmemberData(res);
+        } catch (err) {
+            console.log(err);
+        }
     };
 
     useEffect(() => {

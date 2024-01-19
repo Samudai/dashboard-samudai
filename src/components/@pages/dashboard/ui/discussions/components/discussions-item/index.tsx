@@ -3,8 +3,14 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { DiscussionsMessage } from '../discussions-message';
 import clsx from 'clsx';
 import ArrowLeftIcon from 'ui/SVG/ArrowLeftIcon';
+import { DiscussionResponse } from '@samudai_xyz/gateway-consumer-types';
 
-export const DiscussionsItem: React.FC<any> = ({ topic, discussion_id, messages = [] }) => {
+export const DiscussionsItem: React.FC<DiscussionResponse> = ({
+    participants,
+    topic,
+    discussion_id,
+    messages = [],
+}) => {
     const [active, setActive] = useState<boolean>(false);
     const mainRef = useRef<HTMLLIElement>(null);
     const contentRef = useRef<HTMLDivElement>(null);
@@ -30,8 +36,6 @@ export const DiscussionsItem: React.FC<any> = ({ topic, discussion_id, messages 
         return () => window.removeEventListener('click', onClickOutside);
     }, [active]);
 
-    // console.log('messages:', messages);
-
     return (
         <li className={clsx('dao-discussions-item', { active })} ref={mainRef}>
             <div className="dao-discussions-item__wrapper">
@@ -49,7 +53,16 @@ export const DiscussionsItem: React.FC<any> = ({ topic, discussion_id, messages 
                 </button>
                 <div className="dao-discussions-item__messages" ref={contentRef}>
                     <ul className="dao-discussions-item__messages-list">
-                        {messages.length > 0 && messages?.slice(0, 5).map(DiscussionsMessage)}
+                        {messages.length > 0 &&
+                            messages
+                                ?.slice(0, 5)
+                                .map((item) => (
+                                    <DiscussionsMessage
+                                        key={item.message_id}
+                                        participants={participants}
+                                        {...item}
+                                    />
+                                ))}
                     </ul>
                 </div>
             </div>

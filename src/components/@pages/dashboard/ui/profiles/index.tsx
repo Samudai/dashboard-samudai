@@ -39,7 +39,7 @@ export const Profiles: React.FC = () => {
 
     const [fetchData, loading] = useRequest(async function () {
         const res = await getDiscoveryMember({ daoId: daoid!, value: '' }).unwrap();
-        setData([...(res.data || []), ...(res.data || [])]);
+        setData([...(res.data || [])]);
     });
 
     useEffect(() => {

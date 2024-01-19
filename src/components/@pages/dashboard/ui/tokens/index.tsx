@@ -32,7 +32,6 @@ export const Tokens: React.FC = () => {
                 const gnosis = new GnosisFetch(res.data.address, res.data.chain_id);
                 const bal = await gnosis.getWidgetTokenBalance();
                 const balance = bal as GnosisTypes.WidgetBalance[];
-                console.log(balance);
                 if (bal) {
                     setData([{ title: true }, ...balance]);
                     setLoading(false);
@@ -58,7 +57,8 @@ export const Tokens: React.FC = () => {
                         loading={false}
                         skeleton={<TokensItem />}
                     >
-                        {data.length > 1 && data.map(TokensItem)}
+                        {data.length > 1 &&
+                            data.map((item, index) => <TokensItem key={index} {...item} />)}
                     </Skeleton>
                 </Block.Scrollable>
             ) : (

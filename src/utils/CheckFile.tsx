@@ -92,8 +92,6 @@ const ConnectWalletComp: React.FC = () => {
         try {
             const signer = provider.getSigner();
             const account = await signer.getAddress();
-            console.log('ACCOUNTSSSS', account);
-            console.log('provider:', provider);
             store.dispatch(changeProvider({ provider: provider }));
             store.dispatch(changeAccount({ account: account }));
             localStorage.getItem('did');
@@ -140,7 +138,6 @@ const ConnectWalletComp: React.FC = () => {
                         store.dispatch(changeProvider({ provider: provider }));
                         store.dispatch(changeAccount({ account: account }));
                         localStorage.setItem('jwt', `${res?.data?.jwt}`);
-                        console.log('member does not exist', res?.data?.member?.member_id);
                         connectSocket(res?.data?.member?.member_id);
 
                         mixpanel.register({
@@ -175,7 +172,6 @@ const ConnectWalletComp: React.FC = () => {
                         );
                         localStorage.setItem('discord_name', res?.data?.member?.discord?.username);
                         const daoInviteUrl = localStorage.getItem('daoInviteUrl');
-                        console.log(daoInviteUrl);
                         if (!res?.data?.isOnboarded) {
                             dispatch(changeGoTo({ goTo: res?.data?.goTo?.step }));
                             navigate('/signup');
@@ -191,7 +187,6 @@ const ConnectWalletComp: React.FC = () => {
                             store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
                             store.dispatch(changeProvider({ provider: provider }));
                             store.dispatch(changeAccount({ account: account }));
-                            console.log(provider);
                             if (loadUrl) {
                                 loadUrl !== ('/check' || '/' || '/signup' || '/jobs' || '/login')
                                     ? navigate(loadUrl)
@@ -214,9 +209,7 @@ const ConnectWalletComp: React.FC = () => {
 
     const connectWallet = async () => {
         try {
-            console.log(isError, isLoading, walletClient);
             const provider = !isWalletLoading && walletClientToSigner(walletClient!);
-            console.log(provider);
             // const web3Provider = await web3modal.connect();
             // dispatch(changeWeb3ModalProvider({ web3ModalProvider: web3Provider }));
             // const provider = new ethers.providers.Web3Provider(web3Provider);
@@ -224,8 +217,7 @@ const ConnectWalletComp: React.FC = () => {
             connectWalletUtil(provider);
             SetLoginCheck(true);
         } catch (err) {
-            // console.log(res);
-            console.error(err);
+            console.log(err);
             navigate('/login');
         }
     };
@@ -239,8 +231,7 @@ const ConnectWalletComp: React.FC = () => {
             connectWalletUtil(provider);
             SetLoginCheck(true);
         } catch (err) {
-            // console.log(res);
-            console.error(err);
+            console.log(err);
             navigate('/login');
         }
     };
@@ -256,7 +247,6 @@ const ConnectWalletComp: React.FC = () => {
             const member_id = getMemberId();
             if (member_id) connectSocket(member_id);
         } else if (isConnected && walletClient) {
-            console.log('check1');
             connectWallet();
             const member_id = getMemberId();
             if (member_id) connectSocket(member_id);

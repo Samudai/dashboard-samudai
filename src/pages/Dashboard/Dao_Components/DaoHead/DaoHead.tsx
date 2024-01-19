@@ -22,7 +22,6 @@ import PersonAddIcon from 'ui/SVG/PersonAddIcon';
 import SettingsIcon from 'ui/SVG/SettingsV2Icon';
 import Head from 'ui/head';
 import './DaoHead.scss';
-import { useProgress } from 'hooks/use-progress';
 import DaoProgress from 'ui/new-progress-bar/DaoProgress';
 import Tutorial from 'ui/tutorial';
 
@@ -46,12 +45,10 @@ const DaoHead: React.FC = () => {
         dispatch(togglePrivateView(id));
     };
     const share = usePopup();
-    const { daoProgress, manageDaoAccess, trialDashboard } = useProgress();
     useEffect(() => {
         const fn = async () => {
             try {
                 const data = await daoData(daoid!).unwrap();
-                console.log(data);
                 setDaoName(data.data!.dao.name);
             } catch (e) {
                 console.error(e);

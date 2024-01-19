@@ -21,9 +21,7 @@ export const TokensItem: React.FC<any> = ({
                 <span>{!title ? usdValue || '' : 'Value'}</span>
             </div>
             <div className="tokens-item__col tokens-item__col_total" style={{ textAlign: 'left' }}>
-                <span style={{ marginLeft: '13px' }}>
-                    {!title ? balance.toFixed(2) || '' : 'Balance'}
-                </span>
+                <span style={{ marginLeft: '13px' }}>{!title ? balance || '' : 'Balance'}</span>
             </div>
         </li>
     );

@@ -84,7 +84,7 @@ export const Transactions: React.FC = () => {
                     >
                         {data?.map((val) => (
                             <TransactionsItem
-                                key={val.id}
+                                key={val?.safeTxHash}
                                 transactionHash={val?.safeTxHash}
                                 submissionDate={val?.date}
                                 value={val?.value}
