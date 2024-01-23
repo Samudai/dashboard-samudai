@@ -16,7 +16,7 @@ interface SendBirdInputProps {
     onCloseReply?: () => void;
     onChange: (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
     onSend: () => void;
-    onFileInputChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+    onFileInputChange: (files: FileList | null) => void;
 }
 
 const SendBirdInput: React.FC<SendBirdInputProps> = ({
@@ -76,13 +76,16 @@ const SendBirdInput: React.FC<SendBirdInputProps> = ({
                     placeholder="Type message..."
                     onKeyDown={handleKeyDown}
                     data-analytics-click="message_input_box"
+                    onPaste={(e) => onFileInputChange(e.clipboardData.files)}
                 />
                 <div className={styles.control}>
                     <button
                         className={styles.controlItem}
                         data-analytics-click="message_input_file"
                     >
-                        <FileInput onChange={(file, event) => onFileInputChange(event)}>
+                        <FileInput
+                            onChange={(file, event) => onFileInputChange(event.currentTarget.files)}
+                        >
                             <FileIcon />
                         </FileInput>
                     </button>

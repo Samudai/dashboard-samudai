@@ -189,14 +189,6 @@
     height: 20px;
     flex-shrink: 0;
     cursor: pointer;
-
-    [data-fill] {
-      fill: $clr-gray-dark;
-    }
-
-    [data-stroke] {
-      stroke: $clr-gray-dark;
-    }
   }
 }
 

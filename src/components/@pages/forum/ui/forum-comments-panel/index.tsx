@@ -172,6 +172,12 @@ export const ForumCommentsPanel: React.FC<ForumCommentsPanelProps> = ({
                     onKeyDown={handleKeyDown}
                     placeholder="Add your comment"
                     data-analytics-click="input_comment"
+                    onPaste={(e) => {
+                        const file = e.clipboardData.files[0];
+                        if (file) {
+                            handleFileLoad(file);
+                        }
+                    }}
                 >
                     <Mention
                         displayTransform={(id, display) => `@${display}`}
