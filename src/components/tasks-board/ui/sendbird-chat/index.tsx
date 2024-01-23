@@ -208,11 +208,11 @@ export const SendBirdChat: React.FC<SendBirdChatProps> = ({ data, onClose }) => 
         }
     };
 
-    const onFileInputChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const onFileInputChange = async (files: FileList | null) => {
         const { channel } = state;
-        if (channel && e.currentTarget.files && e.currentTarget.files.length > 0) {
+        if (channel && files && files.length > 0) {
             const fileMessageParams: FileMessageCreateParams = {
-                file: e.currentTarget.files[0],
+                file: files[0],
             };
             channel
                 .sendFileMessage(fileMessageParams)
