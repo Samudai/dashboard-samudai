@@ -33,9 +33,27 @@ const chainData: TokenGate[] = [
     },
     {
         chain: {
-            name: 'All the testnets for Ethereum',
+            name: 'Goerli',
         },
-        token_type: [],
+        token_type: [
+            {
+                name: 'ETH',
+                requiredMinValue: true,
+            },
+            {
+                name: 'ERC20',
+                requiredMinValue: true,
+                requiredContractAdderess: true,
+            },
+            {
+                name: 'ERC721',
+                requiredContractAdderess: true,
+            },
+            {
+                name: 'ERC1155',
+                requiredContractAdderess: true,
+            },
+        ],
     },
 ];
 

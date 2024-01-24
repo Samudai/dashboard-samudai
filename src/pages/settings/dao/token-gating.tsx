@@ -24,6 +24,7 @@ import Input from 'ui/@form/Input/Input';
 import Switch from 'ui/Switch/Switch';
 import { initLit } from 'utils/lit-protocol/litProtocol';
 import styles from 'styles/pages/token-gating.module.scss';
+import { TokenGatingSDK } from '@samudai_xyz/web3-sdk';
 
 interface TokenGatingProps {}
 
@@ -104,7 +105,7 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
         };
     };
     const handleSubmit = async () => {
-        const res = await initLit(
+        const res = await TokenGatingSDK.initialise(
             formData.chain?.name.toLocaleLowerCase(),
             formData.tokenType?.name,
             window.location.origin,
@@ -123,138 +124,147 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
     return (
         <SettingsLayout routes={getSettingsRoutes}>
             <React.Suspense fallback={<Loader />}>
-                editable ? (
-                <React.Fragment>
-                    <div className={styles.root} data-analytics-page="settings_dao_token_gating">
-                        <TokenGatingList>
-                            <TokenGatingList.Item active>
-                                <div className={styles.gatting} onClick={handleTokenGating}>
-                                    <p className={styles.gattingName}>Enable token gate</p>
-                                    <Switch
-                                        className={styles.gattingSwitch}
-                                        active={formData.tokenGating}
+                {editable ? (
+                    <React.Fragment>
+                        <div
+                            className={styles.root}
+                            data-analytics-page="settings_dao_token_gating"
+                        >
+                            <TokenGatingList>
+                                <TokenGatingList.Item active>
+                                    <div className={styles.gatting} onClick={handleTokenGating}>
+                                        <p className={styles.gattingName}>Enable token gate</p>
+                                        <Switch
+                                            className={styles.gattingSwitch}
+                                            active={formData.tokenGating}
+                                        />
+                                    </div>
+                                </TokenGatingList.Item>
+                                <TokenGatingList.Item active={formData.tokenGating}>
+                                    <Select
+                                        placeholder="Select chain"
+                                        value={formData.chain}
+                                        options={GnosisChainValues}
+                                        onChange={(chain) => handleChain(chain as ChainType)}
+                                        formatOptionLabel={(data: ChainType) => (
+                                            <p className={styles.selectItemContent}>{data.name}</p>
+                                        )}
+                                        classNamePrefix="rs"
+                                        styles={gatingSelectStyles}
                                     />
-                                </div>
-                            </TokenGatingList.Item>
-                            <TokenGatingList.Item active={formData.tokenGating}>
-                                <Select
-                                    placeholder="Select chain"
-                                    value={formData.chain}
-                                    options={GnosisChainValues}
-                                    onChange={(chain) => handleChain(chain as ChainType)}
-                                    formatOptionLabel={(data: ChainType) => (
-                                        <p className={styles.selectItemContent}>{data.name}</p>
+                                </TokenGatingList.Item>
+                                <TokenGatingList.Item active={!!(formData.chain && chainTypes)}>
+                                    <Select
+                                        placeholder="Select Token "
+                                        value={formData.tokenType}
+                                        options={token_type.map((tokenType) => ({
+                                            ...tokenType,
+                                            value: tokenType.name,
+                                        }))}
+                                        onChange={(tokenType) => handleType(tokenType as TokenType)}
+                                        formatOptionLabel={(data: TokenType) => (
+                                            <p className={styles.selectItemContent}>{data.name}</p>
+                                        )}
+                                        classNamePrefix="rs"
+                                        styles={gatingSelectStyles}
+                                    />
+                                    {formData.tokenType?.requiredContractAdderess && (
+                                        <Input
+                                            title="Enter the contract address"
+                                            value={formData.contractAddress}
+                                            onChange={handleInput('contractAddress')}
+                                            className={styles.input}
+                                            data-analytics-click="token_gating_contract_address_input"
+                                        />
                                     )}
-                                    classNamePrefix="rs"
-                                    styles={gatingSelectStyles}
-                                />
-                            </TokenGatingList.Item>
-                            <TokenGatingList.Item active={!!(formData.chain && chainTypes)}>
-                                <Select
-                                    placeholder="Select Token "
-                                    value={formData.tokenType}
-                                    options={token_type.map((tokenType) => ({
-                                        ...tokenType,
-                                        value: tokenType.name,
-                                    }))}
-                                    onChange={(tokenType) => handleType(tokenType as TokenType)}
-                                    formatOptionLabel={(data: TokenType) => (
-                                        <p className={styles.selectItemContent}>{data.name}</p>
+                                    {formData.tokenType?.requiredMinValue && (
+                                        <Input
+                                            title={
+                                                'Enter the minimum value ' + formData.tokenType.name
+                                            }
+                                            value={formData.minValue}
+                                            onChange={handleInput('minValue')}
+                                            className={styles.input}
+                                            data-analytics-click="token_gating_min_value_input"
+                                        />
                                     )}
-                                    classNamePrefix="rs"
-                                    styles={gatingSelectStyles}
-                                />
-                                {formData.tokenType?.requiredContractAdderess && (
-                                    <Input
-                                        title="Enter the contract address"
-                                        value={formData.contractAddress}
-                                        onChange={handleInput('contractAddress')}
-                                        className={styles.input}
-                                        data-analytics-click="token_gating_contract_address_input"
-                                    />
+                                </TokenGatingList.Item>
+                            </TokenGatingList>
+                            {formData.tokenType &&
+                                (!!formData.contractAddress ||
+                                    formData.tokenType.name === 'ETH') && (
+                                    <div className={styles.controls}>
+                                        <Button
+                                            color="green"
+                                            className={styles.submitBtn}
+                                            onClick={handleSubmit}
+                                            disabled={!access}
+                                            data-analytics-click="token_gating_submit_btn"
+                                        >
+                                            <span>Submit</span>
+                                        </Button>
+                                    </div>
                                 )}
-                                {formData.tokenType?.requiredMinValue && (
-                                    <Input
-                                        title={'Enter the minimum value ' + formData.tokenType.name}
-                                        value={formData.minValue}
-                                        onChange={handleInput('minValue')}
-                                        className={styles.input}
-                                        data-analytics-click="token_gating_min_value_input"
-                                    />
-                                )}
-                            </TokenGatingList.Item>
-                        </TokenGatingList>
-                        {formData.tokenType &&
-                            (!!formData.contractAddress || formData.tokenType.name === 'ETH') && (
-                                <div className={styles.controls}>
-                                    <Button
-                                        color="green"
-                                        className={styles.submitBtn}
-                                        onClick={handleSubmit}
-                                        disabled={!access}
-                                        data-analytics-click="token_gating_submit_btn"
-                                    >
-                                        <span>Submit</span>
-                                    </Button>
-                                </div>
-                            )}
-                    </div>
-                    <PopupBox active={donePopup.active} onClose={donePopup.close}>
-                        <SettingsDone onClose={donePopup.close} />
-                    </PopupBox>
-                </React.Fragment>
-                ) : (
-                <React.Fragment>
-                    <div className={styles.root}>
-                        <div className={styles.gatting}>
-                            <p className={styles.gattingName}> Token gating Enabled</p>
-                            <Switch className={styles.gattingSwitch} active={true} />
                         </div>
+                        <PopupBox active={donePopup.active} onClose={donePopup.close}>
+                            <SettingsDone onClose={donePopup.close} />
+                        </PopupBox>
+                    </React.Fragment>
+                ) : (
+                    <React.Fragment>
+                        <div className={styles.root}>
+                            <div className={styles.gatting}>
+                                <p className={styles.gattingName}> Token gating Enabled</p>
+                                <Switch className={styles.gattingSwitch} active={true} />
+                            </div>
 
-                        <Input
-                            title="Chain"
-                            value={chain}
-                            onChange={() => {}}
-                            className={styles.input}
-                        />
-
-                        {!!contractAddress && (
                             <Input
-                                title="Contract Address"
-                                value={formData.contractAddress}
+                                title="Chain"
+                                value={chain}
                                 onChange={() => {}}
                                 className={styles.input}
                             />
-                        )}
-                        <Input
-                            title="Type"
-                            value={type}
-                            onChange={() => {}}
-                            className={styles.input}
-                        />
-                        <Input
-                            title="Value"
-                            value={value}
-                            onChange={() => {}}
-                            className={styles.input}
-                        />
-                        <div className={styles.controls}>
-                            <Button
-                                color="orange"
-                                className={styles.submitBtn}
-                                onClick={deletePopup.open}
-                                disabled={!access}
-                                data-analytics-click="delete_token_gating_btn"
-                            >
-                                <span>Delete</span>
-                            </Button>
+
+                            {!!contractAddress && (
+                                <Input
+                                    title="Contract Address"
+                                    value={formData.contractAddress}
+                                    onChange={() => {}}
+                                    className={styles.input}
+                                />
+                            )}
+                            <Input
+                                title="Type"
+                                value={type}
+                                onChange={() => {}}
+                                className={styles.input}
+                            />
+                            <Input
+                                title="Value"
+                                value={value}
+                                onChange={() => {}}
+                                className={styles.input}
+                            />
+                            <div className={styles.controls}>
+                                <Button
+                                    color="orange"
+                                    className={styles.submitBtn}
+                                    onClick={deletePopup.open}
+                                    disabled={!access}
+                                    data-analytics-click="delete_token_gating_btn"
+                                >
+                                    <span>Delete</span>
+                                </Button>
+                            </div>
                         </div>
-                    </div>
-                    <PopupBox active={deletePopup.active} onClose={deletePopup.close}>
-                        <DeleteTokenGating onClose={deletePopup.close} setEditable={setEditable} />
-                    </PopupBox>
-                </React.Fragment>
-                );
+                        <PopupBox active={deletePopup.active} onClose={deletePopup.close}>
+                            <DeleteTokenGating
+                                onClose={deletePopup.close}
+                                setEditable={setEditable}
+                            />
+                        </PopupBox>
+                    </React.Fragment>
+                )}
             </React.Suspense>
         </SettingsLayout>
     );
