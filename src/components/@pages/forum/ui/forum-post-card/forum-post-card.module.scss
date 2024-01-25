@@ -61,6 +61,11 @@
         background-color: rgba($clr-green, 0.2);
         color: $clr-green;
     }
+
+    &_transaction {
+        background-color: rgba($clr-yellow, 0.2);
+        color: $clr-yellow;
+    }
 }
 
 .card_settings {

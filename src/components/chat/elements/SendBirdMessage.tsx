@@ -18,6 +18,7 @@ import { ensureHttpsProtocol, getMemberId } from 'utils/utils';
 import Tooltip from 'ui/@form/Tooltip/Tooltip';
 import isURL from 'validator/lib/isURL';
 import React from 'react';
+import { DisplayImageModal } from './DisplayImageModal';
 
 type CommonMessage = FileMessage | UserMessage;
 
@@ -71,6 +72,7 @@ const SendBirdMessageComp: React.FC<SendBirdMessageProps> = ({
     const [editMessage, setEditMessage] = useState('');
 
     const deleteModal = usePopup();
+    const displayImageModal = usePopup<FileMessage>();
 
     const getInfo = useMemo(() => {
         return members.find((member) => member.userId === message.sender.userId);
@@ -249,7 +251,11 @@ const SendBirdMessageComp: React.FC<SendBirdMessageProps> = ({
                             </div>
                         )}
                         {message.messageType === MessageType.FILE && (
-                            <div className={styles.msg} style={{ width: '300px' }}>
+                            <div
+                                onClick={() => displayImageModal.open(message as FileMessage)}
+                                className={styles.msg}
+                                style={{ width: '300px', cursor: 'pointer' }}
+                            >
                                 <img src={(message as FileMessage).url} alt="img" />
                             </div>
                         )}
@@ -275,6 +281,15 @@ const SendBirdMessageComp: React.FC<SendBirdMessageProps> = ({
                     onClose={deleteModal.close}
                 />
             </PopupBox>
+            {displayImageModal.payload && (
+                <PopupBox active={displayImageModal.active} onClose={displayImageModal.close}>
+                    <DisplayImageModal
+                        url={displayImageModal.payload.url}
+                        name={displayImageModal.payload.name}
+                        onClose={displayImageModal.close}
+                    />
+                </PopupBox>
+            )}
         </>
     );
 };

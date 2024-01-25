@@ -73,8 +73,6 @@ const Buzzing: React.FC = () => {
         }
     }, [discussionItems]);
 
-    console.log(messages);
-
     return (
         <div className={css.post} data-analytics-page="forum_details">
             {(loading || loaded) && <Loader />}

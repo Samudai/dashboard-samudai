@@ -9,6 +9,15 @@
   align-self: center;
 }
 
+.title2 {
+  color: $clr-white;
+  font: 500 24px/1.16 $lato;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 95%;
+}
+
 .wrapper {
   padding: 18px 21px;
   background: #1F2123;

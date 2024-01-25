@@ -21,6 +21,7 @@ import { useTypedSelector } from 'hooks/useStore';
 import { discussions } from 'store/features/discussion/slice';
 import { selectAccessList } from 'store/features/common/slice';
 import { MentionsInput, Mention } from 'react-mentions';
+import { DisplayImageModal } from 'components/chat/elements/DisplayImageModal';
 
 interface ForumCommentsItemProps {
     data: MessageResponse;
@@ -87,6 +88,7 @@ export const ForumCommentsItem: React.FC<ForumCommentsItemProps> = ({ data, onRe
     const { daoid } = useParams<{ daoid: string; discussionId: string }>();
     const navigate = useNavigate();
     const deleteModal = usePopup();
+    const displayImageModal = usePopup();
     const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
     const discussionItems = useTypedSelector(discussions);
 
@@ -412,12 +414,20 @@ export const ForumCommentsItem: React.FC<ForumCommentsItemProps> = ({ data, onRe
                 <>
                     <a
                         href={imageUrl}
+                        target="_blank"
                         download={data.content}
                         className={clsx(css.comment_content, css.comment_contentLink)}
+                        rel="noreferrer"
                     >
                         {data.content}
                     </a>
-                    <img className={css.comment_attachment} src={imageUrl} alt={data.content} />
+                    <img
+                        className={css.comment_attachment}
+                        // style={{ cursor: 'pointer' }}
+                        src={imageUrl}
+                        alt={data.content}
+                        // onClick={displayImageModal.open}
+                    />
                 </>
             )}
             {!isEdit && (
@@ -470,6 +480,15 @@ export const ForumCommentsItem: React.FC<ForumCommentsItemProps> = ({ data, onRe
                     btnLoading={btnLoading}
                 />
             </PopupBox>
+            {imageUrl && (
+                <PopupBox active={displayImageModal.active} onClose={displayImageModal.close}>
+                    <DisplayImageModal
+                        url={imageUrl}
+                        name={data.content}
+                        onClose={displayImageModal.close}
+                    />
+                </PopupBox>
+            )}
         </div>
     );
 };
