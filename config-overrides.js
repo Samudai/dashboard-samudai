@@ -17,12 +17,16 @@ module.exports = function override(config, env) {
         path: require.resolve('path-browserify'),
         zlib: require.resolve('browserify-zlib'),
         fs: false,
+        buffer: require.resolve('buffer/'),
     });
     config.resolve.fallback = fallback;
     config.plugins = (config.plugins || []).concat([
         new webpack.ProvidePlugin({
             process: 'process/browser',
             Buffer: ['buffer', 'Buffer'],
+        }),
+        new webpack.NormalModuleReplacementPlugin(/node:/, (resource) => {
+            resource.request = resource.request.replace(/^node:/, "");
         }),
     ]);
     alias(aliasMap)(config);
