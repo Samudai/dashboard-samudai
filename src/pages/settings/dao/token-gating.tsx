@@ -25,6 +25,8 @@ import Switch from 'ui/Switch/Switch';
 import { initLit } from 'utils/lit-protocol/litProtocol';
 import styles from 'styles/pages/token-gating.module.scss';
 import { TokenGatingSDK } from '@samudai_xyz/web3-sdk';
+// import { LitProtocol } from '@samudai_xyz/web3-sdk/dist/cjs/lit-protocol/src/litProtocol';
+// import { Gnosis } from '@samudai_xyz/web3-sdk';
 
 interface TokenGatingProps {}
 
@@ -105,7 +107,8 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
         };
     };
     const handleSubmit = async () => {
-        const res = await TokenGatingSDK.initialise(
+        const sdk = new TokenGatingSDK();
+        const res = await sdk.initialise(
             formData.chain?.name.toLocaleLowerCase(),
             formData.tokenType?.name,
             window.location.origin,
@@ -116,6 +119,7 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
             ethers.utils.parseEther('' + formData.minValue).toString()
         );
         console.log(res);
+        // sdk.test();
     };
 
     const chainTypes =
