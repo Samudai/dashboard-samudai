@@ -126,6 +126,7 @@ const Projects: React.FC = () => {
                 >
                     {(items || [])?.length > 0 ? (
                         items
+                            ?.filter((item) => item.project_type !== 'investment')
                             ?.slice(0, 5)
                             .map((project) => (
                                 <ProjectsItem key={project.project_id} project={project} />

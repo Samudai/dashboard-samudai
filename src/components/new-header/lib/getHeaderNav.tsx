@@ -70,6 +70,12 @@ export const getHeaderNav = (): HeaderNavItem[] => [
             {
                 daoType: 'Admin',
                 type: 'link',
+                name: 'Forms',
+                getHref: (payload) => `/${payload?.daoId}/forms`,
+            },
+            {
+                daoType: 'Admin',
+                type: 'link',
                 name: 'Team',
                 getHref: (payload) => `/${payload?.daoId}/team`,
             },

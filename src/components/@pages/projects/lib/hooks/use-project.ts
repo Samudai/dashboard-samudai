@@ -53,7 +53,7 @@ export const useProject = (data: ProjectResponse, board = false) => {
         } else if (data.project_type === ProjectEnums.ProjectType.INVESTMENT) {
             dispatch(changeProjectid({ projectid: data.project_id! }));
             setTimeout(() => {
-                navigate(`/${data.link_id}/projects/${data.project_id}/investmentboard`);
+                navigate(`/${data.link_id}/forms/${data.project_id}/board`);
             }, 100);
         } else if (
             data.project_type === ProjectEnums.ProjectType.INTERNAL ||

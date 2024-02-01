@@ -161,7 +161,16 @@ const router: IRoute[] = [
         },
     },
     {
-        path: '/:daoid/projects/:projectId/investmentboard',
+        path: '/:daoid/forms',
+        component: React.lazy(() => import('pages/new-projects/forms')),
+        sidebar: true,
+        meta: {
+            name: 'Forms Overview',
+        },
+        access: [],
+    },
+    {
+        path: '/:daoid/forms/:projectId/board',
         component: React.lazy(() => import('pages/new-projects/[id]/investmentBoard')),
         sidebar: true,
         access: [],
