@@ -33,7 +33,9 @@ export const Projects: React.FC = () => {
     const [getProjects, { data, isSuccess, isLoading }] = useGetProjectByMemberIdMutation({
         fixedCacheKey: daoid,
     });
-    const items = data?.data?.filter((p) => p.completed === isCompleted);
+    const items = data?.data
+        ?.filter((item) => item.project_type !== 'investment')
+        ?.filter((p) => p.completed === isCompleted);
 
     const afterFetch = async (res: any) => {
         try {
@@ -96,7 +98,7 @@ export const Projects: React.FC = () => {
                     onClick={setType.bind(null, ProjectStatuses.Completed)}
                     data-analytics-click="completed_button"
                 >
-                    Upcoming
+                    Completed
                 </button>
             </div>
             <Block.Scrollable>

@@ -15,6 +15,7 @@ interface ProjectsListProps {
     maxShow?: number;
     isBoard?: boolean;
     view?: 'block' | 'row';
+    type?: 'project' | 'form';
 }
 
 interface IState {
@@ -29,6 +30,7 @@ export const ProjectsList: React.FC<ProjectsListProps> = ({
     isBoard = false,
     version = 'full',
     view,
+    type = 'project',
 }) => {
     const [state, setState] = useObjectState<IState>({
         all: false,
@@ -54,7 +56,9 @@ export const ProjectsList: React.FC<ProjectsListProps> = ({
             {version === 'full' && (
                 <header className={css.projects_heading}>
                     <div className={css.projects_left}>
-                        <h3 className={css.projects_title}>All Projects</h3>
+                        <h3 className={css.projects_title}>
+                            All {type === 'form' ? 'Forms' : 'Projects'}
+                        </h3>
 
                         <p className={css.projects_total}>Total {projects.length}</p>
                     </div>
