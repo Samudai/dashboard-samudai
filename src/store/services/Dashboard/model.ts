@@ -2,13 +2,15 @@ import {
     Activity,
     Dashboard,
     FormEnums,
+    IMember,
+    Provider,
     ReviewResponse,
 } from '@samudai_xyz/gateway-consumer-types';
 import { IWidget } from 'utils/types/DAO';
 
 export interface getDefaultProviderRequest {
     message: string;
-    data?: defaultProviderData;
+    data?: Provider;
     error?: any;
 }
 export interface defaultProviderData {
@@ -112,10 +114,13 @@ export interface createFormReq {
     form: {
         dao_id: string;
         type: FormEnums.FormType;
+        name: string;
         questions: {
             question: string;
             type: FormEnums.QuestionType;
             select: string[];
+            required: boolean;
+            description: string;
         }[];
         created_by: string;
     };
@@ -134,6 +139,12 @@ export interface updateFormReq {
     };
 }
 
+export interface getFormsRes {
+    message: string;
+    error?: any;
+    data?: form[];
+}
+
 export interface getFormRes {
     message: string;
     error?: any;
@@ -146,10 +157,18 @@ export interface form {
     dao_id: string;
     form_id: string;
     type: FormEnums.FormType;
+    name: string;
+    created_by: IMember;
+    updated_by: IMember | null;
+    created_at: string;
+    updated_at: string | null;
     questions: {
+        id: number;
         question: string;
         type: FormEnums.QuestionType;
         select: string[];
+        description: string;
+        required: boolean;
     }[];
 }
 export interface addUserReviewReq {

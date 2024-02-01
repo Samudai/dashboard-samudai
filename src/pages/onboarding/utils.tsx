@@ -118,14 +118,14 @@ export const LoginComp = () => {
         chainId: mainnet.id,
     });
 
-    useEffect(() => {
-        console.log('activeConnector', activeConnector);
-        console.log('isConnected', isConnected);
-        console.log('connectors', connectors);
-        console.log('error', error);
-        console.log('isLoading', isLoading);
-        console.log('pendingConnector', pendingConnector);
-    }, [isConnected]);
+    // useEffect(() => {
+    //     console.log('activeConnector', activeConnector);
+    //     console.log('isConnected', isConnected);
+    //     console.log('connectors', connectors);
+    //     console.log('error', error);
+    //     console.log('isLoading', isLoading);
+    //     console.log('pendingConnector', pendingConnector);
+    // }, [isConnected]);
 
     return (
         <>

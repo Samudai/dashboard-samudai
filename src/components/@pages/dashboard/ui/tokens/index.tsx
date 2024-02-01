@@ -30,17 +30,10 @@ export const Tokens: React.FC = () => {
                 setLoading(true);
                 if (!res?.data) return;
                 const gnosis = new GnosisFetch(res.data.address, res.data.chain_id);
-                const bal = await gnosis.getSafeBalance();
-                console.log(bal);
-                const balance = bal as GnosisTypes.SafeBalanceUsdResponse[];
-                console.log('token', balance);
+                const bal = await gnosis.getWidgetTokenBalance();
+                const balance = bal as GnosisTypes.WidgetBalance[];
                 if (bal) {
-                    console.log('balance', balance);
-                    balance.sort(
-                        ({ fiatBalance: a }, { fiatBalance: b }) => parseFloat(b) - parseFloat(a)
-                    );
-                    setData([{ 1: 'token', 2: 'Price', 3: 'Balance', title: true }, ...balance]);
-                    console.log('useData', data);
+                    setData([{ title: true }, ...balance]);
                     setLoading(false);
                 }
             } catch (err) {
@@ -64,7 +57,8 @@ export const Tokens: React.FC = () => {
                         loading={false}
                         skeleton={<TokensItem />}
                     >
-                        {data.length > 1 && data.map(TokensItem)}
+                        {data.length > 1 &&
+                            data.map((item, index) => <TokensItem key={index} {...item} />)}
                     </Skeleton>
                 </Block.Scrollable>
             ) : (

@@ -75,11 +75,14 @@ export const useTasks = (project_id?: string) => {
         const checkCol = oldTask?.col === newTask.col;
         const checkPos = oldTask?.position === newTask.position;
 
+        const lastColumnId = [...columns].sort((a, b) => b.column_id - a.column_id)[0].column_id;
+
         if (!checkCol) {
             updateColumn({
                 task_id: newTask?.task_id || '',
                 col: colNew?.column_id,
                 updated_by: member_id,
+                totalcol: lastColumnId,
             })
                 .unwrap()
                 .then((res) => {
@@ -106,9 +109,6 @@ export const useTasks = (project_id?: string) => {
                         },
                         type: NotificationsEnums.SocketEventsToServiceProject.TASK_STATUS_CHANGED,
                     });
-
-                    const lastColumnId = [...columns].sort((a, b) => b.column_id - a.column_id)[0]
-                        .column_id;
 
                     if (colNew.column_id === lastColumnId) {
                         sendNotification({

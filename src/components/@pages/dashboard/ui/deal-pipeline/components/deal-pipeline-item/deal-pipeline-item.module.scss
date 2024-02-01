@@ -14,9 +14,12 @@
   flex-grow: 1;
 }
 
+.colUser {
+  flex: 0 0 28%;
+}
+
 .colDate {
-  padding-left: 14px;
-  flex: 0 0 24%;
+  flex: 0 0 20%;
 }
 
 .colTime {
@@ -26,6 +29,13 @@
 
 .colControls {
   // flex: 0 0;
+}
+
+.userName {
+  color: $clr-lavender;
+  font: $fontSmall;
+  text-decoration: underline;
+  margin-left: 8px;
 }
 
 .name {
@@ -162,4 +172,43 @@
     flex-basis: 50%;
     order: 4;
   }
+}
+
+.settings {
+  margin-left: 16px;
+
+  [data-role='button'] {
+    width: 20px;
+    height: 20px;
+    border-radius: 7px;
+    background: $clr-black;
+  }
+
+  [data-role='select-box'] {
+    // padding: 15px 17px 24px;
+    width: 120px;
+    padding: 5px;
+    border: 0.6px solid $clr-black;
+    box-shadow: 0px 22.5px 22.5px rgba(15, 16, 17, 0.35);
+    border-radius: 15.5px;
+
+    background: #17191a;
+  }
+
+  &_option {
+    svg {
+      width: 24px;
+      height: 24px;
+
+    }
+
+    span {
+      margin-left: 10px;
+      font: 500 12px/1.16 $lato;
+    }
+  }
+
+  // &_option + &_option {
+  //     margin-top: 12px;
+  // }
 }

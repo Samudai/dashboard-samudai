@@ -267,7 +267,7 @@ const SendBird: React.FC = () => {
                         id: currentlyJoinedChannel.url,
                         redirect_link: `/messages`,
                         extra: {
-                            chatRoom: currentlyJoinedChannel.name,
+                            channelName: currentlyJoinedChannel.name,
                         },
                     },
                     type: NotificationsEnums.SocketEventsToServiceChat
@@ -313,11 +313,11 @@ const SendBird: React.FC = () => {
         }
     };
 
-    const onFileInputChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const onFileInputChange = async (files: FileList | null) => {
         const { currentlyJoinedChannel } = state;
-        if (currentlyJoinedChannel && e.currentTarget.files && e.currentTarget.files.length > 0) {
+        if (currentlyJoinedChannel && files && files.length > 0) {
             const fileMessageParams: FileMessageCreateParams = {
-                file: e.currentTarget.files[0],
+                file: files[0],
             };
             currentlyJoinedChannel
                 .sendFileMessage(fileMessageParams)
@@ -452,7 +452,6 @@ const SendBird: React.FC = () => {
     const fetchChannels = async () => {
         updateState({ ...state, initialLoading: true });
         const channels: GroupChannel[] = await loadChannels(channelHandlers);
-        console.log(channels);
         updateState({
             ...state,
             channels: channels,
@@ -474,8 +473,6 @@ const SendBird: React.FC = () => {
             dispatch(setReloadChats(false));
         }
     }, [reloadChat]);
-
-    console.log(state.messages);
 
     return (
         <div

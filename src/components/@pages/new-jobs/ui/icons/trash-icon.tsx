@@ -8,6 +8,7 @@ export const TrashIcon = (props?: React.SVGProps<SVGSVGElement>) => (
             strokeWidth="1.5"
             strokeLinecap="round"
             strokeLinejoin="round"
+            data-stroke
         />
         <path
             d="M8.51855 5.2784L8.73855 3.9684C8.89855 3.0184 9.01855 2.3084 10.7086 2.3084H13.3286C15.0186 2.3084 15.1486 3.0584 15.2986 3.9784L15.5186 5.2784"
@@ -15,6 +16,7 @@ export const TrashIcon = (props?: React.SVGProps<SVGSVGElement>) => (
             strokeWidth="1.5"
             strokeLinecap="round"
             strokeLinejoin="round"
+            data-stroke
         />
         <path
             d="M18.8685 9.4484L18.2185 19.5184C18.1085 21.0884 18.0185 22.3084 15.2285 22.3084H8.80846C6.01846 22.3084 5.92846 21.0884 5.81846 19.5184L5.16846 9.4484"
@@ -22,6 +24,7 @@ export const TrashIcon = (props?: React.SVGProps<SVGSVGElement>) => (
             strokeWidth="1.5"
             strokeLinecap="round"
             strokeLinejoin="round"
+            data-stroke
         />
         <path
             d="M10.3486 16.8084H13.6786"
@@ -29,6 +32,7 @@ export const TrashIcon = (props?: React.SVGProps<SVGSVGElement>) => (
             strokeWidth="1.5"
             strokeLinecap="round"
             strokeLinejoin="round"
+            data-stroke
         />
         <path
             d="M9.51855 12.8084H14.5186"
@@ -36,6 +40,7 @@ export const TrashIcon = (props?: React.SVGProps<SVGSVGElement>) => (
             strokeWidth="1.5"
             strokeLinecap="round"
             strokeLinejoin="round"
+            data-stroke
         />
     </svg>
 );

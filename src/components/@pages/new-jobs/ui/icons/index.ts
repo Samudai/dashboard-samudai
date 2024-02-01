@@ -7,3 +7,4 @@ export { FilterIcon } from './filter-icon';
 export { ChatIcon } from './chat-icon';
 export { ElementPlusIcon } from './element-plus-icon';
 export { LinkIcon } from './link-icon';
+export { ShareIcon } from './share-icon';

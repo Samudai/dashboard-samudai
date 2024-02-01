@@ -59,7 +59,6 @@ export const getPopupLayoutWidgets = (widgets: IWidget[]) => {
     const widget = widgets
         .filter((widget) => widget.popup_id !== -1)
         .sort((a, b) => a.popup_id - b.popup_id);
-    console.log('widget', widget);
     return widget;
 };
 

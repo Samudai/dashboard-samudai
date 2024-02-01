@@ -37,11 +37,15 @@ export const projectSlice = createSlice({
         ) => {
             state.payouts = payload;
         },
+        updateProjectDaoId: (state: ProjectSliceState, { payload }: PayloadAction<string>) => {
+            state.projectDaoId = payload;
+        },
     },
 });
 
 export const projectsList = (state: RootState) => state.projectsSlice.projects;
 export const payoutsList = (state: RootState) => state.projectsSlice.payouts;
+export const projectDaoId = (state: RootState) => state.projectsSlice.projectDaoId;
 
 export const {
     addSingleProject,
@@ -49,6 +53,7 @@ export const {
     updatePinnedProject,
     updateProject,
     updatePayoutList,
+    updateProjectDaoId,
 } = projectSlice.actions;
 
 export default projectSlice.reducer;

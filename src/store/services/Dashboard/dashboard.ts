@@ -11,6 +11,7 @@ import {
     dashboardIdResponse,
     getBlogResponse,
     getFormRes,
+    getFormsRes,
     getReviewResponse,
     updateDaosocialsReq,
     updateDashBoardRequest,
@@ -162,9 +163,9 @@ export const dashboardApi = createApi({
             }),
             invalidatesTags: ['review'],
         }),
-        getForm: builder.query<getFormRes, string>({
+        getForm: builder.query<getFormsRes, string>({
             query: (daoId) => `/api/form/deal/get/dao/${daoId}`,
-            // providesTags: ['form'],
+            providesTags: ['form'],
         }),
         getDaoSocials: builder.query<any, string>({
             query: (daoId) => `/api/dao/social/get/${daoId}`,
@@ -176,7 +177,7 @@ export const dashboardApi = createApi({
         }),
         getFormbyFormId: builder.query<getFormRes, string>({
             query: (formId) => `/api/form/deal/get/${formId}`,
-            providesTags: ['form'],
+            // providesTags: ['form'],
         }),
 
         responsesByDaoID: builder.query<any, string>({
@@ -210,6 +211,13 @@ export const dashboardApi = createApi({
             }),
             invalidatesTags: ['form'],
         }),
+        deleteForm: builder.mutation<any, string>({
+            query: (id) => ({
+                url: `/api/form/deal/delete/${id}`,
+                method: 'DELETE',
+            }),
+            invalidatesTags: ['form'],
+        }),
     }),
 });
 
@@ -233,6 +241,7 @@ export const {
     useDeleteDashboardMutation,
     useCreateFormMutation,
     useLazyGetFormQuery,
+    useGetFormQuery,
     useUpdateFormMutation,
     useLazyGetUserReviewQuery,
     useGetUserReviewQuery,
@@ -247,4 +256,5 @@ export const {
     useUpdateDaoSocialsMutation,
     useLazyTaskResponseByFormQuery,
     useDeleteBlogMutation,
+    useDeleteFormMutation,
 } = dashboardApi;

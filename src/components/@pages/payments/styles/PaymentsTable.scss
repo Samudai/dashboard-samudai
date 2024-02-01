@@ -6,10 +6,6 @@
     border-bottom: 1px solid $clr-black;
     .payments-table__col {
       color: $clr-gray-dark;
-
-      &_status {
-        padding-left: 15px;
-      }
     }
   }
   &:not(.payments-table__row_title) .payments-table__row-content {
@@ -37,29 +33,34 @@
   // &_filter {
   //   width: 11.6%;
   // }
+  &_check {
+    width: 7%;
+  }
   &_type {
-    flex-grow: 1;
+    width: 17%;
   }
   &_date {
-    width: 15%;
-  }
-  &_amount {
-    width: 11%;
-  }
-  &_currency {
-    width: 13.4%;
-  }
-  &_request {
-    width: 14.5%;
-  }
-  &_approved {
     width: 12%;
   }
+  &_amount {
+    flex-grow: 1;
+  }
+  &_currency {
+    width: 20%;
+  }
+  &_request {
+    width: 10%;
+  }
+  &_approved {
+    width: 8%;
+    justify-content: center;
+  }
   &_status {
-    width: 100px;
+    width: 10%;
+    justify-content: center;
   }
   &_link {
-    width: 36px;
+    width: 10%;
   }
 }
 
@@ -67,10 +68,62 @@
   COLS
 */
 
+// Initiated 
+.payment-table__initiated {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 5px;
+  justify-content: center;
+
+  &_name {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    font: 400 14px/1.14 $lato;
+  }
+
+  &_address {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    font: 400 14px/1.14 $lato;
+    color: $clr-gray-dark;
+  }
+}
+
+// Check 
+.payments-table__check {
+  font: 400 14px/1.14 $lato;
+  color: $clr-gray-dark;
+
+  &_active {
+    color: $clr-orange;
+  }
+}
+
+.payments-table__history_status {
+  text-transform: lowercase;
+  color: $clr-orange;
+
+  &_REJECTION {
+    color: $clr-red;
+  }
+
+  &_RECEIVED {
+    color: $clr-green;
+  }
+
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
+
 // Type
 .payments-table__type {
   display: flex;
   align-items: center;
+  width: 70%;
 }
 .payments-table__type-icon {
   flex-shrink: 0;
@@ -89,8 +142,19 @@
     max-height: 50%;
   }
 }
+.payments-table__type-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
 .payments-table__type-name {
   margin-left: 8px;
+  width: 100%;
+  text-transform: capitalize;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
 }
 // Date
 .payments-table__date {
@@ -118,14 +182,82 @@
   align-items: center;
   justify-content: space-between;
 }
-.payments-table__status-label {
-  padding: 8px;
-  min-width: 84px;
+.payments-table__status-queue {
+  display: inline-flex;
+  padding: 8px 14px;
+  align-items: center;
+  gap: 4px;
+  border-radius: 20px;
+  font: 400 14px/1 $lato;
+  color: $clr-gray-dark;
+  width: 100%;
+  justify-content: center;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.5;
+    filter: grayscale(0.1);
+    cursor: default;
+  }
+}
+.payments-table__status-complete {
+  color: $clr-green;
+  font: 400 14px/1 $lato;
+  gap: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: underline;
+  cursor: pointer;
+  width: 100%;
+  justify-content: center;
+
+  svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+  
+      [data-stroke] {
+        stroke: $clr-green;
+      }
+    }
+}
+.payments-table__status-pending {
+  padding: 12px 14px;
+  min-width: 108px;
   border-radius: 20px;
   text-align: center;
-  background: $clr-black;
-  font: 400 14px/1 $lato;
+  color: $clr-green;
+  font: 600 14px/1 $lato;
   text-transform: capitalize;
+  border: 1px solid $clr-green;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  width: 100%;
+  justify-content: center;
+
+  &:disabled {
+    opacity: 0.5;
+    filter: grayscale(0.1);
+    cursor: default;
+  }
+
+  svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+  
+      [data-fill] {
+        fill: $clr-green;
+      }
+  
+      [data-stroke] {
+        stroke: $clr-green;
+      }
+    }
 }
 .payments-table__status {
   width: 100%;
@@ -144,14 +276,18 @@
 .payments-table__approve {
   font: $fontMedium;
   color: $clr-white;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  align-items: center;
 
   strong {
     color: $clr-orange;
+    margin-right: 4px;
   }
 
   svg {
-    transform: translateY(3px);
-    margin-left: 7px;
+    margin-left: 6px;
     width: 16px;
     flex-shrink: 0;
     [data-stroke] {

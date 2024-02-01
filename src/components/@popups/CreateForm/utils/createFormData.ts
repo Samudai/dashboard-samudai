@@ -1,15 +1,11 @@
-export enum AnswerType {
-    TEXT = 'Text',
-    SINGLE_SELECT = 'Single-Select',
-    MULTI_SELECT = 'Multi-Select',
-    ATTACHMENT = 'Attachment',
-    ATTACHMENT_WITH_VIDEO = 'Attachment-With-Video',
-}
+import { FormEnums } from '@samudai_xyz/gateway-consumer-types';
 
 export interface FormDataType {
     id: number;
     question: string;
-    type: AnswerType;
+    type: FormEnums.QuestionType;
+    required: boolean;
+    description: string;
 }
 
 export interface FormDataOption {
@@ -26,7 +22,7 @@ export interface FormDataData {
 
 export type GetFormDataItemType = FormDataType & FormDataData;
 
-export function getFormDataDefault(type: AnswerType) {
+export function getFormDataDefault(type: FormEnums.QuestionType) {
     return {
         text: '',
         options: [],
@@ -34,12 +30,14 @@ export function getFormDataDefault(type: AnswerType) {
     };
 }
 
-export function getFormDataItem(id: number, type: AnswerType): GetFormDataItemType {
+export function getFormDataItem(id: number, type: FormEnums.QuestionType): GetFormDataItemType {
     return Object.assign(
         {
             id,
             question: '',
-            type: AnswerType,
+            type: FormEnums.QuestionType,
+            required: false,
+            description: '',
         },
         getFormDataDefault(type)
     );

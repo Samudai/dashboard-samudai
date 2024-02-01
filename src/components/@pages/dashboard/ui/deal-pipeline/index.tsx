@@ -3,70 +3,48 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { AccessEnums, FormEnums } from '@samudai_xyz/gateway-consumer-types';
 import { selectAccessList, selectActiveDao } from 'store/features/common/slice';
 import {
-    useLazyGetFormQuery,
+    useDeleteFormMutation,
     useLazyResponsesByDaoIDQuery,
+    useGetFormQuery,
 } from 'store/services/Dashboard/dashboard';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
-import CreateForm from 'components/@popups/CreateForm/CreateForm';
 import UpdateForm from 'components/@popups/CreateForm/UpdateForm';
 import { GetFormDataItemType } from 'components/@popups/CreateForm/utils/createFormData';
-import Popup from 'components/@popups/components/Popup/Popup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Block from 'components/Block/Block';
 import Button from 'ui/@buttons/Button/Button';
-import MarkIcon from 'ui/SVG/MarkIcon';
+import AddIcon from 'ui/SVG/AddIcon';
 import { toast } from 'utils/toast';
-import { walletFormatter } from 'utils/utils';
 import { DealPipelineItem } from './components';
 import styles from './deal-pipeline.module.scss';
+import { form } from 'store/services/Dashboard/model';
+import { ConfirmationModal } from './popup/ConfirmationModal';
 
 interface DealPipelineProps {}
 
 export const DealPipeline: React.FC<DealPipelineProps> = (props) => {
     const createFormPopup = usePopup();
-    const updateFormPopup = usePopup();
+    const updateFormPopup = usePopup<{
+        data: form;
+    }>();
+    const deleteFormPopup = usePopup<{ data: form }>();
     const { daoid } = useParams();
     const navigate = useNavigate();
     const activeDao = useTypedSelector(selectActiveDao);
-    const [getForm] = useLazyGetFormQuery();
+    const { data: formData } = useGetFormQuery(daoid!, { skip: !daoid });
+    // const [getForm] = useLazyGetFormQuery();
     const [getResponses] = useLazyResponsesByDaoIDQuery();
+    const [deleteForm] = useDeleteFormMutation();
     const [data, setData] = useState<GetFormDataItemType[]>([]);
-    const [tempData, setTempData] = useState<any[]>([]);
+    const [tempData, setTempData] = useState<form[]>([]);
     const [formId, setFormId] = useState<string>('');
     const [type, setType] = useState<FormEnums.FormType>();
     const [responseId, setResponseId] = useState<string>('');
     const access = useTypedSelector(selectAccessList)?.[daoid!]?.includes(
         AccessEnums.AccessType.MANAGE_DAO
     );
-    const editFormClick = async () => {
-        try {
-            const res = await getForm(activeDao, true);
-            const modifiedData = res?.data?.data?.form?.questions.map((item, index) => ({
-                id: index + 1,
-                question: item.question,
-                type:
-                    item.type === 'text'
-                        ? 'Text'
-                        : item.type === 'select'
-                        ? 'Single-Select'
-                        : item.type === 'multi_select'
-                        ? 'Multi-Select'
-                        : 'Attachment',
-                text: '',
-                options: item.select.map((item, index) => ({
-                    id: index + 1,
-                    value: item,
-                    selected: false,
-                })),
-            }));
-            setFormId(res?.data?.data?.form?.form_id || '');
-            setData(modifiedData as GetFormDataItemType[]);
-            setType(res?.data?.data?.form?.type);
-        } catch (err: any) {
-            toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
-        }
-    };
+
     const applyFormClick = async () => {
         try {
             window.open(`${window.location.origin}/${formId}/form`, '_blank');
@@ -75,31 +53,66 @@ export const DealPipeline: React.FC<DealPipelineProps> = (props) => {
         }
     };
 
-    useEffect(() => {
-        const fun = async () => {
-            if (daoid) {
-                try {
-                    const res = await getResponses(daoid, true).unwrap();
-                    setTempData(res?.data?.response || []);
-                } catch (err: any) {
-                    console.error(err);
-                }
-            }
-        };
-        fun();
-    }, []);
+    const getModifiedData = (data: form) => {
+        return data.questions.map((item, index) => ({
+            id: index + 1,
+            question: item.question,
+            type: item.type,
+            text: '',
+            required: item.required,
+            description: item.description,
+            options: item.select.map((item, index) => ({
+                id: index + 1,
+                value: item,
+                selected: false,
+            })),
+        }));
+    };
+
+    const fetchFormData = async () => {
+        // if (daoid) {
+        //     try {
+        //         const res = await getForm(daoid)
+        //             .unwrap()
+        //             .then((res1) => {
+        //                 console.log(res1.data);
+        //                 return res1;
+        //             });
+        //         console.log(res.data);
+        //         setTempData(res?.data || []);
+        //     } catch (err: any) {
+        //         console.error(err);
+        //     }
+        // }
+    };
+
+    const handleDeleteForm = async (formId: string) => {
+        try {
+            await deleteForm(formId).unwrap();
+            fetchFormData();
+            toast('Success', 5000, 'Form successfully deleted', '')();
+        } catch (err: any) {
+            toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+        }
+    };
+
+    // useEffect(() => {
+    //     fetchFormData();
+    // }, [daoid]);
 
     useEffect(() => {
-        editFormClick();
-    }, [tempData]);
+        if (formData?.data) {
+            setTempData(formData?.data);
+        }
+    }, [formData]);
 
     return (
         <Block className={styles.root} data-analytics-parent="deal_pipeline_widget">
             <Block.Header>
-                <Block.Title>Deal Pipeline</Block.Title>
+                <Block.Title>Form Table</Block.Title>
 
                 <div style={{ display: 'flex' }}>
-                    {!!formId && (
+                    {/* {!!formId && (
                         <Button
                             color="orange"
                             className={styles.applyBtn}
@@ -111,39 +124,32 @@ export const DealPipeline: React.FC<DealPipelineProps> = (props) => {
                             </div>
                             <span>Apply</span>
                         </Button>
-                    )}
+                    )} */}
 
                     {access && (
                         <Button
                             color="orange"
                             className={styles.applyBtn}
-                            onClick={formId ? updateFormPopup.open : createFormPopup.open}
+                            onClick={createFormPopup.open}
                             data-analytics-click="deal_pipeline_create_button"
                         >
-                            <div className={styles.markIcon}>
-                                <MarkIcon />
-                            </div>
-                            <span>{formId ? 'Edit' : 'Create'} Form</span>
+                            <AddIcon />
+                            <span>Add New</span>
                         </Button>
                     )}
                 </div>
             </Block.Header>
-            <Block.Scrollable>
+            <Block.Scrollable className={styles.block}>
                 <ul className={styles.list}>
                     {tempData?.length > 0 &&
-                        access &&
-                        tempData
-                            .slice(0, 3)
-                            .map((item, id) => (
-                                <DealPipelineItem
-                                    name={walletFormatter(item?.wallet)}
-                                    date={item.created_at}
-                                    key={item.response_id}
-                                    item={item.responses}
-                                    form_id={item.form_id}
-                                    response_id={item.response_id}
-                                />
-                            ))}
+                        tempData.map((item, id) => (
+                            <DealPipelineItem
+                                key={item.form_id}
+                                data={item}
+                                onEdit={() => updateFormPopup.open({ data: item })}
+                                onDelete={() => deleteFormPopup.open({ data: item })}
+                            />
+                        ))}
                     {tempData.length === 0 && (
                         <div
                             style={{
@@ -153,9 +159,7 @@ export const DealPipeline: React.FC<DealPipelineProps> = (props) => {
                                 textAlign: 'center',
                             }}
                         >
-                            <p className="dao-discussions__empty">
-                                There are no Deal Pipeline Forms.
-                            </p>
+                            <p className="dao-discussions__empty">There are no Forms.</p>
                         </div>
                     )}
                 </ul>
@@ -176,24 +180,37 @@ export const DealPipeline: React.FC<DealPipelineProps> = (props) => {
                 </div> */}
             </Block.Scrollable>
             <PopupBox active={createFormPopup.active} onClose={createFormPopup.close}>
-                <Popup
-                    className={styles.createForm}
-                    onClose={createFormPopup.close}
-                    dataParentId="create_form_modal"
-                >
-                    <CreateForm onClose={createFormPopup.close} editFormClick={editFormClick} />
-                </Popup>
-            </PopupBox>
-            <PopupBox active={updateFormPopup.active} onClose={updateFormPopup.close}>
                 <UpdateForm
-                    onClose={updateFormPopup.close}
-                    retreivedData={data}
-                    form_id={formId}
+                    onClose={createFormPopup.close}
                     isResponse={false}
-                    editFormClick={editFormClick}
                     type={type}
+                    formType="create"
+                    fetchData={fetchFormData}
                 />
             </PopupBox>
+            {updateFormPopup.payload?.data && (
+                <PopupBox active={updateFormPopup.active} onClose={updateFormPopup.close}>
+                    <UpdateForm
+                        onClose={updateFormPopup.close}
+                        retreivedData={getModifiedData(updateFormPopup.payload.data)}
+                        name={updateFormPopup.payload.data.name}
+                        form_id={updateFormPopup.payload.data.form_id}
+                        isResponse={false}
+                        type={updateFormPopup.payload.data.type}
+                        formType="update"
+                        fetchData={fetchFormData}
+                    />
+                </PopupBox>
+            )}
+            {deleteFormPopup.payload?.data && (
+                <PopupBox active={deleteFormPopup.active} onClose={deleteFormPopup.close}>
+                    <ConfirmationModal
+                        data={deleteFormPopup.payload?.data}
+                        onConfirm={handleDeleteForm}
+                        onClose={deleteFormPopup.close}
+                    />
+                </PopupBox>
+            )}
         </Block>
     );
 };

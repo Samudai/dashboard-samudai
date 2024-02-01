@@ -28,7 +28,6 @@ export const HeaderUser: React.FC<{ className?: string }> = ({ className }) => {
             .then((res) => {
                 setUserName(res.data?.member?.name || '');
                 setProfilePicture(res.data?.member?.profile_picture || '');
-                console.log(res);
                 localStorage.setItem('memberSubdomain', res.data?.member.subdomain || '');
                 dispatch(
                     changeProfilePicture({

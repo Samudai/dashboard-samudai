@@ -62,7 +62,6 @@ const listenNotification = () => {
         socket.on(
             NotificationsEnums.NewSocketEventsFromService.MEMBER_CONNECTED,
             (notification: WebNotification) => {
-                console.log(notification);
                 store.dispatch(setNotificationSocket({ socket }));
             }
         );
