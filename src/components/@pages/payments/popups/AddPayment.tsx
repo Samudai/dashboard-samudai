@@ -348,11 +348,11 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose }) => {
                         });
                         setComplete(true);
                     } else {
-                        // await window.ethereum!.request({
-                        //     method: 'wallet_switchEthereumChain',
-                        //     params: [{ chainId: ethers.utils.hexValue(safeGnosisData.chain_id!) }],
-                        // });
-                        // return;
+                        await window.ethereum!.request({
+                            method: 'wallet_switchEthereumChain',
+                            params: [{ chainId: ethers.utils.hexValue(safeGnosisData.chain_id!) }],
+                        });
+                        return;
                     }
                 } else if (provider.name === 'parcel') {
                     // if (chainId !== safeParcelData.chain_id) {

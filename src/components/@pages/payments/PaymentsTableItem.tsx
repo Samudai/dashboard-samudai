@@ -19,6 +19,7 @@ import ShowCurrency from './ShowCurrency';
 import { usePayments } from 'utils/payments/use-payments';
 import { selectSafeOwners } from 'store/features/payments/paymentsSlice';
 import { awaitingPaymentObject } from 'store/services/payments/model';
+import { ethers } from 'ethers';
 
 interface ownProps {
     id: number;
@@ -134,13 +135,13 @@ const PaymentsTableItem: React.FC<ownProps> = ({
 
                     handleAddPayment(payload);
                 } else if (awaitingData?.provider?.chain_id) {
-                    // await window.ethereum!.request({
-                    //     method: 'wallet_switchEthereumChain',
-                    //     params: [
-                    //         { chainId: ethers.utils.hexValue(awaitingData.provider.chain_id) },
-                    //     ],
-                    // });
-                    // return;
+                    await window.ethereum!.request({
+                        method: 'wallet_switchEthereumChain',
+                        params: [
+                            { chainId: ethers.utils.hexValue(awaitingData.provider.chain_id) },
+                        ],
+                    });
+                    return;
                 }
             } else if (awaitingData?.provider?.provider_type === 'parcel') {
                 // if (chainId !== awaitingData.provider.chain_id) {
