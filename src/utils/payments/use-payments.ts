@@ -46,6 +46,7 @@ import { serialize } from 'components/editor';
 import { updateActivity } from 'utils/activity/updateActivity';
 import mixpanel from 'mixpanel-browser';
 import store from 'store/store';
+import { ethers } from 'ethers';
 
 export const usePayments = () => {
     const { daoid } = useParams();
@@ -272,99 +273,160 @@ export const usePayments = () => {
 
     const handleExecute = async (queuedData: TxObject, payment?: Payment) => {
         if (providerEth && defaultProvider) {
-            try {
-                const sdk = new Gnosis(providerEth, defaultProvider.chain_id);
-                await sdk.executeTransaction(queuedData?.safeTxHash, defaultProvider?.address);
-                dispatch(setRefetch(true));
-                toast('Success', 5000, 'Transaction Executed', '')();
+            const connectedWallet = await providerEth.getSigner().getAddress();
+            if (!safeOwners.includes(connectedWallet)) {
+                toast(
+                    'Failure',
+                    5000,
+                    'Unable to execute transaction',
+                    'You are not an owner of this safe'
+                )();
+                return;
+            }
+            const chainId = await window.ethereum.request({ method: 'eth_chainId' });
+            if (chainId === `0x${defaultProvider.chain_id}`) {
+                try {
+                    const sdk = new Gnosis(providerEth, defaultProvider.chain_id);
+                    await sdk.executeTransaction(queuedData?.safeTxHash, defaultProvider?.address);
+                    dispatch(setRefetch(true));
+                    toast('Success', 5000, 'Transaction Executed', '')();
 
-                if (payment) {
-                    await updatePaymentStatus({
-                        paymentId: payment.payment_id,
-                        status: PaymentEnums.PaymentStatus.PAID,
-                        completedAt: new Date().toISOString(),
-                        updatedAt: new Date().toISOString(),
-                    });
-                    if (payment.payout_id) {
-                        if (payment.type === 'Job') {
-                            await completeJobPayout(payment.payout_id);
-                        } else {
-                            await completeProjectPayout(payment.payout_id);
+                    if (payment) {
+                        await updatePaymentStatus({
+                            paymentId: payment.payment_id,
+                            status: PaymentEnums.PaymentStatus.PAID,
+                            completedAt: new Date().toISOString(),
+                            updatedAt: new Date().toISOString(),
+                        });
+                        if (payment.payout_id) {
+                            if (payment.type === 'Job') {
+                                await completeJobPayout(payment.payout_id);
+                            } else {
+                                await completeProjectPayout(payment.payout_id);
+                            }
                         }
                     }
+
+                    sendNotification({
+                        to: [daoid!],
+                        for: NotificationsEnums.NotificationFor.ADMIN,
+                        from: getMemberId(),
+                        origin: '/payments/complete',
+                        by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                        metadata: {
+                            id: queuedData.safeTxHash,
+                            redirect_link: `/${daoid!}/payments`,
+                        },
+                        type: NotificationsEnums.SocketEventsToServicePayment
+                            .PAYMENT_COMPLETED_NOTIFICATION,
+                    });
+
+                    sendNotification({
+                        to: queuedData.transactionDetails.map((item) => item.walletAddress),
+                        for: NotificationsEnums.NotificationFor.MEMBER,
+                        from: getMemberId(),
+                        origin: '/payments/complete',
+                        by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                        metadata: {
+                            id: queuedData.safeTxHash,
+                            redirect_link: `/${daoid!}/payments`,
+                        },
+                        type: NotificationsEnums.SocketEventsToServicePayment
+                            .CONTRIBUTOR_PAYMENT_RECEIVED,
+                    });
+                } catch (err) {
+                    toast('Failure', 5000, 'Something went wrong', '')();
+                    console.log(err);
                 }
-
-                sendNotification({
-                    to: [daoid!],
-                    for: NotificationsEnums.NotificationFor.ADMIN,
-                    from: getMemberId(),
-                    origin: '/payments/complete',
-                    by: NotificationsEnums.NotificationCreatedby.MEMBER,
-                    metadata: {
-                        id: queuedData.safeTxHash,
-                        redirect_link: `/${daoid!}/payments`,
-                    },
-                    type: NotificationsEnums.SocketEventsToServicePayment
-                        .PAYMENT_COMPLETED_NOTIFICATION,
+            } else {
+                await window.ethereum!.request({
+                    method: 'wallet_switchEthereumChain',
+                    params: [{ chainId: ethers.utils.hexValue(defaultProvider.chain_id) }],
                 });
-
-                sendNotification({
-                    to: queuedData.transactionDetails.map((item) => item.walletAddress),
-                    for: NotificationsEnums.NotificationFor.MEMBER,
-                    from: getMemberId(),
-                    origin: '/payments/complete',
-                    by: NotificationsEnums.NotificationCreatedby.MEMBER,
-                    metadata: {
-                        id: queuedData.safeTxHash,
-                        redirect_link: `/${daoid!}/payments`,
-                    },
-                    type: NotificationsEnums.SocketEventsToServicePayment
-                        .CONTRIBUTOR_PAYMENT_RECEIVED,
-                });
-            } catch (err) {
-                toast('Failure', 5000, 'Something went wrong', '')();
-                console.log(err);
+                return;
             }
         }
     };
 
     const handleApprove = async (queuedData: TxObject, payment?: Payment) => {
         if (providerEth && defaultProvider) {
-            try {
-                const sdk = new Gnosis(providerEth, defaultProvider.chain_id);
-                await sdk.confirmTransaction(queuedData?.safeTxHash, defaultProvider?.address);
-                dispatch(setRefetch(true));
-                sendNotification({
-                    to: [payment?.sender || ''],
-                    for: NotificationsEnums.NotificationFor.ADMIN,
-                    from: member_id,
-                    origin: '/payments',
-                    by: NotificationsEnums.NotificationCreatedby.MEMBER,
-                    metadata: {
-                        id: payment?.payment_id || '',
-                        redirect_link: `/${daoid!}/payments`,
-                        // id: paymentMock.payment_id,
-                    },
-                    type: NotificationsEnums.SocketEventsToServicePayment.SIGNING_PAYMENT,
+            const connectedWallet = await providerEth.getSigner().getAddress();
+            if (!safeOwners.includes(connectedWallet)) {
+                toast(
+                    'Failure',
+                    5000,
+                    'Unable to approve transaction',
+                    'You are not an owner of this safe'
+                )();
+                return;
+            }
+            const chainId = await window.ethereum.request({ method: 'eth_chainId' });
+            if (chainId === `0x${defaultProvider.chain_id}`) {
+                try {
+                    const sdk = new Gnosis(providerEth, defaultProvider.chain_id);
+                    await sdk.confirmTransaction(queuedData?.safeTxHash, defaultProvider?.address);
+                    dispatch(setRefetch(true));
+                    sendNotification({
+                        to: [payment?.sender || ''],
+                        for: NotificationsEnums.NotificationFor.ADMIN,
+                        from: member_id,
+                        origin: '/payments',
+                        by: NotificationsEnums.NotificationCreatedby.MEMBER,
+                        metadata: {
+                            id: payment?.payment_id || '',
+                            redirect_link: `/${daoid!}/payments`,
+                            // id: paymentMock.payment_id,
+                        },
+                        type: NotificationsEnums.SocketEventsToServicePayment.SIGNING_PAYMENT,
+                    });
+                    toast('Success', 5000, 'Transaction Confirmed', '')();
+                } catch (err) {
+                    toast('Failure', 5000, 'Something went wrong', '')();
+                    console.log(err);
+                }
+            } else {
+                await window.ethereum!.request({
+                    method: 'wallet_switchEthereumChain',
+                    params: [{ chainId: ethers.utils.hexValue(defaultProvider.chain_id) }],
                 });
-                toast('Success', 5000, 'Transaction Confirmed', '')();
-            } catch (err) {
-                toast('Failure', 5000, 'Something went wrong', '')();
-                console.log(err);
+                return;
             }
         }
     };
 
     const handleReject = async (queuedData: TxObject) => {
         if (providerEth && defaultProvider && account) {
-            try {
-                const sdk = new Gnosis(providerEth, defaultProvider.chain_id);
-                await sdk.rejectTransaction(defaultProvider?.address, queuedData.nonce, account);
-                dispatch(setRefetch(true));
-                toast('Success', 5000, 'Transaction Rejected', '')();
-            } catch (err) {
-                toast('Failure', 5000, 'Something went wrong', '')();
-                console.log(err);
+            const connectedWallet = await providerEth.getSigner().getAddress();
+            if (!safeOwners.includes(connectedWallet)) {
+                toast(
+                    'Failure',
+                    5000,
+                    'Unable to reject transaction',
+                    'You are not an owner of this safe'
+                )();
+                return;
+            }
+            const chainId = await window.ethereum.request({ method: 'eth_chainId' });
+            if (chainId === `0x${defaultProvider.chain_id}`) {
+                try {
+                    const sdk = new Gnosis(providerEth, defaultProvider.chain_id);
+                    await sdk.rejectTransaction(
+                        defaultProvider?.address,
+                        queuedData.nonce,
+                        account
+                    );
+                    dispatch(setRefetch(true));
+                    toast('Success', 5000, 'Transaction Rejected', '')();
+                } catch (err) {
+                    toast('Failure', 5000, 'Something went wrong', '')();
+                    console.log(err);
+                }
+            } else {
+                await window.ethereum!.request({
+                    method: 'wallet_switchEthereumChain',
+                    params: [{ chainId: ethers.utils.hexValue(defaultProvider.chain_id) }],
+                });
+                return;
             }
         }
     };

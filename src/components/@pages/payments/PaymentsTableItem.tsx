@@ -88,14 +88,15 @@ const PaymentsTableItem: React.FC<ownProps> = ({
             }
         }
         try {
-            const chainId: number = await providerEth!
-                .getNetwork()
-                .then((network: any) => network.chainId);
+            // const chainId: number = await providerEth!
+            //     .getNetwork()
+            //     .then((network: any) => network.chainId);
+            const chainId = await window.ethereum.request({ method: 'eth_chainId' });
             let transaction_hash: GnosisTypes.SafeTransactionResponse | GnosisTypes.ErrorResponse =
                 {} as GnosisTypes.SafeTransactionResponse;
 
             if (awaitingData?.provider?.provider_type === 'gnosis') {
-                if (chainId === awaitingData.provider.chain_id) {
+                if (chainId === `0x${awaitingData.provider.chain_id}`) {
                     const sdkVale = new Gnosis(providerEth!, chainId);
                     transaction_hash = (await (sdkVale as Gnosis).createSingleGnosisTx(
                         awaitingData.receiver_address,

@@ -22,6 +22,7 @@ import PaymentsTable from './PaymentsTable';
 import { toast } from 'utils/toast';
 import { TxHistoryObject, TxObject } from '@samudai_xyz/web3-sdk/dist/types/gnosis/utils/types';
 import { usePayments } from 'utils/payments/use-payments';
+import { ethers } from 'ethers';
 
 const Tabs = {
     'Pending Payments': 'initiate',
@@ -105,13 +106,14 @@ const PaymentsHistory: React.FC = () => {
         setBtnLoading(true);
         try {
             if (defaultProvider) {
-                const chainId: number = await providerEth!
-                    .getNetwork()
-                    .then((network: any) => network.chainId);
+                const chainId = await window.ethereum.request({ method: 'eth_chainId' });
+                // const chainId: number = await providerEth!
+                //     .getNetwork()
+                //     .then((network: any) => network.chainId);
                 let transaction_hash:
                     | GnosisTypes.SafeTransactionResponse
                     | GnosisTypes.ErrorResponse = {} as GnosisTypes.SafeTransactionResponse;
-                if (chainId === selectedTxn[0].provider.chain_id) {
+                if (chainId === `0x${selectedTxn[0].provider.chain_id}`) {
                     const txData: MetaTransactionData[] = [{ to: '', value: '', data: '' }];
                     selectedTxn.map((tx) => {
                         const obj: MetaTransactionData = {
@@ -163,12 +165,12 @@ const PaymentsHistory: React.FC = () => {
                     fetchAwaitingPayments();
                     toast('Success', 3000, 'Payment initiated successfully', '')();
                 } else {
-                    // await window.ethereum!.request({
-                    //     method: 'wallet_switchEthereumChain',
-                    //     params: [
-                    //         { chainId: ethers.utils.hexValue(selectedTxn[0].provider.chain_id!) },
-                    //     ],
-                    // });
+                    await window.ethereum!.request({
+                        method: 'wallet_switchEthereumChain',
+                        params: [
+                            { chainId: ethers.utils.hexValue(selectedTxn[0].provider.chain_id!) },
+                        ],
+                    });
                     return;
                 }
             }
@@ -211,13 +213,15 @@ const PaymentsHistory: React.FC = () => {
                             </TabNavigation.Button>
                         ))}
                     </TabNavigation>
-                    <Button
-                        disabled={selectedTxn.length === 0 || btnLoading}
-                        color="green"
-                        onClick={handleBatchTxInitiate}
-                    >
-                        <span>Add to Batch</span>
-                    </Button>
+                    {Tabs['Pending Payments'] === paymentTab && (
+                        <Button
+                            disabled={selectedTxn.length === 0 || btnLoading}
+                            color="green"
+                            onClick={handleBatchTxInitiate}
+                        >
+                            <span>Add to Batch</span>
+                        </Button>
+                    )}
                 </header>
 
                 {Tabs['Queued Payments'] === paymentTab && (
