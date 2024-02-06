@@ -47,6 +47,7 @@ import { updateActivity } from 'utils/activity/updateActivity';
 import mixpanel from 'mixpanel-browser';
 import store from 'store/store';
 import { ethers } from 'ethers';
+import { QueuedTxnObject } from 'components/@pages/payments/PaymentsHistory';
 
 export const usePayments = () => {
     const { daoid } = useParams();
@@ -271,10 +272,12 @@ export const usePayments = () => {
             });
     };
 
-    const handleExecute = async (queuedData: TxObject, payment?: Payment) => {
-        if (providerEth && defaultProvider) {
+    const handleExecute = async (queuedData: QueuedTxnObject, payment?: Payment) => {
+        if (providerEth) {
             const connectedWallet = await providerEth.getSigner().getAddress();
-            if (!safeOwners.includes(connectedWallet)) {
+            const sdk = new Gnosis(providerEth, queuedData.provider.chain_id);
+            const owners = await sdk?.getSafeOwners(queuedData.provider.address);
+            if (owners && !owners.includes(connectedWallet)) {
                 toast(
                     'Failure',
                     5000,
@@ -284,10 +287,13 @@ export const usePayments = () => {
                 return;
             }
             const chainId = await window.ethereum.request({ method: 'eth_chainId' });
-            if (chainId === `0x${defaultProvider.chain_id}`) {
+            if (chainId === `0x${queuedData.provider.chain_id}`) {
                 try {
-                    const sdk = new Gnosis(providerEth, defaultProvider.chain_id);
-                    await sdk.executeTransaction(queuedData?.safeTxHash, defaultProvider?.address);
+                    const sdk = new Gnosis(providerEth, queuedData.provider.chain_id);
+                    await sdk.executeTransaction(
+                        queuedData.safeTxHash,
+                        queuedData.provider.address
+                    );
                     dispatch(setRefetch(true));
                     toast('Success', 5000, 'Transaction Executed', '')();
 
@@ -341,17 +347,19 @@ export const usePayments = () => {
             } else {
                 await window.ethereum!.request({
                     method: 'wallet_switchEthereumChain',
-                    params: [{ chainId: ethers.utils.hexValue(defaultProvider.chain_id) }],
+                    params: [{ chainId: ethers.utils.hexValue(queuedData.provider.chain_id) }],
                 });
                 return;
             }
         }
     };
 
-    const handleApprove = async (queuedData: TxObject, payment?: Payment) => {
-        if (providerEth && defaultProvider) {
+    const handleApprove = async (queuedData: QueuedTxnObject, payment?: Payment) => {
+        if (providerEth) {
             const connectedWallet = await providerEth.getSigner().getAddress();
-            if (!safeOwners.includes(connectedWallet)) {
+            const sdk = new Gnosis(providerEth, queuedData.provider.chain_id);
+            const owners = await sdk?.getSafeOwners(queuedData.provider.address);
+            if (owners && !owners.includes(connectedWallet)) {
                 toast(
                     'Failure',
                     5000,
@@ -361,10 +369,12 @@ export const usePayments = () => {
                 return;
             }
             const chainId = await window.ethereum.request({ method: 'eth_chainId' });
-            if (chainId === `0x${defaultProvider.chain_id}`) {
+            if (chainId === `0x${queuedData.provider.chain_id}`) {
                 try {
-                    const sdk = new Gnosis(providerEth, defaultProvider.chain_id);
-                    await sdk.confirmTransaction(queuedData?.safeTxHash, defaultProvider?.address);
+                    await sdk.confirmTransaction(
+                        queuedData.safeTxHash,
+                        queuedData.provider.address
+                    );
                     dispatch(setRefetch(true));
                     sendNotification({
                         to: [payment?.sender || ''],
@@ -387,17 +397,19 @@ export const usePayments = () => {
             } else {
                 await window.ethereum!.request({
                     method: 'wallet_switchEthereumChain',
-                    params: [{ chainId: ethers.utils.hexValue(defaultProvider.chain_id) }],
+                    params: [{ chainId: ethers.utils.hexValue(queuedData.provider.chain_id) }],
                 });
                 return;
             }
         }
     };
 
-    const handleReject = async (queuedData: TxObject) => {
-        if (providerEth && defaultProvider && account) {
+    const handleReject = async (queuedData: QueuedTxnObject) => {
+        if (providerEth && account) {
             const connectedWallet = await providerEth.getSigner().getAddress();
-            if (!safeOwners.includes(connectedWallet)) {
+            const sdk = new Gnosis(providerEth, queuedData.provider.chain_id);
+            const owners = await sdk?.getSafeOwners(queuedData.provider.address);
+            if (owners && !owners.includes(connectedWallet)) {
                 toast(
                     'Failure',
                     5000,
@@ -407,11 +419,10 @@ export const usePayments = () => {
                 return;
             }
             const chainId = await window.ethereum.request({ method: 'eth_chainId' });
-            if (chainId === `0x${defaultProvider.chain_id}`) {
+            if (chainId === `0x${queuedData.provider.chain_id}`) {
                 try {
-                    const sdk = new Gnosis(providerEth, defaultProvider.chain_id);
                     await sdk.rejectTransaction(
-                        defaultProvider?.address,
+                        queuedData.provider.address,
                         queuedData.nonce,
                         account
                     );
@@ -424,14 +435,14 @@ export const usePayments = () => {
             } else {
                 await window.ethereum!.request({
                     method: 'wallet_switchEthereumChain',
-                    params: [{ chainId: ethers.utils.hexValue(defaultProvider.chain_id) }],
+                    params: [{ chainId: ethers.utils.hexValue(queuedData.provider.chain_id) }],
                 });
                 return;
             }
         }
     };
 
-    const handleNudge = async (type: 'reject' | 'approve', queuedData: TxObject) => {
+    const handleNudge = async (type: 'reject' | 'approve', queuedData: QueuedTxnObject) => {
         if (defaultProvider && queuedData) {
             try {
                 const gnosis = new GnosisFetch(defaultProvider.address, defaultProvider.chain_id);

@@ -118,6 +118,7 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
                                     new Date(b.created_at!).getTime() -
                                     new Date(a.created_at!).getTime()
                             )
+                            .filter((item) => !!item.provider.address)
                             .map((item, index) => (
                                 <CSSTransition key={index} timeout={500} classNames="table-item">
                                     <PaymentsTableItem
@@ -164,6 +165,11 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
                     {!awaiting &&
                         !upcoming &&
                         historyData
+                            .sort(
+                                (a, b) =>
+                                    new Date(b.executionDate).getTime() -
+                                    new Date(a.executionDate).getTime()
+                            )
                             .filter((item) => item.type !== 'OTHER')
                             .map((item, index) => (
                                 <CSSTransition key={index} timeout={500} classNames="table-item">

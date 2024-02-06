@@ -318,7 +318,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                     {/* Currency */}
                     <div className="payments-table__col payments-table__col_currency">
                         {/* <span>{`${data?.t} ` || 'ETH '}</span> */}
-                        <span>
+                        <span style={{ width: '90%' }}>
                             {awaiting && awaitingData?.payout_currency.name}
                             {upcoming && (
                                 <ShowCurrency
