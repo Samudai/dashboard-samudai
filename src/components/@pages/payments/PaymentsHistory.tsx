@@ -163,6 +163,7 @@ const PaymentsHistory: React.FC = () => {
 
     const handleBatchTxInitiate = async () => {
         if (!selectedTxn || !providerEth) return;
+
         const connectedWallet = await providerEth.getSigner().getAddress();
         const sdk = new Gnosis(providerEth, selectedTxn[0].provider.chain_id);
         const owners = await sdk?.getSafeOwners(selectedTxn[0].provider.address);
@@ -176,7 +177,7 @@ const PaymentsHistory: React.FC = () => {
             return;
         }
 
-        if (validateTransaction()) {
+        if (!validateTransaction()) {
             toast(
                 'Failure',
                 5000,
