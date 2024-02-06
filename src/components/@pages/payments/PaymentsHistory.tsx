@@ -50,7 +50,8 @@ export interface HistoryTxnObject extends TxHistoryObject {
 const PaymentsHistory: React.FC = () => {
     const [queuedTxnData, setQueuedTxnData] = useState<QueuedTxnObject[]>([]);
     const [historyTxnData, setHistoryTxnData] = useState<HistoryTxnObject[]>([]);
-    const [loader, setLoader] = useState(false);
+    const [queuedLoader, setQueuedLoader] = useState(false);
+    const [historyLoader, setHistoryLoader] = useState(false);
     const [awaitingPayments, setAwaitingPayments] = useState<awaitingPaymentObject[]>([]);
     const [selectedTxn, setSelectedTxn] = useState<awaitingPaymentObject[]>([]);
     const [paymentTab, setPaymentTab] = useState<string>('initiate');
@@ -80,46 +81,54 @@ const PaymentsHistory: React.FC = () => {
         }
     };
 
-    const fetchData = async () => {
+    const fetchQueuedData = async () => {
         if (providers.length) {
-            setLoader(true);
-            const queuedTxnList: QueuedTxnObject[] = [];
-            const historyTxnList: HistoryTxnObject[] = [];
-
+            setQueuedLoader(true);
             try {
-                await Promise.all(
-                    providers.map((provider) => {
+                const queuedData = await Promise.all(
+                    providers.map(async (provider) => {
                         const gnosis = new GnosisFetch(provider.address, provider.chain_id);
-                        gnosis
-                            .getQueuedPayments()
-                            .then((data) => {
-                                const smallestNonce = Math.min(...data.map((obj) => obj.nonce));
-                                queuedTxnList.push(
-                                    ...data.map((item) => ({
-                                        ...item,
-                                        provider: provider,
-                                        inQueue: item.nonce === smallestNonce,
-                                    }))
-                                );
-                            })
-                            .catch((err) => console.log(err));
-                        gnosis
-                            .getTransactionHistory()
-                            .then((data) =>
-                                historyTxnList.push(
-                                    ...data.map((item) => ({
-                                        ...item,
-                                        provider: provider,
-                                    }))
-                                )
-                            )
-                            .catch((err) => console.log(err));
+                        const data = await gnosis.getQueuedPayments();
+                        const smallestNonce = Math.min(...data.map((obj) => obj.nonce));
+                        return data.map((item) => ({
+                            ...item,
+                            provider: provider,
+                            inQueue: item.nonce === smallestNonce,
+                        }));
                     })
                 );
+
+                setQueuedTxnData(queuedData.flat());
+            } catch (err) {
+                console.log(err);
+                setQueuedTxnData([]);
             } finally {
-                setQueuedTxnData(queuedTxnList);
-                setHistoryTxnData(historyTxnList);
-                setLoader(false);
+                setQueuedLoader(false);
+            }
+        }
+    };
+
+    const fetchHistoryData = async () => {
+        if (providers.length) {
+            setHistoryLoader(true);
+            try {
+                const historyData = await Promise.all(
+                    providers.map(async (provider) => {
+                        const gnosis = new GnosisFetch(provider.address, provider.chain_id);
+                        const data = await gnosis.getTransactionHistory();
+                        return data.map((item) => ({
+                            ...item,
+                            provider: provider,
+                        }));
+                    })
+                );
+
+                setHistoryTxnData(historyData.flat());
+            } catch (err) {
+                console.log(err);
+                setHistoryTxnData([]);
+            } finally {
+                setHistoryLoader(false);
             }
         }
     };
@@ -192,7 +201,7 @@ const PaymentsHistory: React.FC = () => {
                     };
                     handleAddPayment(payload);
                 });
-                fetchData();
+                fetchQueuedData();
                 fetchAwaitingPayments();
                 toast('Success', 3000, 'Payment initiated successfully', '')();
             } else {
@@ -211,8 +220,9 @@ const PaymentsHistory: React.FC = () => {
     };
 
     useEffect(() => {
-        fetchData();
-    }, [providers, daoid]);
+        fetchQueuedData();
+        fetchHistoryData();
+    }, [providers]);
 
     useEffect(() => {
         fetchAwaitingPayments();
@@ -220,7 +230,8 @@ const PaymentsHistory: React.FC = () => {
 
     useEffect(() => {
         if (refetch) {
-            fetchData();
+            fetchQueuedData();
+            fetchHistoryData();
             fetchAwaitingPayments();
             dispatch(setRefetch(false));
         }
@@ -254,7 +265,7 @@ const PaymentsHistory: React.FC = () => {
 
                 {Tabs['Queued Payments'] === paymentTab && (
                     <>
-                        {queuedTxnData.length === 0 && !loader && (
+                        {queuedTxnData.length === 0 && !queuedLoader && (
                             <div className="payments-empty">
                                 <Sprite
                                     className="payments-empty__img"
@@ -268,7 +279,7 @@ const PaymentsHistory: React.FC = () => {
                                 </p>
                             </div>
                         )}
-                        {loader && (
+                        {queuedLoader && (
                             <ul className="payments-loading">
                                 {[1, 2, 3, 4, 5].map((index) => (
                                     <li className="payments-loading__item" key={index}>
@@ -277,7 +288,7 @@ const PaymentsHistory: React.FC = () => {
                                 ))}
                             </ul>
                         )}
-                        {queuedTxnData.length > 0 && !loader && (
+                        {queuedTxnData.length > 0 && !queuedLoader && (
                             <PaymentsTable
                                 className="payments-history__table"
                                 queuedData={queuedTxnData}
@@ -293,7 +304,7 @@ const PaymentsHistory: React.FC = () => {
 
                 {Tabs['Transaction History'] === paymentTab && (
                     <>
-                        {historyTxnData.length === 0 && !loader && (
+                        {historyTxnData.length === 0 && !historyLoader && (
                             <div className="payments-empty">
                                 <Sprite
                                     className="payments-empty__img"
@@ -307,7 +318,7 @@ const PaymentsHistory: React.FC = () => {
                                 </p>
                             </div>
                         )}
-                        {loader && (
+                        {historyLoader && (
                             <ul className="payments-loading">
                                 {[1, 2, 3, 4, 5].map((index) => (
                                     <li className="payments-loading__item" key={index}>
@@ -316,7 +327,7 @@ const PaymentsHistory: React.FC = () => {
                                 ))}
                             </ul>
                         )}
-                        {historyTxnData.length > 0 && !loader && (
+                        {historyTxnData.length > 0 && !historyLoader && (
                             <PaymentsTable
                                 className="payments-history__table"
                                 queuedData={queuedTxnData}
