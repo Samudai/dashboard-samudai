@@ -12,6 +12,11 @@
     justify-content: center;
     align-items: center;
 
+    svg {
+        width: 10px;
+        height: 10px;
+    }
+
     &.--mark {
         svg {
             opacity: 1;
@@ -43,4 +48,8 @@
     svg {
         opacity: 1;
     }
+}
+.ui-checkbox.--disabled {
+    cursor: default;
+    background: rgba(82, 88, 94, 0.1);
 }

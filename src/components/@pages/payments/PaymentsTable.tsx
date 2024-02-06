@@ -6,14 +6,13 @@ import clsx from 'clsx';
 import { awaitingPaymentObject } from 'store/services/payments/model';
 import PaymentsTableItem from './PaymentsTableItem';
 import './styles/PaymentsTable.scss';
-import Checkbox from 'ui/@form/Checkbox/Checkbox';
-import { TxHistoryObject, TxObject } from '@samudai_xyz/web3-sdk/dist/types/gnosis/utils/types';
 import { Payment } from '@samudai_xyz/gateway-consumer-types';
+import { QueuedTxnObject, HistoryTxnObject } from './PaymentsHistory';
 
 interface PaymentsTableProps {
     className?: string;
-    queuedData: TxObject[];
-    historyData: TxHistoryObject[];
+    queuedData: QueuedTxnObject[];
+    historyData: HistoryTxnObject[];
     upcoming: boolean;
     awaiting: boolean;
     awaitingData?: awaitingPaymentObject[];
@@ -77,24 +76,27 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
         fn();
     }, [daoid]);
 
+    console.log(queuedData);
+
     return (
         <div className={clsx('payments-table', className)}>
             <div className="payments-table__row payments-table__row_title">
                 <div className="payments-table__row-content">
                     <div className="payments-table__col payments-table__col_check">
-                        {awaiting ? (
+                        {/* {awaiting ? (
                             <Checkbox
                                 active={awaitingData?.length === selectedTxn?.length}
                                 onClick={handleSelectAll}
                             />
                         ) : (
                             <></>
-                        )}
+                        )} */}
                     </div>
                     <div className="payments-table__col payments-table__col_type">Type</div>
                     <div className="payments-table__col payments-table__col_date">Date</div>
                     <div className="payments-table__col payments-table__col_amount">Amount ($)</div>
                     <div className="payments-table__col payments-table__col_currency">Currency</div>
+                    <div className="payments-table__col payments-table__col_safe">Safe</div>
                     <div className="payments-table__col payments-table__col_request">
                         {!upcoming && !awaiting ? 'Executed By' : 'Initiated By'}
                     </div>
@@ -109,27 +111,40 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
             <TransitionGroup className="payments-table__items" component="ul">
                 <>
                     {awaiting &&
-                        awaitingData?.map((item, index) => (
-                            <CSSTransition key={index} timeout={500} classNames="table-item">
-                                <PaymentsTableItem
-                                    id={index}
-                                    data={item}
-                                    upcoming={upcoming}
-                                    awaitingData={item}
-                                    awaiting={awaiting}
-                                    setTemp={setTemp}
-                                    temp={temp}
-                                    payIds={payIds}
-                                    check={selectedTxn?.some(
-                                        (txn) => txn.payout_id === item.payout_id
-                                    )}
-                                    setCheck={() => handleSingleSelect(item)}
-                                />
-                            </CSSTransition>
-                        ))}
+                        !!awaitingData &&
+                        [...awaitingData]
+                            .sort(
+                                (a, b) =>
+                                    new Date(b.created_at!).getTime() -
+                                    new Date(a.created_at!).getTime()
+                            )
+                            .map((item, index) => (
+                                <CSSTransition key={index} timeout={500} classNames="table-item">
+                                    <PaymentsTableItem
+                                        id={index}
+                                        data={item}
+                                        upcoming={upcoming}
+                                        awaitingData={item}
+                                        awaiting={awaiting}
+                                        setTemp={setTemp}
+                                        temp={temp}
+                                        payIds={payIds}
+                                        check={selectedTxn?.some(
+                                            (txn) => txn.payout_id === item.payout_id
+                                        )}
+                                        setCheck={() => handleSingleSelect(item)}
+                                        checkDisabled={
+                                            !!selectedTxn?.length &&
+                                            selectedTxn[0].provider.address !==
+                                                item.provider.address
+                                        }
+                                    />
+                                </CSSTransition>
+                            ))}
                     {upcoming &&
                         queuedData
-                            .sort((a, b) => a.nonce - b.nonce)
+                            .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
+                            .sort((a, b) => (b.inQueue ? 1 : 0) - (a.inQueue ? 1 : 0))
                             .filter((item) => item.type !== 'OTHER')
                             .map((item, index) => (
                                 <CSSTransition key={index} timeout={500} classNames="table-item">

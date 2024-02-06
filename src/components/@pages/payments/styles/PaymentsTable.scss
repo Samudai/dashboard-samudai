@@ -37,16 +37,20 @@
     width: 7%;
   }
   &_type {
-    width: 17%;
+    width: 15%;
   }
   &_date {
-    width: 12%;
+    width: 9%;
   }
   &_amount {
-    flex-grow: 1;
+    width: 12%;
   }
   &_currency {
-    width: 20%;
+    flex-grow: 1;
+  }
+  &_safe {
+    width: 10%;
+    margin-right: 1rem;
   }
   &_request {
     width: 10%;
@@ -67,6 +71,14 @@
 /* 
   COLS
 */
+
+// amount 
+.payment-table__amount {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-wrap: nowrap;
+  padding-right: 1rem;
+}
 
 // Initiated 
 .payment-table__initiated {

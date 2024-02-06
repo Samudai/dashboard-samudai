@@ -112,6 +112,7 @@
 .typeName {
   font: $fontMedium;
   color: $clr-white;
+  text-transform: capitalize;
 }
 .inputText {
   margin-top: 16px;
@@ -190,10 +191,13 @@
     [data-fill] {
       fill: $clr-orange;
     }
+    [data-stroke] {
+      stroke: $clr-orange;
+    }
   }
 
   span {
-    margin-left: 12px;
+    margin-left: 6px;
     font: $font16;
     color: $clr-orange;
   }
