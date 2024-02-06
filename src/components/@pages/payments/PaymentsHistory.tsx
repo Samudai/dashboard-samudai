@@ -7,6 +7,7 @@ import {
     providerList,
     selectRefetch,
     selectSafeOwners,
+    selectTokens,
     setRefetch,
 } from 'store/features/payments/paymentsSlice';
 import { awaitingPaymentObject } from 'store/services/payments/model';
@@ -64,6 +65,7 @@ const PaymentsHistory: React.FC = () => {
     const account = useTypedSelector(selectAccount);
     const safeOwners = useTypedSelector(selectSafeOwners);
     const refetch = useTypedSelector(selectRefetch);
+    const tokens = useTypedSelector(selectTokens);
     const member_id = getMemberId();
     const dispatch = useTypedDispatch();
 
@@ -105,6 +107,8 @@ const PaymentsHistory: React.FC = () => {
             } finally {
                 setQueuedLoader(false);
             }
+        } else {
+            setQueuedTxnData([]);
         }
     };
 
@@ -130,7 +134,31 @@ const PaymentsHistory: React.FC = () => {
             } finally {
                 setHistoryLoader(false);
             }
+        } else {
+            setHistoryTxnData([]);
         }
+    };
+
+    const validateTransaction = () => {
+        const payoutAmout: Record<string, number> = {};
+        selectedTxn.forEach((txn) => {
+            if (payoutAmout[txn.payout_currency.name]) {
+                payoutAmout[txn.payout_currency.name] += txn.payout_amount;
+            } else {
+                payoutAmout[txn.payout_currency.name] = txn.payout_amount;
+            }
+        });
+
+        const balance = tokens[selectedTxn[0].provider.address];
+        const balanceMap = new Map(balance.map(({ symbol, balance }) => [symbol, balance]));
+        for (const currency in payoutAmout) {
+            const amount = payoutAmout[currency];
+            if (!balanceMap.has(currency) || amount > balanceMap.get(currency)!) {
+                return false;
+            }
+        }
+
+        return true;
     };
 
     const handleBatchTxInitiate = async () => {
@@ -147,6 +175,17 @@ const PaymentsHistory: React.FC = () => {
             )();
             return;
         }
+
+        if (validateTransaction()) {
+            toast(
+                'Failure',
+                5000,
+                'Unable to create transaction',
+                'You do not have sufficient balance'
+            )();
+            return;
+        }
+
         setBtnLoading(true);
         try {
             const chainId = await window.ethereum.request({ method: 'eth_chainId' });

@@ -4,6 +4,7 @@ import { MemberResponse } from '@samudai_xyz/gateway-consumer-types/dist/types';
 import { Provider } from '@samudai_xyz/gateway-consumer-types/dist/types/payment/types';
 import { IChainList } from 'store/services/payments/model';
 import { RootState } from 'store/store';
+import { GnosisTypes } from '@samudai_xyz/web3-sdk';
 
 interface IInitialState {
     provider: Provider[];
@@ -13,6 +14,7 @@ interface IInitialState {
     safeOwners: string[];
     refetch: boolean;
     memberData: Record<string, MemberResponse>;
+    tokens: Record<string, GnosisTypes.WidgetBalance[]>;
 }
 
 const initialState: IInitialState = {
@@ -22,6 +24,7 @@ const initialState: IInitialState = {
     safeOwners: [],
     refetch: false,
     memberData: {},
+    tokens: {},
 };
 
 export const paymentsSlice = createSlice({
@@ -51,6 +54,9 @@ export const paymentsSlice = createSlice({
         addMemberData: (state, action: PayloadAction<Record<string, MemberResponse>>) => {
             state.memberData = action.payload;
         },
+        addTokens: (state, action: PayloadAction<Record<string, GnosisTypes.WidgetBalance[]>>) => {
+            state.tokens = action.payload;
+        },
     },
 });
 
@@ -61,6 +67,7 @@ export const selectDefaultProvider = (state: RootState) => state.payments.defaul
 export const selectSafeOwners = (state: RootState) => state.payments.safeOwners;
 export const selectRefetch = (state: RootState) => state.payments.refetch;
 export const selectMemberData = (state: RootState) => state.payments.memberData;
+export const selectTokens = (state: RootState) => state.payments.tokens;
 export const {
     addProvider,
     addWallet,
@@ -69,5 +76,6 @@ export const {
     addSafeOwners,
     setRefetch,
     addMemberData,
+    addTokens,
 } = paymentsSlice.actions;
 export default paymentsSlice.reducer;

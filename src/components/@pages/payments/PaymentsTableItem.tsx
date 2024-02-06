@@ -16,7 +16,7 @@ import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import QueuedTransaction from './popups/QueuedTransaction';
 import ShowCurrency from './ShowCurrency';
 import { usePayments } from 'utils/payments/use-payments';
-import { selectSafeOwners, setRefetch } from 'store/features/payments/paymentsSlice';
+import { selectSafeOwners, selectTokens, setRefetch } from 'store/features/payments/paymentsSlice';
 import { awaitingPaymentObject } from 'store/services/payments/model';
 import { ethers } from 'ethers';
 import { QueuedTxnObject, HistoryTxnObject } from './PaymentsHistory';
@@ -60,6 +60,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({
     const providerEth = useTypedSelector(selectProvider);
     const safeOwners = useTypedSelector(selectSafeOwners);
     const account = useTypedSelector(selectAccount);
+    const tokens = useTypedSelector(selectTokens);
     const dispatch = useTypedDispatch();
     const objDate = upcoming
         ? dayjs(queuedData?.date || Date().toString())
@@ -86,6 +87,20 @@ const PaymentsTableItem: React.FC<ownProps> = ({
             )();
             return;
         }
+        const balance = tokens[awaitingData.provider.address].find(
+            (data) => data.symbol === awaitingData.payout_currency.name
+        )?.balance;
+
+        if (!balance || balance < awaitingData.payout_amount) {
+            toast(
+                'Failure',
+                5000,
+                'Unable to create transaction',
+                'You do not have sufficient balance'
+            )();
+            return;
+        }
+
         setBtnLoading(true);
         try {
             // const chainId: number = await providerEth!
