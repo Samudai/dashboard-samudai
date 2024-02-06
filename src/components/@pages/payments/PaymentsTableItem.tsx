@@ -382,7 +382,7 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                         </div>
                     </div>
                     {/* Approved */}
-                    {upcoming ? (
+                    {upcoming && (
                         <div className="payments-table__col payments-table__col_approved">
                             <span className="payments-table__approve">
                                 <strong>{queuedData?.confirmations.length}</strong>
@@ -390,8 +390,6 @@ const PaymentsTableItem: React.FC<ownProps> = ({
                                 {/* <VerifyIcon /> */}
                             </span>
                         </div>
-                    ) : (
-                        <div className="payments-table__col payments-table__col_approved" />
                     )}
                     {/* Linked to */}
                     <div className="payments-table__col payments-table__col_status">

@@ -100,9 +100,11 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
                     <div className="payments-table__col payments-table__col_request">
                         {!upcoming && !awaiting ? 'Executed By' : 'Initiated By'}
                     </div>
-                    <div className="payments-table__col payments-table__col_approved">
-                        {!!upcoming && 'Approved'}
-                    </div>
+                    {upcoming && (
+                        <div className="payments-table__col payments-table__col_approved">
+                            {'Approved'}
+                        </div>
+                    )}
                     <div className="payments-table__col payments-table__col_status">
                         {awaiting ? 'Linked To' : 'Status'}
                     </div>

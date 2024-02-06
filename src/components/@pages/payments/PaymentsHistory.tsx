@@ -5,7 +5,6 @@ import { Gnosis, GnosisTypes, GnosisFetch } from '@samudai_xyz/web3-sdk';
 import { selectProvider } from 'store/features/common/slice';
 import {
     providerList,
-    selectDefaultProvider,
     selectRefetch,
     selectSafeOwners,
     setRefetch,
@@ -60,7 +59,6 @@ const PaymentsHistory: React.FC = () => {
 
     const { daoid } = useParams();
     const providerEth = useTypedSelector(selectProvider);
-    const defaultProvider = useTypedSelector(selectDefaultProvider);
     const providers = useTypedSelector(providerList);
     const account = useTypedSelector(selectAccount);
     const safeOwners = useTypedSelector(selectSafeOwners);

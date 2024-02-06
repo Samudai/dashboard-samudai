@@ -37,13 +37,13 @@
     width: 7%;
   }
   &_type {
-    width: 15%;
+    flex-grow: 1;
   }
   &_date {
-    width: 9%;
+    width: 10%;
   }
   &_amount {
-    width: 12%;
+    width: 15%;
   }
   &_currency {
     width: 17%;
@@ -56,7 +56,7 @@
     width: 10%;
   }
   &_approved {
-    width: 8%;
+    width: 6%;
     justify-content: center;
   }
   &_status {
