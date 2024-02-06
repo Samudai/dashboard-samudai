@@ -14,6 +14,7 @@ interface TooltipProps {
     active?: boolean;
     content: string;
     children: React.ReactNode;
+    className?: string;
 }
 
 const Tooltip: React.FC<TooltipProps> = ({
@@ -21,6 +22,7 @@ const Tooltip: React.FC<TooltipProps> = ({
     active = true,
     content,
     children,
+    className,
 }) => {
     const [tooltipShow, setTooltipShow] = useState(false);
     const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
@@ -120,6 +122,7 @@ const Tooltip: React.FC<TooltipProps> = ({
                 onMouseEnter={handleMouseEnter}
                 onMouseMove={handleMouseMove}
                 onMouseLeave={handleMouseLeave}
+                className={className}
             >
                 {children}
             </div>

@@ -1,5 +1,6 @@
 import { CurrencyModal } from './CurrencyModal';
 import styles from './styles/ShowCurrency.module.scss';
+import Tooltip from 'ui/@form/Tooltip/Tooltip';
 
 interface ShowCurrencyProps {
     data: {
@@ -45,9 +46,14 @@ const ShowCurrency: React.FC<ShowCurrencyProps> = ({ data }) => {
                             alt={newData[0].currency}
                             key={newData[0].currency}
                         />
-                        <span className={styles.info_tokens_val}>
-                            {newData[0].amount} {newData[0].currency}
-                        </span>
+                        <Tooltip
+                            className={styles.info_tokens_tooltip}
+                            content={`${newData[0].amount} ${newData[0].currency}`}
+                        >
+                            <span className={styles.info_tokens_val}>
+                                {newData[0].amount} {newData[0].currency}
+                            </span>
+                        </Tooltip>
                     </>
                 ) : (
                     <button className={styles.button}>Multiple Currencies</button>

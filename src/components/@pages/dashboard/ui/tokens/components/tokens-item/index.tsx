@@ -18,10 +18,10 @@ export const TokensItem: React.FC<any> = ({
                 <span>{!title ? symbol || '' : 'Token ($)'}</span>
             </div>
             <div className="tokens-item__col tokens-item__col_amount" style={{ textAlign: 'left' }}>
-                <span>{!title ? (usdValue * balance).toFixed(3) || '' : 'Value'}</span>
+                <span>{!title ? (usdValue * balance).toFixed(3) : 'Value'}</span>
             </div>
             <div className="tokens-item__col tokens-item__col_total" style={{ textAlign: 'left' }}>
-                <span style={{ marginLeft: '13px' }}>{!title ? balance || '' : 'Balance'}</span>
+                <span style={{ marginLeft: '13px' }}>{!title ? balance : 'Balance'}</span>
             </div>
         </li>
     );

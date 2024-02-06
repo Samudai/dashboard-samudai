@@ -70,16 +70,15 @@ const ViewFormItem: React.FC<CreateFormItemProps> = ({ data, isFirst, id, formTy
             )}
             {answerType === FormEnums.QuestionType.ATTACHMENT && (
                 <div className={styles.attachment}>
-                    <p className={styles.attachmentBtn}>
+                    <p
+                        className={styles.attachmentBtn}
+                        onClick={() => {
+                            downloadFile(data.attachment, StorageType.SPACES, data?.answer[0]);
+                        }}
+                        style={{ cursor: 'pointer' }}
+                    >
                         <AttachmentIcon />
-                        <span
-                            onClick={() => {
-                                downloadFile(data.attachment, StorageType.SPACES, data?.answer[0]);
-                            }}
-                            style={{ cursor: 'pointer' }}
-                        >
-                            {data?.answer[0]}
-                        </span>
+                        <span>{data?.answer[0]}</span>
                     </p>
                 </div>
             )}

@@ -1,4 +1,4 @@
-import { Dispatch, SetStateAction, useEffect, useState } from 'react';
+import { Dispatch, SetStateAction, useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import axios from 'axios';
@@ -6,14 +6,13 @@ import clsx from 'clsx';
 import { awaitingPaymentObject } from 'store/services/payments/model';
 import PaymentsTableItem from './PaymentsTableItem';
 import './styles/PaymentsTable.scss';
-import Checkbox from 'ui/@form/Checkbox/Checkbox';
-import { TxHistoryObject, TxObject } from '@samudai_xyz/web3-sdk/dist/types/gnosis/utils/types';
 import { Payment } from '@samudai_xyz/gateway-consumer-types';
+import { QueuedTxnObject, HistoryTxnObject } from './PaymentsHistory';
 
 interface PaymentsTableProps {
     className?: string;
-    queuedData: TxObject[];
-    historyData: TxHistoryObject[];
+    queuedData: QueuedTxnObject[];
+    historyData: HistoryTxnObject[];
     upcoming: boolean;
     awaiting: boolean;
     awaitingData?: awaitingPaymentObject[];
@@ -54,6 +53,32 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
         }
     };
 
+    const awaitingDataFiltered = useMemo(() => {
+        return awaitingData
+            ? [...awaitingData!]
+                  .sort(
+                      (a, b) =>
+                          new Date(b.created_at!).getTime() - new Date(a.created_at!).getTime()
+                  )
+                  .filter((item) => !!item.provider.address)
+            : [];
+    }, [awaitingData]);
+
+    const queuedDataFiltered = useMemo(() => {
+        return queuedData
+            .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
+            .sort((a, b) => (b.inQueue ? 1 : 0) - (a.inQueue ? 1 : 0))
+            .filter((item) => item.type !== 'OTHER');
+    }, [queuedData]);
+
+    const historyDataFiltered = useMemo(() => {
+        return historyData
+            .sort(
+                (a, b) => new Date(b.executionDate).getTime() - new Date(a.executionDate).getTime()
+            )
+            .filter((item) => item.type !== 'OTHER');
+    }, [historyData]);
+
     useEffect(() => {
         const fn = async () => {
             const headers = {
@@ -82,25 +107,28 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
             <div className="payments-table__row payments-table__row_title">
                 <div className="payments-table__row-content">
                     <div className="payments-table__col payments-table__col_check">
-                        {awaiting ? (
+                        {/* {awaiting ? (
                             <Checkbox
                                 active={awaitingData?.length === selectedTxn?.length}
                                 onClick={handleSelectAll}
                             />
                         ) : (
                             <></>
-                        )}
+                        )} */}
                     </div>
                     <div className="payments-table__col payments-table__col_type">Type</div>
                     <div className="payments-table__col payments-table__col_date">Date</div>
                     <div className="payments-table__col payments-table__col_amount">Amount ($)</div>
                     <div className="payments-table__col payments-table__col_currency">Currency</div>
+                    <div className="payments-table__col payments-table__col_safe">Safe</div>
                     <div className="payments-table__col payments-table__col_request">
                         {!upcoming && !awaiting ? 'Executed By' : 'Initiated By'}
                     </div>
-                    <div className="payments-table__col payments-table__col_approved">
-                        {!!upcoming && 'Approved'}
-                    </div>
+                    {upcoming && (
+                        <div className="payments-table__col payments-table__col_approved">
+                            {'Approved'}
+                        </div>
+                    )}
                     <div className="payments-table__col payments-table__col_status">
                         {awaiting ? 'Linked To' : 'Status'}
                     </div>
@@ -109,7 +137,7 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
             <TransitionGroup className="payments-table__items" component="ul">
                 <>
                     {awaiting &&
-                        awaitingData?.map((item, index) => (
+                        awaitingDataFiltered.map((item, index) => (
                             <CSSTransition key={index} timeout={500} classNames="table-item">
                                 <PaymentsTableItem
                                     id={index}
@@ -124,44 +152,41 @@ const PaymentsTable: React.FC<PaymentsTableProps> = ({
                                         (txn) => txn.payout_id === item.payout_id
                                     )}
                                     setCheck={() => handleSingleSelect(item)}
+                                    checkDisabled={
+                                        !!selectedTxn?.length &&
+                                        selectedTxn[0].provider.address !== item.provider.address
+                                    }
                                 />
                             </CSSTransition>
                         ))}
                     {upcoming &&
-                        queuedData
-                            .sort((a, b) => a.nonce - b.nonce)
-                            .filter((item) => item.type !== 'OTHER')
-                            .map((item, index) => (
-                                <CSSTransition key={index} timeout={500} classNames="table-item">
-                                    <PaymentsTableItem
-                                        id={index}
-                                        queuedData={item}
-                                        upcoming={upcoming}
-                                        setTemp={setTemp}
-                                        temp={temp}
-                                        payIds={payIds}
-                                        queuedTxnDetails={queuedData
-                                            .sort((a, b) => a.nonce - b.nonce)
-                                            .filter((item) => item.type !== 'OTHER')}
-                                    />
-                                </CSSTransition>
-                            ))}
+                        queuedDataFiltered.map((item, index) => (
+                            <CSSTransition key={index} timeout={500} classNames="table-item">
+                                <PaymentsTableItem
+                                    id={index}
+                                    queuedData={item}
+                                    upcoming={upcoming}
+                                    setTemp={setTemp}
+                                    temp={temp}
+                                    payIds={payIds}
+                                    queuedTxnDetails={queuedDataFiltered}
+                                />
+                            </CSSTransition>
+                        ))}
                     {!awaiting &&
                         !upcoming &&
-                        historyData
-                            .filter((item) => item.type !== 'OTHER')
-                            .map((item, index) => (
-                                <CSSTransition key={index} timeout={500} classNames="table-item">
-                                    <PaymentsTableItem
-                                        id={index}
-                                        historyData={item}
-                                        upcoming={upcoming}
-                                        setTemp={setTemp}
-                                        temp={temp}
-                                        payIds={payIds}
-                                    />
-                                </CSSTransition>
-                            ))}
+                        historyDataFiltered.map((item, index) => (
+                            <CSSTransition key={index} timeout={500} classNames="table-item">
+                                <PaymentsTableItem
+                                    id={index}
+                                    historyData={item}
+                                    upcoming={upcoming}
+                                    setTemp={setTemp}
+                                    temp={temp}
+                                    payIds={payIds}
+                                />
+                            </CSSTransition>
+                        ))}
                 </>
             </TransitionGroup>
         </div>

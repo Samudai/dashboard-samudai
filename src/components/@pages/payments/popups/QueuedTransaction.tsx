@@ -4,7 +4,6 @@ import Progress from 'ui/Progress/Progress';
 import clsx from 'clsx';
 import Button from 'ui/@buttons/Button/Button';
 import dayjs from 'dayjs';
-import { TxObject } from '@samudai_xyz/web3-sdk/dist/types/gnosis/utils/types';
 import { useEffect, useMemo, useState } from 'react';
 import { useTypedSelector } from 'hooks/useStore';
 import { selectAccount } from 'store/features/common/slice';
@@ -14,6 +13,7 @@ import { useNavigate } from 'react-router-dom';
 import usePopup from 'hooks/usePopup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Sprite from 'components/sprite';
+import { QueuedTxnObject } from '../PaymentsHistory';
 
 interface QueuedTransactionProps {
     onClose: () => void;
@@ -28,8 +28,8 @@ interface QueuedTransactionProps {
     }[];
     approved?: string[];
     required?: number;
-    queuedTxnDetails?: TxObject[];
-    queuedData?: TxObject;
+    queuedTxnDetails?: QueuedTxnObject[];
+    queuedData?: QueuedTxnObject;
     upcoming: boolean;
     payIds?: Record<string, Payment>;
 }
