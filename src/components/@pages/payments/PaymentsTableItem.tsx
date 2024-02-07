@@ -88,11 +88,13 @@ const PaymentsTableItem: React.FC<ownProps> = ({
             return;
         }
 
-        const balance = tokens[awaitingData.provider.address].find(
-            (data) =>
+        const balance = tokens[awaitingData.provider.address].find((data) => {
+            if (data.symbol === 'ETH' && awaitingData.payout_currency.symbol === 'ETH') return true;
+            return (
                 data.tokenAddress.toLowerCase() ===
                 awaitingData.payout_currency.token_address.toLowerCase()
-        )?.balance;
+            );
+        })?.balance;
 
         if (!balance || balance < awaitingData.payout_amount) {
             toast(

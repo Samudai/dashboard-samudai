@@ -142,7 +142,10 @@ const PaymentsHistory: React.FC = () => {
     const validateTransaction = () => {
         const payoutAmout: Record<string, number> = {};
         selectedTxn.forEach((txn) => {
-            const token_address = txn.payout_currency.token_address.toLowerCase();
+            const token_address =
+                txn.payout_currency.symbol === 'ETH'
+                    ? '0x0000000000000000000000000000000000000000'
+                    : txn.payout_currency.token_address.toLowerCase();
             if (payoutAmout[token_address]) {
                 payoutAmout[token_address] += txn.payout_amount;
             } else {
