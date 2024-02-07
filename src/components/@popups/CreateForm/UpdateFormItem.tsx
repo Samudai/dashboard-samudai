@@ -122,8 +122,6 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
                 data?.id.toString()
             );
 
-            console.log('urlll : ', res);
-
             onDataChange({ ...data, attachment: res, text: file?.name });
             setFileName(file?.name);
             setLoad(false);
@@ -189,8 +187,6 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
         setAnswerType(value);
         onDataChange({ ...data, ...getFormDataDefault(value) });
     };
-
-    console.log(data);
 
     return (
         <li className={styles.root}>
@@ -270,7 +266,7 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
                         options={Object.values(FormEnums.QuestionType).map((value) => ({ value }))}
                         onChange={handleAnswerType as any}
                         formatOptionLabel={(data: { value: FormEnums.QuestionType }) => (
-                            <p className={styles.typeName}>{data.value}</p>
+                            <p className={styles.typeName}>{data.value.split('_').join(' ')}</p>
                         )}
                         classNamePrefix="rs"
                         isSearchable={false}

@@ -58,7 +58,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({
     const [data, setData] = useState<GetFormDataItemType[]>([
         getFormDataItem(1, FormEnums.QuestionType.TEXT),
     ]);
-    const [formTitle, setFormTitle] = useState(name || 'New Form');
+    const [formTitle, setFormTitle] = useState(name || '');
     const inputRef = useRef<HTMLInputElement>(null);
 
     useEffect(() => {
@@ -93,12 +93,27 @@ const UpdateForm: React.FC<CreateFormProps> = ({
     };
 
     const handlePublish = async () => {
+        if (!formTitle) {
+            toastCall('Please enter the title');
+            return;
+        }
         if (data.length === 0) {
             toastCall('Please add at least one question');
             return;
         }
         if (data.some((item) => item.question === '')) {
             toastCall('Please fill all questions');
+            return;
+        }
+        if (
+            data.some(
+                (item) =>
+                    (item.type === FormEnums.QuestionType.SELECT ||
+                        item.type === FormEnums.QuestionType.MULTISELECT) &&
+                    item.options.length < 2
+            )
+        ) {
+            toastCall('Please add 2 or more options for select and multi select type');
             return;
         }
         const optionsValid = data.every((item) => {
@@ -276,15 +291,16 @@ const UpdateForm: React.FC<CreateFormProps> = ({
                             value={formTitle}
                             placeholder="Enter the title"
                             onChange={(e) => setFormTitle(e.target.value)}
-                            style={{ textDecoration: 'underline dashed' }}
                             ref={inputRef}
+                            style={{ borderBottom: '2px dashed #f9f9f9' }}
+                            autoFocus
                         />
                         <button onClick={() => inputRef.current?.focus()}>
                             <Sprite url="/img/sprite.svg#edit-pen" />
                         </button>
                     </>
                 ) : (
-                    <div className={styles.title}>{formTitle}</div>
+                    <div className={styles.title}>{name}</div>
                 )}
             </div>
 

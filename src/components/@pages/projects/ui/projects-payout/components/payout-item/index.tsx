@@ -10,7 +10,6 @@ import { usePayouts } from 'components/tasks-board/lib/hooks/use-payouts';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import css from './payout-item.module.scss';
 import clsx from 'clsx';
-import SetupWallet from 'components/@pages/payments/SetupWallet';
 import { selectAccess } from 'store/features/common/slice';
 import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
 import Button from 'ui/@buttons/Button/Button';
@@ -154,7 +153,7 @@ export const PayoutItem: React.FC<PayoutItemProps> = ({
                             />
                         ))}
                     </div>
-                    {daoAccess && <SetupWallet />}
+                    {/* {daoAccess && <SetupWallet />} */}
                 </div>
             }
         />

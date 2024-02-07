@@ -22,6 +22,7 @@ const PipelineFormPage: React.FC<PipelineFormProps> = (props) => {
     const [account, setAccount] = useState('');
     const [type, setType] = useState<FormEnums.FormType>();
     const [daoid, setDaoid] = useState('');
+    const [name, setName] = useState('');
     const acccount1 = useTypedSelector(selectAccount);
 
     const connectWallet = async () => {
@@ -50,6 +51,7 @@ const PipelineFormPage: React.FC<PipelineFormProps> = (props) => {
                 setData(modifiedData as GetFormDataItemType[]);
                 setDaoid(res?.data?.data?.form?.dao_id || '');
                 setType(res?.data?.data?.form?.type);
+                setName(res?.data?.data?.form?.name || '');
                 setShow(!!account || res?.data?.data?.form?.type === FormEnums.FormType.SUPPORT);
                 if (res?.data?.data?.form?.type === FormEnums.FormType.SUPPORT) {
                     setAccount(getMemberId());
@@ -82,6 +84,7 @@ const PipelineFormPage: React.FC<PipelineFormProps> = (props) => {
                                 isResponse
                                 daoid={daoid}
                                 type={type}
+                                name={name}
                                 formType="response"
                             />
                         )}

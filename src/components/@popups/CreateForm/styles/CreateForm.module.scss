@@ -67,6 +67,8 @@
   border: none;
   color: $clr-white;
   font: 600 24px/1.12 $lato;
+  min-width: 100px;
+  
 }
 
 @media (max-width: $mobile_big){

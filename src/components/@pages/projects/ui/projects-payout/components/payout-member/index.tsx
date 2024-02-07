@@ -98,6 +98,7 @@ export const PayoutMember: React.FC<PayoutMemberProps> = ({ memberData, link, ac
         <ProjectsAccordeon
             className={css.item}
             classNameActive={css.itemActive}
+            active
             button={(active) => (
                 <div
                     className={css.item_button}

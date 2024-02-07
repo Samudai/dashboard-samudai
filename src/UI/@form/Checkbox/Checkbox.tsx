@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import MarkIcon from 'ui/SVG/MarkIcon';
+import CheckIcon from 'ui/SVG/CheckIcon';
 import './Checkbox.scss';
 
 interface CheckboxProps {
@@ -9,6 +9,7 @@ interface CheckboxProps {
     mark?: boolean;
     variant?: 'filled' | 'outlined';
     onClick?: (value: any) => void;
+    disabled?: boolean;
 }
 
 const Checkbox: React.FC<CheckboxProps> = ({
@@ -18,8 +19,10 @@ const Checkbox: React.FC<CheckboxProps> = ({
     onClick,
     mark,
     className,
+    disabled,
 }) => {
     const onChecked = () => {
+        if (disabled) return;
         if (onClick) {
             onClick(value);
         }
@@ -31,13 +34,14 @@ const Checkbox: React.FC<CheckboxProps> = ({
                 {
                     '--checked': active,
                     '--mark': mark,
+                    '--disabled': disabled,
                 },
                 variant || 'filled',
                 className
             )}
             onClick={onChecked}
         >
-            <MarkIcon />
+            <CheckIcon />
         </div>
     );
 };

@@ -19,6 +19,7 @@ import PaymentsCustomControl from '../PaymentsCustomControl';
 import '../styles/AddProvider.scss';
 import { usePayments } from 'utils/payments/use-payments';
 import { providerList } from 'store/features/payments/paymentsSlice';
+import { ethers } from 'ethers';
 
 export interface AddProviderProps {
     onClose?: () => void;
@@ -70,26 +71,35 @@ const AddProvider: React.FC<AddProviderProps> = ({ onClose }) => {
         setAddressValue(undefined);
         setSafes([]);
         const funGnosis = async () => {
-            const chainId: number = await providerEth!
-                .getNetwork()
-                .then((network) => network.chainId);
-            setChainId(chainId);
-            const sdk = new Gnosis(providerEth!, chainId);
-            const signer = providerEth?.getSigner();
-            const address = await signer?.getAddress();
-            const res = (await sdk?.connectGnosis(address!)) as GnosisTypes.UserSafe[];
-            setSafes(
-                res
-                    .filter(
-                        (safe) =>
-                            !providers.some((provider) => provider.address === safe.safeAddress)
-                    )
-                    .map((safe) => ({
-                        label: safe.safeAddress,
-                        value: safe.safeAddress,
-                    }))
-            );
-            console.log(res);
+            const currentChainId = await window.ethereum.request({ method: 'eth_chainId' });
+            if (currentChainId === '0x1') {
+                const chainId: number = await providerEth!
+                    .getNetwork()
+                    .then((network) => network.chainId);
+                setChainId(chainId);
+                const sdk = new Gnosis(providerEth!, chainId);
+                const signer = providerEth?.getSigner();
+                const address = await signer?.getAddress();
+                const res = (await sdk?.connectGnosis(address!)) as GnosisTypes.UserSafe[];
+                setSafes(
+                    res
+                        .filter(
+                            (safe) =>
+                                !providers.some((provider) => provider.address === safe.safeAddress)
+                        )
+                        .map((safe) => ({
+                            label: safe.safeAddress,
+                            value: safe.safeAddress,
+                        }))
+                );
+                console.log(res);
+            } else {
+                await window.ethereum!.request({
+                    method: 'wallet_switchEthereumChain',
+                    params: [{ chainId: ethers.utils.hexValue(1) }],
+                });
+                return;
+            }
         };
 
         const funParcel = async () => {

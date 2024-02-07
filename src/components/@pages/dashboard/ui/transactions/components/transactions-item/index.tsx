@@ -23,7 +23,7 @@ export const TransactionsItem: React.FC<any> = ({
             </div>
             <div className="transactions-item__col transactions-item__col_sum">
                 <p className="transactions-item__amount">
-                    {value} <strong>{'$'}</strong>
+                    {Number(value).toFixed(3)} <strong>{'$'}</strong>
                 </p>
             </div>
             <div className="transactions-item__col transactions-item__col_status">
