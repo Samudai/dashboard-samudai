@@ -142,18 +142,21 @@ const PaymentsHistory: React.FC = () => {
     const validateTransaction = () => {
         const payoutAmout: Record<string, number> = {};
         selectedTxn.forEach((txn) => {
-            if (payoutAmout[txn.payout_currency.name]) {
-                payoutAmout[txn.payout_currency.name] += txn.payout_amount;
+            const token_address = txn.payout_currency.token_address.toLowerCase();
+            if (payoutAmout[token_address]) {
+                payoutAmout[token_address] += txn.payout_amount;
             } else {
-                payoutAmout[txn.payout_currency.name] = txn.payout_amount;
+                payoutAmout[token_address] = txn.payout_amount;
             }
         });
 
         const balance = tokens[selectedTxn[0].provider.address];
-        const balanceMap = new Map(balance.map(({ symbol, balance }) => [symbol, balance]));
-        for (const currency in payoutAmout) {
-            const amount = payoutAmout[currency];
-            if (!balanceMap.has(currency) || amount > balanceMap.get(currency)!) {
+        const balanceMap = new Map(
+            balance.map(({ tokenAddress, balance }) => [tokenAddress.toLowerCase(), balance])
+        );
+        for (const address in payoutAmout) {
+            const amount = payoutAmout[address];
+            if (!balanceMap.has(address) || amount > balanceMap.get(address)!) {
                 return false;
             }
         }
