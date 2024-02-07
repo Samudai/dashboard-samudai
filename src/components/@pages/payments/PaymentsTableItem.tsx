@@ -89,7 +89,9 @@ const PaymentsTableItem: React.FC<ownProps> = ({
         }
 
         const balance = tokens[awaitingData.provider.address].find(
-            (data) => data.symbol === awaitingData.payout_currency.name
+            (data) =>
+                data.tokenAddress.toLowerCase() ===
+                awaitingData.payout_currency.token_address.toLowerCase()
         )?.balance;
 
         if (!balance || balance < awaitingData.payout_amount) {
