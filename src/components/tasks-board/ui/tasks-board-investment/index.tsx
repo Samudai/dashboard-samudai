@@ -111,6 +111,7 @@ function TasksBoardInvestmentWrapper({
                             item.data.length > 0 ? (
                                 <div className={css.board_box} key={index}>
                                     <Board
+                                        className={css.board_board}
                                         data={item.data}
                                         onChange={handleChange.bind(null, index)}
                                         renderElement={(data, shaking) => (

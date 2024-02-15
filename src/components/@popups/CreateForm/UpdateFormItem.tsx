@@ -2,14 +2,12 @@ import React, { useEffect, useState } from 'react';
 import Select from 'react-select';
 import PopupSubtitle from '../components/PopupSubtitle/PopupSubtitle';
 import {
-    AnswerType,
     FormDataOption,
     GetFormDataItemType,
     genFormDataOption,
     getFormDataDefault,
 } from './utils/createFormData';
 import { FormEnums } from '@samudai_xyz/gateway-consumer-types';
-import { selectStyles } from 'root/constants/selectStyles';
 import CloseButton from 'ui/@buttons/Close/Close';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import FileInput from 'ui/@form/FileInput/FileInput';
@@ -25,6 +23,11 @@ import { cutText } from 'utils/format';
 import { toast } from 'utils/toast';
 import { FileUploadType, StorageType } from 'utils/types/FileUpload';
 import styles from './styles/CreateFormItem.module.scss';
+import { selectStyles } from 'root/constants/selectStyles1';
+import clsx from 'clsx';
+import { CloseIcon } from 'components/@pages/forum/ui/icons/close-icon';
+import { TrashIcon } from 'components/@pages/new-jobs/ui/icons';
+import Switch from 'ui/Switch/Switch';
 
 interface CreateFormItemProps {
     data: GetFormDataItemType;
@@ -45,13 +48,16 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
     isResponse,
     type,
 }) => {
-    const [answerType, setAnswerType] = useState(data.type || AnswerType.TEXT);
+    const [answerType, setAnswerType] = useState(data.type || FormEnums.QuestionType.TEXT);
     const [fileName, setFileName] = useState<string>('');
     const [load, setLoad] = useState<boolean>(false);
+    const [showDescription, setShowDescription] = useState(false);
 
     useEffect(() => {
-        console.log(data.type);
-        setAnswerType(data.type || AnswerType.TEXT);
+        setAnswerType(data.type || FormEnums.QuestionType.TEXT);
+        if (data.description) {
+            setShowDescription(true);
+        }
     }, [data]);
 
     const handleFileLoad = async (file: File | null) => {
@@ -116,8 +122,6 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
                 data?.id.toString()
             );
 
-            console.log('urlll : ', res);
-
             onDataChange({ ...data, attachment: res, text: file?.name });
             setFileName(file?.name);
             setLoad(false);
@@ -129,6 +133,14 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
 
     const handleQuestion = (e: React.ChangeEvent<HTMLInputElement>) => {
         onDataChange({ ...data, question: e.target.value });
+    };
+
+    const handleDescription = (e: React.ChangeEvent<HTMLInputElement>) => {
+        onDataChange({ ...data, description: e.target.value });
+    };
+
+    const handleRequired = () => {
+        onDataChange({ ...data, required: !data.required });
     };
 
     const handleText = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -153,7 +165,7 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
         const options = data.options.map((option) => ({
             ...option,
             selected:
-                answerType === AnswerType.MULTI_SELECT
+                answerType === FormEnums.QuestionType.MULTISELECT
                     ? item.value === option.value
                         ? !option.selected
                         : option.selected
@@ -171,7 +183,7 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
             options: data.options.map((option) => (option.id === id ? newData : option)),
         });
     };
-    const handleAnswerType = ({ value }: { value: AnswerType }) => {
+    const handleAnswerType = ({ value }: { value: FormEnums.QuestionType }) => {
         setAnswerType(value);
         onDataChange({ ...data, ...getFormDataDefault(value) });
     };
@@ -181,9 +193,27 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
             <div className={styles.head}>
                 {!isResponse && (
                     <h3 className={styles.headTitle}>
-                        <span>Question</span>
-                        {!isFirst && !isResponse && (
-                            <CloseButton className={styles.headRemoveBtn} onClick={onDataRemove} />
+                        <div>
+                            <span>Question</span>
+                            {/* {!isFirst && !isResponse && (
+                                <CloseButton
+                                    className={styles.headRemoveBtn}
+                                    onClick={onDataRemove}
+                                />
+                            )} */}
+                        </div>
+                        {!isResponse && (
+                            <button
+                                className={clsx(
+                                    styles.headTitle_btn,
+                                    showDescription && styles.headTitle_btn__disabled
+                                )}
+                                onClick={() => setShowDescription(true)}
+                                disabled={showDescription}
+                            >
+                                <PlusIcon />
+                                Description
+                            </button>
                         )}
                     </h3>
                 )}
@@ -195,12 +225,35 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
         )} */}
             </div>
             <Input
-                value={data.question}
+                value={isResponse && data.required ? data.question + '*' : data.question}
                 onChange={!isResponse ? handleQuestion : () => {}}
                 className={styles.question}
                 icon={<p className={styles.questionIndex}>{data.id}.</p>}
+                readOnly={isResponse}
                 // disabled={isResponse}
             />
+            {!!showDescription && (
+                <div>
+                    {!isResponse && (
+                        <h3 className={styles.headTitle} style={{ marginTop: '14px' }}>
+                            <span>Description</span>
+                            <button
+                                className={styles.headTitle_btn2}
+                                onClick={() => setShowDescription(false)}
+                            >
+                                <CloseIcon />
+                            </button>
+                        </h3>
+                    )}
+
+                    <Input
+                        value={data.description}
+                        onChange={!isResponse ? handleDescription : () => {}}
+                        className={styles.question}
+                        readOnly={isResponse}
+                    />
+                </div>
+            )}
             {!isResponse && (
                 <>
                     <PopupSubtitle
@@ -210,10 +263,10 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
                     <Select
                         className={styles.type}
                         value={{ value: answerType }}
-                        options={Object.values(AnswerType).map((value) => ({ value }))}
+                        options={Object.values(FormEnums.QuestionType).map((value) => ({ value }))}
                         onChange={handleAnswerType as any}
-                        formatOptionLabel={(data: { value: AnswerType }) => (
-                            <p className={styles.typeName}>{data.value}</p>
+                        formatOptionLabel={(data: { value: FormEnums.QuestionType }) => (
+                            <p className={styles.typeName}>{data.value.split('_').join(' ')}</p>
                         )}
                         classNamePrefix="rs"
                         isSearchable={false}
@@ -221,7 +274,7 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
                     />
                 </>
             )}
-            {isResponse && answerType === AnswerType.TEXT && (
+            {isResponse && answerType === FormEnums.QuestionType.TEXT && (
                 <TextArea
                     placeholder="Write the answer"
                     className={styles.description}
@@ -229,11 +282,13 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
                     onChange={handleText}
                 />
             )}
-            {[AnswerType.SINGLE_SELECT, AnswerType.MULTI_SELECT].includes(answerType) && (
+            {[FormEnums.QuestionType.SELECT, FormEnums.QuestionType.MULTISELECT].includes(
+                answerType
+            ) && (
                 <ul className={styles.select}>
                     {data.options.map((option) => (
                         <li className={styles.selectOption} key={option.value}>
-                            {answerType === AnswerType.SINGLE_SELECT && (
+                            {answerType === FormEnums.QuestionType.SELECT && (
                                 <Radio
                                     onChange={
                                         isResponse ? handleSelect.bind(null, option) : () => {}
@@ -242,7 +297,7 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
                                     checked={option.selected}
                                 />
                             )}
-                            {answerType === AnswerType.MULTI_SELECT && (
+                            {answerType === FormEnums.QuestionType.MULTISELECT && (
                                 <Checkbox
                                     onClick={isResponse ? (e) => handleSelect(option) : () => {}}
                                     className={styles.selectCheckbox}
@@ -260,6 +315,7 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
                                 className={styles.selectName}
                                 classNameAll={styles.selectNameAll}
                                 disabled={isResponse}
+                                autoFocus
                             />
                             {!isResponse && (
                                 <CloseButton
@@ -277,7 +333,7 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
                     )}
                 </ul>
             )}
-            {answerType === AnswerType.ATTACHMENT && isResponse && (
+            {answerType === FormEnums.QuestionType.ATTACHMENT && isResponse && (
                 <FileInput className={styles.attachment} onChange={handleFileLoad}>
                     <p className={styles.attachmentBtn}>
                         <AttachmentIcon />
@@ -301,7 +357,7 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
                     </p>
                 </FileInput>
             )}
-            {answerType === AnswerType.ATTACHMENT_WITH_VIDEO && isResponse && (
+            {answerType === FormEnums.QuestionType.ATTACHMENT_WITH_VIDEO && isResponse && (
                 <FileInput className={styles.attachment} onChange={handleVideoFileLoad}>
                     <p className={styles.attachmentBtn}>
                         <AttachmentIcon />
@@ -325,8 +381,8 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
                     </p>
                 </FileInput>
             )}
-            {(answerType === AnswerType.ATTACHMENT ||
-                answerType === AnswerType.ATTACHMENT_WITH_VIDEO) &&
+            {(answerType === FormEnums.QuestionType.ATTACHMENT ||
+                answerType === FormEnums.QuestionType.ATTACHMENT_WITH_VIDEO) &&
                 !isResponse && (
                     <div className={styles.attachment}>
                         <p className={styles.attachmentBtn}>
@@ -335,6 +391,19 @@ const UpdateFormItem: React.FC<CreateFormItemProps> = ({
                         </p>
                     </div>
                 )}
+            {!isResponse && (
+                <div className={styles.footer}>
+                    <TrashIcon onClick={onDataRemove} />
+                    <div className={styles.footer_right}>
+                        <Switch
+                            className={styles.footer_radio}
+                            onClick={handleRequired}
+                            active={data.required}
+                        />
+                        <span>Required</span>
+                    </div>
+                </div>
+            )}
         </li>
     );
 };

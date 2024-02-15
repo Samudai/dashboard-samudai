@@ -1,5 +1,3 @@
-import { ethers } from 'ethers';
-
 export const TransactionsItem: React.FC<any> = ({
     transactionHash,
     submissionDate,
@@ -13,11 +11,7 @@ export const TransactionsItem: React.FC<any> = ({
                 <h4 className="transactions-item__name">Safe Transaction</h4>
                 <p className="transactions-item__id">
                     TX{' '}
-                    <span
-                        onClick={() =>
-                            window.open(`https://etherscan.io/tx/${transactionHash}`, '_blank')
-                        }
-                    >
+                    <span>
                         {transactionHash
                             ? transactionHash.slice(0, 4) + '...' + transactionHash.slice(63)
                             : ''}
@@ -29,11 +23,7 @@ export const TransactionsItem: React.FC<any> = ({
             </div>
             <div className="transactions-item__col transactions-item__col_sum">
                 <p className="transactions-item__amount">
-                    {ethers.utils
-                        .formatEther(value || 0)
-                        .toString()
-                        .slice(0, 4) || ''}{' '}
-                    <strong>{chainId === 1 || chainId === 5 ? 'ETH' : 'MATIC'}</strong>
+                    {Number(value).toFixed(3)} <strong>{'$'}</strong>
                 </p>
             </div>
             <div className="transactions-item__col transactions-item__col_status">

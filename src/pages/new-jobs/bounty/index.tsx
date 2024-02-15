@@ -102,7 +102,7 @@ const Bounty: React.FC = () => {
                                         currency: payout.payout_currency,
                                         value: payout.payout_amount,
                                         icon:
-                                            payout.payout_currency.logo_uri ||
+                                            payout.payout_currency?.logo_uri ||
                                             '/img/tokens/ethereum-blue.png',
                                     };
                                 })}
@@ -180,6 +180,7 @@ const Bounty: React.FC = () => {
                                     status: JobsEnums.ApplicantStatusType.APPLIED,
                                     rank: 0,
                                     feedback: '',
+                                    updated_by: getMemberId(),
                                 };
                                 setSubmissions([...submissions, newSubmission]);
                             }}

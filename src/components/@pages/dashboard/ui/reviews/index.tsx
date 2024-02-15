@@ -46,10 +46,8 @@ export const Reviews: React.FC<ReviewsProps> = ({ className }) => {
         getReview(daoid!, true)
             .unwrap()
             .then((res) => {
-                console.log(res.data);
                 setData(res?.data || []);
                 setLoading(false);
-                console.log(res);
                 let totalRatings = 0;
                 res?.data?.forEach((item: any) => {
                     totalRatings += Number(item.rating);

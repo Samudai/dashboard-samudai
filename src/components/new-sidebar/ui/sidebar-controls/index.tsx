@@ -63,7 +63,7 @@ const ControlsBox: React.FC<ControlsBoxProps> = ({ noTutorial }) => {
             </NavLink>
             <NavLink
                 className={css.controls_help_item}
-                to="https://calendly.com/samudai/feedback"
+                to="https://calendly.com/kushagra_agarwal/feedback"
                 target="_blank"
                 data-analytics-click="talk_to_us"
             >

@@ -914,58 +914,10 @@
     <circle cx="3" cy="12" r="2.5" transform="rotate(180 3 12)" />
   </symbol>
 
-  <symbol id="edit-pen" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path 
-        d="M7.21436 2.74904L12.3456 8.18029C12.5394 8.38654 12.7269 8.79279 12.7644 9.07404L12.9956 11.099C13.0769 11.8303 12.5519 12.3303 11.8269 12.2053L9.81436 11.8615C9.53311 11.8115 9.13936 11.6053 8.94561 11.3928L3.81436 5.96154C2.92686 5.02404 2.52686 3.95529 3.90811 2.64904C5.28311 1.35529 6.32686 1.81154 7.21436 2.74904Z" 
-        stroke-width="1.5" 
-        stroke-miterlimit="10" 
-        stroke-linecap="round" 
-        stroke-linejoin="round"
-    />
-    <path 
-        d="M8.07031 3.65625C7.80156 5.38125 6.40156 6.7 4.66406 6.875" 
-        stroke-width="1.5" 
-        stroke-miterlimit="10" 
-        stroke-linecap="round" 
-        stroke-linejoin="round"
-    />
-    <path 
-        d="M13.625 14.25L2.375 14.25" 
-        stroke-width="1.5" 
-        stroke-miterlimit="10" 
-        stroke-linecap="round" 
-        stroke-linejoin="round"
-    />
-  </symbol>
-
   <symbol id="dots" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
     <circle cx="21" cy="12" r="2.5" transform="rotate(180 21 12)" />
     <circle cx="12" cy="12" r="2.5" transform="rotate(180 12 12)" />
     <circle cx="3" cy="12" r="2.5" transform="rotate(180 3 12)" />
-  </symbol>
-
-  <symbol id="edit-pen" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path 
-        d="M7.21436 2.74904L12.3456 8.18029C12.5394 8.38654 12.7269 8.79279 12.7644 9.07404L12.9956 11.099C13.0769 11.8303 12.5519 12.3303 11.8269 12.2053L9.81436 11.8615C9.53311 11.8115 9.13936 11.6053 8.94561 11.3928L3.81436 5.96154C2.92686 5.02404 2.52686 3.95529 3.90811 2.64904C5.28311 1.35529 6.32686 1.81154 7.21436 2.74904Z" 
-        stroke-width="1.5" 
-        stroke-miterlimit="10" 
-        stroke-linecap="round" 
-        stroke-linejoin="round"
-    />
-    <path 
-        d="M8.07031 3.65625C7.80156 5.38125 6.40156 6.7 4.66406 6.875" 
-        stroke-width="1.5" 
-        stroke-miterlimit="10" 
-        stroke-linecap="round" 
-        stroke-linejoin="round"
-    />
-    <path 
-        d="M13.625 14.25L2.375 14.25" 
-        stroke-width="1.5" 
-        stroke-miterlimit="10" 
-        stroke-linecap="round" 
-        stroke-linejoin="round"
-    />
   </symbol>
 
   <symbol id="dots" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1021,6 +973,14 @@
     <path d="M22 12.4219C22 17.9419 17.52 22.4219 12 22.4219C6.48 22.4219 2 17.9419 2 12.4219C2 6.90188 6.48 2.42188 12 2.42188" stroke="#F9F9F9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M22 6.42188V2.42188H18" stroke="#F9F9F9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M17 7.42188L22 2.42188" stroke="#F9F9F9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="money-send-gray" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M9.5 14.1702C9.5 15.1402 10.25 15.9202 11.17 15.9202H13.05C13.85 15.9202 14.5 15.2402 14.5 14.3902C14.5 13.4802 14.1 13.1502 13.51 12.9402L10.5 11.8902C9.91 11.6802 9.51001 11.3602 9.51001 10.4402C9.51001 9.60016 10.16 8.91016 10.96 8.91016H12.84C13.76 8.91016 14.51 9.69016 14.51 10.6602" stroke="#1F2123" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M12 7.92188V16.9219" stroke="#1F2123" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M22 12.4219C22 17.9419 17.52 22.4219 12 22.4219C6.48 22.4219 2 17.9419 2 12.4219C2 6.90188 6.48 2.42188 12 2.42188" stroke="#1F2123" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M22 6.42188V2.42188H18" stroke="#1F2123" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M17 7.42188L22 2.42188" stroke="#1F2123" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
 
   <symbol id="eye" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">

@@ -57,11 +57,11 @@ export const PayoutData: React.FC<PayoutDataProps> = ({
     onChange,
     onDelete,
 }) => {
-    const [localData, setLocalData] = useState(data);
+    const [localData, setLocalData] = useState(data || undefined);
     const [editMode, setEditMode] = useState(!data.provider_id);
     const [type, setType] = useState(Boolean(data.provider_id));
     const [options, setOptions] = useState<Provider[]>([]);
-    const [activeProvider, setActiveProvider] = useState<Provider>({} as Provider);
+    const [activeProvider, setActiveProvider] = useState<Provider | undefined>(undefined);
     const [currencyList, setCurrencyList] = useState<IPaymentCurrency[]>([] as IPaymentCurrency[]);
 
     const providerEth = useTypedSelector(selectProvider);
@@ -70,7 +70,7 @@ export const PayoutData: React.FC<PayoutDataProps> = ({
     const { data: providerData } = useGetProviderQuery(daoid!);
 
     const onSubmit = () => {
-        if (!activeProvider.provider_id) return toast('Attention', 5000, 'Select a provider', '')();
+        if (!activeProvider) return toast('Attention', 5000, 'Select a provider', '')();
         if (!localData.payout_currency.name)
             return toast('Attention', 5000, 'Select a currency', '')();
         if (!localData.payout_amount)
@@ -111,13 +111,14 @@ export const PayoutData: React.FC<PayoutDataProps> = ({
         if (data && data.length) {
             setOptions(data);
             setActiveProvider(
-                data.find((item) => item.provider_id === localData.provider_id) || ({} as Provider)
+                data.find((item) => item.provider_id === localData.provider_id) || undefined
             );
         }
     }, [providerData]);
 
     useEffect(() => {
         const getCurrency = async () => {
+            if (!activeProvider) return;
             const provider = activeProvider;
             // setCurrency({} as IPaymentCurrency);
             setCurrencyList([] as IPaymentCurrency[]);
@@ -212,7 +213,9 @@ export const PayoutData: React.FC<PayoutDataProps> = ({
             }
         };
         getCurrency();
-    }, [activeProvider.id, daoid]);
+    }, [activeProvider, daoid]);
+
+    console.log(data, localData, activeProvider);
 
     return (
         <div className={css.data}>
@@ -222,7 +225,11 @@ export const PayoutData: React.FC<PayoutDataProps> = ({
                     value: option.provider_id,
                     label: option.name,
                 }))}
-                value={{ value: activeProvider.provider_id, label: activeProvider.name }}
+                value={
+                    activeProvider
+                        ? { value: activeProvider.provider_id, label: activeProvider.name }
+                        : undefined
+                }
                 classNamePrefix="rs"
                 onChange={(item: any) =>
                     setActiveProvider(
@@ -245,10 +252,14 @@ export const PayoutData: React.FC<PayoutDataProps> = ({
                     value: currency.name,
                     label: currency.name,
                 }))}
-                value={{
-                    value: localData.payout_currency.name,
-                    label: localData.payout_currency.name,
-                }}
+                value={
+                    localData.payout_currency.name
+                        ? {
+                              value: localData.payout_currency.name,
+                              label: localData.payout_currency.name,
+                          }
+                        : undefined
+                }
                 classNamePrefix="rs"
                 onChange={(item: any) => setLocalData({ ...localData, payout_currency: item.data })}
                 styles={styles}

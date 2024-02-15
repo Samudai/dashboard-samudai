@@ -14,8 +14,11 @@ import TextArea from 'ui/@form/TextArea/TextArea';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import usePopup from 'hooks/usePopup';
 import { ConfirmationModal } from './DeleteChatModal';
-import { getMemberId } from 'utils/utils';
+import { ensureHttpsProtocol, getMemberId } from 'utils/utils';
 import Tooltip from 'ui/@form/Tooltip/Tooltip';
+import isURL from 'validator/lib/isURL';
+import React from 'react';
+import { DisplayImageModal } from './DisplayImageModal';
 
 type CommonMessage = FileMessage | UserMessage;
 
@@ -69,6 +72,7 @@ const SendBirdMessageComp: React.FC<SendBirdMessageProps> = ({
     const [editMessage, setEditMessage] = useState('');
 
     const deleteModal = usePopup();
+    const displayImageModal = usePopup<FileMessage>();
 
     const getInfo = useMemo(() => {
         return members.find((member) => member.userId === message.sender.userId);
@@ -197,9 +201,31 @@ const SendBirdMessageComp: React.FC<SendBirdMessageProps> = ({
                                     </div>
                                 )}
                                 {!isEdit ? (
-                                    <p className={styles.msgText}>
-                                        {(message as UserMessage).message}
-                                    </p>
+                                    <span className={styles.msgText}>
+                                        {(message as UserMessage).message
+                                            .split(' ')
+                                            .map((part) =>
+                                                isURL(part) ? (
+                                                    <a
+                                                        href={ensureHttpsProtocol(part)}
+                                                        key={part}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className={styles.msgText_link}
+                                                    >
+                                                        {part}
+                                                    </a>
+                                                ) : (
+                                                    part
+                                                )
+                                            )
+                                            .map((element, index) => (
+                                                <React.Fragment key={index}>
+                                                    {index > 0 && ' '}
+                                                    {element}
+                                                </React.Fragment>
+                                            ))}
+                                    </span>
                                 ) : (
                                     <TextArea
                                         className={styles.msgText}
@@ -225,7 +251,11 @@ const SendBirdMessageComp: React.FC<SendBirdMessageProps> = ({
                             </div>
                         )}
                         {message.messageType === MessageType.FILE && (
-                            <div className={styles.msg} style={{ width: '300px' }}>
+                            <div
+                                onClick={() => displayImageModal.open(message as FileMessage)}
+                                className={styles.msg}
+                                style={{ width: '300px', cursor: 'pointer' }}
+                            >
                                 <img src={(message as FileMessage).url} alt="img" />
                             </div>
                         )}
@@ -251,6 +281,15 @@ const SendBirdMessageComp: React.FC<SendBirdMessageProps> = ({
                     onClose={deleteModal.close}
                 />
             </PopupBox>
+            {displayImageModal.payload && (
+                <PopupBox active={displayImageModal.active} onClose={displayImageModal.close}>
+                    <DisplayImageModal
+                        url={displayImageModal.payload.url}
+                        name={displayImageModal.payload.name}
+                        onClose={displayImageModal.close}
+                    />
+                </PopupBox>
+            )}
         </>
     );
 };

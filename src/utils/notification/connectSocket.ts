@@ -7,7 +7,6 @@ import { ENV } from '@pushprotocol/socket/src/lib/constants';
 const connectSocket = async (memberId: string) => {
     socket.auth = { memberId };
     socket.connect();
-    console.log(socket.auth);
     store.dispatch(setNotificationSocket({ socket }));
     // store.dispatch({ type: 'socket/connect' });
     // const res = await axios.post('http://localhost:3001/login', { userId });
@@ -24,7 +23,6 @@ export const connectPushSDKSocket = async (account: string) => {
     if (pushSDKSocket) {
         const pushSocket = await pushSDKSocket.connect();
         store.dispatch(setPushNotificationSocket({ pushSDKSocket: pushSocket }));
-        console.log(pushSocket, account);
     }
     // store.dispatch({ type: 'socket/connect' });
     // const res = await axios.post('http://localhost:3001/login', { userId });

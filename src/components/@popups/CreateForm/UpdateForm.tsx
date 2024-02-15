@@ -1,11 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
-import { AnswerType, GetFormDataItemType, getFormDataItem } from './utils/createFormData';
+import { GetFormDataItemType, getFormDataItem } from './utils/createFormData';
 import { FormEnums } from '@samudai_xyz/gateway-consumer-types';
 import { selectActiveDao } from 'store/features/common/slice';
 import {
+    useCreateFormMutation,
     useCreateResponseMutation,
     useLazyGetFormQuery,
     useUpdateFormMutation,
@@ -17,16 +18,23 @@ import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import UpdateFormItem from './UpdateFormItem';
 import styles from './styles/CreateForm.module.scss';
+import Sprite from 'components/sprite';
+import PlusIcon from 'ui/SVG/PlusIcon';
+import { createFormReq } from 'store/services/Dashboard/model';
 
 interface CreateFormProps {
     onClose?: () => void;
-    retreivedData: GetFormDataItemType[];
-    form_id: string;
+    formType: 'create' | 'update' | 'response';
+    retreivedData?: GetFormDataItemType[];
+    name?: string;
+    form_id?: string;
     isResponse?: boolean;
     account?: string;
     daoid?: string;
-    editFormClick?: () => Promise<void>;
     type?: FormEnums.FormType;
+    created_by?: string;
+    created_at?: string;
+    fetchData?: () => void;
 }
 
 const MAX_QUESTIONS_LENGTH = 10;
@@ -34,29 +42,38 @@ const MAX_QUESTIONS_LENGTH = 10;
 const UpdateForm: React.FC<CreateFormProps> = ({
     onClose,
     retreivedData,
+    name,
     form_id,
     isResponse,
     account,
     daoid,
-    editFormClick,
     type,
+    formType,
+    created_by,
+    created_at,
+    fetchData,
 }) => {
     const navigate = useNavigate();
     const [load, setLoad] = useState(false);
-    const [data, setData] = useState<GetFormDataItemType[]>([getFormDataItem(1, AnswerType.TEXT)]);
+    const [data, setData] = useState<GetFormDataItemType[]>([
+        getFormDataItem(1, FormEnums.QuestionType.TEXT),
+    ]);
+    const [formTitle, setFormTitle] = useState(name || '');
+    const inputRef = useRef<HTMLInputElement>(null);
 
     useEffect(() => {
-        if ((retreivedData || []).length) {
+        if (retreivedData && (retreivedData || []).length) {
             setData(retreivedData);
         }
     }, []);
 
     const [updateForm] = useUpdateFormMutation();
+    const [createForm] = useCreateFormMutation();
     const [createResponse] = useCreateResponseMutation();
     const activeDAO = useTypedSelector(selectActiveDao);
     const [getForm] = useLazyGetFormQuery();
 
-    const handleAddItem = (type: AnswerType) => {
+    const handleAddItem = (type: FormEnums.QuestionType) => {
         if (data.length < MAX_QUESTIONS_LENGTH) {
             setData([...data, getFormDataItem(data.length + 1, type)]);
         }
@@ -72,10 +89,14 @@ const UpdateForm: React.FC<CreateFormProps> = ({
         setData(data.map((item) => (item.id === id ? newData : item)));
     };
     const toastCall = (message: string) => {
-        toast('Failure', 5000, 'Something went wrong', message)();
+        toast('Failure', 5000, message, '')();
     };
 
     const handlePublish = async () => {
+        if (!formTitle) {
+            toastCall('Please enter the title');
+            return;
+        }
         if (data.length === 0) {
             toastCall('Please add at least one question');
             return;
@@ -84,8 +105,22 @@ const UpdateForm: React.FC<CreateFormProps> = ({
             toastCall('Please fill all questions');
             return;
         }
+        if (
+            data.some(
+                (item) =>
+                    (item.type === FormEnums.QuestionType.SELECT ||
+                        item.type === FormEnums.QuestionType.MULTISELECT) &&
+                    item.options.length < 2
+            )
+        ) {
+            toastCall('Please add 2 or more options for select and multi select type');
+            return;
+        }
         const optionsValid = data.every((item) => {
-            if (item.type !== 'Text' && item.type !== AnswerType.ATTACHMENT)
+            if (
+                item.type !== FormEnums.QuestionType.TEXT &&
+                item.type !== FormEnums.QuestionType.ATTACHMENT
+            )
                 return item.options.length > 0;
             return true;
         });
@@ -94,35 +129,57 @@ const UpdateForm: React.FC<CreateFormProps> = ({
             toastCall('Please fill all options');
             return;
         }
-        const payload = {
-            form: {
-                dao_id: activeDAO,
-                form_id: form_id,
-                type: type || FormEnums.FormType.DEAL,
-                questions: data.map((item) => ({
-                    question: item.question,
-                    type:
-                        item.type === AnswerType.TEXT
-                            ? FormEnums.QuestionType.TEXT
-                            : item.type === AnswerType.SINGLE_SELECT
-                            ? FormEnums.QuestionType.SELECT
-                            : item.type === AnswerType.MULTI_SELECT
-                            ? FormEnums.QuestionType.MULTISELECT
-                            : FormEnums.QuestionType.ATTACHMENT,
-                    select: item.options.map((item) => item.value),
-                })),
-                updated_by: getMemberId(),
-            },
-        };
-        try {
-            const res = await updateForm(payload).unwrap();
-            await getForm(activeDAO);
-            await editFormClick?.();
-            await editFormClick?.();
-            onClose?.();
-            console.log(res);
-        } catch (err: any) {
-            toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+        if (formType === 'update' && form_id) {
+            const payload = {
+                form: {
+                    dao_id: activeDAO,
+                    form_id: form_id,
+                    name: formTitle,
+                    type: type || FormEnums.FormType.DEAL,
+                    questions: data.map((item) => ({
+                        question: item.question,
+                        type: item.type,
+                        select: item.options.map((item) => item.value),
+                        description: item.description,
+                        required: item.required,
+                    })),
+                    updated_by: getMemberId(),
+                    created_at: created_at,
+                    created_by: created_by,
+                },
+            };
+            try {
+                await updateForm(payload).unwrap();
+                fetchData?.();
+                onClose?.();
+                toast('Success', 5000, 'Form updated successfully', '')();
+            } catch (err: any) {
+                toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+            }
+        } else {
+            const payload: createFormReq = {
+                form: {
+                    dao_id: activeDAO,
+                    name: formTitle,
+                    type: type || FormEnums.FormType.DEAL,
+                    questions: data.map((item) => ({
+                        question: item.question,
+                        type: item.type,
+                        select: item.options.map((item) => item.value),
+                        description: item.description,
+                        required: item.required,
+                    })),
+                    created_by: getMemberId(),
+                },
+            };
+            try {
+                await createForm(payload).unwrap();
+                fetchData?.();
+                onClose?.();
+                toast('Success', 5000, 'Form created successfully', '')();
+            } catch (err: any) {
+                toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+            }
         }
     };
 
@@ -130,47 +187,41 @@ const UpdateForm: React.FC<CreateFormProps> = ({
         //form validate
         if (
             data.some((item) => {
-                if (item.type === AnswerType.TEXT) {
-                    return item.text === '';
+                if (item.required) {
+                    if (item.type === FormEnums.QuestionType.TEXT) {
+                        return item.text === '';
+                    }
+                    if (
+                        item.type === FormEnums.QuestionType.SELECT ||
+                        item.type === FormEnums.QuestionType.MULTISELECT
+                    ) {
+                        return !item.options.some((option) => option.selected);
+                    }
+                    if (
+                        item.type === FormEnums.QuestionType.ATTACHMENT ||
+                        item.type === FormEnums.QuestionType.ATTACHMENT_WITH_VIDEO
+                    ) {
+                        return item.attachment === '' || item.attachment === undefined;
+                    }
                 }
             })
         ) {
-            toastCall('Please fill all the answers');
-            return;
-        }
-
-        const filteredData = data.filter(
-            (item) => item.type !== AnswerType.TEXT && item.type !== AnswerType.ATTACHMENT
-        );
-        const optionsValid = filteredData.every((item) => {
-            return item.options.some((option) => option.selected === true);
-        });
-        if (!optionsValid) {
-            toastCall('Please select option(s)');
+            toastCall('Please answer all the mandatory questions');
             return;
         }
 
         const payload = {
             response_id: '',
             wallet: type !== FormEnums.FormType.SUPPORT ? account! : getMemberId(),
-            form_id: form_id,
+            form_id: form_id!,
             responses: data.map((item) => ({
                 question: item.question,
-                type:
-                    item.type === AnswerType.TEXT
-                        ? FormEnums.QuestionType.TEXT
-                        : item.type === AnswerType.SINGLE_SELECT
-                        ? FormEnums.QuestionType.SELECT
-                        : item.type === AnswerType.MULTI_SELECT
-                        ? FormEnums.QuestionType.MULTISELECT
-                        : item.type === AnswerType.ATTACHMENT
-                        ? FormEnums.QuestionType.ATTACHMENT
-                        : FormEnums.QuestionType.ATTACHMENT_WITH_VIDEO,
+                type: item.type,
                 select: (item.options || [])?.map((item) => item.value),
                 answer:
-                    item.type === AnswerType.TEXT ||
-                    item.type === AnswerType.ATTACHMENT ||
-                    item.type === AnswerType.ATTACHMENT_WITH_VIDEO
+                    item.type === FormEnums.QuestionType.TEXT ||
+                    item.type === FormEnums.QuestionType.ATTACHMENT ||
+                    item.type === FormEnums.QuestionType.ATTACHMENT_WITH_VIDEO
                         ? [item.text]
                         : (item.options || [])
                               ?.filter((item) => item.selected)
@@ -214,13 +265,45 @@ const UpdateForm: React.FC<CreateFormProps> = ({
         return s.charAt(0).toUpperCase() + s.slice(1);
     };
 
+    useEffect(() => {
+        if (inputRef.current) {
+            const inputWidth = inputRef.current.value.length;
+            inputRef.current.style.width = inputWidth ? inputWidth + 'ch' : '150px';
+        }
+    }, [formTitle]);
+
+    useEffect(() => {
+        if (name) setFormTitle(name);
+    }, [name]);
+
     return !load ? (
         <Popup className={styles.root} onClose={onClose}>
             {/* prettier-ignore */}
             <PopupTitle
         icon="/img/icons/create-form.png"
-        title={<><strong>{isResponse ? capitalize(type as string) : 'Update'}</strong> Form</>}
+        title=''
       />
+            <div className={styles.title_container}>
+                {!isResponse ? (
+                    <>
+                        <input
+                            className={styles.title}
+                            value={formTitle}
+                            placeholder="Enter the title"
+                            onChange={(e) => setFormTitle(e.target.value)}
+                            ref={inputRef}
+                            style={{ borderBottom: '2px dashed #f9f9f9' }}
+                            autoFocus
+                        />
+                        <button onClick={() => inputRef.current?.focus()}>
+                            <Sprite url="/img/sprite.svg#edit-pen" />
+                        </button>
+                    </>
+                ) : (
+                    <div className={styles.title}>{name}</div>
+                )}
+            </div>
+
             <ul className={styles.body}>
                 {data.map((item, index) => (
                     <UpdateFormItem
@@ -238,13 +321,11 @@ const UpdateForm: React.FC<CreateFormProps> = ({
                     <button
                         className={styles.headAddItem}
                         onClick={() => {
-                            handleAddItem(AnswerType.TEXT);
+                            handleAddItem(FormEnums.QuestionType.TEXT);
                         }}
-                        style={{ marginTop: '20px' }}
                     >
-                        <span style={{ color: '#b2ffc3', font: '600 17px/1 "Lato", sans-serif' }}>
-                            Add Question
-                        </span>
+                        <PlusIcon />
+                        <span>Add Question</span>
                     </button>
                 )}
             </ul>

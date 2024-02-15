@@ -1,9 +1,8 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { AccessEnums } from '@samudai_xyz/gateway-consumer-types';
+import { AccessEnums, ProjectResponse } from '@samudai_xyz/gateway-consumer-types';
 import { selectAccessList } from 'store/features/common/slice';
 import { projectsList } from 'store/features/projects/projectSlice';
-import { useConnection } from 'hooks/use-connection';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
 import { ProjectsList } from 'components/@pages/projects';
@@ -18,18 +17,19 @@ import Button from 'ui/@buttons/Button/Button';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import Head from 'ui/head';
 import css from './projects.module.scss';
-import { useProgress } from 'hooks/use-progress';
+import { useConnection } from 'hooks/use-connection';
 
 const Projects: React.FC = () => {
+    const [allProjects, setAllProjects] = useState<ProjectResponse[] | null>(null);
+
     const { isLoading, fetchProjects } = useFetchProjects();
-    const { notion } = useConnection();
     const projects = useTypedSelector(projectsList);
+    const { notion } = useConnection();
     const importModal = usePopup();
     const notionModal = usePopup();
     const createModal = usePopup();
     const { daoid } = useParams();
     const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
-    const { daoProgress, memberType, manageDaoAccess } = useProgress();
 
     const access = useMemo(
         () =>
@@ -46,7 +46,11 @@ const Projects: React.FC = () => {
         }
     };
 
-    if (isLoading) return <Loader />;
+    useEffect(() => {
+        setAllProjects(projects.filter((item) => item.project_type !== 'investment') || []);
+    }, [projects]);
+
+    if (isLoading || allProjects === null) return <Loader />;
 
     return (
         <div className={css.projects} data-analytics-page="dao_projects">
@@ -106,7 +110,7 @@ const Projects: React.FC = () => {
             </Head>
             <div className={css.projects_content} data-analytics-parent="dao_projects_page_content">
                 <div className="container">
-                    {projects.length === 0 && (
+                    {allProjects.length === 0 && (
                         <div className={css.empty}>
                             <img className={css.empty_img} src="/img/roadmap.svg" alt="projects" />
 
@@ -128,10 +132,10 @@ const Projects: React.FC = () => {
                         </div>
                     )}
 
-                    {projects.length > 0 && (
+                    {allProjects.length > 0 && (
                         <>
                             <ProjectsList
-                                projects={projects.filter((p) => p.pinned)}
+                                projects={allProjects.filter((p) => p.pinned)}
                                 maxShow={3}
                                 isBoard
                                 version="lite"
@@ -139,7 +143,7 @@ const Projects: React.FC = () => {
 
                             <div className={css.projects_projects}>
                                 <ProjectsList
-                                    projects={projects.filter((p) => !p.pinned)}
+                                    projects={allProjects.filter((p) => !p.pinned)}
                                     maxShow={6}
                                     isBoard
                                     view="row"
@@ -148,7 +152,7 @@ const Projects: React.FC = () => {
                         </>
                     )}
 
-                    <Calendar projects={projects} />
+                    <Calendar projects={allProjects} />
                 </div>
             </div>
 

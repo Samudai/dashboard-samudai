@@ -12,6 +12,47 @@
 .headTitle {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  width: 100%;
+
+  &_btn {
+    display: flex;
+    color: $clr-orange;
+    font: 600 14px/1 $lato;
+    align-items: center;
+    gap: 8px;
+
+    &__disabled {
+      color: $clr-gray-dark;
+      cursor: default;
+    
+      svg {
+        [data-stroke] {
+          stroke: $clr-gray-dark !important;
+        }
+      }
+    }
+
+    svg {
+      width: 12px;
+      flex-shrink: 0;
+  
+      [data-stroke] {
+        stroke: $clr-orange;
+      }
+    }
+  }
+
+  &_btn2 {
+    svg {
+      width: 18px;
+      flex-shrink: 0;
+  
+      [data-stroke] {
+        stroke: $clr-orange;
+      }
+    }
+  }
 
   span {
     font: $font16;
@@ -71,6 +112,7 @@
 .typeName {
   font: $fontMedium;
   color: $clr-white;
+  text-transform: capitalize;
 }
 .inputText {
   margin-top: 16px;
@@ -149,10 +191,13 @@
     [data-fill] {
       fill: $clr-orange;
     }
+    [data-stroke] {
+      stroke: $clr-orange;
+    }
   }
 
   span {
-    margin-left: 12px;
+    margin-left: 6px;
     font: $font16;
     color: $clr-orange;
   }
@@ -165,4 +210,38 @@
   background: $clr-black-main;
   max-height: 125px;
   height: 125px;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+
+  &_radio {
+    font-size: 8px;
+  }
+
+  &_right {
+    display: flex;
+    font: 600 14px/1 $lato;
+    color: $clr-orange;
+    align-items: center;
+    gap: 6px;
+  }
+
+  // span {
+  //   font: 600 14px/1 $lato;
+  //   color: $clr-orange;
+  // }
+
+  svg {
+    width: 24px;
+    flex-shrink: 0;
+    cursor: pointer;
+    
+    [data-stroke] {
+      stroke: $clr-gray-dark;
+    }
+  }
 }

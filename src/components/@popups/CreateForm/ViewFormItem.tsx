@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { AnswerType } from './utils/createFormData';
 import { FormEnums } from '@samudai_xyz/gateway-consumer-types';
 import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Input from 'ui/@form/Input/Input';
@@ -21,7 +20,7 @@ interface CreateFormItemProps {
 const ViewFormItem: React.FC<CreateFormItemProps> = ({ data, isFirst, id, formType }) => {
     const [answerType, setAnswerType] = useState();
     useEffect(() => {
-        setAnswerType(data?.type || AnswerType.TEXT);
+        setAnswerType(data?.type || FormEnums.QuestionType.TEXT);
     }, []);
     return (
         <li className={styles.root}>
@@ -71,16 +70,15 @@ const ViewFormItem: React.FC<CreateFormItemProps> = ({ data, isFirst, id, formTy
             )}
             {answerType === FormEnums.QuestionType.ATTACHMENT && (
                 <div className={styles.attachment}>
-                    <p className={styles.attachmentBtn}>
+                    <p
+                        className={styles.attachmentBtn}
+                        onClick={() => {
+                            downloadFile(data.attachment, StorageType.SPACES, data?.answer[0]);
+                        }}
+                        style={{ cursor: 'pointer' }}
+                    >
                         <AttachmentIcon />
-                        <span
-                            onClick={() => {
-                                downloadFile(data.attachment, StorageType.SPACES, data?.answer[0]);
-                            }}
-                            style={{ cursor: 'pointer' }}
-                        >
-                            {data?.answer[0]}
-                        </span>
+                        <span>{data?.answer[0]}</span>
                     </p>
                 </div>
             )}

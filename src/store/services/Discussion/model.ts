@@ -6,6 +6,7 @@ export interface creatDiscussionRequest {
         dao_id: string;
         topic: string;
         description: string;
+        description_raw?: string;
         created_by?: string;
         updated_by?: string;
         category: string;
@@ -13,6 +14,7 @@ export interface creatDiscussionRequest {
         closed: boolean;
         proposal_id?: string;
         visibility?: string;
+        tags?: string[];
     };
     participants: string[];
 }

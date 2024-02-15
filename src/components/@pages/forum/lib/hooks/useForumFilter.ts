@@ -53,7 +53,7 @@ export const useFilter = (discussionTags: string[]) => {
 
             for (const discussion of discussions) {
                 if (
-                    categories.findIndex((c) =>
+                    [...categories, 'transaction'].findIndex((c) =>
                         discussion.category.toLowerCase().includes(c.toLowerCase())
                     ) === -1
                 ) {

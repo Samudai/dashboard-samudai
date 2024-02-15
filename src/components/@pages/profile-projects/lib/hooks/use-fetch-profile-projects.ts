@@ -64,11 +64,12 @@ export const useFetchProfileProjects = () => {
             );
     }, [projectData]);
 
-    const updateAssignedTaskColumn = (taskId: string, col: number) => {
+    const updateAssignedTaskColumn = (taskId: string, col: number, totalcol: number) => {
         return updateColumn({
             task_id: taskId,
             col: col,
             updated_by: memberId,
+            totalcol: totalcol,
         })
             .unwrap()
             .then(() => {
@@ -99,11 +100,14 @@ export const useFetchProfileProjects = () => {
         const checkCol = oldTask?.col === newTask.col;
         const checkPos = oldTask?.position === newTask.position;
 
+        const lastColumnId = [...columns].sort((a, b) => b.column_id - a.column_id)[0].column_id;
+
         if (!checkCol && newTask?.task_id) {
             updateColumn({
                 task_id: newTask.task_id,
                 col: colNew?.column_id,
                 updated_by: memberId,
+                totalcol: lastColumnId,
             })
                 .unwrap()
                 .then((res) => {

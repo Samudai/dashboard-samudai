@@ -35,22 +35,22 @@ export const paymentsApi = createApi({
     endpoints: (builder) => ({
         getProvider: builder.query<providerResponse, string>({
             query: (id) => `/api/provider/get/dao/${id}`,
-            providesTags: ['Provider'],
+            // providesTags: ['Provider'],
         }),
         getChainList: builder.query<IChainListResponse, void>({
             query: () => `/api/chain/list`,
         }),
         getPaymentByDao: builder.query<getPaymentBYDaoResponse, string>({
             query: (id) => `/api/payment/get/dao/${id}`,
-            providesTags: ['Payments'],
+            // providesTags: ['Payments'],
         }),
         getAwaitingPaymentByDao: builder.query<getPendingPaymentBYDaoResponse, string>({
             query: (id) => `/api/payment/get/uninitiatedfordao/${id}`,
-            providesTags: ['Payments'],
+            // providesTags: ['Payments'],
         }),
         getDefaultProvider: builder.query<getDefaultProviderRequest, string>({
             query: (dao_id) => `/api/provider/get/default/${dao_id}`,
-            providesTags: ['Provider'],
+            // providesTags: ['Provider'],
         }),
         addProvider: builder.mutation<addProviderResponse, addProviderRequest>({
             query: (body) => ({
@@ -58,7 +58,7 @@ export const paymentsApi = createApi({
                 method: 'POST',
                 body,
             }),
-            invalidatesTags: ['Provider'],
+            // invalidatesTags: ['Provider'],
         }),
         changeDefault: builder.mutation<any, { daoId: string; providerId: string }>({
             query: (body) => ({
@@ -66,7 +66,7 @@ export const paymentsApi = createApi({
                 method: 'POST',
                 body,
             }),
-            invalidatesTags: ['Provider'],
+            // invalidatesTags: ['Provider'],
         }),
         getParcelSafes: builder.mutation<getParcelSafesResponse, getParcelSafesRequest>({
             query: (body) => ({
@@ -80,7 +80,7 @@ export const paymentsApi = createApi({
                 url: `/api/provider/delete/${id}`,
                 method: 'DELETE',
             }),
-            invalidatesTags: ['Provider'],
+            // invalidatesTags: ['Provider'],
         }),
         updateProvider: builder.mutation<any, updateProviderRequest>({
             query: (body) => ({
@@ -88,7 +88,7 @@ export const paymentsApi = createApi({
                 method: 'POST',
                 body,
             }),
-            invalidatesTags: ['Provider'],
+            // invalidatesTags: ['Provider'],
         }),
         addPayments: builder.mutation<addPaymentsResponse, addPaymentsRequest>({
             query: (body) => ({
@@ -96,7 +96,7 @@ export const paymentsApi = createApi({
                 method: 'POST',
                 body,
             }),
-            invalidatesTags: ['Payments'],
+            // invalidatesTags: ['Payments'],
         }),
         updatePaymentStatus: builder.mutation<
             updatePaymentStatusResponse,
@@ -114,7 +114,7 @@ export const paymentsApi = createApi({
                 method: 'POST',
                 body,
             }),
-            invalidatesTags: ['Balance'],
+            // invalidatesTags: ['Balance'],
         }),
     }),
 });
@@ -123,10 +123,12 @@ export const {
     useGetProviderQuery,
     useLazyGetProviderQuery,
     useGetChainListQuery,
+    useLazyGetChainListQuery,
     useAddProviderMutation,
     useLazyGetDefaultProviderQuery,
     useGetPaymentByDaoQuery,
     useGetAwaitingPaymentByDaoQuery,
+    useLazyGetAwaitingPaymentByDaoQuery,
     useLazyGetPaymentByDaoQuery,
     useAddPaymentsMutation,
     useGetParcelBalanceMutation,

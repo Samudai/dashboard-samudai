@@ -1,11 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Select from 'react-select';
-import {
-    GnosisChainValues,
-    IChainList,
-    IProviderList,
-    providerValues,
-} from '../utils/providerConstants';
+import { IProviderList, providerValues } from '../utils/providerConstants';
 import { paymentsSelectStyles } from '../utils/selectStyles';
 import { Auth } from '@samudai_xyz/gateway-consumer-types';
 import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
@@ -22,22 +17,16 @@ import { parcelSign } from 'utils/parcelUtils';
 import { toast } from 'utils/toast';
 import PaymentsCustomControl from '../PaymentsCustomControl';
 import '../styles/AddProvider.scss';
+import { usePayments } from 'utils/payments/use-payments';
+import { providerList } from 'store/features/payments/paymentsSlice';
+import { ethers } from 'ethers';
 
 export interface AddProviderProps {
     onClose?: () => void;
-    onSubmit?: (provider: {
-        provider_type: string;
-        chain_id: number;
-        address: string;
-        name: string;
-    }) => void;
 }
 
-const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
-    const [getParcelSafes] = useGetParcelSafesMutation();
-    const providerEth = useTypedSelector(selectProvider);
+const AddProvider: React.FC<AddProviderProps> = ({ onClose }) => {
     const [provider, setProvider] = useState<IProviderList>(providerValues[0]);
-    const [chain, setChain] = useState<IChainList>(GnosisChainValues[0]);
     const [complete, setComplete] = useState<boolean>(false);
     const [addressValue, setAddressValue] = useState<{ label: string; value: string } | undefined>(
         undefined
@@ -45,34 +34,72 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
     const [name, setName, nameValue] = useInput('');
     const [chainId, setChainId] = useState<number | null>(null);
     const [safes, setSafes] = useState<{ label: string; value: string }[]>([]);
-    // const getSafes = async () => {
-    //   let chainId: number = await providerEth!
-    //     .getNetwork()
-    //     .then((network) => network.chainId);
-    //   const sdk = new Gnosis(providerEth!, chainId);
-    //   setSdkVale(sdk);
-    // };
+    const [btnLoading, setBtnLoading] = useState(false);
+
+    const providers = useTypedSelector(providerList);
+    const providerEth = useTypedSelector(selectProvider);
+
+    const { handleAddProvider } = usePayments();
+    const [getParcelSafes] = useGetParcelSafesMutation();
+
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        if (!addressValue?.value || !nameValue || !chainId) {
+            toast('Failure', 5000, 'Input Field cannot be empty', '')();
+            return;
+        }
+        if (addressValue.value && !!providerEth && provider.value) {
+            setBtnLoading(true);
+            try {
+                const res = await handleAddProvider({
+                    provider_type: provider.value,
+                    chain_id: chainId!,
+                    address: addressValue.value,
+                    name: nameValue.trim(),
+                });
+                setComplete(true);
+            } catch (err: any) {
+                toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+            } finally {
+                setBtnLoading(false);
+            }
+        }
+    };
 
     useEffect(() => {
         // getSafes();
         setAddressValue(undefined);
         setSafes([]);
         const funGnosis = async () => {
-            const chainId: number = await providerEth!
-                .getNetwork()
-                .then((network) => network.chainId);
-            setChainId(chainId);
-            const sdk = new Gnosis(providerEth!, chainId);
-            const signer = providerEth?.getSigner();
-            const address = await signer?.getAddress();
-            const res = (await sdk?.connectGnosis(address!)) as GnosisTypes.UserSafe[];
-            setSafes(
-                res.map((safe) => ({
-                    label: safe.safeAddress,
-                    value: safe.safeAddress,
-                }))
-            );
-            console.log(res);
+            const currentChainId = await window.ethereum.request({ method: 'eth_chainId' });
+            if (currentChainId === '0x1') {
+                const chainId: number = await providerEth!
+                    .getNetwork()
+                    .then((network) => network.chainId);
+                setChainId(chainId);
+                const sdk = new Gnosis(providerEth!, chainId);
+                const signer = providerEth?.getSigner();
+                const address = await signer?.getAddress();
+                const res = (await sdk?.connectGnosis(address!)) as GnosisTypes.UserSafe[];
+                setSafes(
+                    res
+                        .filter(
+                            (safe) =>
+                                !providers.some((provider) => provider.address === safe.safeAddress)
+                        )
+                        .map((safe) => ({
+                            label: safe.safeAddress,
+                            value: safe.safeAddress,
+                        }))
+                );
+                console.log(res);
+            } else {
+                await window.ethereum!.request({
+                    method: 'wallet_switchEthereumChain',
+                    params: [{ chainId: ethers.utils.hexValue(1) }],
+                });
+                return;
+            }
         };
 
         const funParcel = async () => {
@@ -87,55 +114,6 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
         };
         provider.name === 'gnosis' ? funGnosis() : funParcel();
     }, [provider.name, providerEth]);
-
-    const handleChangeProvider = (provider: IProviderList) => {
-        setProvider(provider);
-    };
-    const handleChangeChain = (chain: IChainList) => {
-        setChain(chain);
-    };
-
-    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        if (!addressValue?.value || !nameValue || !chainId) {
-            toast('Failure', 5000, 'Input Field cannot be empty', '')();
-            return;
-        }
-        if (addressValue.value && onSubmit) {
-            if (!!providerEth && provider.value === 'gnosis') {
-                // const gnosis = new Gnosis(providerEth, chain.chain_id);
-                // const result = await gnosis.verifySafe(addressValue.value);
-
-                try {
-                    const res = await onSubmit({
-                        provider_type: provider.value,
-                        chain_id: chainId!,
-                        address: addressValue.value,
-                        name: nameValue.trim(),
-                    });
-                    setComplete(true);
-                } catch (err: any) {
-                    toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
-                }
-            } else {
-                try {
-                    onSubmit({
-                        // TODO parcel check needs to be added
-                        provider_type: provider.value,
-                        chain_id: chainId!,
-                        address: addressValue.value,
-                        name: nameValue,
-                    });
-                    setComplete(true);
-                } catch (err: any) {
-                    toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
-                }
-            }
-        }
-    };
-    // useEffect(() => {
-    //   setChain(ChainValues[0]);
-    // }, [activeData]); //TODO add ChainValues
 
     return (
         <React.Fragment>
@@ -222,6 +200,7 @@ const AddProvider: React.FC<AddProviderProps> = ({ onSubmit, onClose }) => {
                             className="add-payments__submit"
                             type="submit"
                             data-analytics-click="add_provider_button"
+                            disabled={btnLoading}
                         >
                             <span>Add</span>
                         </Button>

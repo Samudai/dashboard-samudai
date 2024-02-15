@@ -4,18 +4,13 @@ import Select from 'react-select';
 import { IProviderList, providerValues } from '../utils/constants';
 import { GnosisChainValues, IChainList } from '../utils/providerConstants';
 import { paymentsSelectStyles } from '../utils/selectStyles';
-import { currencyAdd } from '../utils/util';
-import { Auth, IMember, Member } from '@samudai_xyz/gateway-consumer-types';
-import { Gnosis, GnosisTypes, UserTokenBalance } from '@samudai_xyz/web3-sdk';
-import { UserTokenBalanceResponse } from '@samudai_xyz/web3-sdk/dist/types/tokenBalance/utils/types';
-import axios from 'axios';
+import { IMember, Member } from '@samudai_xyz/gateway-consumer-types';
+import { Gnosis, GnosisTypes } from '@samudai_xyz/web3-sdk';
 import clsx from 'clsx';
 import { BigNumber, ethers } from 'ethers';
-import { selectAccount, selectActiveDao, selectProvider } from 'store/features/common/slice';
-import { selectSocket } from 'store/features/common/slice';
+import { selectAccount, selectProvider } from 'store/features/common/slice';
 import { useLazySearchMemberQuery } from 'store/services/Search/Search';
-import { addPaymentsRequest } from 'store/services/payments/model';
-import { useGetParcelBalanceMutation, useGetProviderQuery } from 'store/services/payments/payments';
+import { useGetParcelBalanceMutation } from 'store/services/payments/payments';
 import useDebounce from 'hooks/useDebounce';
 import useInput from 'hooks/useInput';
 import { useTypedSelector } from 'hooks/useStore';
@@ -27,86 +22,31 @@ import Button from 'ui/@buttons/Button/Button';
 import Input from 'ui/@form/Input/Input';
 import Complete from 'ui/Complete/Complete';
 import Highlighter from 'ui/Highlighter/Highlighter';
-import { parcelSign } from 'utils/parcelUtils';
 import { toast } from 'utils/toast';
 import { IPaymentCurrency } from 'utils/types/Payments';
 import { getMemberId } from 'utils/utils';
 import PaymentsCustomControl from '../PaymentsCustomControl';
 import styles from '../styles/AddPayment.module.scss';
+import { usePayments } from 'utils/payments/use-payments';
+import { providerList } from 'store/features/payments/paymentsSlice';
 
 require('dotenv').config();
 
 interface AddPaymentProps {
     onClose?: () => void;
-    onSubmit: (data: addPaymentsRequest) => void;
 }
 
-const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
-    const { daoid } = useParams();
-    const providerEth = useTypedSelector(selectProvider);
-    const connectedWallet = useTypedSelector(selectAccount);
-    const activeDao = useTypedSelector(selectActiveDao);
-    const member_id = getMemberId();
-    const account = useTypedSelector(selectAccount);
-    const [getParcelBalance] = useGetParcelBalanceMutation();
-    const { data: ProviderData } = useGetProviderQuery(daoid!);
-    const notificationsSocket = useTypedSelector(selectSocket);
+const AddPayment: React.FC<AddPaymentProps> = ({ onClose }) => {
     const [safeOwners, setSafeOwners] = useState<string[]>([]);
-
-    const safeParcel: IProviderList[] = [
+    const [safeGnosis, setSafeGnosis] = useState<IProviderList[]>([
         {
             id: 0,
             name: 'Select Safe Address',
             chain_id: 0,
         },
-    ];
-    const safeGnosis: IProviderList[] = [
-        {
-            id: 0,
-            name: 'Select Safe Address',
-            chain_id: 0,
-        },
-    ];
-    // let safeWallet: IProviderList[] = [
-    //   {
-    //     id: 0,
-    //     name: 'Select Wallet Address',
-    //     chain_id: 0,
-    //   },
-    // ];
-
-    ProviderData?.data?.data.forEach((item) => {
-        if (item.provider_type === 'gnosis') {
-            safeGnosis.push({
-                id: Number(item.id),
-                name: item.address,
-                chain_id: item?.chain_id,
-            });
-        }
-    });
-    ProviderData?.data?.data.forEach((item) => {
-        if (item.provider_type === 'parcel') {
-            safeParcel.push({
-                id: Number(item.id),
-                name: item.address,
-                chain_id: item?.chain_id,
-            });
-        }
-    });
-    // ProviderData?.data?.data.forEach((item) => {
-    //   if (item.provider_type === 'wallet') {
-    //     safeWallet.push({
-    //       id: Number(item.id),
-    //       name: item.address,
-    //       chain_id: item?.chain_id,
-    //     });
-    //   }
-    // });
-
+    ]);
     const [provider, setProvider] = useState<IProviderList>(providerValues[0]);
-    const [safeParcelData, setSafeParcelData] = useState<IProviderList>(safeParcel[0]);
     const [safeGnosisData, setSafeGnosisData] = useState<IProviderList>(safeGnosis[0]);
-    // const [safeWalletData, setSafeWalletData] = useState<IProviderList>(safeWallet[0]);
     const [currency, setCurrency] = useState<IPaymentCurrency>({} as IPaymentCurrency);
     const [currencyList, setCurrencyList] = useState<IPaymentCurrency[]>([] as IPaymentCurrency[]);
     const [chain, setChain] = useState<IChainList>(GnosisChainValues[0]);
@@ -114,12 +54,40 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
     const [address, setAddress] = useState('');
     const [bounty, setBounty] = useInput('');
     const [sdkVale, setSdkValue] = useState<Gnosis | null>(null);
-    const [searchMember] = useLazySearchMemberQuery();
-    const [receiversData, setReceiversData] = useState<Member[]>([]);
     const [search, setSearch] = useState('');
     const [memberData, setMemberData] = useState<any[]>([]);
-    const [selectedReceiver, setSelectedReceiver] = useState<Member>({} as Member);
     const [chainId, setChainId] = useState<number>(0);
+
+    const { daoid } = useParams();
+    const providerEth = useTypedSelector(selectProvider);
+    const connectedWallet = useTypedSelector(selectAccount);
+    const account = useTypedSelector(selectAccount);
+    const providers = useTypedSelector(providerList);
+    const member_id = getMemberId();
+
+    const [searchMember] = useLazySearchMemberQuery();
+    const { handleAddPayment } = usePayments();
+    const [getParcelBalance] = useGetParcelBalanceMutation();
+
+    useEffect(() => {
+        const newSafeGnosis: IProviderList[] = [
+            {
+                id: 0,
+                name: 'Select Safe Address',
+                chain_id: 0,
+            },
+        ];
+        providers.forEach((item) => {
+            if (item.provider_type === 'gnosis') {
+                newSafeGnosis.push({
+                    id: Number(item.id),
+                    name: item.address,
+                    chain_id: item?.chain_id,
+                });
+            }
+        });
+        setSafeGnosis(newSafeGnosis);
+    }, [providers]);
 
     const handleSearch = (value: string) => {
         setSearch(value);
@@ -137,7 +105,6 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
     const funMember = useDebounce(fun2, 500);
 
     const handleChange = (e: any) => {
-        console.log(e);
         setAddress(e?.default_wallet_address || '');
     };
 
@@ -145,8 +112,9 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
         funMember(undefined);
     }, [search]);
 
-    // const [balance, setBalance] = useState<>('');
+    console.log(memberData);
 
+    // const [balance, setBalance] = useState<>('');
     const getCurrency = async () => {
         setCurrency({} as IPaymentCurrency);
         setCurrencyList([] as IPaymentCurrency[]);
@@ -159,7 +127,6 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                     const res = (await value.getSafeBalance(
                         safeGnosisData.name
                     )) as GnosisTypes.SafeBalanceUsdResponse[];
-                    console.log(res);
                     if (res.length > 0) {
                         res.forEach((item: GnosisTypes.SafeBalanceUsdResponse, id: number) => {
                             currencyVal.push({
@@ -189,84 +156,82 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                         setCurrencyList(currencyVal);
                     }
                 }
-                console.log(currencyVal);
             } else if (provider.name === 'parcel') {
-                if (safeParcelData.chain_id) {
-                    setCurrency({} as IPaymentCurrency);
-                    setCurrencyList([] as IPaymentCurrency[]);
-                    const auth: Auth = await parcelSign(providerEth!);
-                    const payload = {
-                        auth,
-                        chainId: safeParcelData.chain_id,
-                        safeAddress: safeParcelData.name,
-                    };
-                    getParcelBalance(payload)
-                        .unwrap()
-                        .then((res) => {
-                            if (
-                                (res?.data?.balances as GnosisTypes.SafeBalanceUsdResponse[])
-                                    .length > 0
-                            ) {
-                                res.data?.balances.forEach(
-                                    (item: GnosisTypes.SafeBalanceUsdResponse) => {
-                                        currencyVal.push({
-                                            currency: item.token
-                                                ? item.token.name
-                                                : safeParcelData.chain_id === 1 ||
-                                                  safeParcelData.chain_id === 5
-                                                ? 'ETH'
-                                                : 'MATIC',
-                                            balance: item.token
-                                                ? ethers.utils.formatUnits(
-                                                      BigNumber.from(item.balance),
-                                                      item.token.decimals
-                                                  )
-                                                : ethers.utils.formatEther(item.balance),
-                                            token_address: item.tokenAddress,
-                                            name: item.token
-                                                ? item.token.name
-                                                : safeParcelData.chain_id === 1 ||
-                                                  safeParcelData.chain_id === 5
-                                                ? 'ETH'
-                                                : 'MATIC',
-                                            decimal: item.token ? item.token.decimals : 0,
-                                            logo_uri: item.token ? item.token.logoUri : '',
-                                        });
-                                    }
-                                );
-                                setCurrency(currencyVal[0]);
-                                setCurrencyList(currencyVal);
-                            }
-                        });
-                }
+                // if (safeParcelData.chain_id) {
+                //     setCurrency({} as IPaymentCurrency);
+                //     setCurrencyList([] as IPaymentCurrency[]);
+                //     const auth: Auth = await parcelSign(providerEth!);
+                //     const payload = {
+                //         auth,
+                //         chainId: safeParcelData.chain_id,
+                //         safeAddress: safeParcelData.name,
+                //     };
+                //     getParcelBalance(payload)
+                //         .unwrap()
+                //         .then((res) => {
+                //             if (
+                //                 (res?.data?.balances as GnosisTypes.SafeBalanceUsdResponse[])
+                //                     .length > 0
+                //             ) {
+                //                 res.data?.balances.forEach(
+                //                     (item: GnosisTypes.SafeBalanceUsdResponse) => {
+                //                         currencyVal.push({
+                //                             currency: item.token
+                //                                 ? item.token.name
+                //                                 : safeParcelData.chain_id === 1 ||
+                //                                   safeParcelData.chain_id === 5
+                //                                 ? 'ETH'
+                //                                 : 'MATIC',
+                //                             balance: item.token
+                //                                 ? ethers.utils.formatUnits(
+                //                                       BigNumber.from(item.balance),
+                //                                       item.token.decimals
+                //                                   )
+                //                                 : ethers.utils.formatEther(item.balance),
+                //                             token_address: item.tokenAddress,
+                //                             name: item.token
+                //                                 ? item.token.name
+                //                                 : safeParcelData.chain_id === 1 ||
+                //                                   safeParcelData.chain_id === 5
+                //                                 ? 'ETH'
+                //                                 : 'MATIC',
+                //                             decimal: item.token ? item.token.decimals : 0,
+                //                             logo_uri: item.token ? item.token.logoUri : '',
+                //                         });
+                //                     }
+                //                 );
+                //                 setCurrency(currencyVal[0]);
+                //                 setCurrencyList(currencyVal);
+                //             }
+                //         });
+                // }
             } else if (provider.name === 'wallet') {
                 // TODO: Commented for now
-                setCurrency({} as IPaymentCurrency);
-                setCurrencyList([] as IPaymentCurrency[]);
-                const tokenBalance = new UserTokenBalance();
-                const chainId: number = await providerEth!
-                    .getNetwork()
-                    .then((network) => network.chainId);
-                setChainId(chainId);
-                const signer = providerEth?.getSigner();
-                const bal = await signer?.getBalance();
-                const res = await tokenBalance.getBalance(chainId!, connectedWallet!);
-                console.log(chainId!, connectedWallet!);
-                (res as UserTokenBalanceResponse[]).forEach((item) => {
-                    currencyVal.push({
-                        currency: item.symbol || 'ETH',
-                        balance: item.balance || '0',
-                        token_address: item.contractAddress || '',
-                        name: item.symbol || 'ETH',
-                        decimal: 0,
-                        logo_uri: '',
-                    });
-                });
-
-                currencyVal.push(currencyAdd(chainId, ethers.utils.formatEther(bal!)));
-                setCurrency(currencyVal[0]);
-                setCurrencyList(currencyVal);
-                if (value) setSdkValue(value);
+                // setCurrency({} as IPaymentCurrency);
+                // setCurrencyList([] as IPaymentCurrency[]);
+                // const tokenBalance = new UserTokenBalance();
+                // const chainId: number = await providerEth!
+                //     .getNetwork()
+                //     .then((network) => network.chainId);
+                // setChainId(chainId);
+                // const signer = providerEth?.getSigner();
+                // const bal = await signer?.getBalance();
+                // const res = await tokenBalance.getBalance(chainId!, connectedWallet!);
+                // console.log(chainId!, connectedWallet!);
+                // (res as UserTokenBalanceResponse[]).forEach((item) => {
+                //     currencyVal.push({
+                //         currency: item.symbol || 'ETH',
+                //         balance: item.balance || '0',
+                //         token_address: item.contractAddress || '',
+                //         name: item.symbol || 'ETH',
+                //         decimal: 0,
+                //         logo_uri: '',
+                //     });
+                // });
+                // currencyVal.push(currencyAdd(chainId, ethers.utils.formatEther(bal!)));
+                // setCurrency(currencyVal[0]);
+                // setCurrencyList(currencyVal);
+                // if (value) setSdkValue(value);
             }
         } catch (err) {
             //toast
@@ -297,17 +262,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
     useEffect(() => {
         getCurrency();
         getSafeOwners();
-    }, [
-        getParcelBalance,
-        provider?.name,
-        providerEth,
-        safeGnosisData?.name,
-        safeGnosisData?.chain_id,
-        safeParcelData?.chain_id,
-        safeParcelData?.name,
-        // safeWalletData?.chain_id,
-        // safeWalletData?.name,
-    ]);
+    }, [getParcelBalance, provider, providerEth, safeGnosisData]);
 
     // useEffect(() => {
     //   console.log('receiver', receiver);
@@ -358,8 +313,6 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                 .then((network: any) => network.chainId);
             let transaction_hash: GnosisTypes.SafeTransactionResponse | GnosisTypes.ErrorResponse =
                 {} as GnosisTypes.SafeTransactionResponse;
-            let proposalId = '';
-            const hash = '';
 
             if (!!address && !!bounty) {
                 if (provider.name === 'gnosis') {
@@ -372,6 +325,28 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                             account!,
                             currency.token_address
                         )) as GnosisTypes.SafeTransactionResponse;
+                        const date = new Date().toISOString();
+
+                        handleAddPayment({
+                            payment: {
+                                sender: safeGnosisData.name,
+                                sender_safe_owner: safeOwners,
+                                receiver: address,
+                                value: {
+                                    currency: currency,
+                                    amount: bounty,
+                                    contract_address: currency.token_address || '',
+                                },
+                                dao_id: daoid!,
+                                safe_transaction_hash: transaction_hash.safeTxHash,
+                                payment_type: provider.name,
+                                initiated_at: date,
+                                created_by: member_id,
+                                status: 'pending',
+                                chain_id: safeGnosisData.chain_id!,
+                            },
+                        });
+                        setComplete(true);
                     } else {
                         await window.ethereum!.request({
                             method: 'wallet_switchEthereumChain',
@@ -380,46 +355,45 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                         return;
                     }
                 } else if (provider.name === 'parcel') {
-                    if (chainId !== safeParcelData.chain_id) {
-                        await window.ethereum!.request({
-                            method: 'wallet_switchEthereumChain',
-                            params: [{ chainId: ethers.utils.hexValue(safeGnosisData.chain_id!) }],
-                        });
-                        return;
-                    } else {
-                        const auth: Auth = await parcelSign(providerEth!);
-                        const headers = {
-                            authorization: 'Bearer ' + localStorage.getItem('jwt'),
-                            daoId: daoid!,
-                        };
-
-                        const res = await axios.post(
-                            `${process.env.REACT_APP_GATEWAY}api/parcel/create`,
-                            {
-                                auth,
-                                chainId: safeParcelData.chain_id,
-                                safeAddress: safeParcelData.name,
-                                txData: {
-                                    proposalName: 'samudaiTransaction',
-                                    description: 'Transaction from samudai',
-                                    disbursement: [
-                                        {
-                                            token_address: currency.token_address,
-                                            amount: bounty,
-                                            address: address,
-                                            tag_name: 'payout',
-                                            category: 'Bounty',
-                                            comment: 'Bounty from Samudai',
-                                            amount_type: 'TOKEN',
-                                            referenceLink: '',
-                                        },
-                                    ],
-                                },
-                            },
-                            { headers }
-                        );
-                        proposalId = res.data.data.result.proposalId;
-                    }
+                    // if (chainId !== safeParcelData.chain_id) {
+                    //     // await window.ethereum!.request({
+                    //     //     method: 'wallet_switchEthereumChain',
+                    //     //     params: [{ chainId: ethers.utils.hexValue(safeGnosisData.chain_id!) }],
+                    //     // });
+                    //     return;
+                    // } else {
+                    //     const auth: Auth = await parcelSign(providerEth!);
+                    //     const headers = {
+                    //         authorization: 'Bearer ' + localStorage.getItem('jwt'),
+                    //         daoId: daoid!,
+                    //     };
+                    //     const res = await axios.post(
+                    //         `${process.env.REACT_APP_GATEWAY}api/parcel/create`,
+                    //         {
+                    //             auth,
+                    //             chainId: safeParcelData.chain_id,
+                    //             safeAddress: safeParcelData.name,
+                    //             txData: {
+                    //                 proposalName: 'samudaiTransaction',
+                    //                 description: 'Transaction from samudai',
+                    //                 disbursement: [
+                    //                     {
+                    //                         token_address: currency.token_address,
+                    //                         amount: bounty,
+                    //                         address: address,
+                    //                         tag_name: 'payout',
+                    //                         category: 'Bounty',
+                    //                         comment: 'Bounty from Samudai',
+                    //                         amount_type: 'TOKEN',
+                    //                         referenceLink: '',
+                    //                     },
+                    //                 ],
+                    //             },
+                    //         },
+                    //         { headers }
+                    //     );
+                    //     proposalId = res.data.data.result.proposalId;
+                    // }
                 } else {
                     // if (chainId === safeWalletData.chain_id) {
                     //   hash = await tokenTransaction(
@@ -430,43 +404,6 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                     //   );
                     // }
                 }
-                const date = new Date().toISOString();
-
-                onSubmit({
-                    payment: {
-                        sender:
-                            provider.name === 'gnosis'
-                                ? safeGnosisData.name
-                                : provider.name === 'parcel'
-                                ? safeParcelData.name
-                                : connectedWallet!,
-                        sender_safe_owner: safeOwners,
-                        receiver: address, //TODO fetch UUID of receive from backend
-                        value: {
-                            currency: currency,
-                            amount: bounty,
-                            contract_address: currency.token_address || '',
-                        },
-                        dao_id: daoid!,
-                        safe_transaction_hash:
-                            provider.name === 'gnosis'
-                                ? transaction_hash.safeTxHash
-                                : provider.name === 'parcel'
-                                ? proposalId
-                                : hash,
-                        payment_type: provider.name,
-                        initiated_at: date,
-                        created_by: member_id,
-                        status: provider.name === 'wallet' ? 'paid' : 'pending',
-                        chain_id:
-                            provider.name === 'gnosis'
-                                ? safeGnosisData.chain_id!
-                                : provider.name === 'parcel'
-                                ? safeParcelData.chain_id!
-                                : chainId!,
-                    },
-                });
-                setComplete(true);
             }
         } catch (err) {
             //toast
@@ -520,7 +457,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                                     styles={paymentsSelectStyles}
                                 />
                             )}
-                            {provider.name === 'parcel' && (
+                            {/* {provider.name === 'parcel' && (
                                 <Select
                                     value={safeParcelData}
                                     className={styles.select}
@@ -558,7 +495,7 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                                         onChange={(value) => setChain(value as IChainList)}
                                     />
                                 </>
-                            )}
+                            )} */}
                         </div>
                         <div className={styles.item}>
                             <Select
@@ -582,7 +519,11 @@ const AddPayment: React.FC<AddPaymentProps> = ({ onClose, onSubmit }) => {
                                             data-select-name
                                             style={{ color: 'white' }}
                                         >
-                                            <Highlighter search={search} text={user.username} />
+                                            <Highlighter
+                                                search={search}
+                                                text={user.username}
+                                                highlightClass={styles.highlight}
+                                            />
                                         </p>
                                     </div>
                                 )}
