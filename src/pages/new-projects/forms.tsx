@@ -6,28 +6,27 @@ import { projectsList } from 'store/features/projects/projectSlice';
 import usePopup from 'hooks/usePopup';
 import { useTypedSelector } from 'hooks/useStore';
 import { ProjectsList } from 'components/@pages/projects';
-import { useFetchProjects } from 'components/@pages/projects/lib';
-import ProjectCreate from 'components/@popups/ProjectCreate/ProjectCreate';
-import ProjectImport from 'components/@popups/ProjectImport/ProjectImport';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import Loader from 'components/Loader/Loader';
-import NotionPopup from 'components/UserProfile/ImportNotionIntegrate';
 import Head from 'ui/head';
 import css from './projects.module.scss';
 import { useDaoType } from 'hooks/useDaoType';
+import UpdateForm from 'components/@popups/CreateForm/UpdateForm';
+import Button from 'ui/@buttons/Button/Button';
+import PlusIcon from 'ui/SVG/PlusIcon';
+import { useFetchProjects } from 'components/@pages/projects/lib';
 
 const Forms: React.FC = () => {
     const [formsList, setFormsList] = useState<ProjectResponse[] | null>(null);
 
-    const { isLoading, fetchProjects } = useFetchProjects();
     const projects = useTypedSelector(projectsList);
-    const importModal = usePopup();
-    const notionModal = usePopup();
     const createModal = usePopup();
     const { daoid } = useParams();
     const daoAccess = useTypedSelector(selectAccessList)?.[daoid!];
     const daoType = useDaoType();
     const navigate = useNavigate();
+
+    const { isLoading } = useFetchProjects();
 
     const access = useMemo(
         () =>
@@ -57,6 +56,20 @@ const Forms: React.FC = () => {
                     data-analytics-parent="dao_projects_page_header_parent"
                 >
                     <Head.Title title="Forms Summary" />
+
+                    {access && (
+                        <div className={css.projects_controls}>
+                            <Button
+                                className={css.projects_controls_btn}
+                                onClick={createModal.open}
+                                color="green"
+                                data-analytics-click="new_project_button"
+                            >
+                                <PlusIcon />
+                                <span>New Form</span>
+                            </Button>
+                        </div>
+                    )}
                 </div>
             </Head>
             <div className={css.projects_content} data-analytics-parent="dao_projects_page_content">
@@ -94,22 +107,9 @@ const Forms: React.FC = () => {
                     )}
                 </div>
             </div>
-
-            <PopupBox
-                active={importModal.active}
-                onClose={importModal.close}
-                children={<ProjectImport fetch1={fetchProjects} onClose={importModal.close} />}
-            />
-            <PopupBox
-                active={notionModal.active}
-                onClose={notionModal.close}
-                children={<NotionPopup onClose={notionModal.close} />}
-            />
-            <PopupBox
-                active={createModal.active}
-                onClose={createModal.close}
-                children={<ProjectCreate onClose={createModal.close} />}
-            />
+            <PopupBox active={createModal.active} onClose={createModal.close}>
+                <UpdateForm onClose={createModal.close} isResponse={false} formType="create" />
+            </PopupBox>
         </div>
     );
 };

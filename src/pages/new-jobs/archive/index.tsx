@@ -48,23 +48,25 @@ const Archive: React.FC<ArchiveProps> = () => {
     const title = type === 'tasks' ? 'Archived Tasks' : 'Archived Bounties';
 
     const getFilteredOpportunityList = useCallback(() => {
-        let list = [...archivedOpportunities]
+        let list = [...archivedOpportunities];
         if (!list?.length) {
             return [];
         }
         if (filter.search) {
-            list = list.filter(item => item.title.toLowerCase().includes(filter.search.toLowerCase()));
+            list = list.filter((item) =>
+                item.title.toLowerCase().includes(filter.search.toLowerCase())
+            );
         }
         if (filter.dao_names.length) {
-            list = list.filter(item => filter.dao_names.includes(item.dao_name));
+            list = list.filter((item) => filter.dao_names.includes(item.dao_name));
         }
         if (filter.tags.length) {
             let check = false;
-            list = list.filter(item => {
-                if (!item.skills?.length) return false
-                    item.skills.forEach((skill: string) => {
-                        if (filter.tags.includes(skill)) check = true;
-                    })
+            list = list.filter((item) => {
+                if (!item.skills?.length) return false;
+                item.skills.forEach((skill: string) => {
+                    if (filter.tags.includes(skill)) check = true;
+                });
                 return check;
             });
         }
@@ -72,23 +74,25 @@ const Archive: React.FC<ArchiveProps> = () => {
     }, [archivedOpportunities, filter]);
 
     const getFilteredBountyList = useCallback(() => {
-        let list = [...archivedBounties]
+        let list = [...archivedBounties];
         if (!list?.length) {
             return [];
         }
         if (filter.search) {
-            list = list.filter(item => item.title.toLowerCase().includes(filter.search.toLowerCase()));
+            list = list.filter((item) =>
+                item.title.toLowerCase().includes(filter.search.toLowerCase())
+            );
         }
         if (filter.dao_names.length) {
-            list = list.filter(item => filter.dao_names.includes(item.dao_name));
+            list = list.filter((item) => filter.dao_names.includes(item.dao_name));
         }
         if (filter.tags.length) {
             let check = false;
-            list = list.filter(item => {
-                if (!item.skills?.length) return false
-                    item.skills.forEach((skill: string) => {
-                        if (filter.tags.includes(skill)) check = true;
-                    })
+            list = list.filter((item) => {
+                if (!item.skills?.length) return false;
+                item.skills.forEach((skill: string) => {
+                    if (filter.tags.includes(skill)) check = true;
+                });
                 return check;
             });
         }
@@ -146,7 +150,9 @@ const Archive: React.FC<ArchiveProps> = () => {
                                                 return {
                                                     currency: payout.payout_currency,
                                                     value: payout.payout_amount,
-                                                    icon: '/img/tokens/ethereum-blue.png',
+                                                    icon:
+                                                        payout.payout_currency.logo_uri ||
+                                                        '/img/tokens/ethereum-blue.png',
                                                 };
                                             })}
                                             onView={() =>
@@ -191,7 +197,9 @@ const Archive: React.FC<ArchiveProps> = () => {
                                                 return {
                                                     currency: payout.payout_currency,
                                                     value: payout.payout_amount,
-                                                    icon: '/img/tokens/ethereum-blue.png',
+                                                    icon:
+                                                        payout.payout_currency.logo_uri ||
+                                                        '/img/tokens/ethereum-blue.png',
                                                 };
                                             })}
                                             onView={() =>
