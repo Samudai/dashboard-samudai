@@ -7,8 +7,6 @@ import './billing.scss';
 import Button from 'ui/@buttons/Button/Button';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import usePopup from 'hooks/usePopup';
-import { MemberRemove } from './MemberRemove';
-import { IMember } from 'utils/types/User';
 import { selectCurrSubscription, selectUsedLimitCount } from 'store/features/billing/billingSlice';
 import { CancelSubscription } from './CancelSubscriptionModal';
 import { useBilling } from 'utils/billing/use-billing';
@@ -75,13 +73,11 @@ const tiers = [
 const Billing = () => {
     const [isAnnual, setIsAnnual] = useState(true);
     const [currPlan, setCurrPlan] = useState<PriceTier>(PriceTier.ENTERPRISE);
-    const [selectedMember, setSelectedMembers] = useState<IMember[]>([]);
     const [btnLoading, setBtnLoading] = useState(false);
 
     const currSubscription = useTypedSelector(selectCurrSubscription);
     const usedLimitCount = useTypedSelector(selectUsedLimitCount);
 
-    const removeModal = usePopup<{ plan: PriceTier; users: number }>();
     const cancelSubModal = usePopup();
 
     const { submitCancellationFeedback, fetchFirstBillingUrl, fetchBillingUrl } = useBilling();
@@ -261,23 +257,6 @@ const Billing = () => {
                         <div className="border" />
                     </div>
                 </div>
-                {removeModal.payload?.plan && (
-                    <PopupBox
-                        active={removeModal.active}
-                        onClose={removeModal.close}
-                        children={
-                            <MemberRemove
-                                members={selectedMember}
-                                onClose={removeModal.close}
-                                onMemberChange={(members) => setSelectedMembers(members)}
-                                onSubmit={() => {}}
-                                submitBtnText="Remove"
-                                targetPlan={removeModal.payload?.plan}
-                                targetTotalUsers={removeModal.payload?.users}
-                            />
-                        }
-                    />
-                )}
                 <PopupBox
                     active={cancelSubModal.active}
                     onClose={cancelSubModal.close}

@@ -34,3 +34,16 @@ export interface cancellationFeedbackRequest {
         alternative?: string;
     };
 }
+
+export interface newMemberData {
+    member_id: string;
+    username: string;
+    profile_picture?: string;
+    name?: string;
+    licensed_member: boolean;
+}
+
+export interface getMembersForDaoResponse {
+    message: string;
+    data?: newMemberData[];
+}

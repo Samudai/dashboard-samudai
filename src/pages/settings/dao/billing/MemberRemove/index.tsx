@@ -1,9 +1,6 @@
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import clsx from 'clsx';
 import { selectActiveDao } from 'store/features/common/slice';
-import { useLazySearchMemberByDaoQuery } from 'store/services/Search/Search';
-import useDelayedSearch from 'hooks/useDelayedSearch';
-import { useScrollbar } from 'hooks/useScrollbar';
 import { useTypedSelector } from 'hooks/useStore';
 import Popup from 'components/@popups/components/Popup/Popup';
 import PopupTitle from 'components/@popups/components/PopupTitle/PopupTitle';
@@ -12,91 +9,72 @@ import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Input from 'ui/@form/Input/Input';
 import Magnifier from 'ui/SVG/Magnifier';
 import css from './MemberRemove.module.scss';
-import { type IMember } from 'utils/types/User';
-import { PriceTier } from '@samudai_xyz/gateway-consumer-types/dist/types/dao/enums';
+import { useGetMembersForDaoQuery } from 'store/services/Billing/billing';
+import { newMemberData } from 'store/services/Billing/model';
+import { PriceTier } from '../index';
+import { useScrollbar } from 'hooks/useScrollbar';
 
 interface MemberRemoveProps {
-    members: IMember[];
     onClose: () => void;
-    onSubmit?: () => void;
-    disabled?: boolean;
-    onMemberChange: (members: IMember[]) => void;
-    submitBtnText: string;
-    subTitle?: string;
-    targetPlan: PriceTier;
-    targetTotalUsers: number;
+    currUsers: number;
+    currTier: PriceTier;
+    targetUsers: number;
 }
 
 export const MemberRemove: React.FC<MemberRemoveProps> = ({
-    members,
-    disabled,
-    onMemberChange,
     onClose,
-    onSubmit,
-    submitBtnText,
-    subTitle,
-    targetPlan,
-    targetTotalUsers,
+    currUsers,
+    currTier,
+    targetUsers,
 }) => {
-    const [searchDaoMember] = useLazySearchMemberByDaoQuery();
-    const activeDAO = useTypedSelector(selectActiveDao);
-    const [searchValue, setSearchValue] = useState('');
-    const [list, setList] = useState<IMember[]>([]);
+    const [members, setMembers] = useState<newMemberData[]>([]);
+    const [selectedMembers, setSelectedMembers] = useState<newMemberData[]>([]);
+    const [searchValue, setSearchValue] = useState<string>('');
     const { ref, isScrollbar } = useScrollbar<HTMLUListElement>();
+
+    const activeDAO = useTypedSelector(selectActiveDao);
+    const { data: memberData } = useGetMembersForDaoQuery(activeDAO, { skip: !activeDAO });
 
     const capitaliseFirstLetter = (string: string) => {
         return string.charAt(0).toUpperCase() + string.slice(1);
     };
 
-    const searchDelay = useDelayedSearch(async (input: string) => {
-        const value = input.toLowerCase().trim();
-        if (disabled) {
-            const currMembers = members.filter(
-                (item) =>
-                    item.name?.toLowerCase()?.includes(value) ||
-                    item.username?.toLowerCase()?.includes(value)
-            );
-            setList([...currMembers]);
-        } else {
-            const res = await searchDaoMember({ daoId: activeDAO, value }).unwrap();
-            const otherMembers =
-                res?.data?.filter(
-                    (item) => !members.map((m) => m.member_id).includes(item.member_id)
-                ) || [];
-            const currMembers = members.filter(
-                (item) =>
-                    item.name?.toLowerCase()?.includes(value) ||
-                    item.username?.toLowerCase()?.includes(value)
-            );
-            setList([...currMembers, ...otherMembers]);
-        }
-    }, 250);
+    const type: 'remove' | 'add' = useMemo(() => {
+        if (currUsers > targetUsers) {
+            return 'remove';
+        } else return 'add';
+    }, [currUsers, targetUsers]);
 
-    const isMember = (member: IMember) =>
+    const isMember = (member: newMemberData) =>
         members.findIndex((m) => m.member_id === member.member_id) !== -1;
 
-    const onChangeMembership = (member: IMember) => {
+    const onChangeMembership = (member: newMemberData) => {
         // Integration here
         if (isMember(member)) {
-            onMemberChange(members.filter((m) => m.member_id !== member.member_id));
+            setSelectedMembers(members.filter((m) => m.member_id !== member.member_id));
         } else {
-            onMemberChange([...members, member]);
+            setSelectedMembers([...members, member]);
         }
     };
 
     const onChange = ({ target }: React.ChangeEvent<HTMLInputElement>) => {
         setSearchValue(target.value);
-        searchDelay(target.value);
+        setMembers((members) =>
+            members.filter(
+                (member) =>
+                    member.name?.includes(target.value) || member.username.includes(target.value)
+            )
+        );
     };
 
-    const totalUsersToRemove: number = useMemo(() => {
-        if (list.length < targetTotalUsers) return 0;
-        else return list.length - targetTotalUsers;
-    }, [list, targetTotalUsers]);
+    const handleSubmit = async () => {};
 
     useEffect(() => {
-        searchDelay('');
-    }, []);
+        if (memberData?.data) {
+            setMembers(memberData.data);
+            setSearchValue('');
+        }
+    }, [memberData]);
 
     return (
         <Popup className={css.invite} onClose={onClose} dataParentId="add_participants_modal">
@@ -104,24 +82,34 @@ export const MemberRemove: React.FC<MemberRemoveProps> = ({
                 icon={'/img/icons/woman-wave.png'}
                 title={
                     <>
-                        Who do you want to <strong>remove</strong>?
+                        Who do you want to <strong>{type}</strong>?
                     </>
                 }
             />
             <div className={css.invite_subtitle}>
-                To downgrade to {capitaliseFirstLetter(targetPlan)} tier you will have to remove{' '}
-                <strong>{totalUsersToRemove} users </strong>
-                from your organisation.
+                {type === 'remove' ? (
+                    <>
+                        You have downgraded to {capitaliseFirstLetter(currTier)} tier, you will have
+                        to remove <strong>{currUsers - targetUsers} users </strong>
+                        from your organisation.
+                    </>
+                ) : (
+                    <>
+                        You have upgraded to {capitaliseFirstLetter(currTier)} tier, you can add
+                        <strong>{targetUsers - currUsers} users </strong>
+                        to your organisation.
+                    </>
+                )}
             </div>
             <Input
                 className={css.invite_input}
                 value={searchValue}
                 onChange={onChange}
                 icon={<Magnifier className={css.invite_input_icon} />}
-                placeholder="Name..."
+                placeholder="Enter Name or Username"
                 data-analytics-click="search_participant_name"
             />
-            {!!list.length && (
+            {!!members.length && (
                 <ul
                     ref={ref}
                     className={clsx(
@@ -130,7 +118,7 @@ export const MemberRemove: React.FC<MemberRemoveProps> = ({
                         isScrollbar && css.invite_listScrollbar
                     )}
                 >
-                    {list.map((member) => (
+                    {members.map((member) => (
                         <li
                             className={css.invite_item}
                             key={member.member_id}
@@ -152,29 +140,26 @@ export const MemberRemove: React.FC<MemberRemoveProps> = ({
                                     </div>
                                 </div>
 
-                                {!disabled && (
-                                    <Checkbox
-                                        className={css.invite_checkbox}
-                                        active={isMember(member)}
-                                    />
-                                )}
+                                <Checkbox
+                                    className={css.invite_checkbox}
+                                    active={isMember(member)}
+                                    disabled={type === 'remove' && !member.licensed_member}
+                                />
                             </button>
                         </li>
                     ))}
                 </ul>
             )}
-            {!disabled && (
-                <Button
-                    onClick={onSubmit}
-                    className={css.invite_addBtn}
-                    color="orange"
-                    type="button"
-                    data-analytics-click="add_participants_button"
-                    disabled={members.length < totalUsersToRemove}
-                >
-                    <span>{submitBtnText}</span>
-                </Button>
-            )}
+            <Button
+                onClick={handleSubmit}
+                className={css.invite_addBtn}
+                color="orange"
+                type="button"
+                data-analytics-click="add_participants_button"
+                disabled={type === 'remove' && selectedMembers.length < currUsers - targetUsers}
+            >
+                <span>{type === 'remove' ? 'Remove' : 'Add'}</span>
+            </Button>
         </Popup>
     );
 };

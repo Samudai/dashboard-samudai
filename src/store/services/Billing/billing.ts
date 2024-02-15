@@ -5,6 +5,7 @@ import {
     subscriptionResponse,
     firstTimeCheckoutRequest,
     cancellationFeedbackRequest,
+    getMembersForDaoResponse,
 } from './model';
 
 require('dotenv').config();
@@ -40,6 +41,9 @@ export const billingApi = createApi({
                 body,
             }),
         }),
+        getMembersForDao: builder.query<getMembersForDaoResponse, string>({
+            query: (id) => `/api/dao/member/getfordao/${id}`,
+        }),
     }),
 });
 
@@ -48,4 +52,5 @@ export const {
     useGetUsedLimitCountQuery,
     useGetFirstTimeCheckoutMutation,
     useSubmitCancellationFeedbackMutation,
+    useGetMembersForDaoQuery,
 } = billingApi;

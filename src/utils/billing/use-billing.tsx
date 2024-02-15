@@ -5,7 +5,7 @@ import {
     useSubmitCancellationFeedbackMutation,
 } from 'store/services/Billing/billing';
 import { cancellationFeedbackRequest } from 'store/services/Billing/model';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { toast } from 'utils/toast';
 import { useEffect } from 'react';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
@@ -15,6 +15,7 @@ import {
     selectCurrSubscription,
     addCurrSubscription,
     addBillingUrl,
+    selectUsedLimitCount,
 } from 'store/features/billing/billingSlice';
 import { getMemberId } from 'utils/utils';
 import { selectMemberEmail } from 'store/features/common/slice';
@@ -25,8 +26,8 @@ export const useBilling = () => {
     const billingUrl = useTypedSelector(selectBillingUrl);
     const email = useTypedSelector(selectMemberEmail);
     const currSubscription = useTypedSelector(selectCurrSubscription);
+    const usedLimitCount = useTypedSelector(selectUsedLimitCount);
     const dispatch = useTypedDispatch();
-    const navigate = useNavigate();
 
     const { data: usedLimitCountData, refetch } = useGetUsedLimitCountQuery(daoid!, {
         skip: !daoid,
@@ -137,5 +138,11 @@ export const useBilling = () => {
         }
     }, [daoid]);
 
-    return { fetchBillingUrl, fetchFirstBillingUrl, submitCancellationFeedback };
+    return {
+        currSubscription,
+        usedLimitCount,
+        fetchBillingUrl,
+        fetchFirstBillingUrl,
+        submitCancellationFeedback,
+    };
 };
