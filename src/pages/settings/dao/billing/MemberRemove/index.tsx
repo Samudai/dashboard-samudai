@@ -15,7 +15,7 @@ import { PriceTier } from '../index';
 import { useScrollbar } from 'hooks/useScrollbar';
 
 interface MemberRemoveProps {
-    onClose: () => void;
+    onClose?: () => void;
     currUsers: number;
     currTier: PriceTier;
     targetUsers: number;
@@ -72,6 +72,7 @@ export const MemberRemove: React.FC<MemberRemoveProps> = ({
     useEffect(() => {
         if (memberData?.data) {
             setMembers(memberData.data);
+            setSelectedMembers(memberData.data.filter((member) => !!member.licensed_member));
             setSearchValue('');
         }
     }, [memberData]);

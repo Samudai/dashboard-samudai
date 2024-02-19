@@ -48,6 +48,9 @@ import Tutorial from 'ui/tutorial';
 import { AccessEnums, ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import { useLazyFetchNotificationsQuery } from 'store/services/Notifications/Notifications';
 import { updateNewNotification } from 'store/features/notifications/slice';
+import { useBilling } from 'utils/billing/use-billing';
+import { MemberRemove } from 'pages/settings/dao/billing/MemberRemove';
+import { PriceTier } from 'pages/settings/dao/billing';
 
 const nav = getHeaderNav();
 const profileNav = getProfileNav();
@@ -98,6 +101,8 @@ const Header: React.FC = () => {
     const [updateContributorProgress] = useUpdateContributorProgressMutation();
     const [getNotifications] = useLazyFetchNotificationsQuery();
 
+    const { currSubscription, usedLimitCount, billingChange, setBillingChange } = useBilling();
+
     const joinDaoModal = usePopup();
     const feedModal = usePopup();
     const subdomainModal = usePopup<{
@@ -105,6 +110,7 @@ const Header: React.FC = () => {
     }>();
     const collaborationModal = usePopup();
     const nftModal = usePopup();
+    const manageMemberSubscriptionModal = usePopup();
 
     const handleNavClick = (item: HeaderNavItem) => {
         if (item.name === 'Workspace' && !activeDao) {
@@ -269,6 +275,16 @@ const Header: React.FC = () => {
                 x ? dispatch(updateNewNotification(x)) : null;
             });
     }, []);
+
+    useEffect(() => {
+        if (activeDao && currSubscription && usedLimitCount) {
+            if (billingChange || usedLimitCount.userCount > currSubscription.current_plan.users) {
+                manageMemberSubscriptionModal.open();
+                setBillingChange(false);
+            }
+        }
+    }, [activeDao, currSubscription, usedLimitCount, billingChange]);
+
     return (
         <header
             className={clsx(css.header, currLink.groupName === '' && css.headerNone)}
@@ -503,6 +519,20 @@ const Header: React.FC = () => {
                 onClose={nftModal.close}
                 children={<ClaimNFTModal onClose={nftModal.close} />}
             />
+            {currSubscription && usedLimitCount && (
+                <PopupBox
+                    active={manageMemberSubscriptionModal.active}
+                    onClose={manageMemberSubscriptionModal.close}
+                    children={
+                        <MemberRemove
+                            currTier={currSubscription.current_plan.price_tier as PriceTier}
+                            currUsers={usedLimitCount.userCount}
+                            targetUsers={currSubscription.current_plan.users}
+                            onClose={manageMemberSubscriptionModal.close}
+                        />
+                    }
+                />
+            )}
         </header>
     );
 };

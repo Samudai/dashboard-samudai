@@ -5,41 +5,46 @@ import {
     useSubmitCancellationFeedbackMutation,
 } from 'store/services/Billing/billing';
 import { cancellationFeedbackRequest } from 'store/services/Billing/model';
-import { useParams } from 'react-router-dom';
 import { toast } from 'utils/toast';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import {
     addUsedLimitCount,
     selectBillingUrl,
     selectCurrSubscription,
-    addCurrSubscription,
     addBillingUrl,
     selectUsedLimitCount,
+    selectCurrBillingDao,
+    updateCurrBillingDao,
+    addCurrSubscription,
 } from 'store/features/billing/billingSlice';
 import { getMemberId } from 'utils/utils';
-import { selectMemberEmail } from 'store/features/common/slice';
-import { useLazyGetDaoByDaoIdQuery } from 'store/services/Dao/dao';
+import { selectActiveDao, selectMemberEmail } from 'store/features/common/slice';
+import { useGetDaoByDaoIdQuery } from 'store/services/Dao/dao';
 
 export const useBilling = () => {
-    const { daoid } = useParams();
+    const [billingChange, setBillingChange] = useState(false);
+
+    const daoid = useTypedSelector(selectActiveDao);
     const billingUrl = useTypedSelector(selectBillingUrl);
     const email = useTypedSelector(selectMemberEmail);
     const currSubscription = useTypedSelector(selectCurrSubscription);
     const usedLimitCount = useTypedSelector(selectUsedLimitCount);
+    const billingDao = useTypedSelector(selectCurrBillingDao);
     const dispatch = useTypedDispatch();
+    const billingStatus = localStorage.getItem('billing-status');
 
-    const { data: usedLimitCountData, refetch } = useGetUsedLimitCountQuery(daoid!, {
+    const { data: usedLimitCountData } = useGetUsedLimitCountQuery(daoid!, {
         skip: !daoid,
     });
+    const { data: daoData, refetch } = useGetDaoByDaoIdQuery(daoid!, { skip: !daoid });
     const [getManageSubscription] = useLazyGetManageSubscriptionQuery();
     const [getFirstTimeCheckout] = useGetFirstTimeCheckoutMutation();
     const [submitFeedback] = useSubmitCancellationFeedbackMutation();
-    const [daoData] = useLazyGetDaoByDaoIdQuery();
 
     const fetchBillingUrl = async () => {
-        if (billingUrl) return window.open(billingUrl, '_blanl');
         if (!daoid) return;
+        if (billingUrl && daoid === billingDao) return window.open(billingUrl, '_blanl');
         const url = await getManageSubscription(daoid)
             .unwrap()
             .then((res) => res.data?.url)
@@ -50,6 +55,7 @@ export const useBilling = () => {
 
         if (url) {
             dispatch(addBillingUrl(url));
+            dispatch(updateCurrBillingDao(daoid!));
             window.open(url, '_blank');
         } else {
             toast('Failure', 5000, 'Something went wrong', '')();
@@ -113,18 +119,6 @@ export const useBilling = () => {
             });
     };
 
-    const fetchSubscription = async () => {
-        if (currSubscription) return;
-        try {
-            const data = await daoData(daoid!).unwrap();
-            if (data.data?.dao.subscription) {
-                dispatch(addCurrSubscription(data.data?.dao.subscription));
-            }
-        } catch (e) {
-            console.error(e);
-        }
-    };
-
     useEffect(() => {
         if (usedLimitCountData?.data) {
             dispatch(addUsedLimitCount(usedLimitCountData.data));
@@ -132,15 +126,24 @@ export const useBilling = () => {
     }, [usedLimitCountData]);
 
     useEffect(() => {
-        if (daoid) {
-            refetch();
-            fetchSubscription();
+        if (daoData?.data?.dao.subscription) {
+            dispatch(addCurrSubscription(daoData.data?.dao.subscription));
         }
-    }, [daoid]);
+    }, [daoData]);
+
+    useEffect(() => {
+        if (billingStatus === 'success') {
+            refetch();
+            setBillingChange(true);
+            localStorage.removeItem('billing-status');
+        }
+    }, [billingStatus]);
 
     return {
         currSubscription,
         usedLimitCount,
+        billingChange,
+        setBillingChange,
         fetchBillingUrl,
         fetchFirstBillingUrl,
         submitCancellationFeedback,

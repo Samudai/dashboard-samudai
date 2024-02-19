@@ -50,6 +50,7 @@ export const billingApi = createApi({
 export const {
     useLazyGetManageSubscriptionQuery,
     useGetUsedLimitCountQuery,
+    useLazyGetUsedLimitCountQuery,
     useGetFirstTimeCheckoutMutation,
     useSubmitCancellationFeedbackMutation,
     useGetMembersForDaoQuery,

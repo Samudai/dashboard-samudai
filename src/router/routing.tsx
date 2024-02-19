@@ -21,6 +21,7 @@ import { usePrivy, useLogout } from '@privy-io/react-auth';
 
 const BotsTemp = React.lazy(() => import('pages/DiscordTemp/BotsTemp'));
 const DiscordTemp = React.lazy(() => import('pages/DiscordTemp/DiscordTemp'));
+const BillingTemp = React.lazy(() => import('pages/settings/dao/billing/BillingTemp'));
 const ReDiscord = React.lazy(() => import('pages/DiscordTemp/ReDiscord'));
 const GCalDao = React.lazy(() => import('pages/Gcal/GcalDao'));
 const GCalUser = React.lazy(() => import('pages/Gcal/GcalUser'));
@@ -141,6 +142,7 @@ const Routing = () => {
             <Route path="/onboarding" element={<Onboarding />} />
             <Route path="/loading" element={<OnboardingEnables />} />
             <Route path="/discord" element={<DiscordTemp />} />
+            <Route path="/billing" element={<BillingTemp />} />
             <Route path="/rediscord" element={<ReDiscord />} />
             <Route path="/bot" element={<BotsTemp />} />
             <Route path="/githubuser" element={<GithubUser />} />
