@@ -47,3 +47,9 @@ export interface getMembersForDaoResponse {
     message: string;
     data?: newMemberData[];
 }
+
+export interface bulkLicenseUpdateRequest {
+    daoId: string;
+    memberIds: string[];
+    licensedMember: boolean;
+}

@@ -6,6 +6,7 @@ import {
     firstTimeCheckoutRequest,
     cancellationFeedbackRequest,
     getMembersForDaoResponse,
+    bulkLicenseUpdateRequest,
 } from './model';
 
 require('dotenv').config();
@@ -44,6 +45,13 @@ export const billingApi = createApi({
         getMembersForDao: builder.query<getMembersForDaoResponse, string>({
             query: (id) => `/api/dao/member/getfordao/${id}`,
         }),
+        bulkLicenseUpdate: builder.mutation<any, bulkLicenseUpdateRequest>({
+            query: (body) => ({
+                url: `/api/dao/member/update/licensebulk`,
+                method: 'POST',
+                body,
+            }),
+        }),
     }),
 });
 
@@ -54,4 +62,5 @@ export const {
     useGetFirstTimeCheckoutMutation,
     useSubmitCancellationFeedbackMutation,
     useGetMembersForDaoQuery,
+    useBulkLicenseUpdateMutation,
 } = billingApi;

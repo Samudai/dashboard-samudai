@@ -173,11 +173,11 @@
                         font: 600 14px/14px $lato;
                         width: 100%;
 
-                        &:disabled {
-                            border: none;
-                            background: $clr-black;
-                            opacity: 1;
-                        }
+                        // &:disabled {
+                        //     border: none;
+                        //     background: $clr-black;
+                        //     opacity: 1;
+                        // }
                     }
 
                     .btn-cancel {

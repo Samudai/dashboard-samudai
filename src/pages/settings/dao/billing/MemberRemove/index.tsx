@@ -9,10 +9,14 @@ import Checkbox from 'ui/@form/Checkbox/Checkbox';
 import Input from 'ui/@form/Input/Input';
 import Magnifier from 'ui/SVG/Magnifier';
 import css from './MemberRemove.module.scss';
-import { useGetMembersForDaoQuery } from 'store/services/Billing/billing';
-import { newMemberData } from 'store/services/Billing/model';
+import {
+    useBulkLicenseUpdateMutation,
+    useGetMembersForDaoQuery,
+} from 'store/services/Billing/billing';
+import { bulkLicenseUpdateRequest, newMemberData } from 'store/services/Billing/model';
 import { PriceTier } from '../index';
 import { useScrollbar } from 'hooks/useScrollbar';
+import { toast } from 'utils/toast';
 
 interface MemberRemoveProps {
     onClose?: () => void;
@@ -30,10 +34,13 @@ export const MemberRemove: React.FC<MemberRemoveProps> = ({
     const [members, setMembers] = useState<newMemberData[]>([]);
     const [selectedMembers, setSelectedMembers] = useState<newMemberData[]>([]);
     const [searchValue, setSearchValue] = useState<string>('');
+    const [btnLoading, setBtnLoading] = useState(false);
     const { ref, isScrollbar } = useScrollbar<HTMLUListElement>();
 
     const activeDAO = useTypedSelector(selectActiveDao);
+
     const { data: memberData } = useGetMembersForDaoQuery(activeDAO, { skip: !activeDAO });
+    const [updateBulkLicense] = useBulkLicenseUpdateMutation();
 
     const capitaliseFirstLetter = (string: string) => {
         return string.charAt(0).toUpperCase() + string.slice(1);
@@ -67,7 +74,34 @@ export const MemberRemove: React.FC<MemberRemoveProps> = ({
         );
     };
 
-    const handleSubmit = async () => {};
+    const handleSubmit = async () => {
+        const selectedMemberIds = selectedMembers.map((member) => member.member_id);
+
+        const payload1: bulkLicenseUpdateRequest = {
+            daoId: activeDAO,
+            memberIds: selectedMemberIds,
+            licensedMember: true,
+        };
+
+        const payload2: bulkLicenseUpdateRequest = {
+            daoId: activeDAO,
+            memberIds: (memberData?.data || [])
+                .filter((member) => !selectedMemberIds.includes(member.member_id))
+                .map((member) => member.member_id),
+            licensedMember: false,
+        };
+
+        setBtnLoading(true);
+        try {
+            await updateBulkLicense(payload1);
+            await updateBulkLicense(payload2);
+            toast('Success', 3000, 'Member license updated successfully', '')();
+        } catch (err) {
+            toast('Failure', 3000, 'Something went wrong', '')();
+        } finally {
+            setBtnLoading(false);
+        }
+    };
 
     useEffect(() => {
         if (memberData?.data) {
@@ -157,7 +191,10 @@ export const MemberRemove: React.FC<MemberRemoveProps> = ({
                 color="orange"
                 type="button"
                 data-analytics-click="add_participants_button"
-                disabled={type === 'remove' && selectedMembers.length < currUsers - targetUsers}
+                disabled={
+                    (type === 'remove' && selectedMembers.length < currUsers - targetUsers) ||
+                    btnLoading
+                }
             >
                 <span>{type === 'remove' ? 'Remove' : 'Add'}</span>
             </Button>
