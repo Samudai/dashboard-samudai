@@ -97,6 +97,7 @@ export const MemberRemove: React.FC<MemberRemoveProps> = ({
             await updateBulkLicense(payload2);
             toast('Success', 3000, 'Member license updated successfully', '')();
         } catch (err) {
+            console.log(err);
             toast('Failure', 3000, 'Something went wrong', '')();
         } finally {
             setBtnLoading(false);
