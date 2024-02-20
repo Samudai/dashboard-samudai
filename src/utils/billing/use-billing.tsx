@@ -32,7 +32,6 @@ export const useBilling = () => {
     const usedLimitCount = useTypedSelector(selectUsedLimitCount);
     const billingDao = useTypedSelector(selectCurrBillingDao);
     const dispatch = useTypedDispatch();
-    const billingStatus = localStorage.getItem('billing-status');
 
     const { data: usedLimitCountData } = useGetUsedLimitCountQuery(daoid!, {
         skip: !daoid,
@@ -132,12 +131,20 @@ export const useBilling = () => {
     }, [daoData]);
 
     useEffect(() => {
-        if (billingStatus === 'success') {
-            refetch();
-            setBillingChange(true);
-            localStorage.removeItem('billing-status');
-        }
-    }, [billingStatus]);
+        const checkBillingStatus = (event: StorageEvent) => {
+            if (event.key === 'billingStatus' && event.newValue === 'success') {
+                refetch();
+                setBillingChange(true);
+                localStorage.removeItem('billing-status');
+            }
+        };
+
+        window.addEventListener('storage', checkBillingStatus);
+
+        return () => {
+            window.removeEventListener('storage', checkBillingStatus);
+        };
+    }, []);
 
     return {
         currSubscription,
