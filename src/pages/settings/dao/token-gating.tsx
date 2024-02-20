@@ -8,6 +8,7 @@ import SettingsLayout from 'root/layouts/settings/settings.layout';
 import { selectAccessList, selectActiveDao } from 'store/features/common/slice';
 import { useLazyGetTokenGatingQuery } from 'store/services/Settings/settings';
 import usePopup from 'hooks/usePopup';
+import { selectProvider } from 'store/features/common/slice';
 import { useTypedSelector } from 'hooks/useStore';
 import { GnosisChainValues } from 'components/@pages/payments/utils/providerConstants';
 import TokenGatingList from 'components/@pages/settings/TokenGatingList';
@@ -24,7 +25,14 @@ import Input from 'ui/@form/Input/Input';
 import Switch from 'ui/Switch/Switch';
 import { initLit } from 'utils/lit-protocol/litProtocol';
 import styles from 'styles/pages/token-gating.module.scss';
-import { TokenGatingSDK } from '@samudai_xyz/web3-sdk';
+import { TokenGatingSDK, TokenConditions } from '@samudai_xyz/web3-sdk';
+// import { getAccessControls } from 'utils/lit-protocol/helpers';
+import axios from 'axios';
+import store from 'store/store';
+// import {
+//     getDecimalsForToken,
+//     getAccessControls,
+// } from '@samudai_xyz/web3-sdk/dist/cjs/token-gating/utils/tokenConditions';
 
 interface TokenGatingProps {}
 
@@ -58,6 +66,7 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
     const [contractAddress, setContractAddress] = useState<string>('');
     const [value, setValue] = useState<string>('');
     const [type, setType] = useState<string>('');
+    const providerEth = useTypedSelector(selectProvider);
     const { daoid } = useParams();
     const access = useTypedSelector(selectAccessList)[daoid!]?.includes(
         AccessEnums.AccessType.MANAGE_DAO
@@ -105,19 +114,73 @@ const TokenGating: React.FC<TokenGatingProps> = () => {
         };
     };
     const handleSubmit = async () => {
-        const sdk = new TokenGatingSDK();
-        // const res = await sdk.initialise(
-        //     formData.chain?.name.toLocaleLowerCase(),
-        //     formData.tokenType?.name,
-        //     window.location.origin,
-        //     '/' + activeDao + '/dashboard/1',
-        //     activeDao,
-        //     formData.contractAddress,
-        //     '',
-        //     ethers.utils.parseEther('' + formData.minValue).toString()
-        // );
-        // console.log(res);
-        sdk.test();
+        try {
+            if (providerEth) {
+                const chainId: number = await providerEth!
+                    .getNetwork()
+                    .then((network: any) => network.chainId);
+                const sdk = new TokenGatingSDK(providerEth!, chainId);
+                if (formData.chain && formData.tokenType) {
+                    let value: string;
+                    if (formData.contractAddress !== '') {
+                        const decimals = await TokenConditions.getDecimalsForToken(
+                            chainId,
+                            formData.contractAddress
+                        );
+                        console.log('DECIMALS: ', decimals);
+                        value = ethers.utils
+                            .parseUnits(formData.minValue.toString(), decimals!)
+                            .toString();
+                    } else {
+                        value = ethers.utils.parseEther(formData.minValue.toString()).toString();
+                    }
+                    console.log('Form DATA: ', formData);
+                    const jwt = await sdk.initialise(
+                        formData.chain?.name.toLocaleLowerCase(),
+                        formData.tokenType?.name,
+                        window.location.origin,
+                        '/' + activeDao + '/dashboard/1',
+                        activeDao,
+                        formData.contractAddress,
+                        '',
+                        value
+                    );
+                    const accessControlConditions = TokenConditions.getAccessControls(
+                        formData.chain?.name.toLocaleLowerCase(),
+                        formData.tokenType?.name,
+                        formData.contractAddress,
+                        '',
+                        value
+                    );
+                    const resourceId = {
+                        baseUrl: window.location.origin,
+                        path: '/' + activeDao + '/dashboard/1',
+                        orgId: activeDao,
+                        role: '',
+                        extraData: '',
+                    };
+                    if (jwt) {
+                        const result = await axios.post(
+                            `${process.env.REACT_APP_GATEWAY}api/web3/tokengating/add`,
+                            {
+                                daoId: activeDao,
+                                resourceId: resourceId,
+                                accessControlConditions: accessControlConditions![0],
+                            },
+                            {
+                                headers: {
+                                    Authorization: `Bearer ${localStorage.getItem('jwt')}`,
+                                    daoid: store.getState().commonReducer.activeDao,
+                                },
+                            }
+                        );
+                        console.log(result.data);
+                    }
+                }
+            }
+        } catch (error) {
+            console.log(error);
+        }
     };
 
     const chainTypes =

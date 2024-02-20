@@ -10,6 +10,7 @@ import {
     changeTokenVal,
     selectActiveDao,
     selectActiveDaoName,
+    selectProvider,
     selectTokenGating,
     selectTokenVal,
 } from 'store/features/common/slice';
@@ -28,10 +29,19 @@ import { useTypedDispatch, useTypedSelector } from 'hooks/useStore';
 import AdminWidget from 'components/@pages/dashboard/elements/AdminWidget';
 import Loader from 'components/Loader/Loader';
 import Button from 'ui/@buttons/Button/Button';
+import { TokenGatingSDK } from '@samudai_xyz/web3-sdk';
 import { verifyLitAccess } from 'utils/lit-protocol/litProtocol';
 import { toast } from 'utils/toast';
 import { IWidget } from 'utils/types/DAO';
 import './Dashboard.scss';
+import axios from 'axios';
+import store from 'store/store';
+
+type payloadObject = {
+    baseUrl: string;
+    path: string;
+    orgId: string;
+};
 
 const Dao = () => {
     const activeDao = useTypedSelector(selectActiveDao);
@@ -49,6 +59,7 @@ const Dao = () => {
     const { daoid } = useParams();
     const [tokenGating, setTokenGating] = useState<boolean>(false);
     const [load, setLoad] = useState<boolean>(false);
+    const providerEth = useTypedSelector(selectProvider);
 
     useEffect(() => {
         daoid &&
@@ -123,13 +134,35 @@ const Dao = () => {
 
     const handleVerify = async () => {
         try {
-            const res = await verifyLitAccess(activeDao);
-            if (res) {
-                dispatch(changeTokenGating({ token_gating: true }));
-                dispatch(changeTokenVal({ token_val: 'true' }));
-                setTokenGating(true);
-            } else {
-                toast('Failure', 3000, 'No Access', '')();
+            if (providerEth) {
+                // const res = await verifyLitAccess(activeDao);
+                const chainId: number = await providerEth!
+                    .getNetwork()
+                    .then((network: any) => network.chainId);
+                const result = await axios.get(
+                    `${process.env.REACT_APP_GATEWAY}api/web3/tokengating/get/${activeDao}`,
+                    {
+                        headers: {
+                            Authorization: `Bearer ${localStorage.getItem('jwt')}`,
+                            daoid: store.getState().commonReducer.activeDao,
+                        },
+                    }
+                );
+                console.log('RESULT: ', result.data.data);
+                const sdk = new TokenGatingSDK(providerEth!, chainId);
+                const jwtData: payloadObject = {
+                    baseUrl: window.location.origin,
+                    path: window.location.pathname,
+                    orgId: activeDao,
+                };
+                const res = await sdk.verifyLitAccess(activeDao, result.data.data, jwtData);
+                if (res) {
+                    dispatch(changeTokenGating({ token_gating: true }));
+                    dispatch(changeTokenVal({ token_val: 'true' }));
+                    setTokenGating(true);
+                } else {
+                    toast('Failure', 3000, 'No Access', '')();
+                }
             }
         } catch (err: any) {
             toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
