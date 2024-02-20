@@ -108,10 +108,9 @@ const Billing = () => {
     useEffect(() => {
         if (currSubscription) {
             setCurrPlan(currSubscription.current_plan.price_tier as PriceTier);
+            setIsAnnual(currSubscription.interval.interval === 'year' ? true : false);
         }
     }, [currSubscription]);
-
-    console.log(usedLimitCount);
 
     return (
         <SettingsLayout routes={getSettingsRoutes}>
@@ -222,7 +221,7 @@ const Billing = () => {
                                                 </span>
                                                 <span className="text2">
                                                     per user if paid <br />
-                                                    yearly
+                                                    {isAnnual ? 'yearly' : 'monthly'}
                                                 </span>
                                                 {currPlan === PriceTier.FREE && (
                                                     <Button
