@@ -108,10 +108,9 @@ const Billing = () => {
     useEffect(() => {
         if (currSubscription) {
             setCurrPlan(currSubscription.current_plan.price_tier as PriceTier);
+            setIsAnnual(currSubscription.interval.interval === 'year' ? true : false);
         }
     }, [currSubscription]);
-
-    console.log(usedLimitCount);
 
     return (
         <SettingsLayout routes={getSettingsRoutes}>
@@ -154,7 +153,7 @@ const Billing = () => {
                                 used
                             </div>
                         </div>
-                        <div className="item">
+                        {/* <div className="item">
                             <span>Forum Members</span>
                             <div className="text">
                                 <strong>
@@ -163,14 +162,18 @@ const Billing = () => {
                                 </strong>{' '}
                                 used
                             </div>
-                        </div>
+                        </div> */}
                     </div>
                     <div className="pricing-table">
                         <div className="header">
                             <span className="title">
-                                {currPlan === PriceTier.FREE
-                                    ? 'Upgrade to Experience Peak Samudai'
-                                    : `You're on the ${currPlan} Tier`}
+                                {currPlan === PriceTier.FREE ? (
+                                    'Upgrade to Experience Peak Samudai'
+                                ) : (
+                                    <>
+                                        You're on the <strong>{currPlan}</strong> Tier
+                                    </>
+                                )}
                             </span>
                             <div className="toggle">
                                 {currPlan === PriceTier.FREE ? (
@@ -218,7 +221,7 @@ const Billing = () => {
                                                 </span>
                                                 <span className="text2">
                                                     per user if paid <br />
-                                                    yearly
+                                                    {isAnnual ? 'yearly' : 'monthly'}
                                                 </span>
                                                 {currPlan === PriceTier.FREE && (
                                                     <Button
