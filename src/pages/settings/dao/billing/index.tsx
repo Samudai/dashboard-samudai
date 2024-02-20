@@ -154,7 +154,7 @@ const Billing = () => {
                                 used
                             </div>
                         </div>
-                        <div className="item">
+                        {/* <div className="item">
                             <span>Forum Members</span>
                             <div className="text">
                                 <strong>
@@ -163,14 +163,18 @@ const Billing = () => {
                                 </strong>{' '}
                                 used
                             </div>
-                        </div>
+                        </div> */}
                     </div>
                     <div className="pricing-table">
                         <div className="header">
                             <span className="title">
-                                {currPlan === PriceTier.FREE
-                                    ? 'Upgrade to Experience Peak Samudai'
-                                    : `You're on the ${currPlan} Tier`}
+                                {currPlan === PriceTier.FREE ? (
+                                    'Upgrade to Experience Peak Samudai'
+                                ) : (
+                                    <>
+                                        You're on the <strong>{currPlan}</strong> Tier
+                                    </>
+                                )}
                             </span>
                             <div className="toggle">
                                 {currPlan === PriceTier.FREE ? (

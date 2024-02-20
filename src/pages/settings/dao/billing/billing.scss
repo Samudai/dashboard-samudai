@@ -56,6 +56,10 @@
             .title {
                 font: 700 24px/28px $lato;
                 color: $clr-white;
+
+                strong {
+                    text-transform: capitalize;
+                }
             }
 
             .toggle {
