@@ -6,9 +6,11 @@ require('dotenv').config();
 
 function BillingTemp() {
     useEffect(() => {
-        localStorage.setItem('billing-status', 'success');
-        window.opener = null;
-        window.close();
+        setTimeout(() => {
+            localStorage.setItem('billing-status', 'success');
+            window.opener = null;
+            window.close();
+        }, 3000);
     }, []);
 
     return (

@@ -132,7 +132,7 @@ export const useBilling = () => {
 
     useEffect(() => {
         const checkBillingStatus = (event: StorageEvent) => {
-            if (event.key === 'billingStatus' && event.newValue === 'success') {
+            if (event.key === 'billing-status' && event.newValue === 'success') {
                 refetch();
                 setBillingChange(true);
                 localStorage.removeItem('billing-status');
