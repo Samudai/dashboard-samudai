@@ -17,7 +17,7 @@
     "@pushprotocol/socket": "^0.4.2",
     "@rainbow-me/rainbowkit": "^1.0.4",
     "@reduxjs/toolkit": "^1.8.2",
-    "@samudai_xyz/gateway-consumer-types": "^0.8.91",
+    "@samudai_xyz/gateway-consumer-types": "^0.8.94",
     "@samudai_xyz/web3-sdk": "^0.0.60",
     "@sendbird/chat": "^4.9.8",
     "@testing-library/jest-dom": "^5.16.4",

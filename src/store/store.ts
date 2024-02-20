@@ -11,6 +11,7 @@ import memberReducer from './features/members/slice';
 import messageReducer from './features/messages/slice';
 import notificationReducer from './features/notifications/slice';
 import paymentsSlice from './features/payments/paymentsSlice';
+import billingSlice from './features/billing/billingSlice';
 import popupReducer from './features/popup/slice';
 import projectSlice from './features/projects/projectSlice';
 import projectsReducer from './features/projects/slice';
@@ -19,6 +20,7 @@ import { daoApi } from './services/Dao/dao';
 import { daoAnalyticsApi } from './services/DaoAnalytics/daoAnalytics';
 import { dashboardApi } from './services/Dashboard/dashboard';
 import { paymentsApi } from './services/payments/payments';
+import { billingApi } from './services/Billing/billing';
 import { tasksApi } from './services/projects/tasks';
 import { userClansProfileApi } from './services/userProfile/clans';
 import { userProfileApi } from './services/userProfile/userProfile';
@@ -91,6 +93,7 @@ const store = configureStore({
         chatReducer: chatReducer,
         onboardingReducer: onboardingReducer,
         payments: paymentsSlice,
+        billing: billingSlice,
         notifications: notificationReducer,
         discussion: discussionReducer,
         messages: messageReducer,
@@ -98,6 +101,7 @@ const store = configureStore({
         [projectApi.reducerPath]: projectApi.reducer,
         [jobsApi.reducerPath]: jobsApi.reducer,
         [paymentsApi.reducerPath]: paymentsApi.reducer,
+        [billingApi.reducerPath]: billingApi.reducer,
         [loginApi.reducerPath]: loginApi.reducer,
         [userProfileApi.reducerPath]: userProfileApi.reducer,
         [userClansProfileApi.reducerPath]: userClansProfileApi.reducer,
@@ -122,6 +126,7 @@ const store = configureStore({
             projectApi.middleware,
             jobsApi.middleware,
             paymentsApi.middleware,
+            billingApi.middleware,
             loginApi.middleware,
             userProfileApi.middleware,
             userClansProfileApi.middleware,

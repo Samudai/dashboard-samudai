@@ -105,3 +105,32 @@
     color: $clr-orange;
   }
 }
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 40px;
+}
+
+.upgrade {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  &_text {
+    font: 600 14px/20px $lato;
+    color: $clr-gray-dark;
+  }
+
+  &_text2 {
+    color: $clr-red;
+  }
+
+  &_btn {
+    font: 600 14px/20px $lato;
+    color: $clr-green;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+}

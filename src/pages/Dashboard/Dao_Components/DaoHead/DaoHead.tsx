@@ -24,6 +24,7 @@ import Head from 'ui/head';
 import './DaoHead.scss';
 import DaoProgress from 'ui/new-progress-bar/DaoProgress';
 import Tutorial from 'ui/tutorial';
+import { addCurrSubscription, updateCurrBillingDao } from 'store/features/billing/billingSlice';
 
 const DaoHead: React.FC = () => {
     const addWidget = usePopup();
@@ -45,11 +46,16 @@ const DaoHead: React.FC = () => {
         dispatch(togglePrivateView(id));
     };
     const share = usePopup();
+
     useEffect(() => {
         const fn = async () => {
             try {
                 const data = await daoData(daoid!).unwrap();
                 setDaoName(data.data!.dao.name);
+                if (data.data?.dao.subscription) {
+                    dispatch(addCurrSubscription(data.data?.dao.subscription));
+                    dispatch(updateCurrBillingDao(daoid!));
+                }
             } catch (e) {
                 console.error(e);
             }
