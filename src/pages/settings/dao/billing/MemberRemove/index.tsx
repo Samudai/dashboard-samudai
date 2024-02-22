@@ -53,14 +53,17 @@ export const MemberRemove: React.FC<MemberRemoveProps> = ({
     }, [currUsers, targetUsers]);
 
     const isMember = (member: newMemberData) =>
-        members.findIndex((m) => m.member_id === member.member_id) !== -1;
+        selectedMembers.findIndex((m) => m.member_id === member.member_id) !== -1;
 
     const onChangeMembership = (member: newMemberData) => {
         // Integration here
         if (isMember(member)) {
-            setSelectedMembers(members.filter((m) => m.member_id !== member.member_id));
+            console.log(member);
+            setSelectedMembers((smembers) =>
+                smembers.filter((m) => m.member_id !== member.member_id)
+            );
         } else {
-            setSelectedMembers([...members, member]);
+            setSelectedMembers((smembers) => [...smembers, member]);
         }
     };
 
@@ -192,10 +195,7 @@ export const MemberRemove: React.FC<MemberRemoveProps> = ({
                 color="orange"
                 type="button"
                 data-analytics-click="add_participants_button"
-                disabled={
-                    (type === 'remove' && selectedMembers.length < currUsers - targetUsers) ||
-                    btnLoading
-                }
+                disabled={(type === 'remove' && selectedMembers.length > targetUsers) || btnLoading}
             >
                 <span>{type === 'remove' ? 'Remove' : 'Add'}</span>
             </Button>
