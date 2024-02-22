@@ -277,13 +277,15 @@ const Header: React.FC = () => {
     }, []);
 
     useEffect(() => {
-        if (activeDao && currSubscription && usedLimitCount) {
+        if (currSubscription && usedLimitCount) {
             if (billingChange || usedLimitCount.userCount > currSubscription.current_plan.users) {
                 manageMemberSubscriptionModal.open();
                 setBillingChange(false);
+            } else {
+                manageMemberSubscriptionModal.close();
             }
         }
-    }, [activeDao, currSubscription, usedLimitCount, billingChange]);
+    }, [currSubscription, usedLimitCount, billingChange]);
 
     return (
         <header
