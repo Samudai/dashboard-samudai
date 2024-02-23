@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
+import { Navigate, Outlet, Route, Routes, useSearchParams } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
 import { useAccount } from 'wagmi';
 import Web3Modal from 'web3modal';
@@ -50,6 +50,7 @@ const Routing = () => {
     const [URL, setURL] = useState<string>(urlLoad!);
     const { connector: activeConnector, isConnected } = useAccount();
     const { ready, authenticated } = usePrivy();
+    const [searchParams, setSearchParams] = useSearchParams();
 
     const token = localStorage.getItem('access_token');
     const isTimeoutToken = token && Date.now() - +token > parseTime('3d');
@@ -90,6 +91,13 @@ const Routing = () => {
             }
             navigate('/check');
         };
+
+        const query = searchParams.get('query');
+        console.log(query);
+        if (path[1].includes('login') && query === 'samudaiXCaster') {
+            localStorage.setItem('samudaiXCaster', 'true');
+        }
+
         if (path[1].includes('privy_oauth_code')) {
             return;
         } else if (isRequestAuth || isTimeoutToken) {

@@ -116,6 +116,14 @@ const ConnectWalletComp: React.FC = () => {
                         },
                     })
                     .then(({ data: res }) => {
+                        const samudaiXCaster = localStorage.getItem('samudaiXCaster');
+                        if (samudaiXCaster === 'true' && res?.data?.member?.member_id) {
+                            window.open(
+                                `https://lejoknhafjnikohechffgjgmicapolnm.chromiumapp.org?memberId=${res.data.member.member_id}`,
+                                '_self'
+                            );
+                            localStorage.removeItem('samudaiXCaster');
+                        }
                         store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
                         localStorage.setItem('jwt', `${res?.data?.jwt}`);
                         localStorage.setItem(
