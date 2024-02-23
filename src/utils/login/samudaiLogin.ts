@@ -49,6 +49,14 @@ export const samudaiLogin = () => {
                     })
                         .unwrap()
                         .then((res) => {
+                            const samudaiXCaster = localStorage.getItem('samudaiXCaster');
+                            if (samudaiXCaster === 'true' && res?.data?.member?.member_id) {
+                                window.open(
+                                    `https://lejoknhafjnikohechffgjgmicapolnm.chromiumapp.org?memberId=${res.data.member.member_id}`,
+                                    '_self'
+                                );
+                                localStorage.removeItem('samudaiXCaster');
+                            }
                             localStorage.setItem(
                                 'signUp',
                                 JSON.stringify({
@@ -66,6 +74,7 @@ export const samudaiLogin = () => {
                                 !res?.data?.member?.discord?.discord_user_id ? 'false' : 'true'
                             );
                             localStorage.setItem('access_token', Date.now().toString());
+
                             if (!res?.data?.isOnboarded) {
                                 sessionStorage.setItem('new', JSON.stringify(res?.data?.member));
                                 localStorage.removeItem('google calendar');
