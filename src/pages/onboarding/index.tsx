@@ -19,6 +19,7 @@ import clsx from 'clsx';
 import Sprite from 'components/sprite';
 import Page2 from './pages/page2';
 import { profileImages } from 'components/@popups/MessageCreate/constants';
+import { selectBillingTerm, selectBillingTier } from 'store/features/common/slice';
 
 export interface dropdown {
     value: string;
@@ -31,6 +32,9 @@ const Onboarding = () => {
     const { checkAuth } = useLogin();
     const member_type = localStorage.getItem('account_type');
     const [searchParams, setSearchParams] = useSearchParams();
+
+    const billingTier = useTypedSelector(selectBillingTier);
+    const billingTerm = useTypedSelector(selectBillingTerm);
 
     const [typeOfMember] = useTypeOfMemberMutation();
     const [setupProfile] = useSetUpProfileMutation();
@@ -102,12 +106,37 @@ const Onboarding = () => {
     };
 
     useEffect(() => {
-        if (goto && goto === 3) {
+        const handleStartAsAdmin = async () => {
+            try {
+                await typeOfMember({
+                    linkId: getMemberId(),
+                    stepId: 'TYPE_OF_MEMBER',
+                    value: {
+                        user: 'admin',
+                    },
+                });
+
+                mixpanel.track('connect_wallet', {
+                    member_id: getMemberId(),
+                    wallet_address: localStorage.getItem('account'),
+                });
+                mixpanel.time_event('start-as');
+
+                handleSetupProfile();
+            } catch (err: any) {
+                toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+            }
+        };
+        if (billingTerm && billingTier) {
+            localStorage.setItem('account_type', 'admin');
+            setTab(3);
+            handleStartAsAdmin();
+        } else if (goto && goto === 3) {
             setTab(2);
         } else if (goto && goto === 4) {
             setTab(3);
         }
-    }, [goto]);
+    }, [goto, billingTerm, billingTier]);
 
     useEffect(() => {
         checkAuth();

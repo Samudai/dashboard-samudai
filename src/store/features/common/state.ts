@@ -70,6 +70,8 @@ export interface CommonSliceState {
     loginModal: boolean;
     tutorialStep: number;
     addedDao: boolean;
+    billingPriceTier?: string;
+    billingTerm?: string;
 }
 
 export const initialState: CommonSliceState = {

@@ -14,6 +14,8 @@ import {
     changeTutorialStep,
     selectAccess,
     selectActiveDao,
+    selectBillingTerm,
+    selectBillingTier,
     selectContributorProgress,
     selectDaoProgress,
     selectDaoSubdomainClaimed,
@@ -51,6 +53,7 @@ import { updateNewNotification } from 'store/features/notifications/slice';
 import { useBilling } from 'utils/billing/use-billing';
 import { MemberRemove } from 'pages/settings/dao/billing/MemberRemove';
 import { PriceTier } from 'pages/settings/dao/billing';
+import { DaoSelect } from 'pages/settings/dao/billing/DaoSelect';
 
 const nav = getHeaderNav();
 const profileNav = getProfileNav();
@@ -89,6 +92,9 @@ const Header: React.FC = () => {
     const currDaoProgress = useTypedSelector(selectDaoProgress);
     const currContributorProgress = useTypedSelector(selectContributorProgress);
 
+    const billingTier = useTypedSelector(selectBillingTier);
+    const billingTerm = useTypedSelector(selectBillingTerm);
+
     const { data: contributorProgressResponse } = useGetContributorProgressQuery(memberid!, {
         skip: !memberid,
     });
@@ -111,6 +117,7 @@ const Header: React.FC = () => {
     const collaborationModal = usePopup();
     const nftModal = usePopup();
     const manageMemberSubscriptionModal = usePopup();
+    const daoSelectModal = usePopup();
 
     const handleNavClick = (item: HeaderNavItem) => {
         if (item.name === 'Workspace' && !activeDao) {
@@ -286,6 +293,12 @@ const Header: React.FC = () => {
             }
         }
     }, [currSubscription, usedLimitCount, billingChange]);
+
+    useEffect(() => {
+        if (billingTerm && billingTier) {
+            daoSelectModal.open();
+        }
+    }, [billingTerm, billingTier]);
 
     return (
         <header
@@ -531,6 +544,25 @@ const Header: React.FC = () => {
                             currUsers={usedLimitCount.userCount}
                             targetUsers={currSubscription.current_plan.users}
                             onClose={manageMemberSubscriptionModal.close}
+                        />
+                    }
+                />
+            )}
+            {billingTerm && billingTier && (
+                <PopupBox
+                    active={daoSelectModal.active}
+                    onClose={daoSelectModal.close}
+                    children={
+                        <DaoSelect
+                            onClose={daoSelectModal.close}
+                            billing={billingTerm === 'monthly' ? 'monthly' : 'yearly'}
+                            priceTier={
+                                billingTier === 'enterprise'
+                                    ? 'enterprise'
+                                    : billingTier === 'medium'
+                                    ? 'medium'
+                                    : 'small'
+                            }
                         />
                     }
                 />
