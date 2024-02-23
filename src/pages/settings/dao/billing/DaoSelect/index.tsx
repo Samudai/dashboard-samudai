@@ -76,7 +76,8 @@ export const DaoSelect: React.FC<MemberRemoveProps> = ({ onClose, billing, price
             .catch((err) => {
                 console.log(err);
                 toast('Failure', 5000, 'Something went wrong', '')();
-            });
+            })
+            .finally(() => setBtnLoading(false));
     };
 
     const handleExistingUser = async (daoid: string) => {
@@ -94,7 +95,8 @@ export const DaoSelect: React.FC<MemberRemoveProps> = ({ onClose, billing, price
             .catch((err) => {
                 console.log(err);
                 toast('Failure', 5000, 'Something went wrong', '')();
-            });
+            })
+            .finally(() => setBtnLoading(false));
     };
 
     const handleContinue = async () => {
@@ -112,8 +114,8 @@ export const DaoSelect: React.FC<MemberRemoveProps> = ({ onClose, billing, price
             .catch((err) => {
                 console.log(err);
                 toast('Failure', 5000, 'Something went wrong', '')();
-            })
-            .finally(() => setBtnLoading(false));
+                setBtnLoading(false);
+            });
     };
 
     useEffect(() => {
