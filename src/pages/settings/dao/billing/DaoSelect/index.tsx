@@ -19,6 +19,7 @@ import {
 import { useLazyGetDaoByDaoIdQuery } from 'store/services/Dao/dao';
 import { toast } from 'utils/toast';
 import { addBillingUrl, updateCurrBillingDao } from 'store/features/billing/billingSlice';
+import { useNavigate } from 'react-router-dom';
 
 interface MemberRemoveProps {
     onClose?: () => void;
@@ -36,6 +37,7 @@ export const DaoSelect: React.FC<MemberRemoveProps> = ({ onClose, billing, price
     const daoList = useTypedSelector(selectDaoList);
     const email = useTypedSelector(selectMemberEmail);
     const dispatch = useTypedDispatch();
+    const navigate = useNavigate();
 
     const [getManageSubscription] = useLazyGetManageSubscriptionQuery();
     const [getFirstTimeCheckout] = useGetFirstTimeCheckoutMutation();
@@ -71,6 +73,7 @@ export const DaoSelect: React.FC<MemberRemoveProps> = ({ onClose, billing, price
                 if (url) {
                     window.open(url, '_blank');
                     onClose?.();
+                    navigate(`/${daoid}/dashboard/1`);
                 }
             })
             .catch((err) => {
@@ -90,6 +93,7 @@ export const DaoSelect: React.FC<MemberRemoveProps> = ({ onClose, billing, price
                     dispatch(addBillingUrl(url));
                     dispatch(updateCurrBillingDao(daoid!));
                     onClose?.();
+                    navigate(`/${daoid}/dashboard/1`);
                 }
             })
             .catch((err) => {
