@@ -58,7 +58,6 @@ export const MemberRemove: React.FC<MemberRemoveProps> = ({
     const onChangeMembership = (member: newMemberData) => {
         // Integration here
         if (isMember(member)) {
-            console.log(member);
             setSelectedMembers((smembers) =>
                 smembers.filter((m) => m.member_id !== member.member_id)
             );
@@ -69,8 +68,12 @@ export const MemberRemove: React.FC<MemberRemoveProps> = ({
 
     const onChange = ({ target }: React.ChangeEvent<HTMLInputElement>) => {
         setSearchValue(target.value);
-        setMembers((members) =>
-            members.filter(
+        if (target.value === '') {
+            setMembers(memberData?.data || []);
+            return;
+        }
+        setMembers(
+            (memberData?.data || []).filter(
                 (member) =>
                     member.name?.includes(target.value) || member.username.includes(target.value)
             )

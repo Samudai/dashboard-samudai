@@ -71,6 +71,7 @@ const Routing = () => {
             '/discord',
             '/rediscord',
             '/bot',
+            '/billing',
         ];
         let url = window.location.href.replace(window.location.origin, '');
         const path = url.split('/');
