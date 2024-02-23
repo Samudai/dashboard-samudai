@@ -52,7 +52,7 @@ export const samudaiLogin = () => {
                             const samudaiXCaster = localStorage.getItem('samudaiXCaster');
                             if (samudaiXCaster === 'true' && res?.data?.member?.member_id) {
                                 window.open(
-                                    `https://lejoknhafjnikohechffgjgmicapolnm.chromiumapp.org?memberId=${res.data.member.member_id}`,
+                                    `https://fgpgmgneolmlcfmaoleokngephfmdfnc.chromiumapp.org?memberId=${res.data.member.member_id}`,
                                     '_self'
                                 );
                                 localStorage.removeItem('samudaiXCaster');
