@@ -45,6 +45,7 @@ const ConnectWalletComp: React.FC = () => {
     const { authenticated, ready } = usePrivy();
     const { wallets } = useWallets();
     const [loginCheck, SetLoginCheck] = useState(false);
+    const samudaiXCaster = localStorage.getItem('samudaiXCaster');
 
     const routesFun = async () => {
         const path = loadUrl!.split('/');
@@ -114,9 +115,9 @@ const ConnectWalletComp: React.FC = () => {
                         member: {
                             did: localStorage.getItem('did'),
                         },
+                        isXcaster: samudaiXCaster === 'true' ? true : false,
                     })
                     .then(({ data: res }) => {
-                        const samudaiXCaster = localStorage.getItem('samudaiXCaster');
                         if (samudaiXCaster === 'true' && res?.data?.member?.member_id) {
                             window.open(
                                 `https://aiipihanfbemhegopmlekpccbeojgfgk.chromiumapp.org?memberId=${res.data.member.member_id}`,
