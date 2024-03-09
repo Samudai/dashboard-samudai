@@ -10,6 +10,7 @@ export interface LoginRequest {
     };
     inviteCode?: string;
     isPrivy?: boolean;
+    isXcaster?: boolean;
     privyUserDetails?: any;
 }
 

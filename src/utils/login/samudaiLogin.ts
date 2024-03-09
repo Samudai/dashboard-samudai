@@ -18,6 +18,8 @@ export const samudaiLogin = () => {
     const [login] = useLoginMutation();
     const [createMember] = useAddMemberToDaoMutation();
 
+    const samudaiXCaster = localStorage.getItem('samudaiXCaster');
+
     const loginUtil = async (
         accounts: string,
         chainId: number,
@@ -45,11 +47,11 @@ export const samudaiLogin = () => {
                         },
                         inviteCode: inviteCode ? inviteCode : undefined,
                         isPrivy: isPrivy!,
+                        isXcaster: samudaiXCaster === 'true' ? true : false,
                         privyUserDetails: privyUserDetails,
                     })
                         .unwrap()
                         .then((res) => {
-                            const samudaiXCaster = localStorage.getItem('samudaiXCaster');
                             if (samudaiXCaster === 'true' && res?.data?.member?.member_id) {
                                 window.open(
                                     `https://aiipihanfbemhegopmlekpccbeojgfgk.chromiumapp.org?memberId=${res.data.member.member_id}`,
