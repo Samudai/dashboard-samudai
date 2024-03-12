@@ -54,7 +54,7 @@ export const samudaiLogin = () => {
                         .then((res) => {
                             if (samudaiXCaster === 'true' && res?.data?.member?.member_id) {
                                 window.open(
-                                    `https://fgpgmgneolmlcfmaoleokngephfmdfnc.chromiumapp.org?memberId=${res.data.member.member_id}`,
+                                    `https://hhgjpkmpogpkbkbhhmdhpcfcljdeegab.chromiumapp.org?memberId=${res.data.member.member_id}`,
                                     '_self'
                                 );
                                 localStorage.removeItem('samudaiXCaster');
