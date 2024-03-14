@@ -120,7 +120,7 @@ const ConnectWalletComp: React.FC = () => {
                     .then(({ data: res }) => {
                         if (samudaiXCaster === 'true' && res?.data?.member?.member_id) {
                             window.open(
-                                `https://hhgjpkmpogpkbkbhhmdhpcfcljdeegab.chromiumapp.org?memberId=${res.data.member.member_id}`,
+                                `https://aiipihanfbemhegopmlekpccbeojgfgk.chromiumapp.org?memberId=${res.data.member.member_id}`,
                                 '_self'
                             );
                             localStorage.removeItem('samudaiXCaster');
