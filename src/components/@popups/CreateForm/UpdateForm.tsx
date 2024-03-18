@@ -353,7 +353,7 @@ const UpdateForm: React.FC<CreateFormProps> = ({
                         </span>
                         <button
                             className={styles.upgrade_btn}
-                            onClick={() => navigate(`/${daoid}/settings/dao/billing`)}
+                            onClick={() => navigate(`/${daoid}/settings/dao/billing-stripe`)}
                         >
                             Upgrade Now
                         </button>

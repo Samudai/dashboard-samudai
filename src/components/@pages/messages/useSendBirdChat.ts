@@ -318,7 +318,7 @@ export const useSendBirdChat = (userId: string) => {
 
     const initializeChats = async () => {
         const sb = SendbirdChat.init({
-            appId: 'DD06F720-FB42-4145-9AF2-954360AD100F',
+            appId: `${process.env.REACT_APP_SEND_BIRD_APP_ID}`,
             modules: [new GroupChannelModule()],
             localCacheEnabled: true,
         });

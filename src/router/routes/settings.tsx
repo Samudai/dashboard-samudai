@@ -47,7 +47,7 @@ export const daoSettingRoutes: IRoute[] = [
         },
     },
     {
-        path: '/:daoid/settings/dao/billing',
+        path: '/:daoid/settings/dao/billing-stripe',
         sidebar: true,
         component: React.lazy(() => import('pages/settings/dao/billing')),
         access: [],
