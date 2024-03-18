@@ -180,7 +180,7 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ onClose }) => {
                     </span>
                     <button
                         className={styles.upgrade_btn}
-                        onClick={() => navigate(`/${activeDAO}/settings/dao/billing`)}
+                        onClick={() => navigate(`/${activeDAO}/settings/dao/billing-stripe`)}
                     >
                         Upgrade Now
                     </button>

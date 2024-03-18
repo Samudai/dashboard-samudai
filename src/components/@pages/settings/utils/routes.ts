@@ -33,7 +33,7 @@ export function getSettingRoutes(daoid: string, memberId: string): SettingsRoute
                     anchors: [],
                 },
                 Billing: {
-                    path: '/billing',
+                    path: '/billing-stripe',
                     anchors: [],
                 },
             },
