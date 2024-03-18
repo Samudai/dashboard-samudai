@@ -9,6 +9,7 @@ interface IInitialState {
     usedLimitCount?: usedLimitCount;
     currSubscription?: Subscription;
     currBillingDao?: string;
+    currDaoSubscriptionCount?: number;
 }
 
 const initialState: IInitialState = {};
@@ -29,6 +30,9 @@ export const billingSlice = createSlice({
         updateCurrBillingDao: (state, action: PayloadAction<string>) => {
             state.currBillingDao = action.payload;
         },
+        updateCurrentDaoSubscriptionCount: (state, action: PayloadAction<number>) => {
+            state.currDaoSubscriptionCount = action.payload;
+        },
     },
 });
 
@@ -36,7 +40,14 @@ export const selectBillingUrl = (state: RootState) => state.billing.billingUrl;
 export const selectUsedLimitCount = (state: RootState) => state.billing.usedLimitCount;
 export const selectCurrSubscription = (state: RootState) => state.billing.currSubscription;
 export const selectCurrBillingDao = (state: RootState) => state.billing.currBillingDao;
+export const selectCurrDaoSubscriptionCount = (state: RootState) =>
+    state.billing.currDaoSubscriptionCount;
 
-export const { addBillingUrl, addUsedLimitCount, addCurrSubscription, updateCurrBillingDao } =
-    billingSlice.actions;
+export const {
+    addBillingUrl,
+    addUsedLimitCount,
+    addCurrSubscription,
+    updateCurrBillingDao,
+    updateCurrentDaoSubscriptionCount,
+} = billingSlice.actions;
 export default billingSlice.reducer;

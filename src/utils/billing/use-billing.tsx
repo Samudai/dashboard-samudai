@@ -17,6 +17,7 @@ import {
     selectCurrBillingDao,
     updateCurrBillingDao,
     addCurrSubscription,
+    updateCurrentDaoSubscriptionCount,
 } from 'store/features/billing/billingSlice';
 import { getMemberId } from 'utils/utils';
 import { selectActiveDao, selectMemberEmail } from 'store/features/common/slice';
@@ -127,6 +128,9 @@ export const useBilling = () => {
     useEffect(() => {
         if (daoData?.data?.dao.subscription) {
             dispatch(addCurrSubscription(daoData.data?.dao.subscription));
+        }
+        if (daoData?.data?.dao.subscription_count) {
+            dispatch(updateCurrentDaoSubscriptionCount(daoData.data?.dao.subscription_count));
         }
     }, [daoData]);
 

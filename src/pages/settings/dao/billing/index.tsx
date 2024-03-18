@@ -7,7 +7,11 @@ import './billing.scss';
 import Button from 'ui/@buttons/Button/Button';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import usePopup from 'hooks/usePopup';
-import { selectCurrSubscription, selectUsedLimitCount } from 'store/features/billing/billingSlice';
+import {
+    selectCurrDaoSubscriptionCount,
+    selectCurrSubscription,
+    selectUsedLimitCount,
+} from 'store/features/billing/billingSlice';
 import { CancelSubscription } from './CancelSubscriptionModal';
 import { useBilling } from 'utils/billing/use-billing';
 import { useTypedSelector } from 'hooks/useStore';
@@ -77,7 +81,7 @@ const Billing = () => {
 
     const currSubscription = useTypedSelector(selectCurrSubscription);
     const usedLimitCount = useTypedSelector(selectUsedLimitCount);
-
+    const currDaoSubscriptionCount = useTypedSelector(selectCurrDaoSubscriptionCount);
     const cancelSubModal = usePopup();
 
     const { submitCancellationFeedback, fetchFirstBillingUrl, fetchBillingUrl } = useBilling();
@@ -230,7 +234,9 @@ const Billing = () => {
                                                         onClick={() => handleUpgrade(tier.name)}
                                                         disabled={btnLoading}
                                                     >
-                                                        Upgrade
+                                                        {currDaoSubscriptionCount === 0
+                                                            ? 'Free Trial'
+                                                            : 'Upgrade'}
                                                     </Button>
                                                 )}
                                                 {currPlan === Object.values(PriceTier)[index] && (

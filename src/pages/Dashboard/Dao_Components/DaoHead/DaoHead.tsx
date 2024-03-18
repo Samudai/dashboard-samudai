@@ -24,7 +24,11 @@ import Head from 'ui/head';
 import './DaoHead.scss';
 import DaoProgress from 'ui/new-progress-bar/DaoProgress';
 import Tutorial from 'ui/tutorial';
-import { addCurrSubscription, updateCurrBillingDao } from 'store/features/billing/billingSlice';
+import {
+    addCurrSubscription,
+    updateCurrBillingDao,
+    updateCurrentDaoSubscriptionCount,
+} from 'store/features/billing/billingSlice';
 
 const DaoHead: React.FC = () => {
     const addWidget = usePopup();
@@ -55,6 +59,9 @@ const DaoHead: React.FC = () => {
                 if (data.data?.dao.subscription) {
                     dispatch(addCurrSubscription(data.data?.dao.subscription));
                     dispatch(updateCurrBillingDao(daoid!));
+                }
+                if (data.data?.dao.subscription_count !== undefined) {
+                    dispatch(updateCurrentDaoSubscriptionCount(data.data?.dao.subscription_count));
                 }
             } catch (e) {
                 console.error(e);
