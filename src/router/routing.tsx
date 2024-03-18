@@ -78,7 +78,7 @@ const Routing = () => {
         const path = url.split('/');
         const check = async () => {
             if (locationCheck.some((val) => window.location.pathname.includes(val))) {
-                return;
+                if (!window.location.pathname.includes('/billing-stripe')) return;
             }
             if (!urlLoad) {
                 if (url === '/' || url === '/login' || url === '/signup' || url === '/') {
