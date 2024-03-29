@@ -30,7 +30,9 @@ export const samudaiLogin = () => {
         privyUserDetails?: any,
         semail?: string
     ) => {
+        console.log(accounts, signer, provider);
         if (!accounts || !signer || !provider) return;
+
         try {
             const ceramic = await ceramicInit(signer, isPrivy, signedTextRes);
             if (ceramic) {

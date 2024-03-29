@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { trackCustomWallet } from '@intract/attribution';
 import { ConnectButton } from '@rainbow-me/rainbowkit';
 import { ethers, providers } from 'ethers';
@@ -52,7 +52,7 @@ export const PrivyLogin = () => {
     const { login } = useLogin({
         onComplete: async () => {
             console.log('User logged in successfullyyyy!');
-            setPrivyModal(true);
+            await ConnectPrivyWalletHandler();
         },
         onError: (error) => {
             console.log('Error: ', error);
@@ -61,52 +61,71 @@ export const PrivyLogin = () => {
 
     const ConnectPrivyWalletHandler = async () => {
         try {
-            const embeddedWallet = wallets.find((wallet) => wallet.walletClientType === 'privy');
-            const provider = await embeddedWallet?.getEthersProvider();
+            const wallet = wallets[0];
+            const isPrivy = wallet.walletClientType === 'privy';
+            const provider = await wallet?.getEthersProvider();
             const signer = await provider?.getSigner();
             const accounts = await signer?.getAddress();
-            const privyUserDetails = getUserDetails();
             const semail = localStorage.getItem('semail') as string | undefined;
             if (user?.wallet) {
                 setPrivyLoggedIn(true);
-                let signedTextRes = '';
-                if (privyLoggedIn && authenticated) {
-                    const userAddr = await signer?.getAddress();
-                    const message = generateMessageForEntropy(userAddr!);
-                    signedTextRes = await signMessageUtil(message, signer!);
+                if (isPrivy) {
+                    const privyUserDetails = getUserDetails();
+                    let signedTextRes = '';
+                    if (privyLoggedIn && authenticated) {
+                        const userAddr = await signer?.getAddress();
+                        const message = generateMessageForEntropy(userAddr!);
+                        signedTextRes = await signMessageUtil(message, signer!);
+                    }
+                    await loginUtil(
+                        accounts!,
+                        10,
+                        provider!,
+                        signer!,
+                        true,
+                        signedTextRes,
+                        privyUserDetails,
+                        semail
+                    );
+                } else {
+                    await loginUtil(
+                        accounts!,
+                        10,
+                        provider!,
+                        signer!,
+                        undefined,
+                        undefined,
+                        undefined,
+                        semail
+                    );
                 }
-                await loginUtil(
-                    accounts!,
-                    10,
-                    provider!,
-                    signer!,
-                    true,
-                    signedTextRes,
-                    privyUserDetails,
-                    semail
-                );
             }
         } catch (err) {
             console.error(err);
             navigate(`/login`);
         }
     };
-    useEffect(() => {
-        if ((ready && !authenticated) || !wallets.length) return;
-        (async () => {
-            await ConnectPrivyWalletHandler();
-        })();
-    }, [wallets, privyModal]);
-    if (!ready) {
-        return null;
-    }
+
+    // useEffect(() => {
+    //     if ((ready && !authenticated) || !wallets.length) return;
+    //     (async () => {
+    //         console.log('check check');
+    //         await ConnectPrivyWalletHandler();
+    //     })();
+    // }, [wallets, privyModal]);
+
+    // if (!ready) {
+    //     return null;
+    // }
+
     return (
         <div>
             <button
                 className={css.connect_privy}
                 onClick={ready && !authenticated ? login : ConnectPrivyWalletHandler}
+                disabled={!ready}
             >
-                Connect with E-Mail
+                Connect
             </button>
         </div>
     );

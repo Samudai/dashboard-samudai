@@ -233,7 +233,7 @@ const ConnectWalletComp: React.FC = () => {
 
     const connectPrivyWallet = async () => {
         try {
-            const embeddedWallet = wallets.find((wallet) => wallet.walletClientType === 'privy');
+            const embeddedWallet = wallets[0];
             const embeddedWalletAddress = embeddedWallet?.address;
             const provider = await embeddedWallet?.getEthersProvider();
             if (!provider) return;
@@ -255,11 +255,11 @@ const ConnectWalletComp: React.FC = () => {
             connectPrivyWallet();
             const member_id = getMemberId();
             if (member_id) connectSocket(member_id);
-        } else if (isConnected && walletClient) {
-            connectWallet();
-            const member_id = getMemberId();
-            if (member_id) connectSocket(member_id);
-        }
+        } // else if (isConnected && walletClient) {
+        //     connectWallet();
+        //     const member_id = getMemberId();
+        //     if (member_id) connectSocket(member_id);
+        // }
     }, [wallets, ready, authenticated, walletClient, isConnected]);
 
     return (

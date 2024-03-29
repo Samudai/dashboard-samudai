@@ -1,12 +1,6 @@
-import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { ethers } from 'ethers';
-import { useAccount, useWalletClient } from 'wagmi';
-import { useTypedDispatch } from 'hooks/useStore';
-import { LoginComp, walletClientToSigner, PrivyLogin } from './utils';
+import { PrivyLogin } from './utils';
 import css from './onboarding.module.scss';
 import EyeIcon from 'ui/SVG/EyeIcon';
-import { samudaiLogin } from 'utils/login/samudaiLogin';
 import { IconsList } from 'components/@pages/new-discovery';
 
 const profiles = [
@@ -21,50 +15,52 @@ const profiles = [
 ];
 
 const ConnectWalletComp: React.FC = () => {
-    const { isConnected } = useAccount();
-    const { data: walletClient, isError, isLoading } = useWalletClient({ chainId: 1 });
-    const dispatch = useTypedDispatch();
-    const navigate = useNavigate();
-    const { loginUtil } = samudaiLogin();
+    // const { isConnected } = useAccount();
+    // const { data: walletClient, isError, isLoading } = useWalletClient({ chainId: 1 });
+    // const dispatch = useTypedDispatch();
+    // const navigate = useNavigate();
+    // const { loginUtil } = samudaiLogin();
 
-    const ConnectWalletHandler = async (provider: ethers.providers.Web3Provider) => {
-        localStorage.removeItem('discord bot');
-        try {
-            const signer = provider.getSigner();
-            const accounts = await signer.getAddress();
-            const semail = localStorage.getItem('semail') as string | undefined;
-            await loginUtil(
-                accounts,
-                10,
-                provider,
-                signer,
-                undefined,
-                undefined,
-                undefined,
-                semail
-            );
-            localStorage.removeItem('semail');
-        } catch (err) {
-            console.error(err);
-            navigate(`/login`);
-        }
-    };
+    // const ConnectWalletHandler = async (provider: ethers.providers.Web3Provider) => {
+    //     localStorage.removeItem('discord bot');
+    //     try {
+    //         const signer = provider.getSigner();
+    //         const accounts = await signer.getAddress();
+    //         const semail = localStorage.getItem('semail') as string | undefined;
+    //         await loginUtil(
+    //             accounts,
+    //             10,
+    //             provider,
+    //             signer,
+    //             undefined,
+    //             undefined,
+    //             undefined,
+    //             semail
+    //         );
+    //         localStorage.removeItem('semail');
+    //     } catch (err) {
+    //         console.error(err);
+    //         navigate(`/login`);
+    //     }
+    // };
 
-    useEffect(() => {
-        if (isConnected && walletClient) {
-            console.log(isError, isLoading, walletClient);
-            const provider = walletClient && walletClientToSigner(walletClient);
-            console.log(provider);
-            provider && ConnectWalletHandler(provider!);
-        }
-    }, [isConnected, walletClient]);
+    // useEffect(() => {
+    //     if (isConnected && walletClient) {
+    //         console.log(isError, isLoading, walletClient);
+    //         const provider = walletClient && walletClientToSigner(walletClient);
+    //         console.log(provider);
+    //         provider && ConnectWalletHandler(provider!);
+    //     }
+    // }, [isConnected, walletClient]);
+
+    // console.log(isConnected, walletClient);
 
     return (
         <>
             <div className={css.connect_wrapper}>
                 <div className={css.connect_title}>SIGN UP OR LOGIN</div>
                 <div className={css.connect_subtitle}>Glad you’re here!</div>
-                <LoginComp />
+                {/* <LoginComp /> */}
                 <PrivyLogin />
                 <div className={css.connect_message}>
                     <EyeIcon />
