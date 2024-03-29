@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { trackCustomWallet } from '@intract/attribution';
 import { ConnectButton } from '@rainbow-me/rainbowkit';
 import { ethers, providers } from 'ethers';
@@ -52,7 +52,7 @@ export const PrivyLogin = () => {
     const { login } = useLogin({
         onComplete: async () => {
             console.log('User logged in successfullyyyy!');
-            await ConnectPrivyWalletHandler();
+            setPrivyModal(true);
         },
         onError: (error) => {
             console.log('Error: ', error);
@@ -106,17 +106,15 @@ export const PrivyLogin = () => {
         }
     };
 
-    // useEffect(() => {
-    //     if ((ready && !authenticated) || !wallets.length) return;
-    //     (async () => {
-    //         console.log('check check');
-    //         await ConnectPrivyWalletHandler();
-    //     })();
-    // }, [wallets, privyModal]);
-
-    // if (!ready) {
-    //     return null;
-    // }
+    useEffect(() => {
+        if ((ready && !authenticated) || !wallets.length) return;
+        if (privyModal) {
+            (async () => {
+                await ConnectPrivyWalletHandler();
+            })();
+            setPrivyModal(false);
+        }
+    }, [wallets, privyModal]);
 
     return (
         <div>
