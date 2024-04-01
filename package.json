@@ -12,7 +12,7 @@
     "@intract/attribution": "^2.0.0",
     "@lit-protocol/sdk-browser": "^1.1.228",
     "@lottiefiles/lottie-player": "^2.0.2",
-    "@privy-io/react-auth": "^1.45.0",
+    "@privy-io/react-auth": "^1.59.7",
     "@pushprotocol/restapi": "^1.2.4",
     "@pushprotocol/socket": "^0.4.2",
     "@rainbow-me/rainbowkit": "^1.0.4",
