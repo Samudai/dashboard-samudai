@@ -30,7 +30,6 @@ export const samudaiLogin = () => {
         privyUserDetails?: any,
         semail?: string
     ) => {
-        console.log(accounts, signer, provider);
         if (!accounts || !signer || !provider) return;
 
         try {

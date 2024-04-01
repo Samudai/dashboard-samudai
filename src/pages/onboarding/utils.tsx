@@ -25,7 +25,7 @@ export function walletClientToSigner(walletClient: WalletClient) {
 
 export const PrivyLogin = () => {
     const { user, ready, authenticated, signMessage } = usePrivy();
-    const { wallets } = useWallets();
+    const { ready: walletReady, wallets } = useWallets();
     const { loginUtil } = samudaiLogin();
     const [privyLoggedIn, setPrivyLoggedIn] = useState(false);
     const [privyModal, setPrivyModal] = useState(false);
@@ -72,7 +72,7 @@ export const PrivyLogin = () => {
                 if (isPrivy) {
                     const privyUserDetails = getUserDetails();
                     let signedTextRes = '';
-                    if (privyLoggedIn && authenticated) {
+                    if (authenticated) {
                         const userAddr = await signer?.getAddress();
                         const message = generateMessageForEntropy(userAddr!);
                         signedTextRes = await signMessageUtil(message, signer!);
@@ -107,14 +107,13 @@ export const PrivyLogin = () => {
     };
 
     useEffect(() => {
-        if ((ready && !authenticated) || !wallets.length) return;
-        if (privyModal) {
+        if ((ready && !authenticated) || !walletReady) return;
+        if (privyModal && wallets.length) {
             (async () => {
                 await ConnectPrivyWalletHandler();
-            })();
-            setPrivyModal(false);
+            })().finally(() => setPrivyModal(false));
         }
-    }, [wallets, privyModal]);
+    }, [wallets, privyModal, walletReady]);
 
     return (
         <div>
