@@ -135,6 +135,7 @@ export interface profileDetailsReq {
     stepId: 'PROFILE_DETAILS';
     value: {
         name: string;
+        email: string;
         profile_picture: string;
         type_of_member: 'admin' | 'contributor';
         dao_name?: string;

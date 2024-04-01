@@ -13,7 +13,6 @@ import { useCallback, useEffect } from 'react';
 import { changeTutorialStep } from 'store/features/common/slice';
 import usePopup from 'hooks/usePopup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
-import EmailPopup from './popup/EmailPopup';
 import { useGetEmailQuery } from 'store/services/userProfile/userProfile';
 import Invite from 'components/UserProfile/InvitePopUp';
 import { useProfile } from 'components/@pages/new-profile';
@@ -57,16 +56,16 @@ const Prompt = () => {
     useEffect(() => {
         const isOnboarded = localStorage.getItem('isOnboarded');
 
-        if (data && !data.data.email_updated && isOnboarded === 'true') {
-            emailPopup.open();
-        }
+        // if (data && !data.data.email_updated && isOnboarded === 'true') {
+        //     emailPopup.open();
+        // }
     }, [data]);
 
     return (
         <>
-            <PopupBox active={emailPopup.active}>
+            {/* <PopupBox active={emailPopup.active}>
                 <EmailPopup onClose={emailPopup.close} callback={handleInviteModal} />
-            </PopupBox>
+            </PopupBox> */}
             <PopupBox active={contributorInviteModal.active} onClose={handleCloseContributorInvite}>
                 <Invite
                     code={userData?.member?.invite_code || null}
