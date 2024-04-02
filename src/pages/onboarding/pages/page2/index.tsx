@@ -45,7 +45,7 @@ const Page2: React.FC<Page2Props> = ({ type, callback }) => {
                             </li>
                             <li className={css.info}>
                                 <Sprite url="/img/sprite.svg#eye" />
-                                Be a part of DAO and closely experience while you work as a
+                                Be a part of Community and closely experience while you work as a
                                 contributor
                             </li>
                             <li className={css.info}>
@@ -55,8 +55,8 @@ const Page2: React.FC<Page2Props> = ({ type, callback }) => {
                         </ul>
                         <div className={css.footer}>
                             <span className={css.footer_text1}>
-                                Set up your profile and Claim the NFT to be a part of the Erudite
-                                DAO
+                                Set up your profile and Claim the NFT to be a part of the Samudai's
+                                community
                             </span>
                             <button className={css.footer_button_2} onClick={callback}>
                                 Set Up Profile

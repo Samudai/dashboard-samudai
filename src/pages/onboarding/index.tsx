@@ -27,7 +27,7 @@ export interface dropdown {
 }
 
 const Onboarding = () => {
-    const [tab, setTab] = useState<number>(1);
+    const [tab, setTab] = useState<number>(2);
     const goto = useTypedSelector(selectGoTo);
     const { checkAuth } = useLogin();
     const member_type = localStorage.getItem('account_type');
@@ -77,13 +77,19 @@ const Onboarding = () => {
         }
     };
 
-    const handleProfileDetails = async (name: string, daoName: string, tags: string[]) => {
+    const handleProfileDetails = async (
+        name: string,
+        email: string,
+        daoName: string,
+        tags: string[]
+    ) => {
         try {
             await profileDetails({
                 linkId: getMemberId(),
                 stepId: 'PROFILE_DETAILS',
                 value: {
                     name: name,
+                    email: email,
                     profile_picture:
                         profileImages[Math.floor(Math.random() * profileImages.length)],
                     type_of_member: member_type === 'contributor' ? 'contributor' : 'admin',
@@ -131,6 +137,9 @@ const Onboarding = () => {
             localStorage.setItem('account_type', 'admin');
             setTab(3);
             handleStartAsAdmin();
+        } else if (goto && goto === 2) {
+            handleStartAs('contributor');
+            setTab(2);
         } else if (goto && goto === 3) {
             setTab(2);
         } else if (goto && goto === 4) {
