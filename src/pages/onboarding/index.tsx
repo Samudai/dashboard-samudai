@@ -20,6 +20,7 @@ import Sprite from 'components/sprite';
 import Page2 from './pages/page2';
 import { profileImages } from 'components/@popups/MessageCreate/constants';
 import { selectBillingTerm, selectBillingTier } from 'store/features/common/slice';
+import { EventAnalyticsPayload, sendEventAnalytics } from 'utils/activity/sendTrackingAnalytics';
 
 export interface dropdown {
     value: string;
@@ -77,6 +78,23 @@ const Onboarding = () => {
         }
     };
 
+    const onboardingCompleteAnalytics = async () => {
+        try {
+            console.log('dasjdhsadasuhdsaud');
+
+            const analyticsPayload: EventAnalyticsPayload = {} as EventAnalyticsPayload;
+            analyticsPayload.type = 'POST';
+            analyticsPayload.endpoint = 'onboardingComplete';
+            analyticsPayload.endpointName = 'onboardingComplete';
+            analyticsPayload.args = '';
+            analyticsPayload.fulfilled = true;
+            analyticsPayload.data = '';
+            sendEventAnalytics(analyticsPayload);
+        } catch (err: any) {
+            toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+        }
+    };
+
     const handleProfileDetails = async (
         name: string,
         email: string,
@@ -97,6 +115,9 @@ const Onboarding = () => {
                     tags: tags,
                 },
             });
+            setTimeout(() => {
+                onboardingCompleteAnalytics();
+            }, 20000);
             if (member_type === 'admin') {
                 localStorage.setItem('enablesType', 'dao');
                 window.location.reload();
