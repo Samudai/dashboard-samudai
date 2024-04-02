@@ -80,8 +80,6 @@ const Onboarding = () => {
 
     const onboardingCompleteAnalytics = async () => {
         try {
-            console.log('dasjdhsadasuhdsaud');
-
             const analyticsPayload: EventAnalyticsPayload = {} as EventAnalyticsPayload;
             analyticsPayload.type = 'POST';
             analyticsPayload.endpoint = 'onboardingComplete';
@@ -115,9 +113,7 @@ const Onboarding = () => {
                     tags: tags,
                 },
             });
-            setTimeout(() => {
-                onboardingCompleteAnalytics();
-            }, 20000);
+            onboardingCompleteAnalytics();
             if (member_type === 'admin') {
                 localStorage.setItem('enablesType', 'dao');
                 window.location.reload();
