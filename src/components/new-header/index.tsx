@@ -334,37 +334,15 @@ const Header: React.FC = () => {
                                     {item.name === 'Workspace' && (
                                         <Tutorial
                                             id="header_item_Workspace"
-                                            active={currTutorialStep === 1}
+                                            active={currTutorialStep === 2}
                                             step={{
-                                                id: 1,
+                                                id: 2,
                                                 name: 'Workspace',
                                                 description:
                                                     'Here’s where you can learn everything that is going in the DAO.',
                                                 skip: true,
                                             }}
-                                            totalSteps={5}
-                                            position="bottom-left"
-                                            nextStep={() =>
-                                                dispatch(changeTutorialStep({ step: 2 }))
-                                            }
-                                            onSkip={() => dispatch(changeTutorialStep({ step: 0 }))}
-                                            onClose={() =>
-                                                dispatch(changeTutorialStep({ step: -1 }))
-                                            }
-                                        />
-                                    )}
-                                    {item.name === 'Discovery' && (
-                                        <Tutorial
-                                            id="header_item_Discovery"
-                                            active={currTutorialStep === 2}
-                                            step={{
-                                                id: 2,
-                                                name: 'Discover',
-                                                description:
-                                                    'Here’s you can find like minded folks and other DAOs.',
-                                                skip: true,
-                                            }}
-                                            totalSteps={5}
+                                            totalSteps={6}
                                             position="bottom-left"
                                             nextStep={() =>
                                                 dispatch(changeTutorialStep({ step: 3 }))
@@ -375,21 +353,43 @@ const Header: React.FC = () => {
                                             }
                                         />
                                     )}
-                                    {item.name === 'Jobs' && (
+                                    {item.name === 'Discovery' && (
                                         <Tutorial
-                                            id="header_item_Jobs"
+                                            id="header_item_Discovery"
                                             active={currTutorialStep === 3}
                                             step={{
                                                 id: 3,
+                                                name: 'Discover',
+                                                description:
+                                                    'Here’s you can find like minded folks and other DAOs.',
+                                                skip: true,
+                                            }}
+                                            totalSteps={6}
+                                            position="bottom-left"
+                                            nextStep={() =>
+                                                dispatch(changeTutorialStep({ step: 4 }))
+                                            }
+                                            onSkip={() => dispatch(changeTutorialStep({ step: 0 }))}
+                                            onClose={() =>
+                                                dispatch(changeTutorialStep({ step: -1 }))
+                                            }
+                                        />
+                                    )}
+                                    {item.name === 'Jobs' && (
+                                        <Tutorial
+                                            id="header_item_Jobs"
+                                            active={currTutorialStep === 4}
+                                            step={{
+                                                id: 4,
                                                 name: 'Jobs',
                                                 description:
                                                     'Find all the jobs whether it be tasks or bounties from other DAOs.',
                                                 skip: true,
                                             }}
-                                            totalSteps={5}
+                                            totalSteps={6}
                                             position="bottom-left"
                                             nextStep={() =>
-                                                dispatch(changeTutorialStep({ step: 4 }))
+                                                dispatch(changeTutorialStep({ step: 5 }))
                                             }
                                             onSkip={() => dispatch(changeTutorialStep({ step: 0 }))}
                                             onClose={() =>
@@ -434,17 +434,17 @@ const Header: React.FC = () => {
 
                     <Tutorial
                         id="header_controls"
-                        active={currTutorialStep === 4}
+                        active={currTutorialStep === 5}
                         step={{
-                            id: 4,
+                            id: 5,
                             name: 'Notifications and Messages',
                             description:
                                 'Stay updated with everything - Notification and Messages help you stay posted.',
                             skip: true,
                         }}
-                        totalSteps={5}
+                        totalSteps={6}
                         position="bottom-left"
-                        nextStep={() => dispatch(changeTutorialStep({ step: 5 }))}
+                        nextStep={() => dispatch(changeTutorialStep({ step: 6 }))}
                         onSkip={() => dispatch(changeTutorialStep({ step: 0 }))}
                         onClose={() => dispatch(changeTutorialStep({ step: -1 }))}
                     />
@@ -475,9 +475,9 @@ const Header: React.FC = () => {
                     </div>
                     <Tutorial
                         id="header_user"
-                        active={currTutorialStep === 5}
+                        active={currTutorialStep === 6}
                         step={{
-                            id: 5,
+                            id: 6,
                             name: 'Set Up Profile',
                             description:
                                 'Set up your profile to connect with folks and join other DAOs.',
