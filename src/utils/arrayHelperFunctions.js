@@ -1,5 +1,8 @@
 export const getArrayFromObject = (objArray, dao, key) => {
     const result = [];
+    if (!objArray) {
+        return result;
+    }
     objArray.forEach((obj) => {
         if (obj.dao_id === dao) {
             if ('roles' in obj) {

@@ -50,16 +50,17 @@ const Prompt = () => {
         contributorInviteModal.close();
         setTimeout(() => {
             dispatch(changeTutorialStep({ step: 1 }));
-        }, 3000);
+        }, 1000);
     };
 
     useEffect(() => {
-        const isOnboarded = localStorage.getItem('isOnboarded');
+        const showTutorial = localStorage.getItem('showTutorial');
 
-        // if (data && !data.data.email_updated && isOnboarded === 'true') {
-        //     emailPopup.open();
-        // }
-    }, [data]);
+        if (showTutorial && showTutorial === 'true') {
+            contributorInviteModal.open();
+            localStorage.removeItem('showTutorial');
+        }
+    }, []);
 
     return (
         <>

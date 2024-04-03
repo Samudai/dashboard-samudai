@@ -43,7 +43,7 @@ const ConnectWalletComp: React.FC = () => {
     localStorage.setItem('inviteCode', inviteCode || '');
     const [url, setUrl] = useState(window.location.href.replace(window.location.origin, ''));
     const { authenticated, ready } = usePrivy();
-    const { wallets } = useWallets();
+    const { ready: walletReady, wallets } = useWallets();
     const [loginCheck, SetLoginCheck] = useState(false);
     const samudaiXCaster = localStorage.getItem('samudaiXCaster');
 
@@ -251,7 +251,7 @@ const ConnectWalletComp: React.FC = () => {
             navigate(window.location.pathname);
         } else if (ready && !authenticated && isConnected === false) {
             navigate('/login');
-        } else if (ready && authenticated && wallets.length) {
+        } else if (ready && authenticated && walletReady && wallets.length) {
             connectPrivyWallet();
             const member_id = getMemberId();
             if (member_id) connectSocket(member_id);
@@ -260,7 +260,7 @@ const ConnectWalletComp: React.FC = () => {
         //     const member_id = getMemberId();
         //     if (member_id) connectSocket(member_id);
         // }
-    }, [wallets, ready, authenticated, walletClient, isConnected]);
+    }, [wallets, ready, walletReady, authenticated, walletClient, isConnected]);
 
     return (
         <>

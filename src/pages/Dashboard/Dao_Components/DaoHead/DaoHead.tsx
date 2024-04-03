@@ -155,7 +155,7 @@ const DaoHead: React.FC = () => {
                                         },
                                     },
                                 }}
-                                totalSteps={5}
+                                totalSteps={6}
                                 position="bottom-right"
                                 onClose={() => dispatch(changeTutorialStep({ step: -1 }))}
                             />

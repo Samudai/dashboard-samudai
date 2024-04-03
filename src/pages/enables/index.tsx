@@ -19,6 +19,7 @@ const Enables: React.FC = () => {
                 window.location.href = `/dashboard/1`;
             } else if (type === 'contributor') {
                 window.location.href = `/${getMemberId()}/profile`;
+                localStorage.setItem('showTutorial', 'true');
             }
             localStorage.removeItem('enablesType');
         }, 6000);
