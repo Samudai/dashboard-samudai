@@ -150,6 +150,7 @@ export const useBilling = () => {
         currSubscription,
         usedLimitCount,
         billingChange,
+        isFreeTrialAvailable: daoData?.data?.dao.subscription_count,
         setBillingChange,
         fetchBillingUrl,
         fetchFirstBillingUrl,
