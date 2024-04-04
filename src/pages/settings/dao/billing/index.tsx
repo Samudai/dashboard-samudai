@@ -80,7 +80,12 @@ const Billing = () => {
 
     const cancelSubModal = usePopup();
 
-    const { submitCancellationFeedback, fetchFirstBillingUrl, fetchBillingUrl } = useBilling();
+    const {
+        submitCancellationFeedback,
+        fetchFirstBillingUrl,
+        fetchBillingUrl,
+        isFreeTrialAvailable,
+    } = useBilling();
 
     const btnColor: ('green' | 'green-outlined' | 'orange')[] = [
         'green',
@@ -230,7 +235,9 @@ const Billing = () => {
                                                         onClick={() => handleUpgrade(tier.name)}
                                                         disabled={btnLoading}
                                                     >
-                                                        Upgrade
+                                                        {isFreeTrialAvailable === 0
+                                                            ? 'Start Free Trial'
+                                                            : 'Upgrade'}
                                                     </Button>
                                                 )}
                                                 {currPlan === Object.values(PriceTier)[index] && (
@@ -239,7 +246,6 @@ const Billing = () => {
                                                             color="green-outlined"
                                                             disabled
                                                             className="btn"
-                                                            onClick={() => {}}
                                                         >
                                                             Current Plan
                                                         </Button>
