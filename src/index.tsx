@@ -39,7 +39,7 @@ root.render(
         appId={'clo49k9hm01vlmb0fdq21b1k6'}
         onSuccess={handleLogin}
         config={{
-            loginMethods: ['email', 'github', 'google'],
+            loginMethods: ['email', 'github', 'google', 'wallet'],
             appearance: {
                 theme: '#17191A',
                 accentColor: '#C0EFCA',

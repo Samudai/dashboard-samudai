@@ -82,7 +82,6 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
     }, [data]);
 
     const handleSubmit = () => {
-        setBtnLoading(true);
         if (type === 'task') {
             if (!getRawText(state.description)) {
                 toast('Attention', 5000, 'Please add description', '')();
@@ -98,6 +97,8 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                 },
                 type: JobsEnums.ApplicantType.MEMBER,
             };
+
+            setBtnLoading(true);
 
             createApplicant(payload)
                 .then(() => {
@@ -137,6 +138,8 @@ export const JobsViewModal: React.FC<JobsViewModalProps> = ({
                 },
                 type: JobsEnums.ApplicantType.MEMBER,
             };
+
+            setBtnLoading(true);
 
             createSubmission(payload)
                 .then(() => {

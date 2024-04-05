@@ -43,8 +43,9 @@ const ConnectWalletComp: React.FC = () => {
     localStorage.setItem('inviteCode', inviteCode || '');
     const [url, setUrl] = useState(window.location.href.replace(window.location.origin, ''));
     const { authenticated, ready } = usePrivy();
-    const { wallets } = useWallets();
+    const { ready: walletReady, wallets } = useWallets();
     const [loginCheck, SetLoginCheck] = useState(false);
+    const samudaiXCaster = localStorage.getItem('samudaiXCaster');
 
     const routesFun = async () => {
         const path = loadUrl!.split('/');
@@ -114,8 +115,16 @@ const ConnectWalletComp: React.FC = () => {
                         member: {
                             did: localStorage.getItem('did'),
                         },
+                        isXcaster: samudaiXCaster === 'true' ? true : false,
                     })
                     .then(({ data: res }) => {
+                        if (samudaiXCaster === 'true' && res?.data?.member?.member_id) {
+                            window.open(
+                                `https://aiipihanfbemhegopmlekpccbeojgfgk.chromiumapp.org?memberId=${res.data.member.member_id}`,
+                                '_self'
+                            );
+                            localStorage.removeItem('samudaiXCaster');
+                        }
                         store.dispatch(changeJwt({ jwt: res?.data?.jwt || '' }));
                         localStorage.setItem('jwt', `${res?.data?.jwt}`);
                         localStorage.setItem(
@@ -224,7 +233,7 @@ const ConnectWalletComp: React.FC = () => {
 
     const connectPrivyWallet = async () => {
         try {
-            const embeddedWallet = wallets.find((wallet) => wallet.walletClientType === 'privy');
+            const embeddedWallet = wallets[0];
             const embeddedWalletAddress = embeddedWallet?.address;
             const provider = await embeddedWallet?.getEthersProvider();
             if (!provider) return;
@@ -242,16 +251,16 @@ const ConnectWalletComp: React.FC = () => {
             navigate(window.location.pathname);
         } else if (ready && !authenticated && isConnected === false) {
             navigate('/login');
-        } else if (ready && authenticated && wallets.length) {
+        } else if (ready && authenticated && walletReady && wallets.length) {
             connectPrivyWallet();
             const member_id = getMemberId();
             if (member_id) connectSocket(member_id);
-        } else if (isConnected && walletClient) {
-            connectWallet();
-            const member_id = getMemberId();
-            if (member_id) connectSocket(member_id);
-        }
-    }, [wallets, ready, authenticated, walletClient, isConnected]);
+        } // else if (isConnected && walletClient) {
+        //     connectWallet();
+        //     const member_id = getMemberId();
+        //     if (member_id) connectSocket(member_id);
+        // }
+    }, [wallets, ready, walletReady, authenticated, walletClient, isConnected]);
 
     return (
         <>

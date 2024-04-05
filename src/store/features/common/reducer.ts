@@ -273,6 +273,15 @@ const reducers = {
     ) => {
         state.addedDao = payload.addedDao;
     },
+    changeBillingTier: (state: CommonSliceState, { payload }: PayloadAction<{ tier: string }>) => {
+        state.billingPriceTier = payload.tier;
+    },
+    changeBillingTerm: (
+        state: CommonSliceState,
+        { payload }: PayloadAction<{ billing: string }>
+    ) => {
+        state.billingTerm = payload.billing;
+    },
 };
 
 export default reducers;

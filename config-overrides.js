@@ -17,6 +17,7 @@ module.exports = function override(config, env) {
         path: require.resolve('path-browserify'),
         zlib: require.resolve('browserify-zlib'),
         fs: false,
+        'process/browser': require.resolve('process/browser'),
     });
     config.resolve.fallback = fallback;
     config.plugins = (config.plugins || []).concat([

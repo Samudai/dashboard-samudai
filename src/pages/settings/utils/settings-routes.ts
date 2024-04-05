@@ -10,6 +10,7 @@ export const getSettingsRoutes = (daoid?: string, memberId?: string): SettingsRo
             // Payments: () => '/payments',
             Integrations: '/integrations',
             Departments: '/departments',
+            Billing: '/billing-stripe',
         },
     },
     {

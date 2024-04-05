@@ -285,6 +285,10 @@
         font-style: normal;
         font-weight: 600;
         line-height: 20px;
+
+        &:disabled {
+            opacity: 0.5;
+        }
     }
 
     &_btn {

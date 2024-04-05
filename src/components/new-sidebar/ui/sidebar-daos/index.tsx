@@ -8,6 +8,9 @@ import css from './sidebar-daos.module.scss';
 import usePopup from 'hooks/usePopup';
 import PopupBox from 'components/@popups/components/PopupBox/PopupBox';
 import AddDao from '../add-dao-modal';
+import Tutorial from 'ui/tutorial';
+import { useTypedSelector, useTypedDispatch } from 'hooks/useStore';
+import { tutorialStep, changeTutorialStep } from 'store/features/common/slice';
 
 interface SidebarDaosProps {
     extended: boolean;
@@ -19,6 +22,8 @@ export const SidebarDaos: React.FC<SidebarDaosProps> = ({ extended, className, o
     const { DAOList, activeDAO, handleAddDao, handleChangeDao } = useDAO(onShrinkMenu);
     const { ref, isScrollbar } = useScrollbar<HTMLDivElement>();
     const checkDaoActive = (daoId: string) => activeDAO.id === daoId;
+    const currTutorialStep = useTypedSelector(tutorialStep);
+    const dispatch = useTypedDispatch();
     const addDao = usePopup();
 
     const AddButton = useCallback(
@@ -27,6 +32,7 @@ export const SidebarDaos: React.FC<SidebarDaosProps> = ({ extended, className, o
                 className={clsx(css.daos_item, css.daos_itemAdd)}
                 onClick={addDao}
                 data-analytics-click="add_dao_button"
+                id="add_dao_button"
             >
                 <span className={css.daos_addBtn}>
                     <PlusIcon />
@@ -76,6 +82,21 @@ export const SidebarDaos: React.FC<SidebarDaosProps> = ({ extended, className, o
             {isScrollbar && (
                 <AddButton addDao={addDao.open} data-analytics-click="add_dao_button" />
             )}
+            <Tutorial
+                id="add_dao_button"
+                active={currTutorialStep === 1}
+                step={{
+                    id: 1,
+                    name: 'Community',
+                    description: 'Click the “+” button to onboard your communities on Samudai',
+                    skip: true,
+                }}
+                totalSteps={6}
+                position="right-top"
+                nextStep={() => dispatch(changeTutorialStep({ step: 2 }))}
+                onSkip={() => dispatch(changeTutorialStep({ step: 0 }))}
+                onClose={() => dispatch(changeTutorialStep({ step: -1 }))}
+            />
             <PopupBox active={addDao.active} onClose={addDao.close}>
                 <AddDao onClose={addDao.close} />
             </PopupBox>

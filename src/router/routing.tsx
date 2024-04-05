@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
+import { Navigate, Outlet, Route, Routes, useSearchParams } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
 import { useAccount } from 'wagmi';
 import Web3Modal from 'web3modal';
@@ -21,6 +21,7 @@ import { usePrivy, useLogout } from '@privy-io/react-auth';
 
 const BotsTemp = React.lazy(() => import('pages/DiscordTemp/BotsTemp'));
 const DiscordTemp = React.lazy(() => import('pages/DiscordTemp/DiscordTemp'));
+const BillingTemp = React.lazy(() => import('pages/settings/dao/billing/BillingTemp'));
 const ReDiscord = React.lazy(() => import('pages/DiscordTemp/ReDiscord'));
 const GCalDao = React.lazy(() => import('pages/Gcal/GcalDao'));
 const GCalUser = React.lazy(() => import('pages/Gcal/GcalUser'));
@@ -49,6 +50,7 @@ const Routing = () => {
     const [URL, setURL] = useState<string>(urlLoad!);
     const { connector: activeConnector, isConnected } = useAccount();
     const { ready, authenticated } = usePrivy();
+    const [searchParams, setSearchParams] = useSearchParams();
 
     const token = localStorage.getItem('access_token');
     const isTimeoutToken = token && Date.now() - +token > parseTime('3d');
@@ -70,12 +72,13 @@ const Routing = () => {
             '/discord',
             '/rediscord',
             '/bot',
+            '/billing',
         ];
         let url = window.location.href.replace(window.location.origin, '');
         const path = url.split('/');
         const check = async () => {
             if (locationCheck.some((val) => window.location.pathname.includes(val))) {
-                return;
+                if (!window.location.pathname.includes('/billing-stripe')) return;
             }
             if (!urlLoad) {
                 if (url === '/' || url === '/login' || url === '/signup' || url === '/') {
@@ -88,6 +91,13 @@ const Routing = () => {
             }
             navigate('/check');
         };
+
+        const query = searchParams.get('query');
+        console.log(query);
+        if (path[1].includes('login') && query === 'samudaiXCaster') {
+            localStorage.setItem('samudaiXCaster', 'true');
+        }
+
         if (path[1].includes('privy_oauth_code')) {
             return;
         } else if (isRequestAuth || isTimeoutToken) {
@@ -141,6 +151,7 @@ const Routing = () => {
             <Route path="/onboarding" element={<Onboarding />} />
             <Route path="/loading" element={<OnboardingEnables />} />
             <Route path="/discord" element={<DiscordTemp />} />
+            <Route path="/billing" element={<BillingTemp />} />
             <Route path="/rediscord" element={<ReDiscord />} />
             <Route path="/bot" element={<BotsTemp />} />
             <Route path="/githubuser" element={<GithubUser />} />

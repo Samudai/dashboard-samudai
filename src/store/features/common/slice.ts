@@ -41,6 +41,7 @@ export const selectDaoid = (state: RootState) => state.commonReducer.daoid;
 export const selectMember = (state: RootState) => state.commonReducer.member;
 export const selectMemberData = (state: RootState) => state.commonReducer.member?.data;
 export const selectMemberUsername = (state: RootState) => state.commonReducer.member?.data.username;
+export const selectMemberEmail = (state: RootState) => state.commonReducer.member?.data?.email;
 export const selectMemberProfilePicture = (state: RootState) =>
     state.commonReducer.member?.data.profile_picture;
 export const selectMemberConnections = (state: RootState) =>
@@ -65,6 +66,8 @@ export const selectMemberSubdomainClaimed = (state: RootState) =>
 export const loginModalState = (state: RootState) => state.commonReducer.loginModal;
 export const tutorialStep = (state: RootState) => state.commonReducer.tutorialStep;
 export const addedDao = (state: RootState) => state.commonReducer.addedDao;
+export const selectBillingTier = (state: RootState) => state.commonReducer.billingPriceTier;
+export const selectBillingTerm = (state: RootState) => state.commonReducer.billingTerm;
 export const {
     changeActiveDao,
     changeActiveDaoName,
@@ -115,6 +118,8 @@ export const {
     openLoginModal,
     changeTutorialStep,
     changeAddedDao,
+    changeBillingTerm,
+    changeBillingTier,
 } = commonSlice.actions;
 
 export default commonSlice.reducer;

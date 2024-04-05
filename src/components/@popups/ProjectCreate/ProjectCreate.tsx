@@ -23,8 +23,11 @@ import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import styles from './ProjectCreate.module.scss';
 import mixpanel from 'utils/mixpanel/mixpanelInit';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useUpdateDaoProgressMutation } from 'store/services/Dao/dao';
+import { useBilling } from 'utils/billing/use-billing';
+import clsx from 'clsx';
+import { useNavigate } from 'react-router-dom';
 
 interface ProjectCreateProps {
     fetch1?: (arg0: getProjectByMemberIdQRequest) => void;
@@ -39,10 +42,19 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ onClose }) => {
     const activeDAO = useTypedSelector(selectActiveDao);
     const roles = useTypedSelector(selectRoles);
     const currDaoProgress = useTypedSelector(selectDaoProgress);
+    const navigate = useNavigate();
 
     const [updateDaoProgress] = useUpdateDaoProgressMutation();
     const [addProjectApi] = useAddProjectsByMemberMutation();
     const [getProjects] = useGetProjectByMemberIdMutation();
+
+    const { currSubscription, usedLimitCount } = useBilling();
+
+    const projectsRemaining = useMemo(() => {
+        if (!usedLimitCount || !currSubscription) return 0;
+        if (usedLimitCount.projectCount > currSubscription.current_plan.projects) return 0;
+        else return currSubscription.current_plan.projects - usedLimitCount.projectCount;
+    }, [currSubscription, usedLimitCount]);
 
     const handleAddProject = () => {
         const localData = localStorage.getItem('signUp');
@@ -155,15 +167,36 @@ const ProjectCreate: React.FC<ProjectCreateProps> = ({ onClose }) => {
                 data-analytics-click="project_title_input"
             />
 
-            <Button
-                color="orange"
-                className={styles.submit}
-                onClick={handleAddProject}
-                isLoading={btnLoading}
-                data-analytics-click="create_project_button"
-            >
-                <span>Create Project</span>
-            </Button>
+            <div className={styles.footer}>
+                <div className={styles.upgrade}>
+                    <span
+                        className={clsx(
+                            styles.upgrade_text,
+                            !projectsRemaining && styles.upgrade_text2
+                        )}
+                    >
+                        {projectsRemaining} {projectsRemaining === 1 ? 'project' : 'projects'}{' '}
+                        remaining.
+                    </span>
+                    <button
+                        className={styles.upgrade_btn}
+                        onClick={() => navigate(`/${activeDAO}/settings/dao/billing-stripe`)}
+                    >
+                        Upgrade Now
+                    </button>
+                </div>
+
+                <Button
+                    color="orange"
+                    className={styles.submit}
+                    onClick={handleAddProject}
+                    isLoading={btnLoading}
+                    disabled={!projectsRemaining}
+                    data-analytics-click="create_project_button"
+                >
+                    <span>Create Project</span>
+                </Button>
+            </div>
         </Popup>
     );
 };

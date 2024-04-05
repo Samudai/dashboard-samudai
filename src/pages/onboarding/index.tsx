@@ -19,6 +19,8 @@ import clsx from 'clsx';
 import Sprite from 'components/sprite';
 import Page2 from './pages/page2';
 import { profileImages } from 'components/@popups/MessageCreate/constants';
+import { selectBillingTerm, selectBillingTier } from 'store/features/common/slice';
+import { EventAnalyticsPayload, sendEventAnalytics } from 'utils/activity/sendTrackingAnalytics';
 
 export interface dropdown {
     value: string;
@@ -26,11 +28,14 @@ export interface dropdown {
 }
 
 const Onboarding = () => {
-    const [tab, setTab] = useState<number>(1);
+    const [tab, setTab] = useState<number>(2);
     const goto = useTypedSelector(selectGoTo);
     const { checkAuth } = useLogin();
     const member_type = localStorage.getItem('account_type');
     const [searchParams, setSearchParams] = useSearchParams();
+
+    const billingTier = useTypedSelector(selectBillingTier);
+    const billingTerm = useTypedSelector(selectBillingTerm);
 
     const [typeOfMember] = useTypeOfMemberMutation();
     const [setupProfile] = useSetUpProfileMutation();
@@ -73,13 +78,34 @@ const Onboarding = () => {
         }
     };
 
-    const handleProfileDetails = async (name: string, daoName: string, tags: string[]) => {
+    const onboardingCompleteAnalytics = async () => {
+        try {
+            const analyticsPayload: EventAnalyticsPayload = {} as EventAnalyticsPayload;
+            analyticsPayload.type = 'POST';
+            analyticsPayload.endpoint = 'onboardingComplete';
+            analyticsPayload.endpointName = 'onboardingComplete';
+            analyticsPayload.args = '';
+            analyticsPayload.fulfilled = true;
+            analyticsPayload.data = '';
+            sendEventAnalytics(analyticsPayload);
+        } catch (err: any) {
+            toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+        }
+    };
+
+    const handleProfileDetails = async (
+        name: string,
+        email: string,
+        daoName: string,
+        tags: string[]
+    ) => {
         try {
             await profileDetails({
                 linkId: getMemberId(),
                 stepId: 'PROFILE_DETAILS',
                 value: {
                     name: name,
+                    email: email,
                     profile_picture:
                         profileImages[Math.floor(Math.random() * profileImages.length)],
                     type_of_member: member_type === 'contributor' ? 'contributor' : 'admin',
@@ -87,6 +113,7 @@ const Onboarding = () => {
                     tags: tags,
                 },
             });
+            onboardingCompleteAnalytics();
             if (member_type === 'admin') {
                 localStorage.setItem('enablesType', 'dao');
                 window.location.reload();
@@ -102,12 +129,40 @@ const Onboarding = () => {
     };
 
     useEffect(() => {
-        if (goto && goto === 3) {
+        const handleStartAsAdmin = async () => {
+            try {
+                await typeOfMember({
+                    linkId: getMemberId(),
+                    stepId: 'TYPE_OF_MEMBER',
+                    value: {
+                        user: 'admin',
+                    },
+                });
+
+                mixpanel.track('connect_wallet', {
+                    member_id: getMemberId(),
+                    wallet_address: localStorage.getItem('account'),
+                });
+                mixpanel.time_event('start-as');
+
+                handleSetupProfile();
+            } catch (err: any) {
+                toast('Failure', 5000, 'Something went wrong', err?.data?.message)();
+            }
+        };
+        if (billingTerm && billingTier) {
+            localStorage.setItem('account_type', 'admin');
+            setTab(3);
+            handleStartAsAdmin();
+        } else if (goto && goto === 2) {
+            handleStartAs('contributor');
+            setTab(2);
+        } else if (goto && goto === 3) {
             setTab(2);
         } else if (goto && goto === 4) {
             setTab(3);
         }
-    }, [goto]);
+    }, [goto, billingTerm, billingTier]);
 
     useEffect(() => {
         checkAuth();
