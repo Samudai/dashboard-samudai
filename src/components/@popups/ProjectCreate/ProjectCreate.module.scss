@@ -93,7 +93,6 @@ textarea.textarea {
   user-select: none;
 }
 .submit {
-  margin-top: 40px;
   margin-left: auto;
   padding: 14px;
   min-width: 129px;
@@ -126,5 +125,34 @@ textarea.textarea {
   .addToken,
   .submit {
     width: 100%;
+  }
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 40px;
+}
+
+.upgrade {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  &_text {
+    font: 600 14px/20px $lato;
+    color: $clr-gray-dark;
+  }
+
+  &_text2 {
+    color: $clr-red;
+  }
+
+  &_btn {
+    font: 600 14px/20px $lato;
+    color: $clr-green;
+    text-decoration: underline;
+    cursor: pointer;
   }
 }

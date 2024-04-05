@@ -25,7 +25,7 @@ export function walletClientToSigner(walletClient: WalletClient) {
 
 export const PrivyLogin = () => {
     const { user, ready, authenticated, signMessage } = usePrivy();
-    const { wallets } = useWallets();
+    const { ready: walletReady, wallets } = useWallets();
     const { loginUtil } = samudaiLogin();
     const [privyLoggedIn, setPrivyLoggedIn] = useState(false);
     const [privyModal, setPrivyModal] = useState(false);
@@ -61,52 +61,68 @@ export const PrivyLogin = () => {
 
     const ConnectPrivyWalletHandler = async () => {
         try {
-            const embeddedWallet = wallets.find((wallet) => wallet.walletClientType === 'privy');
-            const provider = await embeddedWallet?.getEthersProvider();
+            const wallet = wallets[0];
+            const isPrivy = wallet.walletClientType === 'privy';
+            const provider = await wallet?.getEthersProvider();
             const signer = await provider?.getSigner();
             const accounts = await signer?.getAddress();
-            const privyUserDetails = getUserDetails();
             const semail = localStorage.getItem('semail') as string | undefined;
             if (user?.wallet) {
                 setPrivyLoggedIn(true);
-                let signedTextRes = '';
-                if (privyLoggedIn && authenticated) {
-                    const userAddr = await signer?.getAddress();
-                    const message = generateMessageForEntropy(userAddr!);
-                    signedTextRes = await signMessageUtil(message, signer!);
+                if (isPrivy) {
+                    const privyUserDetails = getUserDetails();
+                    let signedTextRes = '';
+                    if (authenticated) {
+                        const userAddr = await signer?.getAddress();
+                        const message = generateMessageForEntropy(userAddr!);
+                        signedTextRes = await signMessageUtil(message, signer!);
+                    }
+                    await loginUtil(
+                        accounts!,
+                        10,
+                        provider!,
+                        signer!,
+                        true,
+                        signedTextRes,
+                        privyUserDetails,
+                        semail
+                    );
+                } else {
+                    await loginUtil(
+                        accounts!,
+                        10,
+                        provider!,
+                        signer!,
+                        undefined,
+                        undefined,
+                        undefined,
+                        semail
+                    );
                 }
-                await loginUtil(
-                    accounts!,
-                    10,
-                    provider!,
-                    signer!,
-                    true,
-                    signedTextRes,
-                    privyUserDetails,
-                    semail
-                );
             }
         } catch (err) {
             console.error(err);
             navigate(`/login`);
         }
     };
+
     useEffect(() => {
-        if ((ready && !authenticated) || !wallets.length) return;
-        (async () => {
-            await ConnectPrivyWalletHandler();
-        })();
-    }, [wallets, privyModal]);
-    if (!ready) {
-        return null;
-    }
+        if ((ready && !authenticated) || !walletReady) return;
+        if (privyModal && wallets.length) {
+            (async () => {
+                await ConnectPrivyWalletHandler();
+            })().finally(() => setPrivyModal(false));
+        }
+    }, [wallets, privyModal, walletReady]);
+
     return (
         <div>
             <button
                 className={css.connect_privy}
                 onClick={ready && !authenticated ? login : ConnectPrivyWalletHandler}
+                disabled={!ready}
             >
-                Connect with E-Mail
+                Connect
             </button>
         </div>
     );

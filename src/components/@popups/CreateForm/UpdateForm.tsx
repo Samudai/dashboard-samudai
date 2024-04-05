@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Popup from '../components/Popup/Popup';
 import PopupTitle from '../components/PopupTitle/PopupTitle';
@@ -21,6 +21,8 @@ import styles from './styles/CreateForm.module.scss';
 import Sprite from 'components/sprite';
 import PlusIcon from 'ui/SVG/PlusIcon';
 import { createFormReq } from 'store/services/Dashboard/model';
+import { useBilling } from 'utils/billing/use-billing';
+import clsx from 'clsx';
 
 interface CreateFormProps {
     onClose?: () => void;
@@ -61,17 +63,19 @@ const UpdateForm: React.FC<CreateFormProps> = ({
     const [formTitle, setFormTitle] = useState(name || '');
     const inputRef = useRef<HTMLInputElement>(null);
 
-    useEffect(() => {
-        if (retreivedData && (retreivedData || []).length) {
-            setData(retreivedData);
-        }
-    }, []);
+    const { currSubscription, usedLimitCount } = useBilling();
 
     const [updateForm] = useUpdateFormMutation();
     const [createForm] = useCreateFormMutation();
     const [createResponse] = useCreateResponseMutation();
     const activeDAO = useTypedSelector(selectActiveDao);
     const [getForm] = useLazyGetFormQuery();
+
+    const formsRemaining = useMemo(() => {
+        if (!usedLimitCount || !currSubscription) return 0;
+        if (usedLimitCount.formCount > currSubscription.current_plan.forms) return 0;
+        else return currSubscription.current_plan.forms - usedLimitCount.formCount;
+    }, [currSubscription, usedLimitCount]);
 
     const handleAddItem = (type: FormEnums.QuestionType) => {
         if (data.length < MAX_QUESTIONS_LENGTH) {
@@ -266,6 +270,12 @@ const UpdateForm: React.FC<CreateFormProps> = ({
     };
 
     useEffect(() => {
+        if (retreivedData && (retreivedData || []).length) {
+            setData(retreivedData);
+        }
+    }, []);
+
+    useEffect(() => {
         if (inputRef.current) {
             const inputWidth = inputRef.current.value.length;
             inputRef.current.style.width = inputWidth ? inputWidth + 'ch' : '150px';
@@ -330,18 +340,35 @@ const UpdateForm: React.FC<CreateFormProps> = ({
                 )}
             </ul>
 
-            <footer className={styles.controls}>
-                {/* <Button color="green" className={styles.controlsBtn}>
-          <span>Save</span>
-        </Button> */}
+            <div className={styles.footer}>
+                {!isResponse && (
+                    <div className={styles.upgrade}>
+                        <span
+                            className={clsx(
+                                styles.upgrade_text,
+                                !formsRemaining && styles.upgrade_text2
+                            )}
+                        >
+                            {formsRemaining} {formsRemaining === 1 ? 'form' : 'forms'} remaining.
+                        </span>
+                        <button
+                            className={styles.upgrade_btn}
+                            onClick={() => navigate(`/${daoid}/settings/dao/billing-stripe`)}
+                        >
+                            Upgrade Now
+                        </button>
+                    </div>
+                )}
+
                 <Button
                     color="orange"
                     className={styles.controlsBtn}
                     onClick={!isResponse ? handlePublish : handleSubmit}
+                    disabled={!isResponse && !formsRemaining}
                 >
                     <span>{!isResponse ? 'Publish' : 'Submit'}</span>
                 </Button>
-            </footer>
+            </div>
         </Popup>
     ) : (
         <Loader />

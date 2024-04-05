@@ -14,6 +14,8 @@ import {
     changeTutorialStep,
     selectAccess,
     selectActiveDao,
+    selectBillingTerm,
+    selectBillingTier,
     selectContributorProgress,
     selectDaoProgress,
     selectDaoSubdomainClaimed,
@@ -48,6 +50,10 @@ import Tutorial from 'ui/tutorial';
 import { AccessEnums, ActivityEnums } from '@samudai_xyz/gateway-consumer-types';
 import { useLazyFetchNotificationsQuery } from 'store/services/Notifications/Notifications';
 import { updateNewNotification } from 'store/features/notifications/slice';
+import { useBilling } from 'utils/billing/use-billing';
+import { MemberRemove } from 'pages/settings/dao/billing/MemberRemove';
+import { PriceTier } from 'pages/settings/dao/billing';
+import { DaoSelect } from 'pages/settings/dao/billing/DaoSelect';
 
 const nav = getHeaderNav();
 const profileNav = getProfileNav();
@@ -86,6 +92,9 @@ const Header: React.FC = () => {
     const currDaoProgress = useTypedSelector(selectDaoProgress);
     const currContributorProgress = useTypedSelector(selectContributorProgress);
 
+    const billingTier = useTypedSelector(selectBillingTier);
+    const billingTerm = useTypedSelector(selectBillingTerm);
+
     const { data: contributorProgressResponse } = useGetContributorProgressQuery(memberid!, {
         skip: !memberid,
     });
@@ -98,6 +107,8 @@ const Header: React.FC = () => {
     const [updateContributorProgress] = useUpdateContributorProgressMutation();
     const [getNotifications] = useLazyFetchNotificationsQuery();
 
+    const { currSubscription, usedLimitCount, billingChange, setBillingChange } = useBilling();
+
     const joinDaoModal = usePopup();
     const feedModal = usePopup();
     const subdomainModal = usePopup<{
@@ -105,6 +116,8 @@ const Header: React.FC = () => {
     }>();
     const collaborationModal = usePopup();
     const nftModal = usePopup();
+    const manageMemberSubscriptionModal = usePopup();
+    const daoSelectModal = usePopup();
 
     const handleNavClick = (item: HeaderNavItem) => {
         if (item.name === 'Workspace' && !activeDao) {
@@ -269,6 +282,24 @@ const Header: React.FC = () => {
                 x ? dispatch(updateNewNotification(x)) : null;
             });
     }, []);
+
+    useEffect(() => {
+        if (currSubscription && usedLimitCount) {
+            if (billingChange || usedLimitCount.userCount > currSubscription.current_plan.users) {
+                manageMemberSubscriptionModal.open();
+                setBillingChange(false);
+            } else {
+                manageMemberSubscriptionModal.close();
+            }
+        }
+    }, [currSubscription, usedLimitCount, billingChange]);
+
+    useEffect(() => {
+        if (billingTerm && billingTier) {
+            daoSelectModal.open();
+        }
+    }, [billingTerm, billingTier]);
+
     return (
         <header
             className={clsx(css.header, currLink.groupName === '' && css.headerNone)}
@@ -303,37 +334,15 @@ const Header: React.FC = () => {
                                     {item.name === 'Workspace' && (
                                         <Tutorial
                                             id="header_item_Workspace"
-                                            active={currTutorialStep === 1}
+                                            active={currTutorialStep === 2}
                                             step={{
-                                                id: 1,
+                                                id: 2,
                                                 name: 'Workspace',
                                                 description:
                                                     'Here’s where you can learn everything that is going in the DAO.',
                                                 skip: true,
                                             }}
-                                            totalSteps={5}
-                                            position="bottom-left"
-                                            nextStep={() =>
-                                                dispatch(changeTutorialStep({ step: 2 }))
-                                            }
-                                            onSkip={() => dispatch(changeTutorialStep({ step: 0 }))}
-                                            onClose={() =>
-                                                dispatch(changeTutorialStep({ step: -1 }))
-                                            }
-                                        />
-                                    )}
-                                    {item.name === 'Discovery' && (
-                                        <Tutorial
-                                            id="header_item_Discovery"
-                                            active={currTutorialStep === 2}
-                                            step={{
-                                                id: 2,
-                                                name: 'Discover',
-                                                description:
-                                                    'Here’s you can find like minded folks and other DAOs.',
-                                                skip: true,
-                                            }}
-                                            totalSteps={5}
+                                            totalSteps={6}
                                             position="bottom-left"
                                             nextStep={() =>
                                                 dispatch(changeTutorialStep({ step: 3 }))
@@ -344,21 +353,43 @@ const Header: React.FC = () => {
                                             }
                                         />
                                     )}
-                                    {item.name === 'Jobs' && (
+                                    {item.name === 'Discovery' && (
                                         <Tutorial
-                                            id="header_item_Jobs"
+                                            id="header_item_Discovery"
                                             active={currTutorialStep === 3}
                                             step={{
                                                 id: 3,
+                                                name: 'Discover',
+                                                description:
+                                                    'Here’s you can find like minded folks and other DAOs.',
+                                                skip: true,
+                                            }}
+                                            totalSteps={6}
+                                            position="bottom-left"
+                                            nextStep={() =>
+                                                dispatch(changeTutorialStep({ step: 4 }))
+                                            }
+                                            onSkip={() => dispatch(changeTutorialStep({ step: 0 }))}
+                                            onClose={() =>
+                                                dispatch(changeTutorialStep({ step: -1 }))
+                                            }
+                                        />
+                                    )}
+                                    {item.name === 'Jobs' && (
+                                        <Tutorial
+                                            id="header_item_Jobs"
+                                            active={currTutorialStep === 4}
+                                            step={{
+                                                id: 4,
                                                 name: 'Jobs',
                                                 description:
                                                     'Find all the jobs whether it be tasks or bounties from other DAOs.',
                                                 skip: true,
                                             }}
-                                            totalSteps={5}
+                                            totalSteps={6}
                                             position="bottom-left"
                                             nextStep={() =>
-                                                dispatch(changeTutorialStep({ step: 4 }))
+                                                dispatch(changeTutorialStep({ step: 5 }))
                                             }
                                             onSkip={() => dispatch(changeTutorialStep({ step: 0 }))}
                                             onClose={() =>
@@ -403,17 +434,17 @@ const Header: React.FC = () => {
 
                     <Tutorial
                         id="header_controls"
-                        active={currTutorialStep === 4}
+                        active={currTutorialStep === 5}
                         step={{
-                            id: 4,
+                            id: 5,
                             name: 'Notifications and Messages',
                             description:
                                 'Stay updated with everything - Notification and Messages help you stay posted.',
                             skip: true,
                         }}
-                        totalSteps={5}
+                        totalSteps={6}
                         position="bottom-left"
-                        nextStep={() => dispatch(changeTutorialStep({ step: 5 }))}
+                        nextStep={() => dispatch(changeTutorialStep({ step: 6 }))}
                         onSkip={() => dispatch(changeTutorialStep({ step: 0 }))}
                         onClose={() => dispatch(changeTutorialStep({ step: -1 }))}
                     />
@@ -444,9 +475,9 @@ const Header: React.FC = () => {
                     </div>
                     <Tutorial
                         id="header_user"
-                        active={currTutorialStep === 5}
+                        active={currTutorialStep === 6}
                         step={{
-                            id: 5,
+                            id: 6,
                             name: 'Set Up Profile',
                             description:
                                 'Set up your profile to connect with folks and join other DAOs.',
@@ -503,6 +534,39 @@ const Header: React.FC = () => {
                 onClose={nftModal.close}
                 children={<ClaimNFTModal onClose={nftModal.close} />}
             />
+            {currSubscription && usedLimitCount && (
+                <PopupBox
+                    active={manageMemberSubscriptionModal.active}
+                    onClose={manageMemberSubscriptionModal.close}
+                    children={
+                        <MemberRemove
+                            currTier={currSubscription.current_plan.price_tier as PriceTier}
+                            currUsers={usedLimitCount.userCount}
+                            targetUsers={currSubscription.current_plan.users}
+                            onClose={manageMemberSubscriptionModal.close}
+                        />
+                    }
+                />
+            )}
+            {billingTerm && billingTier && (
+                <PopupBox
+                    active={daoSelectModal.active}
+                    onClose={daoSelectModal.close}
+                    children={
+                        <DaoSelect
+                            onClose={daoSelectModal.close}
+                            billing={billingTerm === 'monthly' ? 'monthly' : 'yearly'}
+                            priceTier={
+                                billingTier === 'enterprise'
+                                    ? 'enterprise'
+                                    : billingTier === 'medium'
+                                    ? 'medium'
+                                    : 'small'
+                            }
+                        />
+                    }
+                />
+            )}
         </header>
     );
 };

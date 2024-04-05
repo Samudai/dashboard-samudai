@@ -18,6 +18,8 @@ export const samudaiLogin = () => {
     const [login] = useLoginMutation();
     const [createMember] = useAddMemberToDaoMutation();
 
+    const samudaiXCaster = localStorage.getItem('samudaiXCaster');
+
     const loginUtil = async (
         accounts: string,
         chainId: number,
@@ -29,6 +31,7 @@ export const samudaiLogin = () => {
         semail?: string
     ) => {
         if (!accounts || !signer || !provider) return;
+
         try {
             const ceramic = await ceramicInit(signer, isPrivy, signedTextRes);
             if (ceramic) {
@@ -45,10 +48,18 @@ export const samudaiLogin = () => {
                         },
                         inviteCode: inviteCode ? inviteCode : undefined,
                         isPrivy: isPrivy!,
+                        isXcaster: samudaiXCaster === 'true' ? true : false,
                         privyUserDetails: privyUserDetails,
                     })
                         .unwrap()
                         .then((res) => {
+                            if (samudaiXCaster === 'true' && res?.data?.member?.member_id) {
+                                window.open(
+                                    `https://aiipihanfbemhegopmlekpccbeojgfgk.chromiumapp.org?memberId=${res.data.member.member_id}`,
+                                    '_self'
+                                );
+                                localStorage.removeItem('samudaiXCaster');
+                            }
                             localStorage.setItem(
                                 'signUp',
                                 JSON.stringify({
@@ -66,6 +77,7 @@ export const samudaiLogin = () => {
                                 !res?.data?.member?.discord?.discord_user_id ? 'false' : 'true'
                             );
                             localStorage.setItem('access_token', Date.now().toString());
+
                             if (!res?.data?.isOnboarded) {
                                 sessionStorage.setItem('new', JSON.stringify(res?.data?.member));
                                 localStorage.removeItem('google calendar');
