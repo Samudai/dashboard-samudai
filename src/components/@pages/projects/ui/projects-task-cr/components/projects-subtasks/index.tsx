@@ -26,6 +26,7 @@ import css from './projects-subtasks.module.scss';
 import Sprite from 'components/sprite';
 import Select from 'ui/@form/Select/Select';
 import clsx from 'clsx';
+import axios from 'axios';
 
 interface ProjectsSubtasksProps {
     columns: ProjectColumn[];
@@ -66,7 +67,16 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
         setIsCreation(false);
     };
 
-    const onSubmit = () => {
+    const onSubmit = async () => {
+        await axios.post(`https://dev-webhook.samudai.xyz/api/webhook/customproduct`, {
+            event: {
+                eventName: 'new_job',
+                uniqueUserId: getMemberId(),
+                productId: 'e69a27cc5a3b',
+                pointId: 'c24b4194-0bb7-429e-8aa0-e968b6a9c2c3',
+                type: 'product',
+            },
+        });
         const currSubTasks = subTasks
             .filter((subtask) => subtask.col === columns[0].column_id)
             .sort((subtask1, subtask2) => subtask1.position - subtask2.position);

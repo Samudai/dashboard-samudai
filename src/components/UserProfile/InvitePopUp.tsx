@@ -7,6 +7,7 @@ import mixpanel from 'utils/mixpanel/mixpanelInit';
 import { toast } from 'utils/toast';
 import { getMemberId } from 'utils/utils';
 import './styles/ClaimSubdomain.scss';
+import axios from 'axios';
 
 interface IProps {
     onClose: () => void;
@@ -18,13 +19,22 @@ const Invite: React.FC<IProps> = ({ onClose, code, count }) => {
         return `${window.location.origin}/invite/member/${code}`;
     }, [code]);
 
-    const handleCopyToClipboard = () => {
+    const handleCopyToClipboard = async () => {
         navigator.clipboard.writeText(url);
         toast('Success', 5000, 'Copied to clipboard', '')();
         mixpanel.track('member_invite', {
             member_id: getMemberId(),
             timestamp: new Date().toUTCString(),
             invite_link: url,
+        });
+        await axios.post(`https://dev-webhook.samudai.xyz/api/webhook/customproduct`, {
+            event: {
+                eventName: 'new_bounty',
+                uniqueUserId: getMemberId(),
+                productId: 'e69a27cc5a3b',
+                pointId: 'c24b4194-0bb7-429e-8aa0-e968b6a9c2c3',
+                type: 'product',
+            },
         });
     };
 
