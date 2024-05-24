@@ -72,8 +72,8 @@ export const ProjectsSubtasks: React.FC<ProjectsSubtasksProps> = ({
             event: {
                 eventName: 'new_job',
                 uniqueUserId: getMemberId(),
-                productId: 'e69a27cc5a3b',
-                pointId: 'c24b4194-0bb7-429e-8aa0-e968b6a9c2c3',
+                productId: '9b435c8fee41',
+                pointId: 'cb0f5e78-9c23-4d7e-9112-0c7e015dd30a',
                 type: 'product',
             },
         });
